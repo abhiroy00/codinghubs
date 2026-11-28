@@ -24,7 +24,7 @@ jobs:
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
         run: |
           [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
-          COMMAND="tail -n 100 /opt/codinghubs/deploy-logs/${RELEASE_SHA}.log; cd /opt/codinghubs && docker compose -f docker-compose.prod.yml --env-file .env --profile learning ps --format '{{.Service}} {{.State}} {{.Health}} {{.Image}}'"
+          COMMAND="uname -sm; free -m; df -h /; docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}'; tail -n 20 /opt/codinghubs/deploy-logs/${RELEASE_SHA}.log; cd /opt/codinghubs && docker compose -f docker-compose.prod.yml --env-file .env --profile learning ps --format '{{.Service}} {{.State}} {{.Health}} {{.Image}}'"
           PARAMETERS=$(jq -nc --arg command "$COMMAND" '{commands:[$command],executionTimeout:["60"]}')
           ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript --parameters "$PARAMETERS" --query Command.CommandId --output text)
           for i in $(seq 1 20); do
