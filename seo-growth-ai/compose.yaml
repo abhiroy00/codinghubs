@@ -20,6 +20,8 @@ services:
     image: pgvector/pgvector:pg15
     network_mode: host
     env_file: .state/compose.env
+    environment:
+      PGPORT: "55432"
     command: [postgres, -c, listen_addresses=127.0.0.1, -p, "55432", -c, shared_buffers=64MB, -c, max_connections=24]
     volumes:
       - ./.state/compose/pgdata:/var/lib/postgresql/data

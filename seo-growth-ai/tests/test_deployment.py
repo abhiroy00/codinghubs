@@ -37,3 +37,12 @@ def test_host_configuration_keeps_credentials_across_releases(tmp_path):
     assert 'POSTGRES_PASSWORD=' not in values
     with pytest.raises(ValueError):
         module.configure(tmp_path, 'shell;input', 'd' * 64, registry)
+
+
+def test_postgres_bootstrap_uses_the_private_port_too():
+    import yaml
+    root = Path(__file__).resolve().parents[2]
+    production = yaml.safe_load((root / 'docker-compose.seo.prod.yml').read_text())
+    optional = yaml.safe_load((root / 'seo-growth-ai/compose.yaml').read_text())
+    assert production['services']['seo-db']['environment']['PGPORT'] == '55432'
+    assert optional['services']['postgres']['environment']['PGPORT'] == '55432'

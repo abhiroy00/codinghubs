@@ -4,6 +4,8 @@ services:
     image: pgvector/pgvector:pg15
     network_mode: "container:${SEO_PROXY_CONTAINER:?Frontend namespace is required}"
     env_file: .seo-db.env
+    environment:
+      PGPORT: "55432"
     command: [postgres, -c, listen_addresses=127.0.0.1, -p, "55432", -c, shared_buffers=16MB, -c, work_mem=1MB, -c, max_connections=12]
     volumes:
       - ./seo/pgdata:/var/lib/postgresql/data
