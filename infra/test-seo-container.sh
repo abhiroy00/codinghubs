@@ -23,8 +23,7 @@ DC=(docker compose -p seo-fixture -f docker-compose.seo.prod.yml --env-file .seo
 for i in $(seq 1 90); do
   ID=$("${DC[@]}" ps -q seo)
   if [ -n "$ID" ] && [ "$(docker inspect --format '{{.State.Health.Status}}' "$ID")" = healthy ]; then
-    docker cp "$ROOT/seo-growth-ai/scripts/verify-container.py" "$ID:/tmp/verify-container.py"
-    "${DC[@]}" exec -T seo .venv/bin/python /tmp/verify-container.py
+    "${DC[@]}" exec -T seo .venv/bin/python - < "$ROOT/seo-growth-ai/scripts/verify-container.py"
     docker inspect --format 'SEO OOM killed: {{.State.OOMKilled}}' "$ID"
     exit 0
   fi

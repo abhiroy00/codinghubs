@@ -6,12 +6,12 @@ COPY frontend/ ./
 ARG APP_BASE=/
 RUN npm run build -- --base=$APP_BASE
 
-FROM ghcr.io/astral-sh/uv:0.11.29-python3.13-bookworm-slim AS runtime
-RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client ca-certificates && rm -rf /var/lib/apt/lists/*
+FROM python:3.13-slim-bookworm AS runtime
+RUN pip install --no-cache-dir uv==0.11.29 && apt-get update && apt-get install -y --no-install-recommends postgresql-client ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 10001 seo
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev
+RUN uv sync --frozen --no-dev --python /usr/local/bin/python3
 COPY app/ app/
 COPY scripts/ scripts/
 COPY migrations/ migrations/
