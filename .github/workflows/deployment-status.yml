@@ -6,6 +6,10 @@ on:
         description: Release commit to inspect
         required: true
         type: string
+      seo_credentials:
+        description: Return only RSA-encrypted initial SEO owner credentials
+        type: boolean
+        default: false
 permissions:
   contents: read
   id-token: write
@@ -22,9 +26,13 @@ jobs:
         env:
           RELEASE_SHA: ${{ inputs.release_sha }}
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+          SEO_CREDENTIALS: ${{ inputs.seo_credentials }}
         run: |
           [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
           COMMAND="uname -sm; free -m; df -h /; docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}'; tail -n 20 /opt/codinghubs/deploy-logs/${RELEASE_SHA}.log; cd /opt/codinghubs && docker compose -f docker-compose.prod.yml --env-file .env --profile learning ps --format '{{.Service}} {{.State}} {{.Health}} {{.Image}}'"
+          if [ "$SEO_CREDENTIALS" = true ]; then
+            COMMAND="$COMMAND; cd /opt/codinghubs && docker compose -p codinghubs-seo -f docker-compose.seo.prod.yml --env-file .seo.env exec -T seo .venv/bin/python -m app.hosted seal-credentials --public-key /run/seo/credential-public.pem"
+          fi
           PARAMETERS=$(jq -nc --arg command "$COMMAND" '{commands:[$command],executionTimeout:["60"]}')
           ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript --parameters "$PARAMETERS" --query Command.CommandId --output text)
           for i in $(seq 1 20); do

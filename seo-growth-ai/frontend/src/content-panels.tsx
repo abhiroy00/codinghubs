@@ -140,7 +140,7 @@ export function KnowledgePanel({ site, run, jobs, system }: PanelProps) {
           <button
             className="button secondary"
             style={{ marginTop: 14 }}
-            disabled={!documents.data.length}
+            disabled={!documents.data.length || system?.capabilities?.local_ai === false}
             onClick={() => {
               void run(
                 () =>
@@ -155,6 +155,7 @@ export function KnowledgePanel({ site, run, jobs, system }: PanelProps) {
             <Sparkles size={13} />
             Index next local batch
           </button>
+          {system?.capabilities?.local_ai === false && <p className="notice">This host uses lexical retrieval. Local model generation and embeddings remain available in the desktop installation; manual ChatGPT review is available here.</p>}
           {result && (
             <div style={{ marginTop: 20 }}>
               <span className="pill blue">{result.mode}</span>

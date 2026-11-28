@@ -100,6 +100,8 @@ def create_app(settings=None):
     app.state.settings, app.state.engine, app.state.sessions = settings, engine, sessions
     app.state.secrets = Secrets(settings.state_dir)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts)
+    from .boundaries import BodyLimitMiddleware
+    app.add_middleware(BodyLimitMiddleware)
 
     @app.middleware('http')
     async def boundaries(request, call_next):
