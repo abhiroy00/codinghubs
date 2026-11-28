@@ -59,7 +59,7 @@ services:
     volumes:
       - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./.state/compose/app/metrics.token:/run/secrets/metrics.token:ro
-    tmpfs: [/prometheus:uid=10001,gid=10001]
+    tmpfs: ["/prometheus:uid=10001,gid=10001"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
   grafana:
@@ -77,6 +77,6 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - ./deploy/grafana:/etc/grafana/provisioning:ro
-    tmpfs: [/var/lib/grafana:uid=472,gid=472]
+    tmpfs: ["/var/lib/grafana:uid=472,gid=472"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]

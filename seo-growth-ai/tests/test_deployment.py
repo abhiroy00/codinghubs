@@ -46,3 +46,5 @@ def test_postgres_bootstrap_uses_the_private_port_too():
     optional = yaml.safe_load((root / 'seo-growth-ai/compose.yaml').read_text())
     assert production['services']['seo-db']['environment']['PGPORT'] == '55432'
     assert optional['services']['postgres']['environment']['PGPORT'] == '55432'
+    for service in [*production['services'].values(), *optional['services'].values()]:
+        assert all(mount.startswith('/') for mount in service.get('tmpfs', [])), 'Each tmpfs mount must remain one absolute-path string'
