@@ -4,7 +4,8 @@ test('authenticated source import, agents, retrieval and mobile controls work en
   const errors: string[] = [], external: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('request', request => { if (new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url()) })
-  await page.goto('/')
+  const prefix = process.env.SEO_TEST_PREFIX || ''
+  await page.goto(prefix + '/')
   await expect(page.getByRole('heading', { name: /Start with a local owner|Welcome back/ })).toBeVisible()
   if (await page.getByRole('heading', { name: 'Start with a local owner' }).isVisible()) {
     await page.getByLabel('Username', { exact: true }).fill('fixture-owner')
@@ -16,7 +17,7 @@ test('authenticated source import, agents, retrieval and mobile controls work en
     await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   }
   await expect(page.getByRole('combobox', { name: 'Selected website' })).toBeVisible()
-  const websites = await (await page.request.get('/api/sites')).json()
+  const websites = await (await page.request.get(prefix + '/api/sites')).json()
   if (websites.length === 0) {
     await page.getByRole('button', { name: 'Add website', exact: true }).first().click()
     const dialog = page.getByRole('dialog')

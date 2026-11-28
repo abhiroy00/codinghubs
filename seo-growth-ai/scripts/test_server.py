@@ -22,7 +22,8 @@ def main():
     import app.crawler as crawler
     temporary = tempfile.TemporaryDirectory(prefix='seo-browser-tests-')
     state = Path(temporary.name)
-    settings = Settings(state_dir=state, database_url='sqlite:///' + str(state / 'test.db'), ai_enabled=False,
+    prefix = os.environ.get('SEO_TEST_PREFIX', '')
+    settings = Settings(state_dir=state, database_url='sqlite:///' + str(state / 'test.db'), ai_enabled=False, root_path=prefix,
                         origins=['http://127.0.0.1:8766'], trusted_hosts=['127.0.0.1', 'localhost'])
     os.environ['SEO_DATABASE_URL'] = settings.database_url
     os.environ['SEO_STATE_DIR'] = str(state)
@@ -54,8 +55,11 @@ def main():
             return httpx.Response(404, text='Not supplied')
         return httpx.Response(200, text='<html><head><title>Reference guide</title><meta name="description" content="A controlled source fixture"><link rel="canonical" href="https://example.test/"></head><body><main><h1>Retrieval guide</h1><p>Retrieval uses source documents and abstains when the evidence is missing.</p></main></body></html>')
     crawler.PublicWeb = lambda: PublicWeb(httpx.MockTransport(public_fixture))
+    async def prefix_proxy(scope, receive, send):
+        # Same ASGI scope as nginx stripping /seo followed by uvicorn --root-path /seo.
+        await app({**scope, 'root_path': prefix}, receive, send)
     try:
-        uvicorn.run(app, host='127.0.0.1', port=8766, access_log=False, log_level='warning')
+        uvicorn.run(prefix_proxy, host='127.0.0.1', port=8766, access_log=False, log_level='warning')
     finally:
         app.state.engine.dispose()
         temporary.cleanup()

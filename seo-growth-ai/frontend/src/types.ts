@@ -97,6 +97,7 @@ export interface Report {
   };
 }
 export interface System {
+  capabilities?: { mobile_browser: boolean; local_ai: boolean };
   os: string;
   architecture: string;
   logical_cpus: number;

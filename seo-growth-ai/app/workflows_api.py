@@ -102,8 +102,11 @@ def system(request: Request, user=Depends(reader), db=DB):
         ai = client.status()
     finally:
         client.close()
-    return {**resource_snapshot(db, request.app.state.settings, user.tenant_id), 'ai': ai,
-            'scheduler': 'Local host only. Missed schedules coalesce into the latest due slot after restart; jobs do not run while powered off.'}
+    settings = request.app.state.settings
+    return {**resource_snapshot(db, settings, user.tenant_id), 'ai': ai,
+            'capabilities': {'mobile_browser': settings.browser_enabled, 'local_ai': settings.ai_enabled},
+            'deployment_mode': settings.deployment_mode, 'public_url': settings.public_url,
+            'scheduler': 'Jobs run on this application host. Missed schedules coalesce after restart; jobs do not run while the host is off.'}
 
 
 @router.get('/sites/{site_id}/summary')
@@ -147,6 +150,10 @@ def jobs(site_id: str, user=Depends(reader), db=DB):
 def create_job(site_id: str, body: JobInput, request: Request, user=Depends(writer), db=DB):
     site = owned_site(db, user, site_id)
     settings = request.app.state.settings
+    if body.kind == 'mobile' and not settings.browser_enabled:
+        raise HTTPException(409, 'Browser lab is unavailable on this resource-limited host; import measurements or run it on the desktop')
+    if body.kind == 'embed' and not settings.ai_enabled:
+        raise HTTPException(409, 'Local embeddings are unavailable on this host; lexical retrieval and manual reference review remain available')
     if body.kind in ('crawl', 'mobile') and not body.permitted_public_research:
         raise ValueError('Confirm permission for bounded public-page research before crawling')
     if body.kind == 'draft' and len(body.task.strip()) < 5:
@@ -313,7 +320,8 @@ def google_callback(request: Request, state: str = '', code: str = '', error: st
     if error or not state or not code or len(state) > 200 or len(code) > 10000:
         raise ValueError('Google consent was not completed. Start a new connection from your workspace.')
     finish_oauth(db, state, code, request.app.state.secrets, request.app.state.settings)
-    return '<h1>Google connected</h1><p>Close this tab and return to your local SEO workspace. No subscription or paid provider was activated.</p><a href="/">Return to workspace</a>'
+    from html import escape
+    return '<h1>Google connected</h1><p>Return to your SEO workspace. No paid provider was activated.</p><a href="' + escape(request.app.state.settings.root_path + '/', quote=True) + '">Return to workspace</a>'
 
 
 @router.get('/sites/{site_id}/google/properties')

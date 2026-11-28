@@ -11,7 +11,7 @@ import {
   Save,
   ShieldCheck,
 } from "lucide-react";
-import { api, bytes, dateLabel, number, setCsrf } from "./api";
+import { api, apiUrl, bytes, dateLabel, number, setCsrf } from "./api";
 import { Badge, Empty, JsonDetail } from "./ui";
 import { Jobs, LoadError, useData } from "./shared";
 import type {
@@ -239,7 +239,7 @@ export function ReportsPanel({
               </div>
               <a
                 className="button secondary"
-                href={`/api/sites/${site.id}/reports/${report.id}/download`}
+                href={apiUrl(`/sites/${site.id}/reports/${report.id}/download`)}
               >
                 <Download size={12} />
                 Export JSON

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { api, dateLabel, number, setCsrf } from './api'
+import { api, apiUrl, dateLabel, number, setCsrf } from './api'
 
 afterEach(() => vi.unstubAllGlobals())
 describe('measured data presentation', () => {
@@ -16,6 +16,12 @@ describe('measured data presentation', () => {
   })
 })
 describe('authenticated local API boundary', () => {
+  it('keeps hosted requests and downloads inside the SEO prefix', () => {
+    expect(apiUrl('/auth/login', '/seo/')).toBe('/seo/api/auth/login')
+    expect(apiUrl('/sites/fixture/reports/report/download', '/seo/')).toBe('/seo/api/sites/fixture/reports/report/download')
+    expect(apiUrl('/sites', '/')).toBe('/api/sites')
+    expect(() => apiUrl('//attacker.example/')).toThrow()
+  })
   it('adds CSRF only to writes and does not put secrets into URLs', async () => {
     const fetch = vi.fn().mockResolvedValue(new Response('{"ok":true}', { status: 200 }))
     vi.stubGlobal('fetch', fetch)

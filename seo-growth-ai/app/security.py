@@ -3,6 +3,7 @@ import json
 import os
 import secrets
 import time
+import threading
 from pathlib import Path
 
 from argon2 import PasswordHasher
@@ -15,6 +16,7 @@ from .models import Audit, Session, Site, StateToken, User
 
 PASSWORDS = PasswordHasher(time_cost=2, memory_cost=19456, parallelism=1)
 DUMMY_HASH = PASSWORDS.hash(secrets.token_hex(24))
+PASSWORD_SLOTS = threading.BoundedSemaphore(2)
 
 
 def digest(value):
@@ -50,10 +52,14 @@ def audit(db, tenant, event, target='', user='system', **details):
 
 
 def verify_password(password, hashed):
+    if not PASSWORD_SLOTS.acquire(timeout=2):
+        raise HTTPException(429, 'Sign-in verification is busy; retry shortly')
     try:
         return PASSWORDS.verify(hashed, password)
     except VerificationError:
         return False
+    finally:
+        PASSWORD_SLOTS.release()
 
 
 def current_user(request: Request, db, write=False, allow_viewer=False):

@@ -11,7 +11,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
-import { api, dateLabel, number } from "./api";
+import { api, apiUrl, dateLabel, number } from "./api";
 import { Badge, Empty, JsonDetail } from "./ui";
 import { Jobs, LoadError, useData } from "./shared";
 import type { Keywords, PanelProps, Technical } from "./types";
@@ -322,10 +322,11 @@ export function AuditPanel({ site, run, jobs, pages, system }: PanelProps) {
           await run(() => api(`/sites/${site.id}/jobs`, { method: "POST", body: { kind: "mobile", permitted_public_research: true } }), "Mobile browser lab queued locally.");
         }}>
           <label className="checkbox"><input type="checkbox" required /><span>I authorize this public website mobile capture.</span></label>
-          <button className="button secondary" style={{ marginTop: 12 }}>Run mobile rendering check</button>
+          <button className="button secondary" disabled={system?.capabilities?.mobile_browser === false} style={{ marginTop: 12 }}>Run mobile rendering check</button>
         </form>
+        {system?.capabilities?.mobile_browser === false && <p className="notice">This host uses a memory-limited profile. Run browser measurements on the desktop or import a performance dataset.</p>}
         <Jobs jobs={jobs.filter((job) => job.kind === "mobile")} siteId={site.id} run={run} />
-        {jobs.filter((job) => job.kind === "mobile" && job.status === "completed").slice(0, 1).map((job) => <div key={job.id} style={{ marginTop: 14 }}><JsonDetail value={job.result} label="Measured mobile lab result" /><a className="text-link" target="_blank" rel="noreferrer" href={`/api/sites/${site.id}/jobs/${job.id}/screenshot`}>Open private mobile screenshot</a></div>)}
+        {jobs.filter((job) => job.kind === "mobile" && job.status === "completed").slice(0, 1).map((job) => <div key={job.id} style={{ marginTop: 14 }}><JsonDetail value={job.result} label="Measured mobile lab result" /><a className="text-link" target="_blank" rel="noreferrer" href={apiUrl(`/sites/${site.id}/jobs/${job.id}/screenshot`)}>Open private mobile screenshot</a></div>)}
       </section>
       <section className="card">
         <div className="card-head">
@@ -554,7 +555,7 @@ export function IntegrationsPanel({ site, run }: PanelProps) {
           <LoadError error={google.error} />
           <form onSubmit={saveGoogle} className="form-grid">
             <label className="field">
-              Desktop OAuth client ID
+              Google OAuth client ID
               <input
                 name="client_id"
                 required
