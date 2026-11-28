@@ -1,7 +1,6 @@
 #!/bin/bash
 set -euo pipefail
 SHA="${1:?release SHA required}"
-REGISTRY="${2:?existing registry required}"
 [[ "$SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
 SOURCE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd /opt/codinghubs
@@ -30,9 +29,17 @@ if [ -f .seo.env ] && [ -n "$("${SC[@]}" ps -q seo-db)" ]; then
   mv "$ARCHIVE.partial" "$ARCHIVE"
   echo "Verified SEO pre-migration backup: $ARCHIVE"
 fi
-python3 "$SOURCE_DIR/infra/seo-env.py" /opt/codinghubs "$SHA" "$FRONTEND_ID" "$REGISTRY"
+python3 "$SOURCE_DIR/infra/seo-env.py" /opt/codinghubs "$SHA" "$FRONTEND_ID"
 "${SC[@]}" config --quiet
-"${SC[@]}" pull
+# Public GitHub release assets avoid adding a paid registry-storage dependency for SEO.
+ASSET_DIR=$(mktemp -d /opt/codinghubs/seo/runtime-XXXXXX)
+trap 'rm -rf "$ASSET_DIR"' EXIT
+ASSET_URL="https://github.com/abhiroy00/codinghubs/releases/download/seo-runtime-$SHA"
+curl --connect-timeout 10 --max-time 600 --retry 2 -fL "$ASSET_URL/seo-runtime.tar.gz" -o "$ASSET_DIR/seo-runtime.tar.gz"
+curl --connect-timeout 10 --max-time 30 --retry 2 -fL "$ASSET_URL/seo-runtime.tar.gz.sha256" -o "$ASSET_DIR/seo-runtime.tar.gz.sha256"
+(cd "$ASSET_DIR" && sha256sum -c seo-runtime.tar.gz.sha256)
+docker load < "$ASSET_DIR/seo-runtime.tar.gz"
+"${SC[@]}" pull seo-db
 # Both services must join the current frontend namespace after a website container replacement.
 "${SC[@]}" up -d --force-recreate
 for i in $(seq 1 60); do

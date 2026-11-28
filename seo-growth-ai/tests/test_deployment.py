@@ -26,17 +26,16 @@ def test_host_configuration_keeps_credentials_across_releases(tmp_path):
     spec = importlib.util.spec_from_file_location('seo_env', Path(__file__).resolve().parents[2] / 'infra' / 'seo-env.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    registry = '123456789012.dkr.ecr.ap-southeast-2.amazonaws.com'
-    module.configure(tmp_path, 'a' * 40, 'b' * 64, registry)
+    module.configure(tmp_path, 'a' * 40, 'b' * 64)
     before = (tmp_path / '.seo-db.env').read_bytes()
-    module.configure(tmp_path, 'c' * 40, 'd' * 64, registry)
+    module.configure(tmp_path, 'c' * 40, 'd' * 64)
     assert (tmp_path / '.seo-db.env').read_bytes() == before
     assert (tmp_path / '.seo.env').stat().st_mode & 0o777 == 0o600
     values = (tmp_path / '.seo.env').read_text()
     assert 'SEO_AI_ENABLED=false' in values and 'SEO_EMBEDDED_WORKER=true' in values
     assert 'POSTGRES_PASSWORD=' not in values
     with pytest.raises(ValueError):
-        module.configure(tmp_path, 'shell;input', 'd' * 64, registry)
+        module.configure(tmp_path, 'shell;input', 'd' * 64)
 
 
 def test_postgres_bootstrap_uses_the_private_port_too():

@@ -104,7 +104,7 @@ $COMPOSE --profile learning up -d learning-worker
 $COMPOSE --profile jobs up -d jobs-worker
 
 # Dedicated, bounded SEO services; no shared production-site database or public DB/AI ports.
-bash "$SOURCE_DIR/infra/deploy-seo.sh" "$SHA" "$REGISTRY"
+bash "$SOURCE_DIR/infra/deploy-seo.sh" "$SHA"
 
 
 echo "deployed $SHA"

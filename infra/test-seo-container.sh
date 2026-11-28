@@ -15,7 +15,7 @@ mkdir -p "$TEMP/seo"
 sudo install -d -m 700 -o 10001 -g 10001 "$TEMP/seo/state"
 cp seo-growth-ai/deploy/init-postgres.sh "$TEMP/seo/init-postgres.sh"
 cp seo-growth-ai/deploy/credential-public.pem "$TEMP/seo/credential-public.pem"
-python3 infra/seo-env.py "$TEMP" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "$NAMESPACE" 123456789012.dkr.ecr.ap-southeast-2.amazonaws.com
+python3 infra/seo-env.py "$TEMP" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "$NAMESPACE"
 sed -i 's|^SEO_IMAGE=.*|SEO_IMAGE=seo-workspace:fixture|' "$TEMP/.seo.env"
 cd "$TEMP"
 DC=(docker compose -p seo-fixture -f docker-compose.seo.prod.yml --env-file .seo.env)

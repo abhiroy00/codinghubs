@@ -150,6 +150,9 @@ jobs:
 
   deploy:
     needs: [backend-tests, frontend-build, admin-panel-build, seo-platform-checks]
+    permissions:
+      contents: write
+      id-token: write
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -202,17 +205,36 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Build and push bounded SEO workspace image
+      - name: Build bounded SEO workspace release image
         uses: docker/build-push-action@v6
         with:
           context: seo-growth-ai
           file: seo-growth-ai/Dockerfile
           target: hosted
-          push: true
+          push: false
+          load: true
           build-args: APP_BASE=/seo/
-          tags: ${{ steps.ecr.outputs.registry }}/codinghubs-backend:seo-${{ github.sha }}
+          tags: codinghubs-seo:${{ github.sha }}
           cache-from: type=gha,scope=seo-workspace
           cache-to: type=gha,mode=max,scope=seo-workspace
+
+      - name: Publish free public SEO runtime asset without private state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p /tmp/seo-release
+          docker save "codinghubs-seo:$RELEASE_SHA" | gzip -1 > /tmp/seo-release/seo-runtime.tar.gz
+          test "$(stat -c%s /tmp/seo-release/seo-runtime.tar.gz)" -lt 2000000000
+          cd /tmp/seo-release
+          sha256sum seo-runtime.tar.gz > seo-runtime.tar.gz.sha256
+          TAG="seo-runtime-$RELEASE_SHA"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)" = "$RELEASE_SHA"
+            gh release upload "$TAG" seo-runtime.tar.gz seo-runtime.tar.gz.sha256 --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" seo-runtime.tar.gz seo-runtime.tar.gz.sha256 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_SHA" --prerelease --title "SEO runtime ${RELEASE_SHA:0:12}" --notes "Runtime image for the private SEO workspace. Public source only; no customer data, models or credentials."
+          fi
 
       - name: Deploy to EC2 via SSM
         run: |
