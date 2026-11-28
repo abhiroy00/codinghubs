@@ -20,6 +20,8 @@ services:
     image: pgvector/pgvector:pg15
     network_mode: host
     env_file: .state/compose.env
+    environment:
+      PGPORT: "55432"
     command: [postgres, -c, listen_addresses=127.0.0.1, -p, "55432", -c, shared_buffers=64MB, -c, max_connections=24]
     volumes:
       - ./.state/compose/pgdata:/var/lib/postgresql/data
@@ -57,7 +59,7 @@ services:
     volumes:
       - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./.state/compose/app/metrics.token:/run/secrets/metrics.token:ro
-    tmpfs: [/prometheus:uid=10001,gid=10001]
+    tmpfs: ["/prometheus:uid=10001,gid=10001"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
   grafana:
@@ -75,6 +77,6 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - ./deploy/grafana:/etc/grafana/provisioning:ro
-    tmpfs: [/var/lib/grafana:uid=472,gid=472]
+    tmpfs: ["/var/lib/grafana:uid=472,gid=472"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]

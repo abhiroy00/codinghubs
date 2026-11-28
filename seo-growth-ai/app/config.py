@@ -1,4 +1,6 @@
 from pathlib import Path
+import re
+from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, model_validator
@@ -21,6 +23,12 @@ class Settings(BaseSettings):
     local_model: str = 'qwen3:0.6b'
     embedding_model: str = 'nomic-embed-text:v1.5'
     ai_enabled: bool = True
+    deployment_mode: Literal['local', 'hosted'] = 'local'
+    public_url: str = ''
+    root_path: str = ''
+    embedded_worker: bool = False
+    browser_enabled: bool = True
+    release_sha: str = Field(default='development', pattern=r'^(?:[a-f0-9]{40}|development)$')
     trusted_hosts: list[str] = ['127.0.0.1', 'localhost', '[::1]']
     origins: list[str] = ['http://127.0.0.1:8765', 'http://localhost:8765', 'http://127.0.0.1:5188', 'http://localhost:5188']
     repo_roots: list[str] = [str(ROOT.parent)]
@@ -37,6 +45,19 @@ class Settings(BaseSettings):
             raise ValueError('The zero-cost policy cannot be disabled in this application.')
         if self.profile not in PROFILES:
             raise ValueError('Unknown resource profile')
+        if len(self.root_path) > 80 or not re.fullmatch(r'(?:/[A-Za-z0-9_-]+)*', self.root_path):
+            raise ValueError('Use a normalized application prefix without a trailing slash')
+        if self.deployment_mode == 'hosted':
+            public = urlsplit(self.public_url)
+            if (public.scheme != 'https' or not public.hostname or public.username or public.password or
+                    public.port not in (None, 443) or public.query or public.fragment or
+                    public.path.rstrip('/') != self.root_path):
+                raise ValueError('Hosted mode requires an exact HTTPS public URL matching its root path')
+            self.public_url = self.public_url.rstrip('/')
+            self.trusted_hosts = list(dict.fromkeys([public.hostname, '127.0.0.1', 'localhost']))
+            self.origins = ['https://' + public.netloc]
+            self.google_redirect_uri = self.public_url + '/api/google/callback'
+            self.repo_roots = []  # Website source stays outside the public service's authority.
         for model in [self.local_model, self.embedding_model]:
             if 'cloud' in model.lower() or '/' in model or len(model) > 100:
                 raise ValueError('Only explicitly configured local model names are permitted')

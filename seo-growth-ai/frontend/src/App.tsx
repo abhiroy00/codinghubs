@@ -156,7 +156,7 @@ function Auth({
         </div>
         <div>
           <div className="pill">
-            <Leaf size={12} /> Local by design
+            <Leaf size={12} /> Private by design
           </div>
           <h1>
             Better search decisions.
@@ -243,7 +243,7 @@ function Auth({
               size={13}
               style={{ verticalAlign: "middle", marginRight: 5 }}
             />
-            Hosted on localhost. Paid providers are disabled.
+            {import.meta.env.BASE_URL === "/" ? "Hosted on localhost." : "Protected SEO workspace."} Paid providers are disabled.
           </p>
         </div>
       </section>
@@ -952,7 +952,7 @@ export default function App() {
           <div className="local-card">
             <strong>
               <span className="status-dot" />
-              Local workspace
+              {import.meta.env.BASE_URL === "/" ? "Local workspace" : "Hosted workspace"}
             </strong>
             {system?.profile || "Lightweight"} profile · ₹0 API budget
             <br />
@@ -994,7 +994,7 @@ export default function App() {
           <div className="top-actions">
             <span className="pill hide-mobile">
               <ShieldCheck size={11} />
-              Local & private
+              Private workspace
             </span>
             <button
               className="icon-button"

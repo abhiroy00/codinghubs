@@ -4,6 +4,8 @@ Updated **29 November 2026**. Branch `work/zero-cost-seo-platform`, website base
 
 **Subsequent release authorization:** the user explicitly selected “Branch main mein merge aur deploy karo” on 29 November 2026. Main merge and the existing website CI/deployment are now authorized. This changes the delivery boundary above; it does not expose or provision hosting for the localhost SEO application. Release scope and rollback are recorded in `docs/seo/local-platform-release-2026-11-29.md`.
 
+**Hosted-platform request:** the user subsequently explicitly requested making the SEO platform itself live. Implementation now targets `https://codinghubs.in/seo/` on the existing server, with private bootstrap and a dedicated bounded PostgreSQL/runtime. Heavy local AI/browser capabilities remain in the desktop installation because the measured server has about 1 GiB RAM. See `docs/seo/live-workspace.md`; hosted release remains gated on actual container and production verification.
+
 | Phase | Implemented and exercised | Remaining limits / owner input |
 |---|---|---|
 | 1 Hardware/foundation/auth | M1/8 GiB screening, private PostgreSQL 18 + pgvector, frozen migrations, Ollama, protected React/FastAPI, owner login/password rotation, multiple sites and tenant boundaries | Native host is required; localhost deployment |

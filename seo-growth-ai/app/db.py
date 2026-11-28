@@ -6,7 +6,8 @@ from .models import Base
 
 def database(settings):
     args = {'check_same_thread': False} if settings.database_url.startswith('sqlite') else {}
-    engine = create_engine(settings.database_url, connect_args=args, pool_pre_ping=True)
+    pool = {'pool_size': 3, 'max_overflow': 0, 'pool_timeout': 10} if settings.deployment_mode == 'hosted' and not args else {}
+    engine = create_engine(settings.database_url, connect_args=args, pool_pre_ping=True, **pool)
     if engine.dialect.name == 'sqlite':
         @event.listens_for(engine, 'connect')
         def sqlite_options(connection, _):

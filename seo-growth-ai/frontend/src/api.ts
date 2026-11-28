@@ -1,5 +1,9 @@
 let csrf = "";
 let unauthorized: (() => void) | null = null;
+export function apiUrl(path: string, base = import.meta.env.BASE_URL || "/"): string {
+  if (!path.startsWith("/") || path.startsWith("//")) throw new Error("Use an application API path");
+  return base.replace(/\/$/, "") + "/api" + path;
+}
 export function setCsrf(value: string) {
   csrf = value;
 }
@@ -17,7 +21,7 @@ export async function api<T>(
   } = {},
 ): Promise<T> {
   const method = options.method || "GET";
-  const response = await fetch("/api" + path, {
+  const response = await fetch(apiUrl(path), {
     method,
     credentials: "same-origin",
     signal: options.signal,

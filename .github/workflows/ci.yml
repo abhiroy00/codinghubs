@@ -111,8 +111,48 @@ jobs:
       - run: npm run build
         working-directory: admin-panel
 
+  seo-platform-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: seo-growth-ai/frontend/package-lock.json
+      - run: pip install uv==0.11.29
+      - run: uv sync --frozen
+        working-directory: seo-growth-ai
+      - run: .venv/bin/ruff check app scripts tests
+        working-directory: seo-growth-ai
+      - run: .venv/bin/python -m pytest
+        working-directory: seo-growth-ai
+      - run: npm ci --ignore-scripts && npm test && npm run build -- --base=/seo/
+        working-directory: seo-growth-ai/frontend
+      - uses: docker/setup-buildx-action@v3
+      - name: Build hosted SEO fixture
+        uses: docker/build-push-action@v6
+        with:
+          context: seo-growth-ai
+          file: seo-growth-ai/Dockerfile
+          target: hosted
+          load: true
+          push: false
+          build-args: APP_BASE=/seo/
+          tags: seo-workspace:fixture
+          cache-from: type=gha,scope=seo-workspace
+          cache-to: type=gha,mode=max,scope=seo-workspace
+      - name: Verify isolated hosted PostgreSQL workflow under production memory limits
+        run: bash infra/test-seo-container.sh
+
   deploy:
-    needs: [backend-tests, frontend-build, admin-panel-build]
+    needs: [backend-tests, frontend-build, admin-panel-build, seo-platform-checks]
+    permissions:
+      contents: write
+      id-token: write
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -165,6 +205,37 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Build bounded SEO workspace release image
+        uses: docker/build-push-action@v6
+        with:
+          context: seo-growth-ai
+          file: seo-growth-ai/Dockerfile
+          target: hosted
+          push: false
+          load: true
+          build-args: APP_BASE=/seo/
+          tags: codinghubs-seo:${{ github.sha }}
+          cache-from: type=gha,scope=seo-workspace
+          cache-to: type=gha,mode=max,scope=seo-workspace
+
+      - name: Publish free public SEO runtime asset without private state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p /tmp/seo-release
+          docker save "codinghubs-seo:$RELEASE_SHA" | gzip -1 > /tmp/seo-release/seo-runtime.tar.gz
+          test "$(stat -c%s /tmp/seo-release/seo-runtime.tar.gz)" -lt 2000000000
+          cd /tmp/seo-release
+          sha256sum seo-runtime.tar.gz > seo-runtime.tar.gz.sha256
+          TAG="seo-runtime-$RELEASE_SHA"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)" = "$RELEASE_SHA"
+            gh release upload "$TAG" seo-runtime.tar.gz seo-runtime.tar.gz.sha256 --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" seo-runtime.tar.gz seo-runtime.tar.gz.sha256 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_SHA" --prerelease --title "SEO runtime ${RELEASE_SHA:0:12}" --notes "Runtime image for the private SEO workspace. Public source only; no customer data, models or credentials."
+          fi
+
       - name: Deploy to EC2 via SSM
         run: |
           SHA="${{ github.sha }}"
@@ -188,7 +259,7 @@ jobs:
           remote "$LOGS_CMD"
 
           # Transfer only these source files through SSM; this also works for private repositories.
-          BUNDLE=$(tar -czf - docker-compose.prod.yml infra/deploy-remote.sh infra/fetch-env.sh | base64 -w0)
+          BUNDLE=$(tar -czf - docker-compose.prod.yml docker-compose.seo.prod.yml infra/deploy-remote.sh infra/fetch-env.sh infra/deploy-seo.sh infra/seo-env.py seo-growth-ai/deploy/init-postgres.sh seo-growth-ai/deploy/credential-public.pem | base64 -w0)
           RELEASE_DIR="/opt/codinghubs/releases/${SHA}"
           DEPLOY_COMMAND="mkdir -p /opt/codinghubs/deploy-logs ${RELEASE_DIR} && printf '%s' '${BUNDLE}' | base64 -d | tar -xzf - -C ${RELEASE_DIR} && systemd-run --unit=codinghubs-deploy-${SHA} --collect --no-block /bin/bash -lc 'exec > /opt/codinghubs/deploy-logs/${SHA}.log 2>&1; set -euo pipefail; bash ${RELEASE_DIR}/infra/deploy-remote.sh ${SHA}'"
           PARAMETERS=$(jq -nc --arg command "$DEPLOY_COMMAND" '{commands:[$command],executionTimeout:["120"]}')
@@ -250,3 +321,12 @@ jobs:
           echo "=== deployment log on the server ==="
           remote "$LOGS_CMD"
           exit 1
+
+      - name: Verify exact hosted SEO release
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          curl --connect-timeout 5 --max-time 30 -fsS https://codinghubs.in/seo/api/health -o seo-health.json
+          jq -e --arg sha "$RELEASE_SHA" '.status == "ok" and .database == "postgresql" and .release == $sha and .deployment_mode == "hosted"' seo-health.json
+          test "$(curl --connect-timeout 5 --max-time 30 -s -o /dev/null -w '%{http_code}' https://codinghubs.in/seo/api/sites)" = 401
+          test "$(curl --connect-timeout 5 --max-time 30 -s -o /dev/null -w '%{http_code}' https://codinghubs.in/seo/)" = 200

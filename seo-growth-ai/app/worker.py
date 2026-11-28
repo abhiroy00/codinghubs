@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import time
+import threading
 
 from sqlalchemy import and_, or_, select, update
 
@@ -95,12 +96,10 @@ def pump(sessions, settings):
     return True
 
 
-def main():
-    logging.basicConfig(level=logging.INFO, format='%(message)s')
-    settings = Settings()
-    engine, sessions = database(settings)
+def run_loop(sessions, settings, stopped=None):
+    stopped = stopped or threading.Event()
     last_tick = 0
-    while True:
+    while not stopped.is_set():
         try:
             if time.monotonic() - last_tick > 60:
                 from .scheduling import enqueue_due
@@ -109,12 +108,19 @@ def main():
                 last_tick = time.monotonic()
                 logger.info(json.dumps({'event': 'schedule_tick', 'queued': count, 'timezone': 'Asia/Kolkata'}))
             if not pump(sessions, settings):
-                time.sleep(2)
+                stopped.wait(2)
         except KeyboardInterrupt:
             break
         except Exception as error:
             logger.error(json.dumps({'event': 'worker_error', 'error_type': type(error).__name__}))
-            time.sleep(5)
+            stopped.wait(5)
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format='%(message)s')
+    settings = Settings()
+    engine, sessions = database(settings)
+    run_loop(sessions, settings)
     engine.dispose()
 
 

@@ -1,6 +1,7 @@
 import json
 import logging
 import secrets
+import threading
 import time
 from contextlib import asynccontextmanager
 
@@ -81,13 +82,26 @@ def create_app(settings=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        yield
-        engine.dispose()
+        stopped = threading.Event()
+        thread = None
+        if settings.embedded_worker:
+            from .worker import run_loop
+            thread = threading.Thread(target=run_loop, args=(sessions, settings, stopped), daemon=True, name='seo-durable-worker')
+            thread.start()
+        try:
+            yield
+        finally:
+            stopped.set()
+            if thread:
+                thread.join(timeout=5)
+            engine.dispose()
 
-    app = FastAPI(title='CodingHubs Local SEO', version='0.1.0', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title='CodingHubs SEO', version='0.1.0', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings, app.state.engine, app.state.sessions = settings, engine, sessions
     app.state.secrets = Secrets(settings.state_dir)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts)
+    from .boundaries import BodyLimitMiddleware
+    app.add_middleware(BodyLimitMiddleware)
 
     @app.middleware('http')
     async def boundaries(request, call_next):
@@ -102,8 +116,12 @@ def create_app(settings=None):
             return JSONResponse({'error': {'code': 'BAD_REQUEST', 'message': 'Invalid content length'}}, status_code=400)
         started = time.monotonic()
         response = await call_next(request)
+        route_path = request.url.path
+        if settings.root_path and route_path.startswith(settings.root_path + '/'):
+            route_path = route_path[len(settings.root_path):]
         response.headers.update({'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
-                                 'X-Frame-Options': 'DENY', 'Cache-Control': 'no-store' if request.url.path.startswith('/api/') else 'no-cache',
+                                 'X-Frame-Options': 'DENY', 'X-Robots-Tag': 'noindex, nofollow, noarchive',
+                                 'Cache-Control': 'no-store' if route_path.startswith('/api/') else 'no-cache',
                                  'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"})
         logger.info(json.dumps({'event': 'http', 'method': request.method, 'path': request.url.path, 'status': response.status_code, 'duration_ms': round((time.monotonic() - started) * 1000)}))
         return response
@@ -135,14 +153,17 @@ def create_app(settings=None):
         from sqlalchemy import text
         with engine.connect() as connection:
             connection.execute(text('SELECT 1'))
-        return {'status': 'ok', 'free_only': True, 'database': engine.dialect.name}
+        return {'status': 'ok', 'free_only': True, 'database': engine.dialect.name,
+                'release': settings.release_sha, 'deployment_mode': settings.deployment_mode}
 
     @app.get('/api/auth/setup')
     def setup_status(db=Depends(get_db, scope='function')):
-        return {'required': db.scalar(select(func.count()).select_from(User)) == 0}
+        return {'required': settings.deployment_mode == 'local' and db.scalar(select(func.count()).select_from(User)) == 0}
 
     @app.post('/api/auth/setup', status_code=201)
     def setup(body: Setup, request: Request, response: Response, db=Depends(get_db, scope='function')):
+        if settings.deployment_mode == 'hosted':
+            raise HTTPException(403, 'The server owner initializes this workspace privately')
         if db.scalar(select(func.count()).select_from(User)):
             raise HTTPException(409, 'The first owner is already configured')
         db.add(StateToken(tenant_id='bootstrap', purpose='first_owner', digest=digest('first-owner-once'), expires_at=4102444800))
@@ -154,7 +175,7 @@ def create_app(settings=None):
         db.add(user)
         db.flush()
         token, session = new_session(db, user)
-        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=request.url.scheme == 'https', max_age=43200)
+        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=settings.deployment_mode == 'hosted' or request.url.scheme == 'https', path=settings.root_path or '/', max_age=43200)
         audit(db, tenant.id, 'owner_setup', user=user.id)
         return {'username': user.username, 'role': user.role, 'csrf': session.csrf}
 
@@ -168,7 +189,7 @@ def create_app(settings=None):
             db.commit()
             raise HTTPException(401, 'Username or password is incorrect')
         token, session = new_session(db, user)
-        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=request.url.scheme == 'https', max_age=43200)
+        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=settings.deployment_mode == 'hosted' or request.url.scheme == 'https', path=settings.root_path or '/', max_age=43200)
         audit(db, user.tenant_id, 'login', user=user.id)
         return {'username': user.username, 'role': user.role, 'csrf': session.csrf}
 
@@ -181,7 +202,7 @@ def create_app(settings=None):
     def logout(request: Request, response: Response, db=Depends(get_db, scope='function')):
         _, active = current_user(request, db, write=True)
         db.delete(active)
-        response.delete_cookie('seo_session')
+        response.delete_cookie('seo_session', path=settings.root_path or '/', secure=settings.deployment_mode == 'hosted')
         return {'logged_out': True}
 
     @app.post('/api/auth/password')
@@ -191,9 +212,14 @@ def create_app(settings=None):
         if not verify_password(body.current_password, user.password_hash):
             raise HTTPException(403, 'Current password is incorrect')
         user.password_hash = PASSWORDS.hash(body.new_password)
+        if settings.deployment_mode == 'hosted':
+            initial = settings.state_dir / 'hosted-initial-login.json'
+            if initial.is_file() and not initial.is_symlink() and initial.stat().st_size < 301:
+                if json.loads(initial.read_text()).get('username') == user.username:
+                    initial.unlink()  # Never reissue a stale bootstrap password after an owner changes it.
         db.execute(delete(Session).where(Session.user_id == user.id))
         token, session = new_session(db, user)
-        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=request.url.scheme == 'https', max_age=43200)
+        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=settings.deployment_mode == 'hosted' or request.url.scheme == 'https', path=settings.root_path or '/', max_age=43200)
         audit(db, user.tenant_id, 'password_changed', user=user.id)
         return {'changed': True, 'csrf': session.csrf}
 
