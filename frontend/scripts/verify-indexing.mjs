@@ -32,6 +32,9 @@ for (const url of urls) {
   rows.push(result)
 }
 assert.ok(urls.includes(`${SITE}/interview/data-science/`))
+for (const path of ['/interview/generative-ai/', ...[1, 2, 3, 4].map(level => `/interview/generative-ai/levels/${level}/`)]) {
+  assert.ok(urls.includes(SITE + path), `Published GenAI overview missing from sitemap: ${path}`)
+}
 const robots = await get('/robots.txt')
 assert.equal(robots.status, 200)
 assert.ok(robots.html.includes(`Sitemap: ${SITE}/sitemap-index.xml`))

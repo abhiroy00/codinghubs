@@ -3,7 +3,7 @@ import { PREP_SOURCES } from '../learning/prep-content'
 import { LOGO_URL, ORG_ID, organizationNode } from './site'
 import { SITE_URL } from '../locations/registry'
 import type { Seo } from '../content-pages/api'
-import { GENAI_LEVELS, genaiPath } from '../learning/genai-content'
+import { GENAI_LEVELS, genaiPath, genaiHubStatus } from '../learning/genai-content'
 import { courseLevelPath } from '../learning/roadmap-paths'
 import roadmapSummary from './roadmap-summary.json'
 import { getRobotsDirective, hubStatus, type ContentStatus } from './robots'
@@ -23,11 +23,10 @@ export function learningMeta(kind: 'courses' | 'interview', slug?: string): Seo 
   const path = '/' + kind + '/' + (course ? course.slug + '/' : '')
   const canonicalPath = prep && source ? '/interview/' + source.primary + '/' : path
   const canonical = SITE_URL + canonicalPath
-  // Course pages and the two directories are editorial pages. An interview course hub is worth indexing
-  // once it has a COMPLETE lesson (the exporters publish only COMPLETE lessons as articles); alias hubs
-  // keep that status and point rel=canonical at their primary course.
+  // GenAI publishes its roadmap overviews independently of the full lesson word-count gate.
+  // Other interview hubs need a COMPLETE lesson; aliases point canonical at their primary course.
   const completeLessons = !prep || !course ? 0 : course.slug === 'generative-ai'
-    ? GENAI_LEVELS.flatMap(l => l.articleSlugs).filter(a => a.status === 'COMPLETE').length
+    ? GENAI_LEVELS.filter(l => genaiHubStatus(l) === 'COMPLETE').length
     : COURSE_ROADMAPS[course.slug]?.completeLessons ?? 0
   const status: ContentStatus = slug && !course ? 'PLACEHOLDER' : prep && course ? hubStatus(completeLessons) : 'COMPLETE'
   const robots = getRobotsDirective({ kind: 'content', status })

@@ -5,7 +5,8 @@ import { learningMeta } from './learning'
 import { LearnFrame } from '../learning/LearnFrame'
 import { InterviewGuide } from '../interview/InterviewGuide'
 import guides from '../interview/guides.json'
-import { GENAI_LEVELS } from '../learning/genai-content'
+import { GENAI_LEVELS, genaiHubStatus } from '../learning/genai-content'
+import { genaiMeta } from '../learning/genai-seo'
 
 vi.mock('../lib/fs-css', () => ({ FS_CSS: '/free-session.css' }))
 vi.mock('../locations/FsShell', () => ({ FsHeader: () => null }))
@@ -24,11 +25,31 @@ describe('published interview indexing', () => {
       expect(seo.canonical).toBe(`https://codinghubs.in/interview/${slug}/`)
     })
   }
-  it('indexes the generative-ai guide only once one of its articles is COMPLETE', () => {
-    const complete = GENAI_LEVELS.flatMap(l => l.articleSlugs).some(a => a.status === 'COMPLETE')
+  it('indexes the published generative-ai roadmap independently of article word counts', () => {
     const seo = learningMeta('interview', 'generative-ai')
-    expect(seo.robots).toBe(complete ? 'index, follow, max-image-preview:large' : 'noindex, follow')
+    expect(seo.robots).toBe('index, follow, max-image-preview:large')
     expect(seo.canonical).toBe('https://codinghubs.in/interview/generative-ai/')
+  })
+  it('indexes all published GenAI levels, including the reported Level 3 URL', () => {
+    for (const level of GENAI_LEVELS) {
+      const seo = genaiMeta(level.level)
+      expect(seo.robots).toBe('index, follow, max-image-preview:large')
+      expect(seo.canonical).toBe(`https://codinghubs.in/interview/generative-ai/levels/${level.level}/`)
+    }
+  })
+  it('keeps missing and empty GenAI overviews out of the index', () => {
+    expect(genaiMeta(99).robots).toBe('noindex, follow')
+    expect(genaiMeta(3, 'does-not-exist').robots).toBe('noindex, follow')
+    expect(genaiHubStatus(undefined)).toBe('PLACEHOLDER')
+    expect(genaiHubStatus({ ...GENAI_LEVELS[2], articleSlugs: [] })).toBe('PLACEHOLDER')
+    expect(genaiHubStatus({ ...GENAI_LEVELS[2], questionCount: 0 })).toBe('PLACEHOLDER')
+    expect(genaiHubStatus({ ...GENAI_LEVELS[2], days: [] })).toBe('PLACEHOLDER')
+  })
+  it('preserves completeness checks on individual GenAI articles', () => {
+    for (const level of GENAI_LEVELS) for (const article of level.articleSlugs) {
+      expect(genaiMeta(level.level, article.slug).robots).toBe(article.status === 'COMPLETE'
+        ? 'index, follow, max-image-preview:large' : 'noindex, follow')
+    }
   })
   it('keeps a course without any COMPLETE lesson out of the index', () => {
     expect(learningMeta('interview', 'cissp').robots).toBe('noindex, follow')
