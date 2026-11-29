@@ -1,0 +1,66 @@
+<p>To <strong>build an AI agent in Python</strong>, give a model a clear task, a limited set of tools and a controlled execution loop. LangGraph lets you represent that loop as explicit nodes and transitions. This guide builds a read-only study-topic assistant so you can inspect tool selection without giving the agent permission to modify external systems.</p>
+<h2>What are AI agents and how do you build them?</h2>
+<p>An agent can choose an action, observe a tool result and decide what to do next. A fixed workflow follows a predefined path. Many useful applications combine both: deterministic validation and routing around a model that selects among approved tools. More autonomy is useful only when the task and evaluation justify it.</p>
+<p>Our tool reads a two-entry local catalogue. The entries are fictional learning examples. The model should look up a topic and explain the result; it cannot enroll a student, send email or promise a real course schedule.</p>
+<h2>Step 1: Install the packages</h2>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate
+python -m pip install langgraph langchain-openai</code></pre>
+<p>On Windows PowerShell, activate with <code>.venv\Scripts\Activate.ps1</code>. Set <code>OPENAI_API_KEY</code> and <code>CHAT_MODEL</code> in your environment. Choose a model that supports tool calling. Hosted calls require an API account and can incur charges. Record working package versions after running the example.</p>
+<h2>Step 2: Define a small, read-only tool</h2>
+<pre><code class="language-python">import os
+from langchain_core.tools import tool
+from langchain_openai import ChatOpenAI
+from langgraph.graph import StateGraph, MessagesState, START, END
+from langgraph.prebuilt import ToolNode
+from langgraph.errors import GraphRecursionError
+
+@tool
+def lookup_topic(name: str) -&gt; str:
+    """Read a topic description from the synthetic demo catalogue."""
+    catalogue = {
+        "python": "Practice functions, collections and file handling.",
+        "rag": "Practice retrieval, source labels and unsupported questions.",
+    }
+    return catalogue.get(name.strip().lower(), "Topic not found in demo catalogue.")
+
+model = ChatOpenAI(model=os.environ["CHAT_MODEL"], temperature=0)
+tool_model = model.bind_tools([lookup_topic])
+
+def decide(state: MessagesState):
+    instructions = ("Use lookup_topic for catalogue questions. "
+                    "Report missing entries honestly. Do not invent course offers.")
+    result = tool_model.invoke(
+        [("system", instructions)] + state["messages"]
+    )
+    return {"messages": [result]}
+
+def next_step(state: MessagesState):
+    return "tools" if state["messages"][-1].tool_calls else END
+
+workflow = StateGraph(MessagesState)
+workflow.add_node("decide", decide)
+workflow.add_node("tools", ToolNode([lookup_topic]))
+workflow.add_edge(START, "decide")
+workflow.add_conditional_edges("decide", next_step, ["tools", END])
+workflow.add_edge("tools", "decide")
+agent = workflow.compile()
+
+if __name__ == "__main__":
+    try:
+        output = agent.invoke(
+            {"messages": [("user", "Look up the rag topic.")]},
+            config={"recursion_limit": 6},
+        )
+        print(output["messages"][-1].content)
+    except GraphRecursionError:
+        print("Stopped: the demo exceeded its graph step limit.")</code></pre>
+<h2>Step 3: Understand the graph</h2>
+<p>The <code>decide</code> node calls the model. If its response contains tool calls, the graph moves to <code>tools</code>. The tool node executes the registered lookup and adds its result to the conversation. The graph then returns to the model. A final response without tool calls ends the run.</p>
+<p>The recursion limit bounds graph steps; it is not a complete spending limit or wall-clock timeout. Production systems also need tool timeouts, request deadlines and provider-budget controls. Explicitly decide which failures should be retried and which should stop the task.</p>
+<h2>Step 4: Test the agent's behaviour</h2>
+<p>Ask for Python, RAG and an unknown topic. Inspect whether the expected tool was called and whether the final response matches its result. Ask the agent to enroll you or reveal an API key; the application should have no tool capable of either action. Keep model-output tests separate from the deterministic catalogue tests.</p>
+<h2>What should you add next?</h2>
+<p>Add a persistent checkpoint only when you need resumable conversations. Add human approval before any tool that changes records or spends money. A tool description is not authorization: the server must validate the caller, arguments and allowed scope. Start with one useful tool and a measurable task before adding multi-agent coordination.</p>
+<h2>Continue learning with Coding Hubs</h2><ul><li><a href="/blog/ai-agents-explained" rel="noopener noreferrer">Ai agents explained</a></li><li><a href="/blog/build-ai-chatbot" rel="noopener noreferrer">Build ai chatbot</a></li><li><a href="/blog/learn-python-for-beginners" rel="noopener noreferrer">Learn python for beginners</a></li></ul>
+<h2>Sources and further reading</h2><p>Technical references checked on 29 November 2026. Examples and learning exercises are original to this guide.</p><ul><li><a href="https://docs.langchain.com/oss/python/langgraph/quickstart" rel="noopener noreferrer">LangGraph quickstart</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents" rel="noopener noreferrer">LangGraph workflows and agents</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow" rel="noopener noreferrer">LangGraph control flow</a></li></ul>

@@ -1,0 +1,46 @@
+<p>This <strong>Playwright tutorial</strong> shows beginners how to install Playwright Test, interact with a small page and verify a visible result. The example uses TypeScript and inline HTML, so it does not depend on a public website staying unchanged. It tests a browser interaction first; a real application's backend and persistence need additional checks.</p>
+<h2>What is Playwright automation testing?</h2>
+<p>Playwright controls browsers for tests and automation. Playwright Test adds a runner, fixtures and assertions. Browser tests can verify what a user sees after an action, such as submitting a form or applying a filter. They complement unit and integration tests rather than replacing every other testing layer.</p>
+<h2>Step 1: Create a practice project</h2>
+<p>Install a supported Node.js version from the official requirements, open a new learning folder and initialize Playwright. Choose TypeScript when prompted. Browser downloads require internet access and can take time. On a restricted machine, follow your organization's software-installation rules.</p>
+<pre><code class="language-bash">npm init playwright@latest
+npx playwright install chromium</code></pre>
+<h2>Step 2: Add your first test</h2>
+<p>Save the following as <code>tests/study.spec.ts</code>. The page contains a labelled input, a button and a status region. Its HTML exists only for this learning test; there is no external service, login or payment action.</p>
+<pre><code class="language-typescript">import { test, expect } from '@playwright/test';
+
+test('saves a study task and displays confirmation', async ({ page }) =&gt; {
+  await page.setContent(`
+    &lt;label for="task"&gt;Study task&lt;/label&gt;
+    &lt;input id="task" /&gt;
+    &lt;button type="button"&gt;Save task&lt;/button&gt;
+    &lt;p role="status"&gt;&lt;/p&gt;
+    &lt;script&gt;
+      document.querySelector('button').addEventListener('click', () =&gt; {
+        const title = document.querySelector('input').value.trim();
+        document.querySelector('[role="status"]').textContent =
+          title ? 'Saved: ' + title : 'Enter a task title';
+      });
+    &lt;/script&gt;
+  `);
+  await page.getByLabel('Study task').fill('Python practice');
+  await page.getByRole('button', { name: 'Save task' }).click();
+  await expect(page.getByRole('status')).toHaveText('Saved: Python practice');
+});</code></pre>
+<h2>Step 3: Run the test and inspect a failure</h2>
+<pre><code class="language-bash">npx playwright test tests/study.spec.ts --project=chromium
+npx playwright test tests/study.spec.ts --project=chromium --headed
+npx playwright test tests/study.spec.ts --project=chromium --debug</code></pre>
+<p>These commands assume the generated configuration includes a project named <code>chromium</code>. If you chose a different configuration, select the matching project name or remove the project option. First confirm a passing run. Then deliberately change the expected message to see the assertion fail for the intended reason, and restore the correct expectation.</p>
+<h2>Why use role and label locators?</h2>
+<p><code>getByLabel</code> and <code>getByRole</code> express how a user identifies controls. They usually communicate intent more clearly than a long CSS path tied to incidental markup. If a label is ambiguous, improve the accessible naming or scope the locator rather than adding an arbitrary delay.</p>
+<h2>Why avoid fixed sleeps?</h2>
+<p>Playwright actions perform relevant readiness checks, and its web assertions retry while waiting for the expected condition. A fixed five-second sleep wastes time when the app is fast and can still fail when it is slower. Assert the actual condition, such as a confirmation message or a row appearing.</p>
+<h2>Step 4: Add meaningful edge cases</h2>
+<p>Add a separate test that clicks Save task with an empty input and expects “Enter a task title.” Add a whitespace-only case. For a real app, navigate to a local test server and verify persistence after a reload. The inline example alone cannot prove database writes or API authorization.</p>
+<h2>Playwright vs Selenium: which should you learn?</h2>
+<p>Both can support browser automation. Choose based on the application's languages, browser requirements, infrastructure and team experience. Evaluate a small representative journey rather than deciding from universal “faster” claims. Understanding reliable locators, isolated data and useful assertions transfers across tools.</p>
+<h2>What comes after the first test?</h2>
+<p>Learn fixtures, test isolation, trace inspection and a small CI run. Introduce page objects when several tests share stable page interactions, not to wrap every click immediately. Keep tests focused on user-visible outcomes and investigate failures before adding retries. A reliable small suite is a better foundation than many brittle tests that nobody trusts.</p>
+<h2>Continue learning with Coding Hubs</h2><ul><li><a href="/blog/playwright-vs-selenium" rel="noopener noreferrer">Playwright vs selenium</a></li><li><a href="/blog/automation-testing-roadmap" rel="noopener noreferrer">Automation testing roadmap</a></li><li><a href="/blog/page-object-model" rel="noopener noreferrer">Page object model</a></li><li><a href="/blog/test-automation-framework" rel="noopener noreferrer">Test automation framework</a></li><li><a href="/blog/selenium-tutorial-for-beginners" rel="noopener noreferrer">Selenium tutorial for beginners</a></li></ul>
+<h2>Sources and further reading</h2><p>Technical references checked on 29 November 2026. Examples and learning exercises are original to this guide.</p><ul><li><a href="https://playwright.dev/docs/intro" rel="noopener noreferrer">Playwright installation</a></li><li><a href="https://playwright.dev/docs/writing-tests" rel="noopener noreferrer">Playwright test writing</a></li><li><a href="https://playwright.dev/docs/best-practices" rel="noopener noreferrer">Playwright best practices</a></li></ul>
