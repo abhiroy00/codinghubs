@@ -1,0 +1,38 @@
+<p>The main difference between a <strong>list, tuple, set and dictionary in Python</strong> is how each collection organizes data. A list is a mutable sequence, a tuple is an immutable sequence, a set stores unique hashable elements and a dictionary maps unique hashable keys to values. Choose the structure that matches your data and operations.</p>
+<h2>Which collection should you choose?</h2>
+<table><thead><tr><th scope="col">Type</th><th scope="col">Ordered?</th><th scope="col">Mutable?</th><th scope="col">Duplicates?</th><th scope="col">Typical use</th></tr></thead><tbody><tr><td>list</td><td>Sequence order</td><td>Yes</td><td>Yes</td><td>A queue of study tasks</td></tr><tr><td>tuple</td><td>Sequence order</td><td>No, but contained objects may be mutable</td><td>Yes</td><td>A fixed record or coordinate</td></tr><tr><td>set</td><td>No positional-order guarantee</td><td>Yes</td><td>No equal duplicate elements</td><td>Unique topic labels</td></tr><tr><td>dict</td><td>Insertion order</td><td>Yes</td><td>Keys unique; values may repeat</td><td>A learner ID mapped to a progress record</td></tr></tbody></table>
+<p>Sets are not indexed by position. Dictionaries preserve insertion order, but their main purpose is key-based access. A tuple is immutable in its own slots; it does not freeze every object reachable from it. These distinctions matter more than memorizing four bracket shapes.</p>
+<h2>List: a collection you change over time</h2>
+<p>Use a list when order matters and items may be added, removed or replaced. Lists allow duplicates and support indexing and slicing. Searching for a value usually scans elements, while a dictionary or set is often a better fit for repeated membership checks on hashable values.</p>
+<pre><code class="language-python">tasks = ["read", "practice", "read"]
+tasks.append("review")
+tasks[0] = "revise"
+assert tasks == ["revise", "practice", "read", "review"]</code></pre>
+<h2>Tuple: fixed positions, not deep immutability</h2>
+<p>The difference between a list and tuple is not simply “tuples are faster.” Choose a tuple to express a fixed grouping. The comma creates a one-element tuple; parentheses alone can group an expression. A tuple can be a dictionary key only when all its elements are hashable.</p>
+<pre><code class="language-python">point = (3, 5)
+single = ("python",)
+record = ("practice", [])
+record[1].append("completed")
+assert point[0] == 3 and len(single) == 1
+assert record[1] == ["completed"]</code></pre>
+<h2>Set: uniqueness and membership</h2>
+<p>A set is useful for collecting unique values and comparing groups with union, intersection and difference. Use <code>set()</code> for an empty set; <code>{}</code> creates an empty dictionary. Sort a set explicitly when you need predictable presentation order.</p>
+<pre><code class="language-python">completed = {"python", "sql", "python"}
+required = {"python", "sql", "git"}
+assert len(completed) == 2
+assert required - completed == {"git"}
+assert sorted(completed) == ["python", "sql"]</code></pre>
+<h2>Dictionary: lookup by a meaningful key</h2>
+<p>A dictionary makes the relationship between a key and its value explicit. Reassigning an existing key replaces its value. Reading a missing key with square brackets raises <code>KeyError</code>; <code>get</code> supports a default when absence is expected. Prefer explicit error handling when a missing key indicates a real defect.</p>
+<pre><code class="language-python">scores = {"python": 8, "sql": 7}
+scores["python"] = 9
+assert scores["python"] == 9
+assert scores.get("git", 0) == 0
+assert list(scores) == ["python", "sql"]</code></pre>
+<h2>Mutable and immutable in Python</h2>
+<p>Mutation changes an object. Reassignment changes which object a name refers to. Two variables can refer to the same mutable list, so editing through one name affects what the other sees. A shallow copy creates a new outer collection while keeping references to nested objects. Test nested data instead of assuming that copying removes every shared reference.</p>
+<h2>Interview exercise: select the right structure</h2>
+<p>Store a learner's ordered daily tasks in a list, a coordinate in a tuple, completed topic labels in a set and scores by learner ID in a dictionary. Then explain what happens if two entries use the same key. Add an input-validation rule for unhashable keys and describe why a list cannot itself be a dictionary key.</p>
+<h2>Continue learning with Coding Hubs</h2><ul><li><a href="/blog/learn-python-for-beginners" rel="noopener noreferrer">Learn python for beginners</a></li><li><a href="/blog/python-interview-questions" rel="noopener noreferrer">Python interview questions</a></li><li><a href="/blog/python-developer-roadmap" rel="noopener noreferrer">Python developer roadmap</a></li></ul>
+<h2>Sources and further reading</h2><p>Technical references checked on 29 November 2026. Examples and learning exercises are original to this guide.</p><ul><li><a href="https://docs.python.org/3/tutorial/datastructures.html" rel="noopener noreferrer">Python data-structure tutorial</a></li><li><a href="https://docs.python.org/3/library/stdtypes.html" rel="noopener noreferrer">Python standard collection types</a></li></ul>

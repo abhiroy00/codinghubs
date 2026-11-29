@@ -95,6 +95,9 @@ else
 fi
 # Creates/updates the admin-panel login from ADMIN_EMAIL / ADMIN_PASSWORD (SSM params); no-op when they are unset.
 $COMPOSE exec -T backend python manage.py ensure_admin
+# Stage the owner's reviewed blog pack in the admin list; never publish or replace live articles.
+$COMPOSE exec -T backend python manage.py import_editorial_drafts --apply --include-revisions
+$COMPOSE exec -T backend python manage.py verify_editorial_drafts
 $COMPOSE exec -T backend python manage.py seed_interview_questions
 $COMPOSE exec -T backend python manage.py seed_prep_content
 $COMPOSE exec -T backend python manage.py seed_academy

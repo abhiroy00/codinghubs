@@ -309,7 +309,7 @@ jobs:
               echo "Verified deployed release $SHA and tutor stylesheet checksum: $CSS_URL"
               # The HTTP server can be healthy before post-migration verification and seeding finish.
               # Require the remote script's final success line and retain its backup/count evidence.
-              COMPLETION_CMD="grep -qx 'deployed $SHA' /opt/codinghubs/deploy-logs/$SHA.log && grep -E 'Verified pre-migration database backup:|/opt/codinghubs/backups/before-|Retained record baseline:|retired_store_tables_remaining|^deployed ' /opt/codinghubs/deploy-logs/$SHA.log"
+              COMPLETION_CMD="grep -qx 'deployed $SHA' /opt/codinghubs/deploy-logs/$SHA.log && grep -E 'Verified pre-migration database backup:|/opt/codinghubs/backups/before-|Retained record baseline:|retired_store_tables_remaining|^Editorial admin verification:|^deployed ' /opt/codinghubs/deploy-logs/$SHA.log"
               COMPLETION_LOG=$(remote "$COMPLETION_CMD")
               if printf '%s\n' "$COMPLETION_LOG" | grep -qx "deployed $SHA"; then
                 printf '%s\n' "$COMPLETION_LOG"

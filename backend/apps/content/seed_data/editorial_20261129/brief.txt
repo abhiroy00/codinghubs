@@ -1,0 +1,39 @@
+1. Topic: What is a Vector Database | Main keyword: vector database | Secondary: vector index, vector database for RAG, pinecone vs chroma | Internal links: what-is-rag, ai-agents-explained, what-is-generative-ai
+
+2. Topic: RAG vs Fine-Tuning | Main keyword: rag vs fine tuning | Secondary: what is rag in ai, when to use fine tuning, LLM customization | Internal links: what-is-rag, how-to-become-an-ai-engineer, ai-engineer-roadmap-for-beginners-your-complete-guide-to-starting-in-2026
+
+3. Topic: Build a RAG Chatbot in Python step by step | Main keyword: rag chatbot python | Secondary: build rag application, langchain rag tutorial | Internal links: what-is-rag, build-ai-chatbot, python-projects-for-beginners
+
+4. Topic: How to Build an AI Agent in Python (LangGraph) | Main keyword: build ai agent python | Secondary: what are ai agents and how to build them, langgraph tutorial | Internal links: ai-agents-explained, build-ai-chatbot, learn-python-for-beginners
+
+5. Topic: AI Agent Autonomy Levels and Agentic AI vs AI Agents | Main keyword: ai agent autonomy levels | Secondary: agentic ai, agents in ai, levels of ai autonomy | Internal links: ai-agents-explained, what-is-an-ai-engineer, what-is-generative-ai
+
+6. Topic: What is MCP (Model Context Protocol) | Main keyword: what is mcp | Secondary: model context protocol, mcp server, mcp vs api | Internal links: ai-agents-explained, prompt-engineering-for-beginners, build-ai-chatbot
+
+7. Topic: Best Prompt Engineering Courses in India (free + paid) | Main keyword: prompt engineering course | Secondary: best prompt engineering course in india, prompt engineering courses in india | Internal links: prompt-engineering-for-beginners, ai-ml-courses-in-india, ai-engineering-course
+
+8. Topic: What is Vibe Coding, tools and how to learn it | Main keyword: vibe coding | Secondary: vibe coding course, vibe coding tools, ai coding tools | Internal links: will-ai-replace-programmers, how-long-to-learn-coding, choose-coding-institute
+
+9. Topic: Java Full Stack Developer Roadmap | Main keyword: java full stack developer roadmap | Secondary: java full stack developer skills, java full stack course | Internal links: core-java-concepts, oops-concepts-in-java, java-collections-framework, spring-boot-rest-api-tutorial, microservices-spring-boot, java-interview-questions
+
+10. Topic: Python List vs Tuple vs Set vs Dictionary | Main keyword: list tuple set dictionary in python | Secondary: mutable and immutable in python, difference between list and tuple | Internal links: learn-python-for-beginners, python-interview-questions, python-developer-roadmap
+
+11. Topic: How Python Code Runs (Interpreter, Bytecode, PVM) | Main keyword: python execution model | Secondary: how python code is executed, python bytecode, pvm in python | Internal links: learn-python-for-beginners, python-developer-roadmap, python-interview-questions
+
+12. Topic: CSS Flexbox vs Grid with examples | Main keyword: flexbox vs grid | Secondary: css flexbox tutorial, css grid layout, which css layout model arranges items in a single row | Internal links: javascript-concepts-before-react, react-js-for-beginners, full-stack-developer-roadmap
+
+13. Topic: DevOps Roadmap for Beginners | Main keyword: devops roadmap | Secondary: cloud devops course, devops engineer skills, docker kubernetes for beginners | Internal links: deploy-full-stack-project, in-demand-tech-skills, full-stack-developer-roadmap
+
+14. Topic: Coding Course Fees and Duration in Delhi | Main keyword: coding course fees in delhi | Secondary: coding course duration, coding fees per month, software development courses in delhi | Internal links: coding-courses-after-12th, choose-coding-institute, online-vs-offline-coding-classes, coding-classes-near-pitampura, full-stack-developer-course-delhi, job-oriented-computer-courses-delhi, computer-and-coding-classes-near-netaji-subhash-place | Extra: also link https://codinghubs.in/courses/ and mention Pitampura / Netaji Subhash Place location naturally
+
+15. Topic: AI Degree After 12th: B.Tech AI vs BCA AI vs Online Course | Main keyword: ai degree after 12th | Secondary: artificial intelligence courses after 12th, computer programming courses after 12th | Internal links: ai-courses-after-12th-and-graduation, coding-courses-after-12th, ai-ml-courses-in-india
+
+16. Topic: 50 Machine Learning MCQs with Answers | Main keyword: machine learning mcq | Secondary: machine learning quiz, ml questions for beginners | Internal links: what-is-machine-learning, ai-engineer-roadmap-for-beginners-your-complete-guide-to-starting-in-2026, ai-ml-courses-in-india
+
+17. Topic: Top 50 SQL Interview Questions for Freshers | Main keyword: sql interview questions for freshers | Secondary: sql queries interview, dbms interview questions | Internal links: mongodb-vs-sql, java-interview-questions, python-interview-questions, hr-interview-questions-for-freshers
+
+18. Topic: Fresher Software Developer Resume (with template) | Main keyword: fresher software developer resume | Secondary: resume for freshers it, developer resume template | Internal links: github-profile-for-developers, off-campus-placement-guide, internships-for-cs-students, crack-software-developer-interview
+
+19. Topic: Git and GitHub for Beginners: 25 Commands | Main keyword: git commands for beginners | Secondary: github for beginners, git tutorial | Internal links: github-profile-for-developers, deploy-full-stack-project, build-mern-stack-project
+
+20. Topic: Playwright Tutorial for Beginners | Main keyword: playwright tutorial | Secondary: playwright automation testing, playwright vs selenium | Internal links: playwright-vs-selenium, automation-testing-roadmap, page-object-model, test-automation-framework, selenium-tutorial-for-beginners

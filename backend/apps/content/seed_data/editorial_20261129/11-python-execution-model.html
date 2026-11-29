@@ -1,0 +1,30 @@
+<p>The <strong>Python execution model</strong> explains how Python code becomes a running program. In CPython, source is parsed and compiled into code objects containing bytecode, which the runtime executes. “Python Virtual Machine,” or PVM, is a common teaching term for that execution machinery. Other Python implementations can use different techniques, so avoid treating CPython details as universal language rules.</p>
+<h2>What happens when you run a Python file?</h2>
+<ol><li>The interpreter reads the source and parses its structure.</li><li>Compilation produces a code object if the source is syntactically valid.</li><li>The runtime executes the code in frames and resolves names as needed.</li><li>Function calls, imports and exceptions affect the execution path.</li></ol>
+<p>This is a useful conceptual sequence rather than a promise that every implementation exposes identical stages. Modern runtimes can specialize instructions and make other optimizations. Understanding the boundary between parsing, compilation and execution helps explain why a syntax error differs from a missing name encountered at runtime.</p>
+<h2>Is Python compiled or interpreted?</h2>
+<p>The question creates a false choice when asked without context. CPython compiles source into bytecode and executes that representation through its runtime. The user experience can still feel interactive because these stages happen when you run a script or enter a command. “Interpreted” does not mean the source is simply executed one text line at a time with no compilation.</p>
+<h2>Inspect Python bytecode yourself</h2>
+<p>Run this small CPython experiment. It uses the standard library and does not need a third-party package. Exact instruction names and offsets vary by Python version, so the exercise checks observable behaviour instead of copying a screenshot of one release's bytecode.</p>
+<pre><code class="language-python">import dis
+import types
+
+source = "def triple(value):\n    return value * 3\n"
+compiled = compile(source, "demo_source.py", "exec")
+assert isinstance(compiled, types.CodeType)
+namespace = {}
+exec(compiled, namespace)
+assert namespace["triple"](7) == 21
+print("Function result:", namespace["triple"](7))
+dis.dis(namespace["triple"])</code></pre>
+<p>The fixed output is <code>Function result: 21</code>, followed by implementation-specific disassembly. The code object is not the same thing as machine code for a native executable. Do not use <code>exec</code> on untrusted user input; here the source is a fixed string created inside the example.</p>
+<h2>What is PVM in Python?</h2>
+<p>PVM is shorthand used to describe the machinery that executes Python bytecode. It is not normally a separate program you install after installing CPython. The interpreter distribution includes the compiler and runtime components needed to run the script.</p>
+<h2>What are .pyc files and __pycache__?</h2>
+<p>CPython can cache compiled bytecode for imported modules in <code>__pycache__</code>. This can reduce repeated compilation work. A cache file does not mean your code bypasses runtime execution, and it is not a reliable way to hide source logic. Cache validity depends on the runtime and source metadata or configured invalidation mechanism.</p>
+<h2>How do names and scopes affect execution?</h2>
+<p>A name refers to an object through a namespace. Local, enclosing, global and built-in scopes influence lookup, with language rules governing bindings. Assignment inside a function can make a name local to that block. Reading it before it has a value can raise <code>UnboundLocalError</code>. Understand scope rules before blaming the bytecode compiler for a surprising result.</p>
+<h2>Common interview mistakes</h2>
+<p>Do not claim that every Python implementation uses the same bytecode, that bytecode is stable across releases, or that a cached module makes execution instantaneous. Explain a real example: a syntax error stops compilation, while division by zero can fail only when that operation runs. Use the official execution-model reference for language semantics and the disassembler documentation for CPython-specific details.</p>
+<h2>Continue learning with Coding Hubs</h2><ul><li><a href="/blog/learn-python-for-beginners" rel="noopener noreferrer">Learn python for beginners</a></li><li><a href="/blog/python-developer-roadmap" rel="noopener noreferrer">Python developer roadmap</a></li><li><a href="/blog/python-interview-questions" rel="noopener noreferrer">Python interview questions</a></li></ul>
+<h2>Sources and further reading</h2><p>Technical references checked on 29 November 2026. Examples and learning exercises are original to this guide.</p><ul><li><a href="https://docs.python.org/3/reference/executionmodel.html" rel="noopener noreferrer">Python language execution model</a></li><li><a href="https://docs.python.org/3/library/dis.html" rel="noopener noreferrer">CPython disassembler documentation</a></li><li><a href="https://docs.python.org/3/tutorial/modules.html#compiled-python-files" rel="noopener noreferrer">Python compiled-file tutorial</a></li></ul>
