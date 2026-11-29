@@ -1,5 +1,6 @@
 from datetime import datetime
 
+import pytest
 from sqlalchemy import func, select
 
 from app.agents import AGENTS
@@ -47,9 +48,10 @@ def test_twenty_agents_generate_grounded_actions_without_any_ai_call(tmp_path, m
     engine.dispose()
 
 
-def test_weekly_crawl_queues_a_single_persisted_review(local_workspace, monkeypatch):
+@pytest.mark.parametrize('params, expected_cadence', [({'cadence': 'weekly'}, 'weekly'), ({'onboarding': True}, 'onboarding')])
+def test_crawl_queues_a_single_persisted_review(local_workspace, monkeypatch, params, expected_cadence):
     db, site, settings, sessions = local_workspace
-    job = Job(tenant_id=site.tenant_id, site_id=site.id, kind='crawl', params={'cadence': 'weekly'})
+    job = Job(tenant_id=site.tenant_id, site_id=site.id, kind='crawl', params=params)
     db.add(job)
     db.commit()
     import app.crawler as crawler
@@ -58,7 +60,7 @@ def test_weekly_crawl_queues_a_single_persisted_review(local_workspace, monkeypa
     db.expire_all()
     followups = list(db.scalars(select(Job).where(Job.kind == 'analyze')))
     assert len(followups) == 1
-    assert followups[0].params['cadence'] == 'weekly'
+    assert followups[0].params['cadence'] == expected_cadence
 
 
 def test_schedule_catchup_is_coalesced_and_idempotent(tmp_path):

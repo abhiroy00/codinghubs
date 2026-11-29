@@ -63,8 +63,16 @@ import {
   SystemPanel,
 } from "./panels";
 import { Badge, Empty, JsonDetail } from "./ui";
+import brandLogo from "./assets/codinghubs-logo.webp";
 
 const PerformanceChart = lazy(() => import("./PerformanceChart"));
+
+function Brand() {
+  return <a className="brand" href="https://codinghubs.in/" aria-label="CodingHubs home">
+    <img src={brandLogo} alt="Coding Hubs School of AI" width={180} height={70} />
+    <small>SEO WORKSPACE</small>
+  </a>;
+}
 
 type Tab =
   | "overview"
@@ -146,14 +154,7 @@ function Auth({
   return (
     <main className="auth-page">
       <section className="auth-story">
-        <div className="brand">
-          <span className="brand-icon">
-            <ChartNoAxesCombined size={23} />
-          </span>
-          <span>
-            CodingHubs<small>LOCAL GROWTH WORKSPACE</small>
-          </span>
-        </div>
+        <Brand />
         <div>
           <div className="pill">
             <Leaf size={12} /> Private by design
@@ -161,7 +162,7 @@ function Auth({
           <h1>
             Better search decisions.
             <br />
-            Your data stays here.
+            Your next move, clearer.
           </h1>
           <p>
             Turn first-party search data and your own expertise into a practical
@@ -169,13 +170,14 @@ function Auth({
           </p>
         </div>
         <p style={{ fontSize: 11 }}>
-          Local models. Evidence-led recommendations.
+          Your website. Your search data. Clear next steps.
           <br />
           No paid API dependency. No automatic publishing.
         </p>
       </section>
       <section className="auth-form">
         <div className="auth-inner">
+          <div className="auth-mobile-brand"><Brand /></div>
           <p className="eyebrow">Your private workspace</p>
           <h1>{setup ? "Start with a local owner" : "Welcome back"}</h1>
           <p className="muted">
@@ -197,13 +199,14 @@ function Auth({
               </label>
             )}
             <label className="field">
-              Username
+              Email or username
               <input
                 name="username"
                 required
                 minLength={3}
-                maxLength={64}
-                pattern="[a-zA-Z0-9_.-]+"
+                maxLength={80}
+                pattern={"[a-zA-Z0-9_.@+\\-]+"}
+                placeholder="admin@codingnowai.in"
                 autoComplete="username"
               />
             </label>
@@ -220,7 +223,7 @@ function Auth({
                 autoComplete={setup ? "new-password" : "current-password"}
               />
               <span id="password-help" className="muted">
-                At least 12 characters. No cloud account is required.
+                Use your SEO workspace password.
               </span>
             </label>
             {error && (
@@ -261,6 +264,8 @@ function AddSite({
   run: Run;
 }) {
   const modal = useRef<HTMLElement>(null);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     const root = modal.current;
@@ -278,18 +283,29 @@ function AddSite({
   }, [close]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
     const values = new FormData(event.currentTarget);
+    setError("");
+    setSubmitting(true);
     await run(async () => {
-      const result = await api<Site>("/sites", {
-        method: "POST",
-        body: {
-          name: values.get("name"),
-          base_url: values.get("url"),
-          kind: values.get("kind"),
-        },
-      });
-      complete(result);
-    }, "Website added to your local workspace");
+      try {
+        const result = await api<Site>("/sites", {
+          method: "POST",
+          body: {
+            name: values.get("name"),
+            base_url: values.get("url"),
+            kind: values.get("kind"),
+            permitted_public_research: true,
+          },
+        });
+        complete(result);
+      } catch (error) {
+        setError(errorText(error));
+        throw error;
+      } finally {
+        setSubmitting(false);
+      }
+    }, "Website connected. Review your technical audit and import Search Console data for search performance.");
   }
   return (
     <div className="modal-backdrop" onClick={close}>
@@ -305,7 +321,7 @@ function AddSite({
           <div>
             <h2 id="add-site-title">Add a website</h2>
             <p className="muted">
-              Public website origins only. Private networks are blocked.
+              Connect a public website to start a technical audit.
             </p>
           </div>
           <button className="icon-button" aria-label="Close" onClick={close}>
@@ -326,7 +342,10 @@ function AddSite({
             Website URL
             <input
               name="url"
-              type="url"
+              type="text"
+              inputMode="url"
+              autoCapitalize="none"
+              autoCorrect="off"
               required
               defaultValue="https://codinghubs.in/"
             />
@@ -341,12 +360,13 @@ function AddSite({
           <label className="checkbox">
             <input type="checkbox" required />
             <span>
-              I am permitted to analyze these public pages. Owned-site schedules
-              run only while this computer is on and can be disabled.
+              I have permission to analyze these public pages and start a bounded
+              technical crawl. Schedules can be managed in Automation.
             </span>
           </label>
-          <button className="button">
-            Add website
+          {error && <p className="notice error" role="alert">{error}</p>}
+          <button className="button" disabled={submitting}>
+            {submitting ? "Connecting website…" : "Add website"}
             <Plus size={14} />
           </button>
         </form>
@@ -362,6 +382,7 @@ function Overview({
   reports,
   navigate,
   site,
+  pages,
 }: {
   data: Summary | null;
   actions: Action[];
@@ -369,11 +390,12 @@ function Overview({
   reports: Report[];
   navigate: (tab: Tab) => void;
   site: Site;
+  pages: Page[];
 }) {
   const total = data?.totals,
     latest = data?.windows.last7?.totals,
     previous = data?.windows.previous7?.totals;
-  const devices = data?.dimensions.device.rows || [];
+  const devices = data?.dimensions.device?.rows || [];
   const open = actions.filter((action) => action.status === "open");
   const chart = (data?.chart || []).map((row) => ({
     ...row,
@@ -416,6 +438,20 @@ function Overview({
   ];
   return (
     <>
+      {!data?.source && <section className="card getting-started" aria-labelledby="setup-heading">
+        <div>
+          <span className="pill blue"><Check size={12} /> Website connected</span>
+          <h2 id="setup-heading">Make your first SEO review</h2>
+          <p className="muted">
+            {pages.length ? `${pages.length} public pages checked. Review technical findings now.` : "Your website is saved. Open the technical audit to follow the first crawl or start one."}
+            {" "}Connect Search Console or import its export to see real clicks, impressions and keywords.
+          </p>
+        </div>
+        <div className="row wrap">
+          <button className="button" onClick={() => navigate("audit")}>View technical audit <ArrowRight size={14} /></button>
+          <button className="button secondary" onClick={() => navigate("integrations")}>Add Search Console data</button>
+        </div>
+      </section>}
       <div className="kpis">
         {kpis.map((kpi) => (
           <article className="card kpi" key={kpi.label}>
@@ -917,14 +953,7 @@ export default function App() {
         >
           <X size={17} />
         </button>
-        <div className="brand">
-          <span className="brand-icon">
-            <ChartNoAxesCombined size={22} />
-          </span>
-          <span>
-            CodingHubs<small>SEO WORKSPACE</small>
-          </span>
-        </div>
+        <Brand />
         <p className="nav-section">Growth intelligence</p>
         <nav className="nav">
           {NAV.map((item) => (
@@ -1077,7 +1106,7 @@ export default function App() {
               </button>
             </div>
           )}
-          {!site ? (
+          {tab === "system" ? <SystemPanel system={system} run={run} session={session} onSessionChange={authenticated} /> : !site ? (
             <section className="card">
               <Empty title="Add your first website">
                 Connect a public website, import first-party data and build a
@@ -1098,6 +1127,7 @@ export default function App() {
               {tab === "overview" && (
                 <Overview
                   site={site}
+                  pages={pages}
                   data={summary}
                   actions={actions}
                   agents={agents}
@@ -1136,14 +1166,13 @@ export default function App() {
               {panelProps && tab === "reports" && (
                 <ReportsPanel key={site.id} {...panelProps} reports={reports} />
               )}
-              {tab === "system" && <SystemPanel system={system} run={run} />}
             </>
           )}
           <p
             className="muted"
             style={{ textAlign: "center", marginTop: 32, fontSize: 9 }}
           >
-            CODINGHUBS LOCAL SEO · Your evidence, your decisions · No automatic
+            CODINGHUBS SEO WORKSPACE · Your evidence, your decisions · No automatic
             publication or deployment
           </p>
         </div>
@@ -1153,7 +1182,7 @@ export default function App() {
           close={closeSite}
           run={run}
           complete={(site) => {
-            setSites((previous) => [...previous, site]);
+            setSites((previous) => [...previous.filter((item) => item.id !== site.id), site]);
             setSiteId(site.id);
             setAdding(false);
           }}

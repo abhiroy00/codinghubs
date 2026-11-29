@@ -17,9 +17,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .config import ROOT, Settings
 from .db import database, scoped
 from .imports import MAX_UPLOAD, import_evidence, import_gsc
-from .models import ImportBatch, Session, Site, StateToken, Tenant, User
+from .models import ImportBatch, Job, Session, Site, StateToken, Tenant, User
 from .network import PublicTransport, canonical_url
-from .security import DUMMY_HASH, PASSWORDS, Secrets, audit, current_user, digest, login_allowed, new_session, owned_site, verify_password
+from .security import DUMMY_HASH, PASSWORDS, Secrets, audit, current_user, digest, login_allowed, new_session, owned_site, retire_bootstrap_credentials, verify_password
 
 logger = logging.getLogger('local_seo')
 
@@ -29,7 +29,7 @@ class StrictModel(BaseModel):
 
 
 class Login(StrictModel):
-    username: str = Field(min_length=3, max_length=64, pattern=r'^[a-zA-Z0-9_.-]+$')
+    username: str = Field(min_length=3, max_length=80, pattern=r'^[a-zA-Z0-9_.@+-]+$')
     password: str = Field(min_length=12, max_length=128)
 
 
@@ -41,6 +41,12 @@ class SiteInput(StrictModel):
     name: str = Field(min_length=2, max_length=120)
     base_url: str = Field(max_length=500)
     kind: str = Field(default='owned', pattern='^(owned|competitor)$')
+    permitted_public_research: bool = False
+
+
+class UsernameChange(StrictModel):
+    username: str = Field(min_length=3, max_length=80, pattern=r'^[a-zA-Z0-9_.@+-]+$')
+    current_password: str = Field(min_length=12, max_length=128)
 
 
 class PasswordChange(StrictModel):
@@ -212,32 +218,60 @@ def create_app(settings=None):
         if not verify_password(body.current_password, user.password_hash):
             raise HTTPException(403, 'Current password is incorrect')
         user.password_hash = PASSWORDS.hash(body.new_password)
-        if settings.deployment_mode == 'hosted':
-            initial = settings.state_dir / 'hosted-initial-login.json'
-            if initial.is_file() and not initial.is_symlink() and initial.stat().st_size < 301:
-                if json.loads(initial.read_text()).get('username') == user.username:
-                    initial.unlink()  # Never reissue a stale bootstrap password after an owner changes it.
+        retire_bootstrap_credentials(settings, user.username)
         db.execute(delete(Session).where(Session.user_id == user.id))
         token, session = new_session(db, user)
         response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=settings.deployment_mode == 'hosted' or request.url.scheme == 'https', path=settings.root_path or '/', max_age=43200)
         audit(db, user.tenant_id, 'password_changed', user=user.id)
         return {'changed': True, 'csrf': session.csrf}
 
+    @app.post('/api/auth/username')
+    def username(body: UsernameChange, request: Request, response: Response, db=Depends(get_db, scope='function')):
+        from sqlalchemy import delete
+        user, _ = current_user(request, db, write=True, allow_viewer=True)
+        if not verify_password(body.current_password, user.password_hash):
+            raise HTTPException(403, 'Current password is incorrect')
+        existing = db.scalar(select(User).where(User.username == body.username, User.id != user.id))
+        if existing:
+            raise HTTPException(409, 'This login ID is already in use')
+        previous = user.username
+        user.username = body.username
+        db.flush()
+        retire_bootstrap_credentials(settings, previous)
+        db.execute(delete(Session).where(Session.user_id == user.id))
+        token, session = new_session(db, user)
+        response.set_cookie('seo_session', token, httponly=True, samesite='strict', secure=settings.deployment_mode == 'hosted' or request.url.scheme == 'https', path=settings.root_path or '/', max_age=43200)
+        audit(db, user.tenant_id, 'login_id_changed', user=user.id)
+        return {'username': user.username, 'role': user.role, 'csrf': session.csrf}
+
     @app.get('/api/sites')
     def sites(user=Depends(reader), db=Depends(get_db, scope='function')):
         return [view_site(site) for site in db.scalars(scoped(db, Site, user.tenant_id).order_by(Site.created_at))]
 
     @app.post('/api/sites', status_code=201)
-    def add_site(body: SiteInput, user=Depends(writer), db=Depends(get_db, scope='function')):
-        url, _ = PublicTransport.validate(body.base_url)
+    def add_site(body: SiteInput, request: Request, response: Response, user=Depends(writer), db=Depends(get_db, scope='function')):
+        url = body.base_url.strip()
+        if '://' not in url:
+            url = 'https://' + url
+        url = canonical_url(url)
         parsed = __import__('urllib.parse', fromlist=['urlsplit']).urlsplit(url)
         if parsed.path != '/' or parsed.query:
             raise ValueError('Select a website origin, without a path or query')
-        site = Site(tenant_id=user.tenant_id, name=body.name, base_url=canonical_url(url), kind=body.kind)
+        existing = db.scalar(select(Site).where(Site.tenant_id == user.tenant_id, Site.base_url == url))
+        if existing:
+            response.status_code = 200
+            return view_site(existing)
+        PublicTransport.validate(url)
+        site = Site(tenant_id=user.tenant_id, name=body.name, base_url=url, kind=body.kind)
         db.add(site)
         db.flush()
         from .scheduling import initialize_schedules
         initialize_schedules(db, site)
+        if body.permitted_public_research:
+            db.add(Job(tenant_id=user.tenant_id, site_id=site.id, kind='crawl', params={
+                'permitted_public_research': True, 'limit': min(30, request.app.state.settings.limits['crawl_limit']),
+                'onboarding': True,
+            }))
         audit(db, user.tenant_id, 'site_created', site.id, user=user.id)
         return view_site(site)
 

@@ -24,12 +24,12 @@ export default function PerformanceChart({data}: {data: (Metric & {day: string})
                       >
                         <stop
                           offset="0%"
-                          stopColor="#49b7a1"
+                          stopColor="#0062fa"
                           stopOpacity={0.25}
                         />
                         <stop
                           offset="100%"
-                          stopColor="#49b7a1"
+                          stopColor="#0062fa"
                           stopOpacity={0.02}
                         />
                       </linearGradient>
@@ -68,7 +68,7 @@ export default function PerformanceChart({data}: {data: (Metric & {day: string})
                       type="monotone"
                       name="Impressions"
                       dataKey="impressions"
-                      stroke="#49b7a1"
+                      stroke="#0062fa"
                       fill="url(#impressionFill)"
                       strokeWidth={2}
                     />
@@ -77,7 +77,7 @@ export default function PerformanceChart({data}: {data: (Metric & {day: string})
                       name="Clicks"
                       type="monotone"
                       dataKey="clicks"
-                      stroke="#2a5d7a"
+                      stroke="#0b1424"
                       dot={false}
                       strokeWidth={2}
                     />

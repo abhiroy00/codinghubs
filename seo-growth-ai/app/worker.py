@@ -76,9 +76,9 @@ def pump(sessions, settings):
             if job.status == 'running':
                 job.status, job.result, job.heartbeat = 'completed', result, time.time()
                 audit(db, job.tenant_id, 'job_completed', job.id, kind=kind)
-                if kind == 'crawl' and job.params.get('cadence') == 'weekly':
+                if kind == 'crawl' and (job.params.get('cadence') == 'weekly' or job.params.get('onboarding')):
                     db.add(Job(tenant_id=job.tenant_id, site_id=job.site_id, kind='analyze',
-                               schedule_key='review-after:' + job.id, params={'cadence': 'weekly'}))
+                               schedule_key='review-after:' + job.id, params={'cadence': job.params.get('cadence', 'onboarding')}))
     except Exception as error:
         from .google import IntegrationPaused
         with sessions.begin() as db:

@@ -78,3 +78,31 @@ def test_uninitialized_hosted_app_never_offers_public_owner_claim(tmp_path):
     with TestClient(app, base_url='https://example.com', root_path='/seo') as client:
         assert client.get('/seo/api/auth/setup').json()['required'] is False
         assert client.post('/seo/api/auth/setup', json={'username': 'intruder', 'password': 'not-the-owner-password'}).status_code == 403
+
+
+def test_hosted_login_id_change_retires_bootstrap_record_and_keeps_secure_session(tmp_path):
+    import json
+    from app.hosted import initialize_owner
+    settings = Settings(state_dir=tmp_path, database_url='sqlite:///' + str(tmp_path / 'rename.db'),
+                        deployment_mode='hosted', public_url='https://example.com/seo', root_path='/seo', ai_enabled=False)
+    app = create_app(settings)
+    create_schema(app.state.engine)
+    with app.state.sessions.begin() as db:
+        initialize_owner(db, settings)
+    initial_path = tmp_path / 'hosted-initial-login.json'
+    initial = json.loads(initial_path.read_text())
+    with TestClient(app, base_url='https://example.com', root_path='/seo') as client:
+        login = client.post('/seo/api/auth/login', json={key: initial[key] for key in ('username', 'password')}, headers={'Origin': 'https://example.com'})
+        assert login.status_code == 200
+        changed = client.post('/seo/api/auth/username', json={'username': 'admin@codingnowai.in', 'current_password': initial['password']},
+                              headers={'Origin': 'https://example.com', 'X-CSRF-Token': login.json()['csrf']})
+        assert changed.status_code == 200, changed.text
+        cookie = changed.headers['set-cookie']
+        assert 'Secure' in cookie and 'Path=/seo' in cookie and 'HttpOnly' in cookie and 'SameSite=strict' in cookie
+        assert not initial_path.exists()
+        assert client.get('/seo/api/auth/session').json()['username'] == 'admin@codingnowai.in'
+        assert client.post('/seo/api/auth/logout', headers={'Origin': 'https://example.com', 'X-CSRF-Token': changed.json()['csrf']}).status_code == 200
+        assert client.post('/seo/api/auth/login', json={'username': 'admin@codingnowai.in', 'password': initial['password']}, headers={'Origin': 'https://example.com'}).status_code == 200
+    with app.state.sessions.begin() as db:
+        assert not initialize_owner(db, settings)['created']
+    assert not initial_path.exists()
