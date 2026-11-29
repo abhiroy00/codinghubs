@@ -12,7 +12,7 @@ All primary and secondary keywords match the original brief. Titles are at most 
 
 ## Preserve existing URLs
 
-Java roadmap copy targets `/blog/java-full-stack-developer-roadmap`. Resume copy targets `/blog/developer-resume-for-freshers`. These two are revision proposals for existing articles; the importer leaves their current content untouched. Compare them with live editorial work before applying through the CMS.
+Java roadmap copy targets `/blog/java-full-stack-developer-roadmap`. Resume copy targets `/blog/developer-resume-for-freshers`. These two are revision proposals for existing articles; the importer leaves their current content untouched. With `--include-revisions`, it creates separate unpublished entries ending in `-editorial-draft-20261129`, labelled `(Revised draft)` in the admin list. Compare these drafts with the originals before replacing live editorial work.
 
 Requested legacy internal links are mapped to current destinations in the manifest:
 
@@ -41,7 +41,16 @@ To create the eighteen new articles as unpublished CMS drafts:
 python manage.py import_editorial_drafts --apply
 ```
 
-`--slug <pack-slug>` limits either operation to one entry. The importer verifies source fingerprints and the CMS HTML allowlist, preserves existing posts and redirected slugs, and never assigns a publication date. Repeated import does not create duplicates. The two existing-URL revision proposals are reported for editorial review. Nothing in this work has been imported into production or published live.
+`--slug <pack-slug>` limits either operation to one entry. The importer verifies source fingerprints and the CMS HTML allowlist, preserves existing posts and redirected slugs, and never assigns a publication date. Repeated import does not create duplicates or overwrite drafts edited in the CMS.
+
+To stage all twenty entries in the admin Blogs section, including two separate revision drafts:
+
+```bash
+python manage.py import_editorial_drafts --apply --include-revisions
+python manage.py verify_editorial_drafts
+```
+
+The production deployment runs both commands after ensuring the existing admin account. Verification reads each expected entry through the authenticated staff blog-list view and stops deployment if an entry is missing. Its read-back evidence is retained in the deployment log. The operation stages drafts only; it does not publish them or replace existing public articles. In the admin panel, choose Blogs and the Draft status filter, with Newest first ordering.
 
 The existing CMS supplies server-rendered article pages, BlogPosting and breadcrumb metadata, and public-only sitemap/feed/llms listings when an article is deliberately published. Visible FAQs are useful content; their presence does not guarantee a rich result or inclusion in an AI answer. No special schema or `llms.txt` claim is used as a promise of GEO/AEO performance. See [Google's AI features guidance](https://developers.google.com/search/docs/appearance/ai-features).
 
@@ -54,7 +63,7 @@ python manage.py test apps.content.test_editorial_drafts
 
 The content validator checks all twenty original keyword/link requirements, unique metadata, heading structure, safe source HTML, FAQ coverage and the complete numbered lists. It executes five self-contained Python examples and all ten SQL query examples against their expected rows, and syntax-checks both provider-dependent Python examples and the Playwright spec. The SQLite examples also enable foreign-key enforcement.
 
-Four importer tests passed against isolated in-memory Django tables: read-only preview, unpublished and repeatable import, preservation of existing editorial content/counters, and preservation of redirected URLs. This focused run did not exercise the entire repository's test suite or its production database.
+Importer and admin-list tests cover read-only preview, unpublished and repeatable import, preservation of live originals and edited drafts, redirected URLs, all twenty entries appearing through the staff API, missing-entry detection, and the requirement for an existing staff account. The focused run uses isolated in-memory Django tables; the full backend suite runs in GitHub CI before deployment.
 
 The exact Playwright test extracted from article twenty passed in a headless Chromium browser. The twenty-article reading preview was checked at 390px and 1440px widths without horizontal page overflow, and screenshots were visually inspected. Ruff passed for the importer, pack loader, importer tests and content validator.
 

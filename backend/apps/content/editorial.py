@@ -8,6 +8,12 @@ from .sanitize import sanitize_html
 PACK = Path(__file__).parent / 'seed_data' / 'editorial_20261129'
 
 
+def editorial_draft_slug(entry):
+    if entry['action'] == 'update_existing':
+        return entry['slug'] + '-editorial-draft-20261129'
+    return entry['slug']
+
+
 def load_editorial_pack():
     manifest = json.loads((PACK / 'manifest.json').read_text(encoding='utf-8'))
     rows = []
