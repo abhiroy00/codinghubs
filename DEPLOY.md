@@ -100,8 +100,9 @@ A custom staff dashboard: overview chart, leads (search, filters, status, notes,
 call/WhatsApp links), enrollments, orders, users and a course on/off switch. It talks to
 `/api/admin/*`, which only accepts logged-in **staff** users (login throttled to 5/min).
 
-The login is created on every deploy by `manage.py ensure_admin` (called from
-`infra/deploy-remote.sh`) from two SSM SecureString parameters — **never put the
+The login is bootstrapped by `manage.py ensure_admin` (called from
+`infra/deploy-remote.sh`) from two SSM SecureString parameters. Existing passwords
+are preserved on deployment, including passwords changed or recovered by the owner — **never put the
 password in the repo**:
 
 ```bash
@@ -109,8 +110,21 @@ aws ssm put-parameter --region ap-southeast-2 --name /codinghubs/prod/ADMIN_EMAI
 aws ssm put-parameter --region ap-southeast-2 --name /codinghubs/prod/ADMIN_PASSWORD --type SecureString --value '<password>' --overwrite
 ```
 
-Then push/re-run the deploy. To change the password later, overwrite `ADMIN_PASSWORD` and
-redeploy. With the parameters unset the command does nothing.
+Then push/re-run the deploy. With the parameters unset the command does nothing.
+An explicit `--password` argument or `--reset-password` intentionally updates an
+existing password; ordinary deployments do not. Prefer the admin panel's password
+change screen when the current password is available.
+
+For owner-authorized recovery without the current password, the existing Deployment
+diagnostics workflow accepts `admin_reset_public_key`: a base64-encoded, one-time
+RSA public key. Its `release_sha` must match the running backend. The reset helper
+refuses missing, ambiguous, inactive or non-superuser configured accounts. It seals
+the new credentials with RSA-OAEP/SHA-256 before changing the database, changes only
+that account's password, revokes refresh tokens/browser login sessions and verifies
+authentication inside the transaction. Issued JWT access tokens retain their normal
+expiry. The workflow returns only encrypted credentials and non-secret success flags.
+Keep the matching private key outside the repository and decrypt the response locally.
+Never supply a password as a workflow input or print it in Actions/SSM logs.
 
 ### Admin subdomain (`admin.codinghubs.in`)
 

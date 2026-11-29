@@ -6,14 +6,15 @@ from django.core.management.base import BaseCommand
 
 class Command(BaseCommand):
     help = (
-        'Create or update the admin-panel superuser from ADMIN_EMAIL / ADMIN_PASSWORD '
-        '(environment variables or --email/--password). Does nothing when they are not set, '
-        'so it is safe to run on every deploy.'
+        'Bootstrap the configured admin-panel superuser. Existing passwords are preserved on deploy; '
+        'use --password or --reset-password for an intentional password update.'
     )
 
     def add_arguments(self, parser):
         parser.add_argument('--email')
         parser.add_argument('--password')
+        parser.add_argument('--reset-password', action='store_true',
+                            help='Explicitly replace an existing admin password using ADMIN_PASSWORD.')
 
     def handle(self, *args, **options):
         email = (options['email'] or os.environ.get('ADMIN_EMAIL', '')).strip().lower()
@@ -30,6 +31,7 @@ class Command(BaseCommand):
         user.is_staff = True
         user.is_superuser = True
         user.is_active = True
-        user.set_password(password)
+        if created or options['password'] or options['reset_password']:
+            user.set_password(password)
         user.save()
         self.stdout.write(self.style.SUCCESS(f'Admin user {"created" if created else "updated"}: {email}'))
