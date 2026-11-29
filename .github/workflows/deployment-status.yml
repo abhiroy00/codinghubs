@@ -43,7 +43,7 @@ jobs:
             [[ "$ADMIN_RESET_PUBLIC_KEY" =~ ^[A-Za-z0-9+/=]{100,2048}$ ]] || exit 1
             test "$SEO_CREDENTIALS" != true
             RESET_SCRIPT=$(base64 -w0 infra/reset-admin-password.py)
-            COMMAND="printf '%s' '$RESET_SCRIPT' | python3 - --public-key-base64 '$ADMIN_RESET_PUBLIC_KEY' --expected-release '$RELEASE_SHA'"
+            COMMAND="printf '%s' '$RESET_SCRIPT' | base64 -d | python3 - --public-key-base64 '$ADMIN_RESET_PUBLIC_KEY' --expected-release '$RELEASE_SHA'"
           fi
           PARAMETERS=$(jq -nc --arg command "$COMMAND" '{commands:[$command],executionTimeout:["60"]}')
           ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript --parameters "$PARAMETERS" --query Command.CommandId --output text)
