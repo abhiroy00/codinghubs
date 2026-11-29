@@ -169,15 +169,15 @@ for (const pg of pages) if (!reach.has(pg.urlPath)) fail(`orphan (not reachable 
 // ---------- source-backed prep coverage and preserved non-indexable routes ----------
 const sources = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/prep-generated/manifest.json'), 'utf8'))
 const summary = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/seo/roadmap-summary.json'), 'utf8'))
-const genaiComplete = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/genai-generated/manifest.json'), 'utf8')).flatMap(l => l.articleSlugs).filter(a => a.status === 'COMPLETE').length
+const genaiPublishedLevels = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/genai-generated/manifest.json'), 'utf8')).filter(l => l.articleSlugs.some(a => a.status !== 'PLACEHOLDER' && a.summary.trim()) && l.questionCount > 0 && l.days.length > 0).length
 const catalog = await readFile(path.resolve(import.meta.dirname, '../src/learning/catalog.ts'), 'utf8')
 const courseSlugs = [...catalog.matchAll(/^  \['([^']+)',/gm)].map(m => m[1])
 for (const slug of courseSlugs) {
   const p = '/interview/' + slug + '/'
   const html = await read('interview/' + slug + '/index.html')
   const source = sources[slug]
-  // Same rule as src/seo/learning.ts: a hub is ready once it has a COMPLETE lesson.
-  const ready = (slug === 'generative-ai' ? genaiComplete : summary[slug]?.completeLessons ?? 0) > 0
+  // GenAI publishes standalone overviews; other hubs need a COMPLETE lesson.
+  const ready = (slug === 'generative-ai' ? genaiPublishedLevels : summary[slug]?.completeLessons ?? 0) > 0
   const indexed = ready && (source?.primary ?? slug) === slug
   if (urls.includes(SITE + p) !== indexed) fail('Prep source/sitemap mismatch: ' + p)
   if (indexed) {

@@ -20,12 +20,12 @@ for (const level of manifest) {
     assert(!fs.existsSync(path.join(dist, base.slice(1), `days/${day.day}/index.html`)), 'Duplicate day still prerendered: ' + base + `days/${day.day}/`)
     assert(redirects.includes(`${base}days/${day.day}/ ${base}articles/${day.article}/;`), 'Missing day redirect: ' + base + `days/${day.day}/`)
   }
-  const completeInLevel = level.articleSlugs.filter(a => a.status === 'COMPLETE').length
-  const routes = [{ suffix: '', complete: completeInLevel > 0 }, ...level.articleSlugs.map(article => ({ suffix: `articles/${article.slug}/`, article, complete: article.status === 'COMPLETE' }))]
+  const publishedOverview = level.articleSlugs.some(a => a.status !== 'PLACEHOLDER' && a.summary.trim()) && level.questionCount > 0 && level.days.length > 0
+  const routes = [{ suffix: '', complete: publishedOverview }, ...level.articleSlugs.map(article => ({ suffix: `articles/${article.slug}/`, article, complete: article.status === 'COMPLETE' }))]
   for (const route of routes) {
     const url = base + route.suffix
     const html = fs.readFileSync(path.join(dist, url.slice(1), 'index.html'), 'utf8')
-    // Indexing follows the shared rule (src/seo/robots.ts): only COMPLETE articles, and levels that contain one.
+    // Published overview pages index independently; individual articles retain the lesson completeness rule.
     const indexed = /<meta name="robots" content="index, follow/.test(html)
     assert(indexed === route.complete, 'Robots does not follow article status: ' + url)
     assert(sitemap.includes(`<loc>${site + url}</loc>`) === indexed, 'Sitemap gate mismatch: ' + url)

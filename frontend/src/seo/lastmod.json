@@ -411,6 +411,26 @@
   "hash": "ab1baefafe3dab4c",
   "date": "2026-11-26"
  },
+ "/interview/generative-ai/": {
+  "hash": "9d037d76e7ee603e",
+  "date": null
+ },
+ "/interview/generative-ai/levels/1/": {
+  "hash": "9849f0c5a14e06be",
+  "date": null
+ },
+ "/interview/generative-ai/levels/2/": {
+  "hash": "8afff27e06a78e0c",
+  "date": null
+ },
+ "/interview/generative-ai/levels/3/": {
+  "hash": "e48d07f1a87f632a",
+  "date": null
+ },
+ "/interview/generative-ai/levels/4/": {
+  "hash": "6e0d3c033c41234c",
+  "date": null
+ },
  "/interview/guides/behavioral-evidence/": {
   "hash": "13285deabcd1451f",
   "date": "2026-11-26"

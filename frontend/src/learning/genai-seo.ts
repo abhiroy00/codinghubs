@@ -1,8 +1,8 @@
-import { GENAI_LEVELS, genaiPath } from './genai-content'
+import { GENAI_LEVELS, genaiPath, genaiHubStatus } from './genai-content'
 import { SITE_URL } from '../locations/registry'
 import { LOGO_URL, ORG_ID, organizationNode } from '../seo/site'
 import type { Seo } from '../content-pages/api'
-import { getRobotsDirective, hubStatus, type ContentStatus } from '../seo/robots'
+import { getRobotsDirective, type ContentStatus } from '../seo/robots'
 
 function snippet(text: string) {
   return text.length <= 165 ? text : text.slice(0, 162).replace(/\s+\S*$/, '') + '…'
@@ -23,7 +23,7 @@ export function genaiMeta(level: number, article?: string, day?: number): Seo {
   const canonical = SITE_URL + (daily?.article ? genaiPath(level) + `articles/${daily.article}/` : path)
   // Article status is computed from the authored source by scripts/sync-genai-content.mjs with the shared rule.
   const status: ContentStatus = !valid ? 'PLACEHOLDER' : reading ? reading.status as ContentStatus : daily ? 'THIN'
-    : hubStatus(entry?.articleSlugs.filter(a => a.status === 'COMPLETE').length ?? 0)
+    : genaiHubStatus(entry)
   const robots = getRobotsDirective({ kind: 'content', status })
   const indexable = robots.startsWith('index')
   const description = snippet(reading ? reading.summary

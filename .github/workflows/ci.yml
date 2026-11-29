@@ -73,6 +73,9 @@ jobs:
         working-directory: frontend
       - run: npm run test:analytics
         working-directory: frontend
+      - name: Interview indexing regression tests
+        run: npm test -- src/seo/interview-indexing.test.tsx src/seo/day-redirects.test.tsx src/seo/robots.test.ts
+        working-directory: frontend
       - run: npm run build
         working-directory: frontend
         env:
