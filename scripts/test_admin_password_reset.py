@@ -76,6 +76,19 @@ class AdminPasswordResetTests(unittest.TestCase):
         self.assertNotIn('synthetic-test-password', repr(run.call_args.args))
         self.assertIn(b'synthetic-test-password', run.call_args.kwargs['input'])
 
+    def test_workflow_transport_delivers_decoded_python_to_the_host(self):
+        workflow = (SOURCE.parents[1] / '.github/workflows/deployment-status.yml').read_text()
+        transport = next(line.strip() for line in workflow.splitlines() if line.strip().startswith('COMMAND="printf'))
+        # Exercise the actual workflow pipeline with harmless code and inspect its received arguments.
+        script = 'import json,sys; print(json.dumps({"received":sys.argv[1:]}))'
+        import os
+        environment = {**os.environ, 'RESET_SCRIPT': base64.b64encode(script.encode()).decode(),
+                       'ADMIN_RESET_PUBLIC_KEY': 'synthetic-public-key', 'RELEASE_SHA': 'a' * 40}
+        result = subprocess.run(['bash', '-euc', transport + '\neval "$COMMAND"'],
+                                env=environment, capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(result.stdout)['received'],
+                         ['--public-key-base64', 'synthetic-public-key', '--expected-release', 'a' * 40])
+
 
 if __name__ == '__main__':
     unittest.main()
