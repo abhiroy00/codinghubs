@@ -62,6 +62,14 @@ def verify_password(password, hashed):
         PASSWORD_SLOTS.release()
 
 
+def retire_bootstrap_credentials(settings, username):
+    if settings.deployment_mode == 'hosted':
+        initial = settings.state_dir / 'hosted-initial-login.json'
+        if initial.is_file() and not initial.is_symlink() and initial.stat().st_size <= 300:
+            if json.loads(initial.read_text()).get('username') == username:
+                initial.unlink()
+
+
 def current_user(request: Request, db, write=False, allow_viewer=False):
     token = request.cookies.get('seo_session', '')
     session = db.scalar(select(Session).where(Session.token_hash == digest(token), Session.expires_at > time.time()))
@@ -101,7 +109,7 @@ def scoped_object(db, model, user, object_id, site_id=None):
 
 
 def login_allowed(db, username, address):
-    key = digest(username.lower() + '|' + address)
+    key = digest(username.lower() + '|' + address)[:32]  # Fits state_tokens.tenant_id on PostgreSQL.
     count = db.scalar(select(func.count()).select_from(StateToken).where(
         StateToken.purpose == 'login_failure', StateToken.tenant_id == key, StateToken.expires_at > time.time()))
     if count >= 5:

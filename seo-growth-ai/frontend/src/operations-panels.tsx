@@ -22,6 +22,7 @@ import type {
   Repository,
   Run,
   Schedule,
+  Session,
   System,
 } from "./types";
 
@@ -542,11 +543,29 @@ export function ProposalsPanel({ site, run }: PanelProps) {
 export function SystemPanel({
   system,
   run,
+  session,
+  onSessionChange,
 }: {
   system: System | null;
   run: Run;
+  session: Session;
+  onSessionChange: (session: Session) => void;
 }) {
   const [backup, setBackup] = useState<unknown>(null);
+  async function loginId(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    await run(async () => {
+      const result = await api<Session>("/auth/username", {
+        method: "POST",
+        body: { username: values.get("username"), current_password: values.get("password") },
+      });
+      setCsrf(result.csrf);
+      onSessionChange(result);
+      form.reset();
+    }, "Login ID updated. Your password and website data are preserved.");
+  }
   async function password(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
@@ -742,7 +761,24 @@ export function SystemPanel({
       </div>
       <section className="card">
         <div className="card-head">
-          <h2>Change your local password</h2>
+          <div><h2>Workspace login ID</h2><p className="muted">Signed in as {session.username}</p></div>
+          <ShieldCheck size={18} />
+        </div>
+        <form className="form-grid" onSubmit={loginId}>
+          <div className="two-col">
+            <label className="field">Email or username
+              <input name="username" required minLength={3} maxLength={80} pattern={"[a-zA-Z0-9_.@+\\-]+"} autoComplete="username" defaultValue={session.username} />
+            </label>
+            <label className="field">Current password for login ID
+              <input name="password" type="password" required minLength={12} maxLength={128} autoComplete="current-password" />
+            </label>
+          </div>
+          <button className="button secondary" style={{ justifySelf: "start" }}>Update login ID</button>
+        </form>
+      </section>
+      <section className="card">
+        <div className="card-head">
+          <h2>Change your workspace password</h2>
           <ShieldCheck size={18} color="#17877d" />
         </div>
         <form className="form-grid" onSubmit={password}>
