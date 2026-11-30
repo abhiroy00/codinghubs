@@ -109,7 +109,7 @@ test("Logout clears account and revokes server session", async ({ page }) => {
   await page.goto("/");
   await page.locator(".sh-account-trigger").click();
   await page.getByRole("button", { name: "Logout", exact: true }).click();
-  await expect(page.locator(".sh-login")).toBeVisible();
+  await expect(page.locator(".site-header .sh-login")).toBeVisible();
   expect(logouts).toBe(1);
   expect(
     await page.evaluate(() => localStorage.getItem("ch_access")),
@@ -145,7 +145,7 @@ test('navigation and account dropdowns are mutually exclusive', async ({ page })
   await page.goto('/');
   const account = page.locator('.sh-account-trigger');
   const courses = page.locator('.site-header').getByRole('button', { name: 'Courses', exact: true });
-  await account.click();
+  await account.hover();
   await expect(page.locator('.sh-account-panel')).toBeVisible();
   await courses.hover();
   await expect(courses).toHaveAttribute('aria-expanded', 'true');
@@ -155,6 +155,29 @@ test('navigation and account dropdowns are mutually exclusive', async ({ page })
   await expect(page.locator('.sh-account-panel')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(account).toBeFocused();
+});
+
+test('desktop profile hover shows every option and stays open across the panel gap', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Account menu for Asha Sharma' });
+  const panel = page.locator('.sh-account-panel');
+  await trigger.hover();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.getByRole('link')).toHaveText(['My account↗', 'Courses & progress↗', 'Support↗', 'Locations↗']);
+  await expect(panel.getByRole('button', { name: 'Logout', exact: true })).toBeVisible();
+  const button = (await trigger.boundingBox())!;
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height + 6);
+  await expect(panel).toBeVisible();
+  await panel.getByRole('link', { name: 'My account' }).hover();
+  await expect(panel).toBeVisible();
+  await page.mouse.move(5, 500);
+  await expect(panel).toBeHidden();
+  await trigger.hover();
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await trigger.click();
+  await expect(panel).toBeHidden();
 });
 
 test("logout in another tab immediately removes the avatar", async ({
@@ -171,7 +194,7 @@ test("logout in another tab immediately removes the avatar", async ({
   await expect(other.locator(".sh-account-trigger")).toBeVisible();
   await page.locator(".sh-account-trigger").click();
   await page.getByRole("button", { name: "Logout", exact: true }).click();
-  await expect(other.locator(".sh-login")).toBeVisible();
+  await expect(other.locator(".site-header .sh-login")).toBeVisible();
   await expect(other.locator(".sh-account-trigger")).toHaveCount(0);
 });
 
@@ -211,9 +234,9 @@ test("offline logout stays signed out after reload and revokes on reconnect", as
   await page.goto("/");
   await page.locator(".sh-account-trigger").click();
   await page.getByRole("button", { name: "Logout", exact: true }).click();
-  await expect(page.locator(".sh-login")).toBeVisible();
+  await expect(page.locator(".site-header .sh-login")).toBeVisible();
   await page.reload();
-  await expect(page.locator(".sh-login")).toBeVisible();
+  await expect(page.locator(".site-header .sh-login")).toBeVisible();
   expect(
     await page.evaluate(() => localStorage.getItem("ch_pending_logout")),
   ).toBe("1");

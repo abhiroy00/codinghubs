@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { User } from "../lib/types";
+import { DESKTOP_NAV_QUERY } from "./HeaderDropdown";
 import "./account-menu.css";
 
 export function UserAvatar({ user }: { user: User }) {
@@ -78,6 +79,7 @@ export function AccountMenu({
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const hoveredOpen = useRef(false);
   const id = useId();
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
@@ -113,6 +115,19 @@ export function AccountMenu({
     <div
       className="sh-account"
       ref={ref}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse" && window.matchMedia(DESKTOP_NAV_QUERY).matches && !open) {
+          hoveredOpen.current = true;
+          setOpen(true);
+          onOpen();
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse" && window.matchMedia(DESKTOP_NAV_QUERY).matches && !event.currentTarget.contains(document.activeElement)) {
+          hoveredOpen.current = false;
+          setOpen(false);
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null))
           setOpen(false);
@@ -125,8 +140,10 @@ export function AccountMenu({
         aria-label={`Account menu for ${name}`}
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => {
-          setOpen((value) => !value);
+        onClick={(event) => {
+          // Match the other header menus: the first mouse click preserves a hover-opened panel.
+          setOpen(event.detail > 0 && hoveredOpen.current && open ? true : !open);
+          hoveredOpen.current = false;
           onOpen();
         }}
       >

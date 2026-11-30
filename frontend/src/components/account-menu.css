@@ -76,6 +76,16 @@
 .site-header .sh-account-panel[hidden] {
   display: none;
 }
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  .site-header .sh-account-panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -13px;
+    height: 13px;
+  }
+}
 .site-header .sh-account-identity {
   display: flex;
   flex-direction: column;
