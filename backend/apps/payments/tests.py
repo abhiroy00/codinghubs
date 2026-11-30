@@ -53,6 +53,18 @@ class PaymentFlowTests(TestCase):
         self.assertFalse(Order.objects.filter(course=self.course).exists())
 
     @patch('apps.payments.views.get_client')
+    def test_create_order_handles_transport_outages_without_creating_an_order(self, mock_get_client):
+        import requests
+
+        for error in (requests.ConnectionError('network unavailable'), requests.Timeout('gateway timed out')):
+            with self.subTest(error=type(error).__name__):
+                mock_get_client.return_value.order.create.side_effect = error
+                response = self.client.post('/api/payments/create-order/', {'course_id': self.course.id}, format='json')
+                self.assertEqual(response.status_code, 503)
+                self.assertEqual(response.data['detail'], 'Payment gateway is not available right now. Please try again later.')
+                self.assertFalse(Order.objects.filter(course=self.course).exists())
+
+    @patch('apps.payments.views.get_client')
     def test_create_order_blocks_duplicate_enrollment(self, mock_get_client):
         Enrollment.objects.create(user=self.user, course=self.course)
         resp = self.client.post('/api/payments/create-order/', {'course_id': self.course.id}, format='json')

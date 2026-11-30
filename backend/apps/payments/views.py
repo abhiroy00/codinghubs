@@ -4,6 +4,7 @@ import json
 import logging
 
 import razorpay
+import requests
 from django.conf import settings
 from django.db import transaction
 from django.http import HttpResponse
@@ -43,7 +44,7 @@ class CreateOrderView(APIView):
                 'currency': 'INR',
                 'notes': {'course_id': str(course.id), 'user_id': str(request.user.id)},
             })
-        except (razorpay.errors.BadRequestError, razorpay.errors.GatewayError, razorpay.errors.ServerError) as exc:
+        except (razorpay.errors.BadRequestError, razorpay.errors.GatewayError, razorpay.errors.ServerError, requests.RequestException) as exc:
             logger.error('Razorpay order.create failed for course %s: %s', course.id, exc)
             return Response(
                 {'detail': 'Payment gateway is not available right now. Please try again later.'},
