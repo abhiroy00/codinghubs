@@ -11,7 +11,9 @@ test('homepage adds the four original team profiles and their LinkedIn links', a
   await expect(team.getByRole('article')).toHaveCount(4)
   for (const name of ['Abhishek Kumar', 'Sandeep Sharma', 'Vandana Prajapat', 'Anshika Garg']) {
     await expect(team.getByRole('heading', { name, exact: true })).toBeVisible()
-    await expect(team.getByRole('link', { name: `Connect with ${name} on LinkedIn` })).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//)
+    const profile = team.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+    const linkName = name === 'Anshika Garg' ? `Connect on LinkedIn with ${name}` : 'Coding Hubs on LinkedIn'
+    await expect(profile.getByRole('link', { name: linkName, exact: true })).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//)
     const response = await page.request.get((await team.getByRole('img', { name, exact: true }).getAttribute('src'))!)
     expect(response.ok()).toBe(true)
   }
@@ -55,7 +57,7 @@ for (const width of [320, 768, 1024, 1440]) {
       const section = page.getByRole('region', { name, exact: true })
       await section.scrollIntoViewIfNeeded()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-      await section.screenshot({ path: `../artifacts/campus-team-banners/${file}-${width}.png` })
+      await section.screenshot({ animations: 'disabled', path: `../artifacts/campus-team-banners/${file}-${width}.png` })
     }
     await page.goto('/courses/')
     const hero = page.locator('.csx-hero')
@@ -67,7 +69,7 @@ for (const width of [320, 768, 1024, 1440]) {
     await expect(hero.getByRole('link', { name: 'Start Learning' })).toHaveAttribute('href', '#catalogue')
     await expect(hero.getByRole('link', { name: 'Book free demo' })).toHaveAttribute('href', '/#register')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    await hero.screenshot({ path: `../artifacts/campus-team-banners/courses-${width}.png` })
+    await hero.screenshot({ animations: 'disabled', path: `../artifacts/campus-team-banners/courses-${width}.png` })
     expect(errors).toEqual([])
   })
 }

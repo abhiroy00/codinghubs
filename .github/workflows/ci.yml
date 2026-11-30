@@ -73,8 +73,8 @@ jobs:
         working-directory: frontend
       - run: npm run test:analytics
         working-directory: frontend
-      - name: Interview indexing regression tests
-        run: npm test -- src/seo/interview-indexing.test.tsx src/seo/day-redirects.test.tsx src/seo/robots.test.ts
+      - name: Frontend unit and indexing regression tests
+        run: npm test
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
@@ -84,6 +84,23 @@ jobs:
       - name: SEO validation (site-wide metadata, canonicals, sitemap, robots, links) and location pages (word counts, uniqueness)
         run: npm run validate
         working-directory: frontend
+      - name: Install local browser test runtime
+        run: npx playwright install --with-deps chromium webkit
+        working-directory: frontend
+      - name: Public UI, keyboard, responsive, accessibility and regression tests
+        run: npm run test:audit
+        working-directory: frontend
+      - name: Desktop, tablet, Android and iPhone WebKit checks
+        run: npm run test:devices
+        working-directory: frontend
+      - name: Preserve browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-ui-test-evidence
+          path: artifacts/website-audit/
+          if-no-files-found: ignore
+          retention-days: 7
       # Prerender already combines the manifest's directory-page styles into this stable file.
       # Upload the actual served CSS so verification does not depend on a Vite chunk name/order.
       - name: Validate tutor page stylesheet for deployment verification
