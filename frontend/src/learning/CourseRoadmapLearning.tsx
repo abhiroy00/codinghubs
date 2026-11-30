@@ -30,7 +30,7 @@ function Questions({questions,tracker,selectedDay}:{questions:CourseRoadmapQuest
 function DayLink({day,slug,level,children}:{day:Pick<CourseRoadmapDay,'day'|'article'>;slug:string;level:number;children:(state:'lesson'|'brief'|'soon')=>ReactNode}) {
  const {user}=useAuth()
  if(day.article)return <Link to={courseLevelPath(slug,level)+`articles/${day.article}/`}>{children('lesson')}</Link>
- if(user)return <Link to={courseLevelPath(slug,level)+`days/${day.day}/`}>{children('brief')}</Link>
+ if(user)return <Link to={courseLevelPath(slug,level)+`days/${day.day}/`} rel="nofollow">{children('brief')}</Link>
  return <span className="genai-day-soon">{children('soon')}</span>
 }
 function Assignment({day,tracker,slug,level,onArticle}:{day:CourseRoadmapDay;tracker:Tracker;slug:string;level:number;onArticle:boolean}) {
