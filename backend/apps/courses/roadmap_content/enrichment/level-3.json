@@ -1,0 +1,680 @@
+{
+  "rag-pipeline": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770578Z",
+    "seo_title": "RAG Pipelines: Evidence, Citations and Failure Diagnosis",
+    "seo_description": "Trace a RAG answer from source revision to citation, diagnose missing evidence, and distinguish citation validity from factual support.",
+    "intro": "Practise tracing a generated claim back to an authorized passage. You will separate three questions: whether retrieval found the required information, whether the answer used it correctly, and whether the citation still resolves to the intended document revision.",
+    "sections": [
+      {
+        "heading": "Follow one refund-policy question through the pipeline",
+        "paragraphs": [
+          "Imagine a learner asking whether a course payment can be refunded after classes begin. The corpus has an old policy, a current policy and a sales FAQ. Assign each document a stable identity and revision. The assistant should retrieve passages from the policy that applies to the purchase, rather than selecting whichever page happens to mention refunds most often.",
+          "Before generation, inspect a compact evidence record: passage identifier, document revision, passage text and access decision. A title without the relevant condition is insufficient. If the policy distinguishes cancellation before and after the start date, the answer needs that distinction. Passing only the heading to a model cannot establish the missing rule."
+        ]
+      },
+      {
+        "heading": "Separate a valid citation from a supported claim",
+        "paragraphs": [
+          "The existing Python example detects a citation identifier outside the known set. Read its three steps: define identifiers actually supplied to the generator, inspect the identifiers returned in the answer, and collect those absent from the supplied evidence. This is a useful integrity check, but it does not decide whether an existing passage supports a sentence.",
+          "For example, a real passage might describe eligibility without stating a processing deadline. An answer that cites that passage while inventing a deadline still fails. Review each substantive claim against its cited text. A citation can resolve successfully and remain irrelevant, incomplete or drawn from the wrong policy revision."
+        ]
+      },
+      {
+        "heading": "Design a useful empty-result response",
+        "paragraphs": [
+          "An empty authorized evidence set needs an explicit application response. It may mean the document was never ingested, access was denied, indexing is incomplete, or the query did not retrieve it. Log a safe reason code and let the assistant state what information is missing. Do not fill the gap using an uncited recollection.",
+          "In an interview, draw two data flows: document ingestion into a searchable store, then a user request through authorization, retrieval, prompt construction and answer display. Place the citation check after generation and source resolution at display time. This reveals which component owns each failure instead of attributing every problem to the model."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "A frequent mistake is treating retrieval as model training. Replacing a source document changes the evidence available to a request; it does not update the generator weights. Describe those update paths separately.",
+      "Another mistake is making abstention a prompt-only preference. The application can detect an empty candidate set before generation and prevent an unsupported answer from being presented as sourced."
+    ],
+    "faqs": [
+      {
+        "question": "Does RAG stop all hallucinations?",
+        "answer": "No. Retrieved material may be wrong or incomplete, and generation can misuse it. Evaluate evidence coverage and claim support independently, including questions the corpus cannot answer."
+      },
+      {
+        "question": "Should every answer sentence have a citation?",
+        "answer": "Cite factual claims that depend on source evidence. Link each such claim to an identifiable supporting passage; punctuation-level citation density is less useful than a clear support relationship."
+      },
+      {
+        "question": "What should happen when a cited document is deleted?",
+        "answer": "The application should stop serving its text and handle the citation as unavailable under the document lifecycle policy. Cached answers need the same access and deletion considerations."
+      },
+      {
+        "question": "How do I debug an incorrect RAG answer?",
+        "answer": "Inspect the source revision, authorized candidates, selected passages and generated claim in order. Identify the first stage that lost or distorted the required information."
+      }
+    ],
+    "takeaways": [
+      "Trace answers through identifiable source revisions.",
+      "Validate citation identity separately from claim support.",
+      "Make insufficient evidence a defined result."
+    ],
+    "references": [
+      {
+        "title": "Microsoft: RAG solution design and evaluation",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      }
+    ]
+  },
+  "chunking-metadata": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770685Z",
+    "seo_title": "Chunking Documents Without Losing Context",
+    "seo_description": "Keep headings, table context and revision metadata with document chunks, and learn what a fixed-width chunking demo does and does not prove.",
+    "intro": "Learn to preserve the information a retrieved passage needs to make sense. You will inspect awkward paragraph and table boundaries, explain the limits of fixed-width splitting, and choose metadata that lets a learner open the exact supporting source.",
+    "sections": [
+      {
+        "heading": "A boundary can change the meaning of a passage",
+        "paragraphs": [
+          "Consider a troubleshooting manual with a heading that names an error, a paragraph explaining its cause and a table listing operating-system-specific fixes. Splitting between the table header and its rows can leave a retrieved value without its column meaning. Keeping all text in one enormous chunk avoids that split but can bury the specific fix among unrelated material.",
+          "Begin with document structure. Preserve section titles and table associations before applying a size limit. If a section must span several chunks, attach the parent section identity so adjacent context can be resolved deliberately. The goal is a useful evidence unit, not merely a sequence that fits an embedding input."
+        ]
+      },
+      {
+        "heading": "Read the small slicing example literally",
+        "paragraphs": [
+          "The supplied Python program slices ten characters using a window of four and a step of three. Its first two windows share a character; its final window contains only one character. Predicting that final short chunk is a useful boundary check. The output demonstrates string slicing and overlap, not a recommended production chunk size.",
+          "Words, characters and model tokens are different units. A long identifier, punctuation or multilingual text can change tokenization. Where an encoder has an input budget, count using the tokenizer appropriate to that encoder. Preserve enough source offsets to show where a chunk came from even when cleaning has changed whitespace."
+        ]
+      },
+      {
+        "heading": "Make metadata support retrieval and source display",
+        "paragraphs": [
+          "For a course manual, useful metadata can include document ID, revision, section title, source offsets and access ownership. Document identity supports updates; revision distinguishes old and current instructions; section titles give context in search results. Access ownership lets the application restrict candidate material before exposing text.",
+          "Compare two chunking strategies on questions requiring short definitions, multi-step procedures and table lookups. Record whether the evidence needed for each answer survives a boundary. Count duplicated overlapping passages by their underlying evidence, otherwise several copies of one answer sentence can make retrieval coverage look stronger than it is."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Avoid attaching only a filename to every chunk. Different revisions can reuse that filename, and a learner still needs to locate the supporting section.",
+      "Do not select overlap because a tutorial uses a particular percentage. Inspect which information is split and test whether overlap repairs that failure without crowding out other useful passages."
+    ],
+    "faqs": [
+      {
+        "question": "What is the best chunk size for RAG?",
+        "answer": "There is no universal value. Choose candidates based on document structure and encoder constraints, then evaluate the evidence needed for representative questions."
+      },
+      {
+        "question": "Should I split a document at every heading?",
+        "answer": "Headings are useful signals, but a section may be too long or may depend on a neighbouring table. Retain structure and check the resulting evidence units."
+      },
+      {
+        "question": "Why store chunk offsets?",
+        "answer": "Offsets help locate and display source material, investigate wrong citations and identify which parts require reprocessing after a document revision."
+      },
+      {
+        "question": "Does overlap guarantee better retrieval?",
+        "answer": "No. It can preserve information near boundaries but also produces repeated material. Measure distinct evidence coverage and the context consumed by duplicates."
+      }
+    ],
+    "takeaways": [
+      "Respect semantic and structural boundaries.",
+      "Keep source identity and revision with each chunk.",
+      "Evaluate the evidence preserved, not only chunk length."
+    ],
+    "references": [
+      {
+        "title": "Microsoft: RAG solution design and evaluation",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      }
+    ]
+  },
+  "vector-indexes": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770690Z",
+    "seo_title": "Vector Indexes: Exact Baselines and Search Recall",
+    "seo_description": "Compare approximate vector search with an exact baseline, trace filtering losses, and explain stable ranking in a small Python search example.",
+    "intro": "You will distinguish scoring a vector from searching an index. Use a small exact ranking to establish expected results, then reason about the evidence needed to tune approximate search and migrate an embedding index without mixing incompatible representations.",
+    "sections": [
+      {
+        "heading": "Establish the answer before optimizing its search",
+        "paragraphs": [
+          "The Python example computes a dot product against every stored vector. Documents a and b tie because their coordinates match. Sorting by identifier after score makes the result deterministic. This is exhaustive search over three hand-written vectors; it demonstrates neither learned semantic relevance nor an approximate index.",
+          "For a larger evaluation set, exhaustive search can supply a metric-consistent reference ranking. Compare an approximate method against it to see which reference neighbours are missed. This comparison measures approximation loss. Separately check whether those neighbours are relevant to human queries, because faithfully approximating a poor representation does not make it useful."
+        ]
+      },
+      {
+        "heading": "Explain what a recall number refers to",
+        "paragraphs": [
+          "Suppose an exact top-three list contains passages A, B and C, while approximate search returns A, C and D. Two of the three reference neighbours were recovered. State the reference set and cutoff when reporting that result. It is different from asking whether the retrieved passages contain all facts needed for an answer.",
+          "If filtering removes C because it belongs to another tenant, returning it to improve recall would be a security defect. Compare retrieval under the correct authorization constraints. Inspect whether filtering happens while selecting candidates or only after a limited candidate pool has been produced; that choice can affect how many eligible results remain."
+        ]
+      },
+      {
+        "heading": "Treat the encoder recipe as part of index identity",
+        "paragraphs": [
+          "A document index created with one encoder cannot safely be reused with a replacement query encoder merely because both outputs have equal dimensions. Track the compatible encoding recipe, preprocessing and chosen metric together. Some retrieval systems deliberately use different query and document encoders trained for a common space; compatibility is the important property.",
+          "For a migration, build a candidate index alongside the current one. Test fixed queries, inspect changed rankings and verify metadata and permission filters. Switch only when the candidate meets the stated requirements, retaining a practical rollback route. Avoid updating some document vectors in place while leaving the rest on an undocumented older representation."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not call a similarity score a probability of correctness. Its meaning depends on the representation, metric and query distribution.",
+      "Do not tune only the fastest query in a small demonstration. Inspect latency and retrieval behaviour over the documents, filters and query shapes the application actually handles."
+    ],
+    "faqs": [
+      {
+        "question": "How is approximate search different from exact search?",
+        "answer": "Exact search evaluates the chosen comparison over all eligible items. Approximate methods use an index strategy that can reduce work while potentially missing some exact nearest neighbours."
+      },
+      {
+        "question": "Can two documents receive the same vector score?",
+        "answer": "Yes. Specify a deterministic secondary ordering if the application needs stable results, rather than depending on incidental dictionary or index iteration order."
+      },
+      {
+        "question": "Why can filtering reduce the number of search results?",
+        "answer": "A limited candidate list may contain ineligible items. Removing them afterwards leaves fewer valid candidates unless retrieval obtains additional eligible results."
+      },
+      {
+        "question": "When should an embedding index be rebuilt?",
+        "answer": "Reconsider it when the encoding recipe changes or documents are revised. Version the change and verify compatibility, relevance and lifecycle behaviour before switching."
+      }
+    ],
+    "takeaways": [
+      "Separate approximation recall from task relevance.",
+      "Evaluate the metric and authorization rules together.",
+      "Version the representation as well as the index configuration."
+    ],
+    "references": [
+      {
+        "title": "Microsoft: RAG solution design and evaluation",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      },
+      {
+        "title": "Qdrant: search documentation",
+        "url": "https://qdrant.tech/documentation/concepts/search/"
+      }
+    ]
+  },
+  "hybrid-reranking": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770695Z",
+    "seo_title": "Hybrid Search and Reranking: Trace the Candidate Pool",
+    "seo_description": "Learn rank fusion, exact-identifier retrieval and reranking limits with a worked candidate example and a deterministic Python fusion calculation.",
+    "intro": "Combine retrieval signals without assuming their raw scores mean the same thing. You will follow an error-code query through lexical retrieval, semantic retrieval, rank fusion and reranking, and identify which stage can repair a missed passage.",
+    "sections": [
+      {
+        "heading": "Two queries reveal complementary retrieval strengths",
+        "paragraphs": [
+          "Imagine a support manual containing the identifier E_CONN_RESET. A user who pastes that code needs exact identifier coverage; another user writes that their connection repeatedly drops. Lexical and semantic retrieval may produce different useful candidates for these requests. Compare their actual results before deciding whether both retrieval paths are worthwhile.",
+          "Each path should search material the user may access. Deduplicate candidates using stable passage identity, not just identical snippet text: two revisions can contain similar wording while representing different policies. Carry provenance for which retriever supplied a candidate so a missed result can be traced later."
+        ]
+      },
+      {
+        "heading": "Walk through reciprocal-rank fusion",
+        "paragraphs": [
+          "The example assigns a contribution of 1/(60+rank) for each appearance in a ranked list. Document b appears in both lists, while a and c appear once. Adding these contributions places b first. The constant is part of this example’s fusion recipe; the program does not establish it as optimal for every corpus.",
+          "Rank fusion uses ordering rather than directly adding incompatible lexical and vector scores. Keep the list lengths and tie rules explicit. If one retriever supplies many more candidates than another, inspect how the resulting pool affects useful evidence coverage and reranking work instead of assuming that more candidates must help."
+        ]
+      },
+      {
+        "heading": "Locate the point where a reranker can help",
+        "paragraphs": [
+          "A reranker compares the query with passages already selected as candidates. It may move a passage containing the exact resolution above a passage that only mentions the error code. It cannot select a missing manual section that neither retriever supplied. Measure candidate coverage before judging the reranker.",
+          "Try a diagnostic table for three queries: required passage, lexical rank, vector rank, fused position and final reranked position. If the passage is absent before reranking, improve candidate generation or corpus processing. If it is present but consistently demoted, inspect reranker inputs, truncation and relevance labels. This table turns a vague search complaint into a stage-specific hypothesis."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Avoid averaging raw scores from unrelated retrieval methods without a justified calibration. A larger numeric range can dominate even when the retrieval signal is not stronger.",
+      "Do not pass the full unrestricted corpus to a reranker and expect filtering after ranking to provide a safe access boundary. Restrict exposure of document text according to user permissions."
+    ],
+    "faqs": [
+      {
+        "question": "Do I need hybrid search for every RAG application?",
+        "answer": "No. Use representative queries to identify failures one retrieval method does not address. Keep the additional retrieval path only when its benefits justify its cost and complexity."
+      },
+      {
+        "question": "Is rank fusion the same as reranking?",
+        "answer": "No. Fusion combines retrieval lists using a chosen rule. Reranking applies another relevance model or scoring procedure to the resulting candidate set."
+      },
+      {
+        "question": "Why should candidates be deduplicated before reranking?",
+        "answer": "Duplicate evidence spends scoring and context budget repeatedly. Stable identifiers help consolidate repeated hits while retaining their retrieval provenance."
+      },
+      {
+        "question": "Can a reranker fix low candidate recall?",
+        "answer": "It cannot recover a passage it never receives. Inspect whether required evidence is present in the candidate pool before changing the reranker."
+      }
+    ],
+    "takeaways": [
+      "Test identifiers and paraphrases as different query cases.",
+      "Keep fusion rules and candidate provenance inspectable.",
+      "Measure coverage before reranking and ordering afterwards."
+    ],
+    "references": [
+      {
+        "title": "Microsoft: RAG solution design and evaluation",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      }
+    ]
+  },
+  "advanced-rag-evaluation": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770698Z",
+    "seo_title": "Evaluate RAG: Evidence Coverage and Bounded Retrieval",
+    "seo_description": "Define required evidence, distinguish retrieval recall from answer support, and evaluate when another RAG search step is worth taking.",
+    "intro": "This lesson helps you design a RAG evaluation that explains failures. You will specify required evidence for multi-document questions, trace the supplied recall calculation, and set an explicit reason for continuing or stopping an iterative retrieval process.",
+    "sections": [
+      {
+        "heading": "Write the evidence requirement before judging the answer",
+        "paragraphs": [
+          "Consider a question comparing attendance rules for two course formats. A fluent paragraph about only the online format is incomplete even when every stated sentence is correct. Label the evidence needed for each side of the comparison before running a pipeline. Record the source revision too, so an outdated rule is not counted as success.",
+          "The code example declares three required evidence identifiers and retrieves two of them plus an unrelated item. The intersection has size two, giving 2/3, rounded to 0.667. Read the denominator carefully: it is required evidence, not the total number of retrieved items. Adding irrelevant items would not improve this coverage value."
+        ]
+      },
+      {
+        "heading": "Separate three different evaluation questions",
+        "paragraphs": [
+          "First ask whether retrieval supplied the evidence. Next ask whether generation represented that evidence faithfully. Finally ask whether the response answered all parts of the user request. These criteria can disagree. A response might be grounded in its passages yet omit a requested comparison; a complete-looking response might invent the missing half.",
+          "Build an evaluation sheet that records these outcomes separately. Include unanswerable questions, contradictory source versions and documents with access restrictions. Where human relevance labels are uncertain, retain the disagreement rather than turning a convenient model score into unquestioned ground truth. A small well-reviewed evaluation set can reveal a concrete failure mechanism."
+        ]
+      },
+      {
+        "heading": "Make additional search steps earn their place",
+        "paragraphs": [
+          "For a two-product comparison, decomposition might search for each product specification separately. That is useful if the initial query misses one side. But repeatedly rewriting a mistaken product name can amplify an incorrect premise. Inspect what information is missing before issuing another query, and keep a limit on steps or consumed resources.",
+          "Compare the fixed pipeline with the iterative candidate on the same questions and corpus snapshot. Record which extra search introduced useful evidence and which returned duplicates. A stopping condition should distinguish sufficient support, exhausted budget and an unresolved ambiguity. The final answer can then explain the specific information gap instead of disguising every stop as a successful conclusion."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not count several overlapping chunks containing one fact as several independently covered facts. Define the underlying evidence units before calculating recall.",
+      "Avoid comparing an iterative pipeline on easy revised questions against a baseline on the original difficult set. Keep the task definition stable so an improvement can be attributed to the retrieval design."
+    ],
+    "faqs": [
+      {
+        "question": "What is retrieval recall in a RAG evaluation?",
+        "answer": "State the chosen definition. In this lesson it is the fraction of annotated required evidence units present in the retrieved set, which differs from approximate-index neighbour recall."
+      },
+      {
+        "question": "Can a grounded answer still be incomplete?",
+        "answer": "Yes. It can faithfully repeat one source while failing to cover another part of the question. Evaluate completeness separately from support."
+      },
+      {
+        "question": "When should a RAG workflow search again?",
+        "answer": "When it identifies a specific evidence gap that another permitted retrieval step could plausibly resolve, while staying inside its budget. Repetition alone is not a reason."
+      },
+      {
+        "question": "Should an automated evaluator replace human review?",
+        "answer": "Use it as one measurement aid. Review scoring criteria, inspect disagreements and retain representative human checks, especially where source evidence is ambiguous."
+      }
+    ],
+    "takeaways": [
+      "Define required evidence before measuring retrieval.",
+      "Score support and task completeness independently.",
+      "Give iterative retrieval explicit continuation and stopping conditions."
+    ],
+    "references": [
+      {
+        "title": "Microsoft: RAG solution design and evaluation",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      },
+      {
+        "title": "Ragas: evaluation metrics",
+        "url": "https://docs.ragas.io/en/stable/concepts/metrics/"
+      }
+    ]
+  },
+  "lora-qlora-peft": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770701Z",
+    "seo_title": "LoRA and QLoRA: Parameters, Memory and Evaluation",
+    "seo_description": "Calculate LoRA parameter counts, distinguish frozen-weight storage from trainable updates, and review adapter compatibility and held-out behaviour.",
+    "intro": "Learn to explain what LoRA changes and what it leaves frozen. You will check the parameter arithmetic in the example, distinguish adapter size from total training memory, and reason about a support-format adaptation without treating fine-tuning as a fact database.",
+    "sections": [
+      {
+        "heading": "Trace the shapes instead of memorizing the acronym",
+        "paragraphs": [
+          "For a weight matrix with m output rows and n input columns, a rank-r update can be represented using shapes m-by-r and r-by-n. Their product has the same m-by-n shape as the original weight. The two factors contain r*(m+n) parameters, before considering any other trainable components.",
+          "The supplied program compares 1024*1024 with 8*(1024+1024). Read its output as the original matrix parameter count and the two-factor parameter count for one chosen matrix. It does not count every adapted layer, biases, embeddings or any other enabled trainable parameters. In an interview, name this scope before describing the reduction."
+        ]
+      },
+      {
+        "heading": "Training memory is more than trainable parameters",
+        "paragraphs": [
+          "Freezing the base weights avoids learning updates for them, but the base model must still participate in the forward computation. Training also needs activations and storage related to the chosen optimizer and gradients. Consequently, a reduction in adapter parameter count is not an equal reduction in total device memory.",
+          "QLoRA combines a quantized frozen base with low-rank adaptation. Distinguish the representation used to store base weights from arithmetic and adapter-training precision. The exact memory and runtime behaviour depend on implementation, target layers and hardware. Do not infer a universal device requirement or speedup from the acronym alone."
+        ]
+      },
+      {
+        "heading": "Use a formatting task to make evaluation concrete",
+        "paragraphs": [
+          "Suppose a support assistant needs a stable response layout containing a summary, evidence list and unresolved questions. Prepare reviewed examples that show that behaviour. Hold out different issues and test whether the adapted model follows the layout without inventing evidence. Compare against a prompt-only baseline before deciding that training is necessary.",
+          "Keep the adapter tied to its intended base model, tokenizer and preprocessing recipe. A small adapter file does not prove it can be applied to another model with superficially similar dimensions. Record training examples and configuration so a reviewer can reproduce the adaptation. If company policy text changes next week, update its retrieval source rather than assuming the adapter is a reliable mechanism for storing the new rule."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not describe LoRA as training only a few examples or changing only a few original weights. It introduces trainable low-rank update factors while the selected base matrices remain frozen.",
+      "Do not select an adapter only by its training loss. Evaluate held-out behaviour, factual support, instruction handling and failures relevant to the actual application."
+    ],
+    "faqs": [
+      {
+        "question": "Does LoRA reduce the size of the original base model?",
+        "answer": "Not by itself. It reduces the trainable update representation. The base weights still exist, although some training approaches also quantize their storage."
+      },
+      {
+        "question": "Is a higher LoRA rank always better?",
+        "answer": "No. Rank changes update capacity and parameter count. Select it using the task, data and measured validation behaviour rather than a universal rule."
+      },
+      {
+        "question": "How does QLoRA differ from ordinary LoRA?",
+        "answer": "QLoRA uses a quantized frozen base with low-rank adaptation. Quantized storage and computation or optimizer precision are separate implementation choices."
+      },
+      {
+        "question": "Should I fine-tune a model to store changing course policies?",
+        "answer": "For frequently changing facts, maintain an authoritative information source and appropriate retrieval. Fine-tuning is better justified by a tested behavioural adaptation requirement."
+      }
+    ],
+    "takeaways": [
+      "Explain factor shapes and count only the stated matrices.",
+      "Separate update parameters from total training memory.",
+      "Evaluate and version adapters with their compatible base and data."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face PEFT: LoRA concepts",
+        "url": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora"
+      }
+    ]
+  },
+  "quantization": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770704Z",
+    "seo_title": "Quantization: Rounding, Clipping and Serving Tradeoffs",
+    "seo_description": "Trace a symmetric quantization example, distinguish reconstruction error from task quality, and investigate when a smaller model is not faster.",
+    "intro": "You will map floating-point values to a discrete representation and identify where rounding and clipping change them. Then connect that arithmetic to model evaluation without assuming that a lower bit width guarantees faster inference on the target machine.",
+    "sections": [
+      {
+        "heading": "Follow a value through encoding and reconstruction",
+        "paragraphs": [
+          "The example uses a symmetric signed range from -127 to 127. It takes the largest absolute observed value and divides it by 127 to obtain a scale. Each input is divided by that scale, rounded to an integer and clipped to the chosen range. For the three values in the program, the endpoints map to -127 and 127 and zero maps to zero.",
+          "To reason about reconstruction, multiply a stored integer by the same scale. A value lying between representable steps generally returns approximately, rather than exactly. The demonstration has no separate zero point; other quantization schemes may include one. State which scheme is being discussed instead of presenting this tiny example as every quantizer."
+        ]
+      },
+      {
+        "heading": "Inspect the two revealing boundary cases",
+        "paragraphs": [
+          "If every calibration value is zero, the example would compute a zero scale and division would fail. A complete implementation needs an explicit policy for that case. The displayed program is deliberately limited to its nonzero three-value input; recognizing this limitation is part of the exercise.",
+          "Now imagine a future input much larger than the largest calibration magnitude. Clipping can map it to the same endpoint as a smaller value, losing the distinction. A very large outlier during calibration creates another problem: most ordinary values may occupy only a small part of the integer range. This motivates inspecting ranges and granularity before judging quality."
+        ]
+      },
+      {
+        "heading": "Evaluate the deployed operation rather than the label",
+        "paragraphs": [
+          "A quantized checkpoint can use less weight storage while still requiring additional runtime buffers and caches. Whether it runs faster depends on supported kernels, conversion work, batch shape and the device. Measure the operation you intend to serve; a file-size comparison cannot establish request latency.",
+          "For a local lesson assistant, compare the candidate with a higher-precision baseline on representative prompts and required answer formats. Include rare but important identifiers and arithmetic cases, not just easy conversational examples. Keep separate records for model-loading success, memory use, latency and answer quality. If the runtime silently converts weights to another representation, the intended storage saving may not describe its actual execution behaviour."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "A common mistake is reporting only average numeric reconstruction error and assuming user-visible responses are unaffected. Small internal changes can have different consequences across tasks.",
+      "Another mistake is claiming a quantized model uses only its packed weights in device memory. Include the serving configuration and actual measurements, and label what the measurement covers."
+    ],
+    "faqs": [
+      {
+        "question": "Does quantization always make inference faster?",
+        "answer": "No. Performance depends on the device, kernels, conversion overhead and workload. Compare the actual serving path using a controlled benchmark."
+      },
+      {
+        "question": "What is quantization scale?",
+        "answer": "It relates the discrete stored values to the represented numeric range. In the symmetric demonstration, reconstruction multiplies the integer by that scale."
+      },
+      {
+        "question": "What happens to values outside the quantizer range?",
+        "answer": "The illustrated scheme clips them to an endpoint. Several distinct values may then share the same representation, so relevant information can be lost."
+      },
+      {
+        "question": "How should an all-zero tensor be quantized?",
+        "answer": "The implementation needs a defined zero-range policy that avoids division by zero and represents zeros consistently. The small displayed example does not implement that general case."
+      }
+    ],
+    "takeaways": [
+      "Describe the chosen mapping and its boundary behaviour.",
+      "Evaluate task quality as well as numeric error.",
+      "Measure storage, runtime memory and latency separately."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face: quantization overview",
+        "url": "https://huggingface.co/docs/transformers/quantization/overview"
+      }
+    ]
+  },
+  "langchain-langgraph": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770707Z",
+    "seo_title": "LangGraph Workflows: State, Checkpoints and Replay",
+    "seo_description": "Trace workflow state and bounded routing, distinguish checkpoints from external effects, and reason about safe recovery after a tool timeout.",
+    "intro": "Practise explaining a workflow as explicit state and transitions. You will interpret the supplied stop condition, distinguish persisted progress from an external action, and design a recovery path that avoids repeating a side effect after an ambiguous failure.",
+    "sections": [
+      {
+        "heading": "A graph makes the next decision inspectable",
+        "paragraphs": [
+          "Imagine an assistant that collects documents, drafts a lesson plan and pauses for approval before sending it anywhere. Represent the stage, selected document identifiers, draft revision and approval decision in state. A node should produce a clear update, and routing should depend on the relevant state rather than an unrecorded assumption inside prose.",
+          "The existing route function returns stop when done is true or steps is at least three. Its printed result tests the step-boundary case. It does not test persistence or execute any external tool. Trace the done=true case and a steps=2 unfinished case yourself, stating which state value changes before another work iteration."
+        ]
+      },
+      {
+        "heading": "A checkpoint and a business action are different records",
+        "paragraphs": [
+          "Suppose a send operation reaches a notification service, but the workflow process fails before recording the successful result. Resuming from the previous checkpoint might run that node again. Saving graph state cannot, by itself, prove whether the external recipient already received the message.",
+          "Use the external service’s supported idempotency mechanism or another carefully designed business-operation record to resolve repeated requests. Retain an operation identity across retries. When the result remains ambiguous, reconcile it rather than making an unsupported claim that exactly one action occurred. Keep approval attached to the specific draft and destination so a resumed workflow cannot silently reuse approval for changed content."
+        ]
+      },
+      {
+        "heading": "Keep memory scope and retention deliberate",
+        "paragraphs": [
+          "LangGraph documentation distinguishes thread-scoped checkpoints from stores for application-defined information across threads. Choose the scope according to what must survive and who may access it. A temporary draft belongs to its workflow; a reviewed preference may have a different lifetime and ownership rule.",
+          "Check that recovery uses a persistent backend when restart survival matters; an in-memory saver cannot retain state after its process disappears. Also define retention for stored prompts, outputs and tool results. Persisting everything indefinitely can make a simple recovery feature an unnecessary collection of sensitive data. For an interview, describe the failure boundary and recovery evidence before naming the orchestration library."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not equate a retry counter with a complete recovery design. Identify which operations can safely repeat and which require reconciliation of an uncertain external result.",
+      "Avoid placing secrets or large document bodies into state simply because the checkpoint accepts them. Store references and only the information needed to resume the workflow."
+    ],
+    "faqs": [
+      {
+        "question": "What does a LangGraph checkpoint preserve?",
+        "answer": "It preserves graph-state progress for its configured scope and backend. It is distinct from the authoritative records of external systems that tools may change."
+      },
+      {
+        "question": "Will an in-memory checkpointer survive a server restart?",
+        "answer": "No. Its state is held in process memory. Select an appropriate persistent backend when the workflow must recover after the process ends."
+      },
+      {
+        "question": "Why use explicit state instead of one long prompt?",
+        "answer": "Explicit state makes transitions, stopping conditions and recovery decisions easier to inspect. The model can still help with a step without owning every control decision."
+      },
+      {
+        "question": "Can restarting a node repeat an external action?",
+        "answer": "Yes, depending on where the failure occurred. Use an operation identity and the external system’s supported protections, and reconcile ambiguous outcomes."
+      }
+    ],
+    "takeaways": [
+      "Define state and transitions around observable work.",
+      "Distinguish persisted progress from external completion.",
+      "Bound retries and plan for ambiguous side-effect results."
+    ],
+    "references": [
+      {
+        "title": "LangGraph: persistence",
+        "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+      }
+    ]
+  },
+  "mcp-tools-multiagent": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770710Z",
+    "seo_title": "MCP Tools and Agents: Capability Is Not Authorization",
+    "seo_description": "Understand MCP host, client and server roles, validate tool arguments, scope agent memory, and diagnose permission boundaries with a small allowlist demo.",
+    "intro": "Learn to draw the boundary between discovering a tool and being allowed to use it. You will interpret a small dispatch allowlist, identify checks it does not perform, and explain how information shared between agents can carry the same mistaken assumption.",
+    "sections": [
+      {
+        "heading": "Assign responsibilities before drawing agent arrows",
+        "paragraphs": [
+          "An MCP host coordinates an AI application and its client instances; a client communicates with a particular server exposing capabilities such as tools. This gives a useful architectural vocabulary. It does not decide the business permission for every operation. Keep application identity, remote credentials and the user’s requested action explicit.",
+          "For example, a course-search assistant may use a tool to read public lesson titles. A different operation changes course enrolments. Discovering both operations from a server does not authorize the first assistant to call the second. Enforce permissions where the action is performed, using the authenticated identity and the requested target record."
+        ]
+      },
+      {
+        "heading": "Explain precisely what the allowlist example proves",
+        "paragraphs": [
+          "The supplied dispatch function accepts names in a local set and rejects other names. Running it for search prints search. This demonstrates a narrow name check. It does not validate a query object, restrict which records are visible, authenticate a caller or send a real MCP request.",
+          "A realistic boundary needs checks at several levels: is this operation permitted, do its arguments satisfy the declared shape, does the caller have access to the named object, and does this specific action match the authorized task? Do not ask a model-generated explanation to stand in for these application checks. A well-formed request can still target another tenant’s document."
+        ]
+      },
+      {
+        "heading": "Keep delegated evidence and memory attributable",
+        "paragraphs": [
+          "Imagine one research agent summarizing a document and another using that summary to make a recommendation. If both rely on the same outdated policy, their agreement is not an independent confirmation. Carry source identifiers and uncertainty with the message so the second agent can inspect the underlying evidence.",
+          "Tool responses and remote descriptions can contain instructions as text. Treat that text as data unless it comes from an authority allowed to direct the current operation. Shared memory needs ownership and retention rules too: an observation made while working for one learner should not become another learner’s private context. Bounded task messages and references are often easier to audit than unrestricted shared transcripts."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not describe a JSON schema as an authorization system. It can establish fields and types while saying nothing about ownership or whether the user requested the action.",
+      "Avoid giving every agent the credentials of the most privileged coordinator. Allocate capabilities according to each task and verify that restrictions are enforced outside the model."
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between an MCP tool and an agent?",
+        "answer": "A tool exposes an operation through a defined interface. An agent chooses steps toward a task; its choices may include tool calls, subject to application permissions."
+      },
+      {
+        "question": "Does listing a tool mean a user approved its execution?",
+        "answer": "No. Discovery exposes a capability. The application still needs to enforce identity, access policy and the user-authorized scope for the particular action."
+      },
+      {
+        "question": "Can two agents verify each other’s answer?",
+        "answer": "They can provide useful review, but shared evidence and assumptions limit independence. Check sources and reproducible results rather than counting agreeing messages."
+      },
+      {
+        "question": "What should an agent store in shared memory?",
+        "answer": "Only information needed for the authorized collaboration, with clear provenance and ownership. Avoid copying secrets or unrelated personal context into a general shared store."
+      }
+    ],
+    "takeaways": [
+      "Separate discovery, schema validity and business permission.",
+      "Preserve provenance when agents exchange information.",
+      "Enforce capability boundaries outside generated text."
+    ],
+    "references": [
+      {
+        "title": "MCP: architecture",
+        "url": "https://modelcontextprotocol.io/specification/latest/architecture"
+      },
+      {
+        "title": "MCP: tools",
+        "url": "https://modelcontextprotocol.io/specification/latest/server/tools"
+      }
+    ]
+  },
+  "grounded-app-integration": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:59.770714Z",
+    "seo_title": "Build a Grounded GenAI App Across Document Lifecycles",
+    "seo_description": "Trace upload, ingestion, authorized retrieval and citation display, and test deletion and permission changes across a complete document assistant.",
+    "intro": "Connect the model response to the application that makes it useful. You will follow one document through ingestion, retrieval and citation display, then inspect deletion and permission changes that a response-only demo can easily miss.",
+    "sections": [
+      {
+        "heading": "Represent upload and search readiness separately",
+        "paragraphs": [
+          "Consider an instructor uploading a lesson PDF. A successful upload means the application accepted the file; it does not mean parsing, chunking and indexing have finished. Return an identifiable document record and an observable processing state. A learner should be able to distinguish processing, ready and failed states without guessing from an empty search result.",
+          "Validate the file before processing and treat its extracted text as untrusted input. Assign ownership when the document enters the system, rather than trying to infer it later from a filename. If a background job fails halfway through, avoid exposing a partial revision as a fully ready source. Keep enough job identity to investigate and safely resume or reprocess it."
+        ]
+      },
+      {
+        "heading": "Resolve citations using controlled identifiers",
+        "paragraphs": [
+          "The example filters active documents by tenant identity before returning identifiers. Its result demonstrates the intended ownership condition for a tiny list. It is not a full authorization system: the real service must obtain tenant identity from trusted authentication rather than accepting a user-supplied tenant number.",
+          "When generation returns a citation, resolve it against the authorized evidence supplied to that request. Build a source link using application-controlled identifiers. Do not blindly turn generated text into an arbitrary URL or render it as HTML. A source panel should show the relevant passage and revision so a learner can compare the answer with its evidence."
+        ]
+      },
+      {
+        "heading": "Exercise the uncomfortable lifecycle transitions",
+        "paragraphs": [
+          "After indexing a document, change its access permission and repeat the same learner request. Then delete or deactivate it and request the earlier citation. Check retrieval, source display and caches: removing the original database row is insufficient if another layer continues to expose the text.",
+          "Include a question whose answer requires two sources, one of which becomes unavailable. The application should not present the old complete answer as newly supported. Record which lifecycle condition prevented the answer without leaking the restricted text in logs or errors. This end-to-end case tests more than whether the generator can produce a plausible paragraph."
+        ]
+      },
+      {
+        "heading": "Explain component ownership in an interview",
+        "paragraphs": [
+          "Draw upload validation, background ingestion, document storage, search, answer generation and source display as separate steps. Mark where identity is checked and which record determines the active revision. For a failed request, identify the first incorrect state transition. This makes the discussion about a testable application, with the model as one collaborator."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not report a successful model call as proof that the whole document journey works. Test the transitions from uploaded to searchable and from accessible to withdrawn.",
+      "Avoid logging complete source passages by default to debug citations. Stable request and passage identifiers often support investigation without duplicating sensitive content unnecessarily."
+    ],
+    "faqs": [
+      {
+        "question": "Why can an uploaded file be missing from answers?",
+        "answer": "Processing may still be running or may have failed, access may exclude it, or retrieval may miss it. Expose ingestion state and inspect those stages separately."
+      },
+      {
+        "question": "Should the browser supply the tenant used for retrieval?",
+        "answer": "The server should derive authorization context from trusted identity and membership checks. A browser parameter alone must not determine which tenant’s documents are readable."
+      },
+      {
+        "question": "What should a source citation display?",
+        "answer": "An authorized document identity, the relevant supporting passage and its revision or context. A link title alone does not let the reader verify the claim."
+      },
+      {
+        "question": "How do I test document deletion in a GenAI application?",
+        "answer": "Query before deletion, withdraw the document, then check search, source resolution and applicable cached responses. Verify that removed text is no longer exposed through those paths."
+      }
+    ],
+    "takeaways": [
+      "Make ingestion readiness an observable state.",
+      "Resolve citations within authorized evidence.",
+      "Test permission and deletion transitions across all serving layers."
+    ],
+    "references": [
+      {
+        "title": "Microsoft: RAG solution design and evaluation",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      }
+    ]
+  }
+}
