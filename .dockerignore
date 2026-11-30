@@ -4,7 +4,7 @@
 **/.env
 **/.env.local
 .git
-# The local SEO workspace has its own build context; never send its private state with the website build.
+# Retired workspace remnants must never enter the website image.
 seo-growth-ai/
 backend/**
 !backend/apps/

@@ -6,10 +6,6 @@ on:
         description: Release commit to inspect
         required: true
         type: string
-      seo_credentials:
-        description: Return only RSA-encrypted initial SEO owner credentials
-        type: boolean
-        default: false
       admin_reset_public_key:
         description: One-time base64 RSA public key; when provided, reset only the existing configured admin and return encrypted credentials
         type: string
@@ -31,17 +27,12 @@ jobs:
         env:
           RELEASE_SHA: ${{ inputs.release_sha }}
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
-          SEO_CREDENTIALS: ${{ inputs.seo_credentials }}
           ADMIN_RESET_PUBLIC_KEY: ${{ inputs.admin_reset_public_key }}
         run: |
           [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
           COMMAND="uname -sm; free -m; df -h /; docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}'; tail -n 20 /opt/codinghubs/deploy-logs/${RELEASE_SHA}.log; cd /opt/codinghubs && docker compose -f docker-compose.prod.yml --env-file .env --profile learning ps --format '{{.Service}} {{.State}} {{.Health}} {{.Image}}'"
-          if [ "$SEO_CREDENTIALS" = true ]; then
-            COMMAND="$COMMAND; cd /opt/codinghubs && docker compose -p codinghubs-seo -f docker-compose.seo.prod.yml --env-file .seo.env exec -T seo .venv/bin/python -m app.hosted seal-credentials --public-key /run/seo/credential-public.pem"
-          fi
           if [ -n "$ADMIN_RESET_PUBLIC_KEY" ]; then
             [[ "$ADMIN_RESET_PUBLIC_KEY" =~ ^[A-Za-z0-9+/=]{100,2048}$ ]] || exit 1
-            test "$SEO_CREDENTIALS" != true
             RESET_SCRIPT=$(base64 -w0 infra/reset-admin-password.py)
             COMMAND="printf '%s' '$RESET_SCRIPT' | base64 -d | python3 - --public-key-base64 '$ADMIN_RESET_PUBLIC_KEY' --expected-release '$RELEASE_SHA'"
           fi

@@ -106,8 +106,8 @@ $COMPOSE exec -T backend python manage.py seed_genai_pilot
 $COMPOSE --profile learning up -d learning-worker
 $COMPOSE --profile jobs up -d jobs-worker
 
-# Dedicated, bounded SEO services; no shared production-site database or public DB/AI ports.
-bash "$SOURCE_DIR/infra/deploy-seo.sh" "$SHA"
+# The owner requested permanent workspace deletion, including its dedicated database and backups.
+python3 "$SOURCE_DIR/infra/retire-seo-workspace.py" --expected-release "$SHA"
 
 
 echo "deployed $SHA"
