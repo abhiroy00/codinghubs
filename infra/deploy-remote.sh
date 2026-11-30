@@ -106,8 +106,21 @@ $COMPOSE exec -T backend python manage.py seed_genai_pilot
 $COMPOSE --profile learning up -d learning-worker
 $COMPOSE --profile jobs up -d jobs-worker
 
-# The owner requested permanent workspace deletion, including its dedicated database and backups.
-python3 "$SOURCE_DIR/infra/retire-seo-workspace.py" --expected-release "$SHA"
+# Remove the obsolete one-time maintenance file from archived deployment bundles.
+python3 - <<'CLEANUP'
+import re
+from pathlib import Path
+root = Path('/opt/codinghubs/releases')
+if root.is_symlink():
+    raise ValueError('Unexpected release directory symlink')
+for release in root.iterdir():
+    if re.fullmatch('[a-f0-9]{40}', release.name):
+        path = release / 'infra' / 'retire-seo-workspace.py'
+        if release.is_symlink() or path.parent.is_symlink() or path.is_symlink():
+            raise ValueError('Unexpected archived maintenance path')
+        path.unlink(missing_ok=True)
+print('Obsolete maintenance files removed')
+CLEANUP
 
 
 echo "deployed $SHA"
