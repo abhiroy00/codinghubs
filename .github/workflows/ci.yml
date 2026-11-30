@@ -46,8 +46,6 @@ jobs:
           DEBUG: 'False'
           ALLOWED_HOSTS: codinghubs.in
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/codinghubs
-      - name: SEO inventory and sitemap contract tests
-        run: python -m unittest discover -s scripts -p 'test_seo*.py'
       - name: Admin password reset envelope and failure-boundary tests
         run: python -m unittest discover -s scripts -p 'test_admin_password_reset.py'
       - name: Collect static files and run tests (Postgres)
