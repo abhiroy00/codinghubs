@@ -1,4 +1,4 @@
-from rest_framework import permissions
+from rest_framework import permissions, status
 from rest_framework.generics import CreateAPIView
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
@@ -30,3 +30,12 @@ class LeadCreateView(CreateAPIView):
     serializer_class = LeadSerializer
     permission_classes = [permissions.AllowAny]
     throttle_classes = [LeadThrottle]
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        if serializer.was_duplicate:
+            # A retry must not disclose the existing lead's identity, contact or staff notes.
+            return Response({'detail': 'Your enquiry has already been received. Our team will contact you.', 'duplicate': True})
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=self.get_success_headers(serializer.data))
