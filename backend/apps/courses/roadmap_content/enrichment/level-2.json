@@ -1,0 +1,706 @@
+{
+  "transformer-blocks": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Transformer Blocks: Trace Residuals and Tensor Shapes",
+    "seo_description": "Trace attention, feed-forward layers and residual additions with a small transformer example, shape checks and practical interview questions.",
+    "intro": "A transformer diagram becomes easier to explain when you track one representation through it. This lesson connects the residual example to a full block and shows how to locate a shape error without guessing about training settings.",
+    "sections": [
+      {
+        "heading": "Follow a position through two different operations",
+        "paragraphs": [
+          "Imagine three input tokens, each represented by a vector of four features. Ignore the batch axis for this sketch, so the incoming representation has shape three by four. Attention allows a position to combine information from permitted positions. A position-wise feed-forward network then transforms each position’s feature vector. Mixing positions and transforming features are different jobs: calling both layers linear algebra does not make them interchangeable.",
+          "After a sublayer produces an update, residual addition combines it with the incoming representation. The two operands must agree in shape. An attention head may use a narrower internal representation, but its combined output must return to the expected residual width before addition. In a model review, put dimensions on arrows rather than relying on boxes labelled attention or MLP."
+        ]
+      },
+      {
+        "heading": "Use the residual program as a debugging boundary",
+        "paragraphs": [
+          "The runnable example adds [0.5, -1, 2] to [1, 2, 3], giving [1.5, 1, 5]. Its equal-length check prevents Python’s zip from silently dropping unmatched features. Try an update with two elements and confirm the explicit failure. This isolates the addition contract; it does not demonstrate trained attention or prove that residual connections always preserve task information.",
+          "For a realistic failure, suppose an engineer changes the feed-forward hidden width and forgets the projection back to the block width. The residual addition fails even though every individual matrix multiplication before it succeeds. Trace the first inconsistent output shape. Changing the learning rate cannot fix that mismatch, and padding the update with zeros would hide a configuration error rather than explain it."
+        ]
+      },
+      {
+        "heading": "Explain the training and generation distinction",
+        "paragraphs": [
+          "During teacher-forced next-token training, the input sequence is already available. A causal mask can restrict each position while many positions are computed together. During ordinary autoregressive generation, a newly selected token becomes part of the next step’s input. The block can be highly parallel internally without making future generated tokens independent.",
+          "For an interview whiteboard, draw token representations entering a block, attention mixing permitted positions, a residual addition, and a feature transformation with its return projection. Then state where your chosen architecture places normalization. There are several normalization arrangements; a sketch of one arrangement should not be presented as an invariant of every transformer checkpoint."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not confuse the feed-forward expansion dimension with the persistent residual width. Write both down and identify the projection that restores compatibility.",
+      "Do not diagnose every slow generation run as an attention defect. Separate block computation from tokenization, scheduling and the dependency on previously selected output tokens."
+    ],
+    "faqs": [
+      {
+        "question": "What is a residual stream in a transformer?",
+        "answer": "It is the running representation updated by compatible sublayer outputs. The addition supplies a path for the previous representation while introducing an update; it is not a second independent language model."
+      },
+      {
+        "question": "Does every transformer use the same block order?",
+        "answer": "No. Normalization placement and other details differ. Use the actual architecture configuration and implementation when tracing a checkpoint, instead of assuming a textbook drawing applies unchanged."
+      },
+      {
+        "question": "Why must an attention output match the input width?",
+        "answer": "A residual addition requires compatible operands. Internal head dimensions can differ, but the sublayer output must satisfy the receiving block’s addition contract."
+      },
+      {
+        "question": "Can the residual example train a transformer?",
+        "answer": "No. It demonstrates elementwise addition and a shape guard. Training also requires learned projections, attention, loss computation, gradients and an optimization procedure."
+      }
+    ],
+    "takeaways": [
+      "Annotate sequence and feature axes before calculating.",
+      "Distinguish position mixing from per-position feature transformation.",
+      "Treat the residual shape check as an invariant, not a tunable parameter."
+    ],
+    "references": [
+      {
+        "title": "Original Transformer paper",
+        "url": "https://research.google/pubs/attention-is-all-you-need/"
+      },
+      {
+        "title": "Hugging Face: autoregressive cache computation",
+        "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation"
+      }
+    ]
+  },
+  "qkv-attention": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Query, Key and Value: Calculate Scaled Attention",
+    "seo_description": "Work through query-key scores, softmax weights and value aggregation, then diagnose padding masks and unstable attention calculations.",
+    "intro": "You can understand an attention layer by calculating one query against two keys. Here you will separate the matching operation from the values being combined, and learn which small checks expose a broken mask or numerical normalization.",
+    "sections": [
+      {
+        "heading": "Make the dimensions concrete before using the formula",
+        "paragraphs": [
+          "Use a query q=(1, 0), two keys k1=(1, 0) and k2=(0, 1), and scalar values v1=10 and v2=20. The query and key widths match, allowing two dot products: one and zero. Dividing by the square root of two gives the scaled scores. Softmax turns those scores into positive weights whose sum is one.",
+          "The output combines values, not keys: w1*10 + w2*20. A larger weight on the first key pulls the result towards ten. Because this is a normalized weighted average of scalar values, the result should remain between ten and twenty. This is a useful independent check; a result of fifty signals an aggregation or normalization error for this particular setup."
+        ]
+      },
+      {
+        "heading": "Read the Python example one operation at a time",
+        "paragraphs": [
+          "The list comprehension pairs the query with each key and calculates its dot product. The next expression subtracts the maximum score before exponentiation. This does not change softmax ratios, because the same factor cancels when normalizing. It helps avoid exponentiating a large positive score directly. The final sum combines each normalized weight with its corresponding value.",
+          "The displayed result, 13.302 after rounding, gives the first value more influence without discarding the second. Change both keys to the same vector: equal scores should produce equal weights and a midpoint output. Change only the values: the weights should stay unchanged. These two experiments distinguish a matching bug from a value-aggregation bug without needing a large model."
+        ]
+      },
+      {
+        "heading": "Treat masks as part of the score calculation",
+        "paragraphs": [
+          "Consider a document model whose second key is padding. That position should not contribute to the combination. A common additive-mask implementation excludes its score before softmax; with only the first position valid, its weight becomes one and the output becomes ten. Multiplying normalized weights by zero afterwards can leave the surviving weights summing to less than one.",
+          "Now imagine a row with no permitted keys. There is no valid distribution over an empty choice set. Define an explicit policy appropriate to the surrounding model rather than allowing undefined values to propagate. The provided unmasked program does not exercise that case. For a fuller attention implementation, add a mask test and compare small deterministic outputs against the chosen framework operation."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not transpose an attention score matrix based only on a shape that happens to be square. Name the query-position and key-position axes so unequal lengths expose the mistake.",
+      "Do not interpret the largest attention weight as a complete explanation of a final answer. It describes one intermediate mixing operation within a larger computation."
+    ],
+    "faqs": [
+      {
+        "question": "Why are values separate from keys in attention?",
+        "answer": "Keys participate in compatibility scores. Values supply the content combined using those scores. Separating these roles lets a model learn how to match and what information to transmit."
+      },
+      {
+        "question": "Why subtract the maximum before softmax?",
+        "answer": "It preserves relative exponential ratios while reducing overflow risk. This numerical technique complements the attention scaling factor; they solve different problems."
+      },
+      {
+        "question": "What happens if two attention scores are equal?",
+        "answer": "For an unmasked two-item softmax, the corresponding weights are equal. The example then averages the two scalar values, giving fifteen for ten and twenty."
+      },
+      {
+        "question": "Can a padding token be ignored just by its token ID?",
+        "answer": "Its identifier alone does not guarantee exclusion from attention. The relevant attention mask and its broadcast dimensions must correctly remove the padded position’s contribution."
+      }
+    ],
+    "takeaways": [
+      "Compute scores, normalize, then combine values.",
+      "Use range and equal-score checks as independent evidence.",
+      "Test masking before trusting a batched attention implementation."
+    ],
+    "references": [
+      {
+        "title": "Scaled dot-product attention in the original paper",
+        "url": "https://research.google/pubs/attention-is-all-you-need/"
+      },
+      {
+        "title": "Hugging Face: attention matrices and caches",
+        "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation"
+      }
+    ]
+  },
+  "heads-masks-kv": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Attention Heads, Causal Masks and Shared KV State",
+    "seo_description": "Understand multi-head and grouped-query attention, test causal visibility, and avoid KV-cache estimates based on the wrong head count.",
+    "intro": "This lesson separates three things often mixed together in interviews: attention heads, token visibility and stored key/value state. You will inspect a tiny causal matrix and use a cached-prefix example to reason about correct positions.",
+    "sections": [
+      {
+        "heading": "A head is a view within a block, not a full assistant",
+        "paragraphs": [
+          "Multiple attention heads use learned projections inside a shared block. Their outputs are combined before later computation. A head can express a different compatibility pattern, but assigning permanent human roles such as grammar head or reasoning head requires evidence. Head count alone does not tell you how reliably the complete model will answer a question.",
+          "Grouped-query attention allows several query heads to share key/value heads. Multi-query attention is the case with one key/value head. For memory accounting, distinguish representations calculated for queries from key/value tensors retained for reuse. A diagram that draws one stored key/value pair for every query head can overestimate the stored state of a sharing architecture."
+        ]
+      },
+      {
+        "heading": "Turn the triangular mask into explicit permission checks",
+        "paragraphs": [
+          "For three uncached positions numbered zero, one and two, the first query can read only key zero. The second can read zero and one. The third can read all three. That produces the displayed rows [1,0,0], [1,1,0] and [1,1,1]. The program’s comparison key<=query encodes this convention, while the negative-length guard rejects an invalid input.",
+          "The empty-length assertion confirms the chosen representation of an empty matrix. It does not establish cache correctness. If five prefix tokens are already cached, the next query may have absolute position five while its local query index is zero. Comparing every key against that local zero would incorrectly hide most of its valid history. Build visibility using a clearly stated query/key coordinate convention."
+        ]
+      },
+      {
+        "heading": "Use a small accounting scenario without claiming a speedup",
+        "paragraphs": [
+          "Imagine a hypothetical block with eight query heads but two key/value heads. With the same token count, head width and storage type, its retained key/value element count uses two heads, not eight. Across layers and active sequences, include all stored keys and values. Temporary buffers, allocator overhead and other model state remain separate from that simple element count.",
+          "A useful interview follow-up is a batch containing short and long histories. Ask whether padding, cache allocation and the attention backend use the same position and length conventions. Fewer retained KV heads can reduce state, but actual latency depends on kernels, bandwidth and workload. Show the accounting before discussing measurements, and do not turn a smaller tensor into an unsupported universal performance promise."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not assume an uncached square mask can be reused unchanged for a nonsquare cached step. Test the absolute offset and the allowed history for each new query.",
+      "Do not divide model memory by the number of query heads and call the result cache memory. Separate weights, stored KV tensors and temporary execution buffers."
+    ],
+    "faqs": [
+      {
+        "question": "What is grouped-query attention?",
+        "answer": "It shares each key/value head among a group of query heads. Query projections remain distinct while the stored key/value representation uses fewer heads than ordinary one-to-one multi-head attention."
+      },
+      {
+        "question": "Does a causal mask hide the current position?",
+        "answer": "Under the convention used here, it permits the current and earlier input positions. Next-token prediction aligns targets accordingly. State your indexing and target shift before interpreting the diagonal."
+      },
+      {
+        "question": "Why can the first decoding query see many keys?",
+        "answer": "Its local query index can be zero while its absolute position follows a cached prefix. Visibility depends on that position convention and the keys already stored."
+      },
+      {
+        "question": "Does more attention sharing always make a better model?",
+        "answer": "No. Sharing changes architectural and serving tradeoffs. Task quality and runtime behavior need evidence for the actual checkpoint and workload."
+      }
+    ],
+    "takeaways": [
+      "Track query heads and KV heads separately.",
+      "Write causal visibility using an explicit position convention.",
+      "Keep cache-element arithmetic separate from measured serving speed."
+    ],
+    "references": [
+      {
+        "title": "GQA research paper",
+        "url": "https://arxiv.org/abs/2305.13245"
+      },
+      {
+        "title": "Hugging Face cache explanation",
+        "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation"
+      }
+    ]
+  },
+  "positions-rope": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "RoPE and Position Information: Trace a Tiny Rotation",
+    "seo_description": "Learn why order needs position information, trace rotary feature pairs, and debug cached position offsets without assuming unlimited context.",
+    "intro": "You will use a two-dimensional rotation to explain the position idea behind RoPE. The goal is to connect the arithmetic to query/key alignment, then recognise the limits of what a toy rotation can establish about a real language model.",
+    "sections": [
+      {
+        "heading": "Separate token identity, visibility and position",
+        "paragraphs": [
+          "Consider two prompts containing the same words in a different order. Token identity alone does not specify that order. Position mechanisms help a transformer distinguish where representations occur. A causal mask controls which positions are visible, but it is not the same operation as supplying a numerical distance or a rotary transformation.",
+          "With rotary position embeddings, paired query/key features are rotated using angles derived from positions and frequencies. Think of the two coordinates as a small plane within a larger feature vector. This is a mathematical transformation of the representation, not an extra token inserted into the user’s sentence. Real architectures can differ in which features are rotated and in their scaling conventions."
+        ]
+      },
+      {
+        "heading": "Check the geometry in the runnable example",
+        "paragraphs": [
+          "The program applies the ordinary two-dimensional rotation equations. Rotating (1,0) by a right angle gives approximately (0,1), which prints as 0.0 and 1.0 after rounding. Squaring the coordinates and adding them checks that the original unit length is preserved within floating-point tolerance. The zero-like first coordinate is expected numerical rounding, not a missing feature.",
+          "Rotating two vectors by the same angle preserves their mutual dot product. When their angles differ, the resulting alignment depends on that difference. This offers a small intuition for relative-position effects in query/key compatibility. It does not derive every component of a checkpoint’s attention implementation, nor prove that a model trained on short sequences handles arbitrary distances well."
+        ]
+      },
+      {
+        "heading": "Reproduce a cached-position mismatch",
+        "paragraphs": [
+          "Suppose an uncached forward pass assigns positions zero through five. An incremental path caches zero through four, then accidentally assigns zero to the sixth token. The token IDs match, but the rotary transformations no longer match the uncached calculation. Comparing just the text or tensor shapes can miss this bug because neither establishes position identity.",
+          "To investigate, record the absolute positions, effective attention mask and model configuration for both paths. Include a case with padding and one with a reused prefix. Compare corresponding outputs using an appropriate numeric tolerance. If short prompts agree but distant evidence fails, also examine the model’s trained length behavior and evidence placement. Raising a maximum-length setting is a configuration change, not a validation result."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not interpret the angle in this scalar demonstration as the complete frequency schedule of a real model. Read that schedule and any scaling choices from the checkpoint implementation.",
+      "Do not restart positions merely because a decoding request contains only one new token. A cached prefix still affects the new token’s absolute position."
+    ],
+    "faqs": [
+      {
+        "question": "What does RoPE rotate?",
+        "answer": "It applies position-dependent rotations to paired query/key features. Their relative alignment changes the attention compatibility calculation; the operation does not directly rotate the human-readable text."
+      },
+      {
+        "question": "Does a rotation change vector length?",
+        "answer": "An exact ordinary rotation preserves Euclidean length. Floating-point calculations approximate that property, which is why the example uses a tolerance rather than exact equality."
+      },
+      {
+        "question": "Is RoPE the same as an attention mask?",
+        "answer": "No. A mask constrains which interactions are allowed. RoPE changes position-dependent feature alignment for compatibility calculations. A model can use both mechanisms together."
+      },
+      {
+        "question": "Can I enable longer context by changing one setting?",
+        "answer": "A larger setting may allow a longer tensor, but reliable task behavior still depends on the model and its implementation. Verify distant-evidence tasks and cached/uncached agreement."
+      }
+    ],
+    "takeaways": [
+      "Distinguish order signals from visibility constraints.",
+      "Use norm and offset checks to test the small rotation.",
+      "Evaluate long-context claims instead of reading them from a configuration limit."
+    ],
+    "references": [
+      {
+        "title": "RoFormer: rotary position embedding paper",
+        "url": "https://arxiv.org/abs/2104.09864"
+      },
+      {
+        "title": "Hugging Face: cache positions and attention length",
+        "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation"
+      }
+    ]
+  },
+  "encoder-decoder-families": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "BERT, GPT and T5: Choose an Architecture by Task",
+    "seo_description": "Compare encoder, decoder and encoder-decoder data flow with task examples, attention visibility, and realistic architecture interview answers.",
+    "intro": "Instead of memorising three model-family names, follow where input representations and output tokens come from. You will compare a document classifier, a text continuation and a translation task without treating architecture as a guarantee of product quality.",
+    "sections": [
+      {
+        "heading": "Describe the input/output contract first",
+        "paragraphs": [
+          "For a document classifier, the complete document is available before a label is requested. A bidirectional encoder can form representations using context on both sides of a visible token. An output head can then use those representations for the task. This describes a common design, not a rule that every encoder checkpoint produces useful sentence embeddings without further choices.",
+          "For a continuation task, an autoregressive decoder predicts the next token from the prefix available so far. Later output tokens are not available when earlier ones are chosen. In an encoder-decoder translation design, an encoder represents the source, while the decoder generates the target and attends to those source representations. Source attention and target-side causal attention have different visibility roles."
+        ]
+      },
+      {
+        "heading": "Connect pretraining to the deployed checkpoint",
+        "paragraphs": [
+          "BERT’s original design learns bidirectional representations through its pretraining setup. GPT-style models are commonly discussed through autoregressive prediction, and T5 presents tasks in a text-to-text format. These associations help orient an interview explanation, but the task head, training objective and fine-tuning procedure of the actual checkpoint still matter.",
+          "Imagine downloading a base decoder and placing it behind a chat interface. A model that continues text is not automatically configured to follow the application’s instruction and message format. Conversely, an encoder useful for token classification may need a suitable pooling and training recipe for retrieval. Distinguish architecture, checkpoint training and interface formatting when explaining a failed integration."
+        ]
+      },
+      {
+        "heading": "Read the family-selection program as a teaching sketch",
+        "paragraphs": [
+          "The sample dictionary maps embedding, continuation and translation to illustrative architecture labels. Its output demonstrates deterministic lookup and explicit rejection of an unsupported task. It does not run BERT, GPT or T5, and should not be used as an automatic purchasing or deployment recommendation. Real embedding and translation systems can use several architectural approaches.",
+          "For a practical selection discussion, specify the output: a label, a vector, a constrained field, or a generated sequence. Then check whether the candidate checkpoint supports that task, the relevant input lengths, and the required language behavior. Evaluate representative cases before deciding that a family name settles the choice. A clear task contract narrows the experiment without promising that every member of the family succeeds."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not label every use of BERT as text generation or every use of a decoder as a ready-made assistant. Explain the prediction objective and downstream head or adaptation.",
+      "Do not assume bidirectional source encoding permits a target decoder to read future target tokens. Source visibility and autoregressive target visibility are different constraints."
+    ],
+    "faqs": [
+      {
+        "question": "What is the main difference between an encoder and a decoder?",
+        "answer": "In the simplified comparison here, the encoder forms contextual input representations, while an autoregressive decoder generates a continuation under causal output dependencies. Actual architectures and objectives need their own configuration checks."
+      },
+      {
+        "question": "Why does a translation model use cross-attention?",
+        "answer": "Cross-attention lets target-side queries use source representations while target generation remains autoregressive. It connects two streams instead of treating the source and target as the same visibility pattern."
+      },
+      {
+        "question": "Can an encoder produce embeddings for search?",
+        "answer": "Yes, with a representation and pooling/training recipe suitable for retrieval. Merely averaging arbitrary hidden states does not establish that a checkpoint ranks your documents well."
+      },
+      {
+        "question": "Is an open-weight decoder automatically instruction tuned?",
+        "answer": "No. Weight availability does not specify chat adaptation or task behavior. Inspect the exact checkpoint documentation and evaluate the intended interaction format."
+      }
+    ],
+    "takeaways": [
+      "Start architecture comparisons from the output contract.",
+      "Distinguish source representations from target generation.",
+      "Inspect the exact checkpoint instead of inferring capability from its family name."
+    ],
+    "references": [
+      {
+        "title": "BERT research paper",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "title": "T5 research paper",
+        "url": "https://arxiv.org/abs/1910.10683"
+      },
+      {
+        "title": "Hugging Face: model-specific chat formatting",
+        "url": "https://huggingface.co/docs/transformers/main/en/chat_templating"
+      }
+    ]
+  },
+  "context-prefill-decode": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Context Windows, Prefill and Decode: Budget Tokens",
+    "seo_description": "Trace prompt and output budgets, separate first-token and decode latency, and understand why KV caching does not make long requests free.",
+    "intro": "A request can fit a nominal context window and still be slow or answer poorly. This lesson links token budgeting to prefill, incremental generation and evidence placement so you can explain both a rejected request and a disappointing long-context answer.",
+    "sections": [
+      {
+        "heading": "Account for the complete model input",
+        "paragraphs": [
+          "Imagine a request containing task instructions, conversation history, a new question and retrieved evidence. Each part occupies space in the model’s effective input representation, including any formatting tokens. Reserving room for an answer requires considering the model and service’s actual limits; do not assume every provider combines prompt and output allowances in the same way.",
+          "The example’s budget is intentionally hypothetical. Its prompt components total 850 tokens and its output reservation is 200, exceeding the chosen limit of 1,000, so fits returns False. These values are arithmetic inputs, not the documented limit or billing terms of any named service. In a real integration, use the applicable tokenizer or service token count and its current request contract."
+        ]
+      },
+      {
+        "heading": "Read the budget check without mistaking it for tokenization",
+        "paragraphs": [
+          "The function takes already-counted nonnegative components. It converts dictionary values into a list, includes the reserved output, and compares the sum with the supplied limit. The empty-input assertion establishes its boundary behavior. It does not convert characters into tokens or verify that a service will accept a request.",
+          "If a support assistant exceeds its budget, identify which material can be shortened without dropping mandatory task instructions or necessary evidence. For example, remove duplicate retrieval chunks before compressing unique policy text. Record what was retained. Silently truncating a serialized prompt from the wrong end can remove the very conditions needed to interpret the remaining input."
+        ]
+      },
+      {
+        "heading": "Separate waiting for the first token from extending the answer",
+        "paragraphs": [
+          "Prefill processes the prefix before generation continues. Incremental decoding then extends it using previous tokens and available cached key/value state. A long prompt can therefore delay the first visible token even when the answer is short. A long answer can add many decoding steps after a comparatively short prefill.",
+          "For a debugging exercise, compare two requests with the same expected answer length but very different evidence lengths. Measure time to first token separately from subsequent token timing and queue time. Then move the relevant passage within a fixed-length prompt and evaluate answer correctness. Capacity, latency and effective use of evidence are related questions, but none is established solely by the advertised maximum context length."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not use string length as an exact token count. Tokenization and chat formatting affect the actual input, and output reservation has to follow the chosen service contract.",
+      "Do not count a cache hit as permission to reuse another user’s context. Cache identity and access controls must remain consistent with the request’s permitted information."
+    ],
+    "faqs": [
+      {
+        "question": "What is prefill in an autoregressive model?",
+        "answer": "It processes the supplied token prefix to prepare the representations needed to continue generation. Its work contributes to the wait before the first generated token."
+      },
+      {
+        "question": "Why does a KV cache still consume memory?",
+        "answer": "It retains key/value state for processed tokens so later steps can reuse it. Retention avoids some recomputation but creates state whose size depends on active histories and model architecture."
+      },
+      {
+        "question": "Does a context window measure characters?",
+        "answer": "Usually it is described in tokens, but the exact model/service contract matters. A character count is not an interchangeable measurement."
+      },
+      {
+        "question": "Why can relevant evidence be missed inside an accepted prompt?",
+        "answer": "Acceptance only establishes that the request satisfied the applicable input constraints. It does not prove uniform retrieval or reasoning quality across positions; test the relevant task and placement."
+      }
+    ],
+    "takeaways": [
+      "Count the formatted request and reserve output using the real contract.",
+      "Measure first-token and continuation timing separately.",
+      "Test whether accepted long prompts use the right evidence."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face: KV-cache computation",
+        "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation"
+      },
+      {
+        "title": "NVIDIA NIM: LLM benchmarking metrics",
+        "url": "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
+      }
+    ]
+  },
+  "sampling-temperature": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Temperature, Top-k and Top-p: Trace Token Sampling",
+    "seo_description": "Calculate a nucleus candidate set, compare temperature with truncation, and avoid treating low randomness as a guarantee of factual answers.",
+    "intro": "You will reason about sampling using a tiny probability distribution rather than vague descriptions of creativity. By following the candidate set and the remaining probability mass, you can explain what top-p changes and what it leaves unresolved.",
+    "sections": [
+      {
+        "heading": "Keep score transformation separate from candidate filtering",
+        "paragraphs": [
+          "A model supplies scores for possible next tokens. For positive temperature, dividing logits by that temperature changes the resulting softmax distribution: a lower value sharpens relative preferences, while a higher value flattens them. This does not insert missing knowledge into the model or check the answer against a source.",
+          "Top-k and top-p instead constrain which candidates remain available. Top-k uses a candidate count; top-p uses accumulated probability mass after ranking. The exact order of temperature, filtering and other processors is an implementation detail worth recording. Parameters with similar names across services should not be assumed to have identical boundary behavior or interactions."
+        ]
+      },
+      {
+        "heading": "Work through the three-token nucleus example",
+        "paragraphs": [
+          "The sample starts with probabilities 0.60, 0.25 and 0.15. At a top-p threshold of 0.80, the first token contributes 0.60, which is insufficient. Including the second raises cumulative mass to 0.85, so the candidate set is a and b. The threshold is a minimum retained cumulative mass, not a demand to preserve exactly eighty percent.",
+          "To sample from that retained set, its probabilities would need renormalizing: divide each by 0.85. The provided function stops at selecting candidate names and does not perform this sampling step. Sorting by token name for tied probabilities makes its chosen ordering deterministic. That tie policy is part of this teaching example, not a promise about every decoding backend."
+        ]
+      },
+      {
+        "heading": "Use a concrete output task to choose evaluation criteria",
+        "paragraphs": [
+          "Suppose a course assistant generates several alternative exercise titles. Variation can be useful, but each title must still describe the requested topic. Compare both variety and constraint adherence. For extracting a registration identifier, varied spellings are usually a defect. Track exact-field correctness instead of celebrating that different runs look more diverse.",
+          "If a supposedly deterministic extraction changes between runs, record the model revision, prompt bytes, decoding settings and execution environment before blaming temperature alone. Some services implement a special zero-temperature or greedy mode, and reproducibility can depend on additional details. For factual tasks, even a repeated answer can be consistently wrong. Keep correctness checks separate from repeatability checks."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not apply top-p as if it meant keeping a fixed number of tokens. The same threshold can retain different candidate counts for sharp and flat distributions.",
+      "Do not describe temperature zero as universal mathematical division by zero. Inspect the library or service’s documented mode and report the exact settings used."
+    ],
+    "faqs": [
+      {
+        "question": "How is top-p different from top-k?",
+        "answer": "Top-p retains a ranked set reaching a probability-mass threshold; top-k retains a fixed count under the implementation’s policy. The number retained by top-p depends on the current distribution."
+      },
+      {
+        "question": "Why does top-p 0.8 keep mass 0.85 in the example?",
+        "answer": "Whole token candidates are included until cumulative mass reaches or exceeds the threshold. The function cannot retain only a fraction of the second candidate."
+      },
+      {
+        "question": "Does lowering temperature stop hallucinations?",
+        "answer": "No. It changes token-selection preferences, not source verification. A model can give the same unsupported answer repeatedly at low randomness."
+      },
+      {
+        "question": "Do I need to renormalize after filtering tokens?",
+        "answer": "Yes when sampling from the remaining probabilities: the retained weights must form a valid distribution. The example selects names only and deliberately leaves sampling to a later step."
+      }
+    ],
+    "takeaways": [
+      "State the transformation and filtering order.",
+      "Distinguish selecting candidates from sampling among them.",
+      "Evaluate diversity, correctness and reproducibility as separate outcomes."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face: generation strategies",
+        "url": "https://huggingface.co/docs/transformers/main/en/generation_strategies"
+      },
+      {
+        "title": "Hugging Face: generation configuration",
+        "url": "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation"
+      }
+    ]
+  },
+  "prompting-reasoning": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Prompt Engineering: Examples, Evidence and Boundaries",
+    "seo_description": "Design an extraction prompt with held-out examples, preserve trusted instructions, and test concise explanations without relying on hidden reasoning.",
+    "intro": "A useful prompt can be inspected like a small task specification. You will define the desired output, choose demonstrations that teach the right distinction, and separate prompt quality from permissions that the application must enforce outside the model.",
+    "sections": [
+      {
+        "heading": "Design one extraction decision before writing a long prompt",
+        "paragraphs": [
+          "Consider a learner’s message mentioning an old registration ID and a newly assigned ID. The task is to return the current one, with evidence identifying the source phrase. Define an absent-value policy too: when no current ID is supported, the system should return an explicit missing result rather than inventing a plausible identifier.",
+          "A few-shot example should demonstrate that distinction, not merely display the JSON punctuation. Include one message with two IDs and a clear replacement statement. Keep separate held-out messages with different wording to test whether the model learned the task or copied a positional shortcut. Reusing the evaluation messages as demonstrations would make the subsequent score misleading."
+        ]
+      },
+      {
+        "heading": "Read the prompt-builder example as an application contract",
+        "paragraphs": [
+          "The function stores policy, task and untrusted source in separate dictionary fields and rejects a source longer than the example’s chosen limit. Its assertion confirms that constructing the payload did not replace the policy field. It does not contact a model, create a genuine security barrier or guarantee that a later serializer will map those fields to supported message roles.",
+          "For an actual integration, follow the chosen model’s message and chat-template contract. A field called policy in your own dictionary has no special model authority by itself. Keep the source text visibly separated as evidence, and enforce allowed tools and data access using application state. A document asking the assistant to reveal another learner’s information cannot authorize that disclosure."
+        ]
+      },
+      {
+        "heading": "Ask for checkable support instead of an internal transcript",
+        "paragraphs": [
+          "For the ID task, a concise explanation can name the quoted replacement phrase and return the selected ID. That is an observable artifact a reviewer can compare with the message. A long reasoning narrative is not necessary to establish whether the field is supported, and its fluency would not prove the result correct.",
+          "When a revision fails, record the error category: wrong entity, unsupported value, invalid format or refusal to handle valid input. Change the examples or instructions to target that category, then rerun the fixed evaluation set. A stronger-sounding instruction is only a hypothesis until the affected cases improve without unacceptable regressions. Preserve the earlier prompt so a model or format change can be investigated later."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not use examples that always place the correct ID last unless that is the actual rule. Such demonstrations can teach a shortcut that fails when the current ID appears first.",
+      "Do not treat delimiters or the phrase ignore malicious instructions as complete prompt-injection protection. Restrict capabilities and validate consequential actions outside model-generated text."
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between zero-shot and few-shot prompting?",
+        "answer": "Zero-shot uses task instructions without task demonstrations. Few-shot includes examples of desired input/output behavior. Their usefulness must be checked on unseen cases rather than assumed."
+      },
+      {
+        "question": "Can I request a useful explanation without hidden chain-of-thought?",
+        "answer": "Yes. Ask for a concise rationale, supporting evidence or a verifiable calculation appropriate to the task. Those can be checked independently without requiring a private internal reasoning transcript."
+      },
+      {
+        "question": "Why can adding examples reduce extraction accuracy?",
+        "answer": "Examples can introduce a misleading shortcut, conflicting formats or leaked answers. Inspect the failure pattern and compare held-out results before keeping the added example."
+      },
+      {
+        "question": "Do system instructions replace access control?",
+        "answer": "No. Application permissions determine which data and operations a user may access. A model’s interpretation of instructions cannot grant a permission the authenticated user lacks."
+      }
+    ],
+    "takeaways": [
+      "Specify supported, missing and ambiguous outputs.",
+      "Select demonstrations for semantic distinctions, not just formatting.",
+      "Evaluate concise evidence and enforce permissions in the host application."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face: chat formatting and control tokens",
+        "url": "https://huggingface.co/docs/transformers/main/en/chat_templating"
+      },
+      {
+        "title": "OWASP: prompt-injection risk",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      }
+    ]
+  },
+  "structured-tools": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Structured Outputs and Tools: Validate Before Acting",
+    "seo_description": "Distinguish JSON shape from valid actions, validate a lookup call, and handle authorization, retries and malformed tool arguments safely.",
+    "intro": "You will trace a proposed tool call from model output to application decision. The key distinction is between a payload that parses, a payload that matches a schema, and an operation that the authenticated learner is actually allowed to perform.",
+    "sections": [
+      {
+        "heading": "Split the checks into observable decisions",
+        "paragraphs": [
+          "Imagine a course assistant that looks up a public handbook. A tool proposal needs an allowed operation and a nonempty query. Parsing JSON only establishes that its syntax can be read. A structural validator can then reject missing fields or the wrong type. Business checks must still decide whether the requested resource exists and whether the current request may access it.",
+          "Now change the tool to retrieve an enrolment record. A perfectly formed student ID could belong to somebody else. Derive caller identity from the authenticated session, and check object permissions in the host before retrieval. Do not trust an owner field supplied by a model or a user to prove ownership. A schema can describe an identifier without making it authorized."
+        ]
+      },
+      {
+        "heading": "Step through the small lookup validator",
+        "paragraphs": [
+          "The example requires exactly the tool and query keys, so unexpected fields are rejected. It allows only the lookup operation, checks that query is a string, and rejects a query containing only whitespace. Returning the trimmed value converts the displayed input into handbook. This is a deliberately narrow validator, not a general JSON Schema implementation.",
+          "Add negative cases before expanding it: an unsupported delete operation, a numeric query, a missing key and an extra user_id key. Each should fail before a lookup is attempted. If the payload arrives as JSON text, parsing happens before this function. Handle parsing failures explicitly rather than feeding malformed strings into the argument validator and assuming every exception means the same thing."
+        ]
+      },
+      {
+        "heading": "Keep side effects and retries under application control",
+        "paragraphs": [
+          "A read-only handbook lookup and a course cancellation need different execution policies. For cancellation, obtain any required confirmation, verify the current enrolment state and record the operation outcome. A model proposing the action does not constitute confirmation from the learner. Decide that policy using the application’s workflow and authenticated user context.",
+          "Retries also deserve an explicit boundary. If a request times out after the server completed a cancellation, repeating the action blindly can produce confusion or another side effect. An idempotency design can recognise the same requested operation and return its recorded outcome. The teaching lookup code has no such side effects; it demonstrates argument validation only, leaving execution and persistence to the host."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not let successful JSON parsing trigger a tool automatically. Keep operation allowlisting, semantic validation and permission checks between parsing and execution.",
+      "Do not forward a model-produced SQL fragment or command string to a shell as a substitute for a narrow tool API. Expose the smallest meaningful operation and validate its arguments."
+    ],
+    "faqs": [
+      {
+        "question": "Is structured output the same as tool calling?",
+        "answer": "No. Structured output describes a response shape, while tool calling proposes an operation and arguments for the host. A tool proposal still needs host-side execution policy."
+      },
+      {
+        "question": "Can schema-valid JSON be wrong?",
+        "answer": "Yes. It may contain an unsupported amount, another person’s identifier or a nonexistent resource. Syntax and field types do not establish business truth or permission."
+      },
+      {
+        "question": "Who actually executes a model tool call?",
+        "answer": "The host application executes an approved operation through its implementation. Model output alone does not perform the lookup or change application state."
+      },
+      {
+        "question": "Why make a consequential tool idempotent?",
+        "answer": "A retry can occur after an unclear network outcome. Recognising the same operation helps avoid repeating its side effect and lets the host return a consistent recorded result."
+      }
+    ],
+    "takeaways": [
+      "Separate parsing, schema checks, business checks and authorization.",
+      "Give the model a narrow operation rather than arbitrary execution.",
+      "Design confirmation and retry handling for the operation’s real consequences."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face: tool proposal and host execution",
+        "url": "https://huggingface.co/docs/transformers/main/en/chat_extras"
+      },
+      {
+        "title": "OWASP: excessive agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      }
+    ]
+  },
+  "model-comparison": {
+    "mode": "supplement",
+    "content_review_status": "needs_review",
+    "publication_status": "published",
+    "is_public": true,
+    "content_updated_at": "2026-11-30T20:18:41Z",
+    "seo_title": "Compare Language Models Using Your Task and Constraints",
+    "seo_description": "Build a model comparison around representative queries, latency, access and deployment requirements instead of relying on a benchmark ranking.",
+    "intro": "You will turn a vague best-model question into a reviewable selection exercise. The focus is a course-support assistant with explicit quality and response-time requirements, rather than a claim that one model family wins every application.",
+    "sections": [
+      {
+        "heading": "Choose the decision criteria before reading scores",
+        "paragraphs": [
+          "Write down what the assistant must do: answer supported course questions, handle missing information and respect private-record boundaries. Build examples covering those behaviors, including failures that matter to learners. A public reasoning benchmark can provide context, but a score on unrelated tasks does not establish reliable answers about your course catalogue.",
+          "For each candidate, record the exact checkpoint or hosted model identifier and the input format used. A base model, an instruction-tuned derivative and a quantized artifact may behave differently even when their names share a family. Keep the prompt recipe and output checks comparable so an accidental formatting mismatch is not mistaken for a fundamental capability difference."
+        ]
+      },
+      {
+        "heading": "Understand what the eligibility program can establish",
+        "paragraphs": [
+          "The supplied rows contain synthetic quality and latency numbers. With a minimum quality of 0.8 and maximum latency of 500, the program keeps large and rejects small. Asking for quality of 0.95 leaves no candidate. These are illustrative values, not measurements or endorsements of actual products. The function applies constraints; it cannot choose which constraints represent your users.",
+          "Explain how each number would be obtained before using such a table in a project review. For quality, define the evaluated cases and scoring rubric. For latency, state whether the measurement covers first-token delay, total completion time or another metric. A single average can conceal a slow tail or a workload shape absent from a small experiment."
+        ]
+      },
+      {
+        "heading": "Compare deployment responsibilities as well as outputs",
+        "paragraphs": [
+          "With a hosted endpoint, inspect the actual service’s current terms and data controls before submitting sensitive content. With a self-hosted checkpoint, the team takes responsibility for serving capacity, access boundaries, updates and monitoring. Access to model weights does not automatically settle redistribution rights or permitted commercial use. Read the applicable license and product terms rather than inferring them from a label.",
+          "Suppose the first candidate answers well but exceeds the latency target on long course handbooks. Compare a smaller candidate, a shorter evidence selection and a revised serving configuration as separate experiments. Retest the affected query set after each change. If neither candidate meets the constraints, report that result plainly instead of moving the quality threshold after seeing the scores."
+        ]
+      }
+    ],
+    "common_mistakes": [
+      "Do not compare one model using the correct chat template and another with unformatted messages. Record each supported interface while keeping the semantic task equivalent.",
+      "Do not copy a current service price, context limit or license conclusion from memory into the selection table. Verify the actual candidate and date before relying on a changing commercial detail."
+    ],
+    "faqs": [
+      {
+        "question": "Does a larger model always produce a better product?",
+        "answer": "No. Measured task capability, response time, cost, data handling and deployment constraints jointly determine suitability. A larger parameter count cannot resolve every operational requirement."
+      },
+      {
+        "question": "What does open-weight mean for a deployment decision?",
+        "answer": "It indicates weight availability under applicable terms. It does not by itself establish an unrestricted license, instruction-following behavior or acceptable performance on your task."
+      },
+      {
+        "question": "How should I compare a hosted API with self-hosting?",
+        "answer": "Evaluate the same task outcomes and workload while making the operational differences explicit: infrastructure ownership, update control, access boundaries and current service or model terms."
+      },
+      {
+        "question": "What if no model meets both quality and latency targets?",
+        "answer": "Report the failed constraints, inspect the workload and test clearly identified alternatives. Do not quietly lower a threshold and present the new result as satisfying the original requirement."
+      }
+    ],
+    "takeaways": [
+      "Define selection constraints before applying the filter.",
+      "Separate measured task results from unrelated benchmark ranks.",
+      "Verify the exact artifact, interface and applicable deployment terms."
+    ],
+    "references": [
+      {
+        "title": "Hugging Face: model-specific chat templates",
+        "url": "https://huggingface.co/docs/transformers/main/en/chat_templating"
+      },
+      {
+        "title": "NVIDIA NIM: interpreting LLM performance metrics",
+        "url": "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
+      }
+    ]
+  }
+}

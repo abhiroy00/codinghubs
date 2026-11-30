@@ -353,7 +353,8 @@
                 "answer": 3,
                 "explanation": "Multi-AZ deployment within one Region handles the loss of a data centre. Multi-Region is for Region-level disaster recovery and adds more complexity."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -601,7 +602,8 @@
                 "answer": 2,
                 "explanation": "s3:Get* matches GetObject, and the resource wildcard * matches 2026/app.log including the slash. ARNs are case-sensitive, so LOGS does not match."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

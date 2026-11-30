@@ -87,7 +87,7 @@ export interface RobotsInput {
 /**
  * Index only COMPLETE content. Duplicates are handled by URLs, not by this directive: a duplicate that
  * can be removed is 301-redirected; one that must stay reachable (an alias course that keeps its learners'
- * saved progress) points rel=canonical at the preferred URL, as Google recommends, and only self-canonical
+ * saved progress) stays noindex and points rel=canonical at the preferred URL. Only self-canonical
  * URLs are listed in sitemaps (scripts/prerender.mjs enforces this).
  */
 export function getRobotsDirective(page: RobotsInput): string {

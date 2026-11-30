@@ -37,7 +37,77 @@
         "deep learning",
         "baselines"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "AI, Machine Learning and Deep Learning: Compare Roles",
+        "seo_description": "Compare rules, learned classifiers and generators using a support-ticket example, confusion counts and practical beginner interview answers.",
+        "intro": "By following a support ticket through a small application, you will distinguish a programmed rule from a learned prediction and a generated reply. You will also calculate the errors that a headline accuracy score can hide.",
+        "sections": [
+          {
+            "heading": "Separate the product task from the technique",
+            "paragraphs": [
+              "A learner writes that a course payment appears twice. The application first checks the authenticated account and retrieves records it may access. A routing component can then classify the ticket for a support queue. Finally, a generator might draft a reply using the permitted records. These components have different contracts even when the user sees one chat interface.",
+              "A keyword rule is explicitly programmed: certain phrases trigger a queue. A machine-learning classifier instead learns a mapping from examples. A deep-learning classifier uses a multilayer neural network as part of that learned mapping. The generator adds a different output type: a sequence of words. Choosing one technique does not remove the need to define the routing labels or the facts a reply may assert."
+            ]
+          },
+          {
+            "heading": "Read the confusion-count example by ticket",
+            "paragraphs": [
+              "The example uses u for urgent and n for non-urgent. The first ticket is urgent and predicted urgent, giving one true positive. The second is non-urgent but predicted urgent, giving one false positive. The third is urgent but predicted non-urgent, giving one false negative. The printed tuple (1, 1, 1) follows that exact order.",
+              "The equal-length check matters because zip would otherwise discard unmatched examples. The empty-list assertion defines a boundary case with no counted events. From the displayed tuple, urgent-class precision and recall are both one half: only one of two predicted urgent tickets is actually urgent, and only one of two actual urgent tickets is detected. No training occurs in this program; it audits predictions already supplied."
+            ]
+          },
+          {
+            "heading": "Compare a simple rule with a learned alternative fairly",
+            "paragraphs": [
+              "Suppose a keyword baseline misses misspelled urgent messages. Create a held-out set containing those messages as well as routine messages that mention the same keywords. Compare the error types under the same labels. A model that improves recall while routing every routine message to staff may create an unacceptable queue, so discuss the operational cost of both error directions.",
+              "For an interview, explain what evidence would justify moving from a rule to a learned classifier, or from a smaller classifier to a neural network. Mention label quality and representative evaluation before model size. Keep authorization outside this comparison: neither high confidence nor an urgent label grants permission to view another learner’s payment record."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not report high overall accuracy without checking the important class. A majority of easy routine tickets can conceal missed urgent cases.",
+          "Do not claim that a deeper network repairs incorrect labels automatically. First inspect what the examples teach and whether evaluation resembles the tickets the service will receive."
+        ],
+        "faqs": [
+          {
+            "question": "Is every AI system trained from data?",
+            "answer": "No. The broad AI field includes explicitly programmed approaches as well as learned models. Explain the task and which behavior is programmed or learned instead of treating the terms as identical."
+          },
+          {
+            "question": "Is deep learning separate from machine learning?",
+            "answer": "Deep learning is commonly treated as a part of machine learning using multilayer neural networks. A product can also combine deep learning with simpler learned models and deterministic rules."
+          },
+          {
+            "question": "What is the difference between training and inference?",
+            "answer": "Training estimates model parameters from examples. Inference applies a chosen model version to new input. Evaluation needs a clear separation so unseen cases are not used to tune those parameters or choices."
+          },
+          {
+            "question": "Can the confusion-count script tell us which model is best?",
+            "answer": "It counts supplied outcomes for one positive label. Selection also needs representative examples, stated error costs and operational constraints; the tuple alone does not choose the application’s priorities."
+          }
+        ],
+        "takeaways": [
+          "Identify each component’s input, output and authority.",
+          "Read urgent-ticket precision and recall from concrete mistakes.",
+          "Use held-out evidence to justify complexity rather than choosing by model label."
+        ],
+        "references": [
+          {
+            "title": "Google: what machine learning means",
+            "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+          },
+          {
+            "title": "Google: neural network nodes and hidden layers",
+            "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-generative-discriminative",
@@ -58,7 +128,77 @@
         "classification",
         "likelihood"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "Generative and Discriminative Models: Compare Outputs",
+        "seo_description": "Separate label prediction from generated text, calculate sequence log probability, and evaluate a fluent explanation independently of a decision.",
+        "intro": "This lesson uses a course-ticket label and a drafted response to compare model outputs. You will trace a sequence probability in log space and explain why likely wording is not the same as a verified answer.",
+        "sections": [
+          {
+            "heading": "Write down what is being predicted",
+            "paragraphs": [
+              "For a routing decision, an application may need one label from a fixed set such as fees, timetable or technical support. A discriminative classifier can learn a direct relationship from the input to those labels. For a drafted reply, a language model produces a sequence conditioned on the ticket and any supplied context. The output contract and evaluation question differ.",
+              "The distinction concerns modelling approach, not simply the final interface. A generative model can also support a classification decision, and a language model can be prompted to return a label. Do not conclude that every system displaying a category is discriminative internally. Inspect the objective and the procedure used to obtain that category."
+            ]
+          },
+          {
+            "heading": "Follow sequence probability through two token choices",
+            "paragraphs": [
+              "Suppose the model assigns probability 0.5 to a first target token and probability 0.25 to the second target token given the first. The sequence probability for that pair is 0.125. The Python example adds their natural logarithms, producing approximately -2.0794. Adding logs represents the same product without repeatedly multiplying increasingly small numbers.",
+              "The function returns zero for an empty list because the corresponding empty product is one and log(1) is zero. A zero-probability event makes the log probability negative infinity. The program operates on probabilities supplied as a list; it does not obtain model logits, run a tokenizer or establish how likely a real sentence is. Its input-range guard also should not be mistaken for a complete general numerical-data validator."
+            ]
+          },
+          {
+            "heading": "Evaluate the decision and the explanation separately",
+            "paragraphs": [
+              "Imagine a generator correctly returning the fees label but explaining that every duplicate payment is automatically refunded tomorrow. The label can be correct while the refund statement lacks evidence. Score label accuracy separately from whether each factual statement is supported by the permitted policy and account records. A plausible explanation does not retroactively establish the decision’s actual causal process.",
+              "The reverse failure is also possible: a response quotes a genuine policy but assigns the wrong queue. Keep a small review table containing expected label, chosen label, generated claim and supporting source. This makes disagreements inspectable. In an interview, use that table to explain why a single score for sounds good would combine different failures and make a targeted fix harder to assess."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not equate sequence likelihood with the probability that a claim is true. Likelihood describes the model’s token distribution under context, not independent verification of a real-world statement.",
+          "Do not compare arbitrary sequence log probabilities across unrelated tokenizations without considering the token boundaries and evaluation procedure. Changing the unit of prediction changes what is being accumulated."
+        ],
+        "faqs": [
+          {
+            "question": "Can a generative model perform classification?",
+            "answer": "Yes. Generative modelling can support a label decision, and language models can produce category labels. The output label alone does not identify the modelling objective or calibration quality."
+          },
+          {
+            "question": "Why add log probabilities instead of multiplying probabilities?",
+            "answer": "The logarithm converts a product into a sum and helps avoid underflow from multiplying many tiny probabilities. The example uses natural logarithms and already-supplied conditional probabilities."
+          },
+          {
+            "question": "Why is a sequence log probability usually negative?",
+            "answer": "Probabilities between zero and one have nonpositive logarithms. Adding those terms remains nonpositive; a zero-probability term contributes negative infinity."
+          },
+          {
+            "question": "Does a correct class label make its explanation trustworthy?",
+            "answer": "No. The label and the generated explanation need separate checks. A correct label can accompany an unsupported reason, invented policy or inaccurate description of the decision process."
+          }
+        ],
+        "takeaways": [
+          "Distinguish the modelling objective from the displayed output.",
+          "Trace conditional probabilities before interpreting their log sum.",
+          "Check classification correctness and statement support independently."
+        ],
+        "references": [
+          {
+            "title": "Google: machine learning outputs and generative AI",
+            "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+          },
+          {
+            "title": "Hugging Face: autoregressive text generation",
+            "url": "https://huggingface.co/docs/transformers/main/en/llm_tutorial"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-data-splits-leakage",
@@ -80,7 +220,165 @@
         "evaluation",
         "leakage"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "content_review_status": "needs_review",
+        "course": "generative-ai",
+        "level": 1,
+        "day": 2,
+        "slug": "data-splits-leakage",
+        "title": "Data splits and leakage",
+        "seo_title": "Train, Validation and Test Splits: Avoid Data Leakage",
+        "seo_description": "Learn train, validation and test roles, spot customer and time leakage, and run a Python example that fits preprocessing on training data only.",
+        "intro": "You will learn to design a data split around the prediction you actually need to make. By the end, you can spot information leaking across customers or time and show why preprocessing must learn its parameters from training data only.",
+        "sections": [
+          {
+            "heading": "Decide what an unseen example means",
+            "paragraphs": [
+              "A training set supplies examples used to fit model parameters. A validation set helps compare choices such as feature recipes or hyperparameters. A final test set estimates behavior after those choices are fixed. The names describe responsibilities: calling a file test.csv does not protect it if you repeatedly inspect its scores and adjust the model.",
+              "Start an interview answer by naming the future decision. For a support classifier, will the service handle new messages from known customers, or messages from entirely new customers? Those are different evaluation questions. A row-level random split can put messages from one customer into both partitions. That may be inappropriate when the claim concerns customers the model has never seen."
+            ]
+          },
+          {
+            "heading": "Trace the moment a feature becomes available",
+            "paragraphs": [
+              "Suppose a team predicts whether a newly opened support ticket will be escalated. The initial message and opening channel are available when the prediction is made. The final escalation label and eventual resolution time are not. Including the resolution time as an input gives the model information from the future, even if every row appears in exactly one split.",
+              "Build a small feature audit table with four columns: feature name, source system, time available, and whether it exists at the prediction boundary. Read it with a teammate before training. A technically correct split cannot repair features that already encode the answer. The table is also a useful interview artifact because it makes the reasoning inspectable."
+            ]
+          },
+          {
+            "heading": "Why preprocessing is part of fitting",
+            "paragraphs": [
+              "Many transformations estimate values from examples: a mean for centering, a missing-value replacement, or the vocabulary selected from documents. Those estimates belong to the training procedure. If you compute them on the complete dataset before splitting, evaluation data has influenced the representation used by the model.",
+              "This principle applies even when a transformation ignores labels. Test inputs can still reveal information about the distribution the model is being judged on. Fit the transformation using training rows, then apply the resulting fixed parameters to validation and test rows. In scikit-learn, a Pipeline helps keep these fitting steps together during model selection; its usefulness does not remove the need for a suitable split.",
+              "The program below deliberately uses tiny numbers so you can check them by hand. Training values 10 and 14 have mean 12. A held-out value of 100 becomes 88 when centered using that training mean. The alternative mean of all three values is 41.333, showing that the held-out value changed the preprocessing rule. These arithmetic results illustrate influence, not a measured improvement in prediction accuracy."
+            ]
+          },
+          {
+            "heading": "Choose a boundary that matches deployment",
+            "paragraphs": [
+              "For a future-demand forecast, training on later dates while testing on earlier dates does not reproduce the intended prediction task. Use a chronological boundary or an appropriate time-aware validation design. Where feature windows or delayed outcomes overlap, inspect those windows too; a date sort alone is not a complete leakage audit.",
+              "For a new-customer evaluation, keep each customer in one partition. Group-based splitters can help enforce that boundary. They do not guarantee perfect class balance or ensure that every fold represents deployment. Inspect group counts and label distributions after splitting. If one customer contributes many messages, a report that counts only rows can hide how few independent customers were evaluated.",
+              "There is no single percentage split that fixes all these cases. The amount of available data, rare outcomes and the deployment boundary matter. Describe those constraints before defending a ratio. Record the selected row identifiers and split rule so a later comparison uses the same evaluation examples."
+            ]
+          },
+          {
+            "heading": "A training-only centering experiment",
+            "paragraphs": [
+              "Save this as split_check.py and run python3 split_check.py. No external packages or downloaded data are needed. It creates an intentionally extreme held-out observation, verifies disjoint customer identifiers, and compares two centering calculations without fitting a predictive model."
+            ]
+          }
+        ],
+        "code": "from statistics import mean\n\ntrain = [{\"customer\": \"A\", \"value\": 10.0},\n         {\"customer\": \"B\", \"value\": 14.0}]\ntest = [{\"customer\": \"C\", \"value\": 100.0}]\n\ndef assert_disjoint(left, right):\n    overlap = {r[\"customer\"] for r in left} & {r[\"customer\"] for r in right}\n    if overlap:\n        raise ValueError(\"customer occurs in both partitions\")\n\nassert_disjoint(train, test)\ntrain_mean = mean(r[\"value\"] for r in train)\ncentered_test = [r[\"value\"] - train_mean for r in test]\nleaked_mean = mean(r[\"value\"] for r in train + test)\nassert train_mean == 12.0\nassert centered_test == [88.0]\ntry:\n    assert_disjoint(train, [{\"customer\": \"A\", \"value\": 99.0}])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"overlap was not rejected\")\nprint(f\"training mean: {train_mean:.1f}\")\nprint(f\"held-out value after centering: {centered_test[0]:.1f}\")\nprint(f\"incorrect all-data mean: {leaked_mean:.3f}\")\n",
+        "expected": "training mean: 12.0\nheld-out value after centering: 88.0\nincorrect all-data mean: 41.333",
+        "walkthrough": [
+          "The set intersection checks customer identity before any centering. The failing-overlap case confirms that the check rejects a realistic grouping mistake.",
+          "train_mean reads only train. That value is reused for the held-out transformation, so the test observation cannot change the fitted centering rule.",
+          "leaked_mean intentionally reads both partitions. It demonstrates the forbidden information flow; it must not be the parameter used for a clean evaluation.",
+          "This example does not create a validation set or score a classifier. Extend it with an explicit validation partition and document which decisions may use that partition."
+        ],
+        "common_mistakes": [
+          "Do not report the best of many repeatedly inspected test results as an untouched final estimate. Keep model selection separate and document when test results informed a later decision.",
+          "Do not assume a random seed prevents leakage. A seed can reproduce an incorrect split just as reliably as a correct one. Check identities, timestamps, duplicates and feature availability."
+        ],
+        "interview": [
+          {
+            "question": "How is validation different from testing?",
+            "answer": "Validation informs model and preprocessing choices. Testing estimates the selected procedure after those choices are fixed. Reusing test feedback for selection changes its role."
+          },
+          {
+            "question": "Can label-free scaling leak information?",
+            "answer": "Yes. A mean or scale learned from held-out inputs changes the fitted representation using evaluation data. Fit those parameters on training examples."
+          },
+          {
+            "question": "When should customer identity control the split?",
+            "answer": "When evaluation is meant to represent new customers, or shared customer information would give an unrealistic advantage. Explain the intended deployment population first."
+          },
+          {
+            "question": "Does a time-based split prevent every form of leakage?",
+            "answer": "No. Future-derived features, overlapping windows and delayed outcome handling still need inspection. Trace each feature to the moment of prediction."
+          },
+          {
+            "question": "What evidence would you include in a project review?",
+            "answer": "Show the split rule, retained identifiers, group and time checks, feature availability, and a record of which evaluations informed each model choice."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Should I normalize data before or after splitting?",
+            "answer": "Split first, learn normalization parameters using training examples, and apply the same learned transformation to later partitions."
+          },
+          {
+            "question": "Is an 80/20 split always correct?",
+            "answer": "No. Choose partitions that answer the deployment question and contain enough representative examples. A familiar percentage cannot justify mixing groups or future information."
+          },
+          {
+            "question": "What if the same document appears in train and test?",
+            "answer": "For an evaluation that claims unseen documents, identify duplicates and keep the document family on one side. Review whether near copies need the same treatment."
+          },
+          {
+            "question": "Can I improve a model after seeing its final test score?",
+            "answer": "You can continue development, but disclose that the test informed it. A new independent evaluation may be needed for a fresh final estimate."
+          }
+        ],
+        "takeaways": [
+          "Define the prediction boundary before selecting a splitter.",
+          "Fit transformations and models without held-out information.",
+          "Keep selection feedback, group checks and time checks explicit in the evaluation record."
+        ],
+        "related_topics": [
+          {
+            "label": "Previous day: AI, ML and deep learning",
+            "href": "/interview/generative-ai/levels/1/articles/ai-ml-deep-learning/"
+          },
+          {
+            "label": "Next day: activation functions",
+            "href": "/interview/generative-ai/levels/1/articles/activation-functions/"
+          },
+          {
+            "label": "Parent level: GenAI foundations",
+            "href": "/interview/generative-ai/levels/1/"
+          },
+          {
+            "label": "Parent course: Generative AI",
+            "href": "/interview/generative-ai/"
+          },
+          {
+            "label": "Generative and discriminative models",
+            "href": "/interview/generative-ai/levels/1/articles/generative-discriminative/"
+          },
+          {
+            "label": "Gradients and backpropagation",
+            "href": "/interview/generative-ai/levels/1/articles/gradients-backprop/"
+          },
+          {
+            "label": "Hallucinations and model limitations",
+            "href": "/interview/generative-ai/levels/1/articles/hallucinations-and-limits/"
+          }
+        ],
+        "references": [
+          {
+            "title": "scikit-learn: common pitfalls and leakage",
+            "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+          },
+          {
+            "title": "scikit-learn: cross-validation",
+            "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+          },
+          {
+            "title": "scikit-learn: GroupShuffleSplit",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html"
+          },
+          {
+            "title": "scikit-learn: TimeSeriesSplit",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+          }
+        ],
+        "mode": "replacement",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:16:50.880634+00:00"
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-neurons-and-mlp",
@@ -102,7 +400,77 @@
         "perceptron",
         "shapes"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "Neurons, Perceptrons and MLPs: Trace a Forward Pass",
+        "seo_description": "Calculate weighted sums, biases and ReLU outputs by hand, check dense-layer dimensions, and distinguish a forward pass from neural-network training.",
+        "intro": "You will trace two neurons on one input and identify which dimension belongs to the features and which belongs to the output units. This makes an MLP interview answer concrete and helps explain a shape error before discussing model capacity.",
+        "sections": [
+          {
+            "heading": "Treat a dense layer as several specified calculations",
+            "paragraphs": [
+              "Take the input vector [2,-1]. The first neuron has weights [1,1] and bias zero, so its pre-activation is 2*1 + (-1)*1 + 0 = 1. The second has weights [-2,1] and bias one, giving 2*(-2) + (-1)*1 + 1 = -4. Applying ReLU preserves the positive value and replaces the negative value with zero.",
+              "The two weight rows each consume the same two input features. There are two biases because there are two output neurons. The resulting feature vector has two entries, but this equality of input and output widths is incidental. A layer with three weight rows and three biases could produce three output features from the same two-element input."
+            ]
+          },
+          {
+            "heading": "Use the code’s shape guard before interpreting its numbers",
+            "paragraphs": [
+              "The sample first checks that the number of weight rows matches the number of biases. It also checks that every row has the same length as the input. Those checks prevent zip from quietly ignoring missing coordinates or missing neurons. The list comprehension computes one weighted sum and activation for each row/bias pair, printing [1,0] for the hand calculation above.",
+              "The boundary assertion uses input [0], weight [1] and bias -1. Its pre-activation is -1, so ReLU yields zero. Try removing a coordinate from one weight row and observe the explicit shape failure. A correct error is more useful than a plausible-looking number computed from a truncated feature list."
+            ]
+          },
+          {
+            "heading": "Connect this layer to an MLP without inventing learning",
+            "paragraphs": [
+              "An MLP passes one layer’s outputs into another layer. Hidden features can support a more useful representation than the original inputs, but the tiny program uses fixed weights supplied by the author. It performs a forward calculation only. It has no dataset, target, loss, backpropagation or optimizer, so it cannot demonstrate that the chosen features were learned.",
+              "For a course-completion classifier, inputs might summarise completed exercises and attendance. Their definition and scaling must match between training and inference. If a feature switches from a fraction to a percentage, correct matrix shapes will not catch the semantic mismatch. Discuss that input contract alongside the network diagram. Adding more hidden neurons does not repair a wrongly interpreted feature or establish that the system generalizes."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not describe a hidden unit’s coordinate as a proven human concept just because its value is positive. Meaningful interpretation needs evidence from the trained model and task.",
+          "Do not count named layers as a guarantee of nonlinear behaviour. Without nonlinear operations between affine transformations, their composition remains an affine transformation."
+        ],
+        "faqs": [
+          {
+            "question": "What is a bias in a neuron?",
+            "answer": "It is an added parameter in the weighted-sum calculation. It shifts the pre-activation independently of the input coordinates; it is not another observed input feature."
+          },
+          {
+            "question": "How many outputs does a dense layer produce?",
+            "answer": "In this representation, one output per weight row and matching bias. Each row must consume the complete input feature vector."
+          },
+          {
+            "question": "Why does the second example neuron output zero?",
+            "answer": "Its weighted sum plus bias is -4. ReLU returns zero for a negative pre-activation, while the first neuron’s positive value remains one."
+          },
+          {
+            "question": "What is missing before this becomes a training example?",
+            "answer": "Targets, a defined loss, a gradient calculation and an update procedure are needed, along with suitable data and evaluation. Fixed author-supplied weights only demonstrate a forward pass."
+          }
+        ],
+        "takeaways": [
+          "Calculate weighted sum, bias and activation as distinct steps.",
+          "Check every layer’s input/output dimensions.",
+          "Separate demonstrated arithmetic from claims about learned representations."
+        ],
+        "references": [
+          {
+            "title": "Google: nodes and hidden layers",
+            "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+          },
+          {
+            "title": "Google: activation functions",
+            "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-activation-functions",
@@ -124,7 +492,158 @@
         "sigmoid",
         "GELU"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "content_review_status": "needs_review",
+        "course": "generative-ai",
+        "level": 1,
+        "day": 3,
+        "slug": "activation-functions",
+        "title": "Activation functions and saturation",
+        "seo_title": "Activation Functions: Sigmoid, ReLU and Saturation",
+        "seo_description": "Understand sigmoid and ReLU, trace saturation, run a stable Python example, and practise activation-function interview questions.",
+        "intro": "By the end of this lesson, you can explain why a neural network needs nonlinear activations and trace what sigmoid saturation does to a gradient. You will implement a stable sigmoid and distinguish an output score from a hidden-layer activation.",
+        "sections": [
+          {
+            "heading": "Start with the value entering a neuron",
+            "paragraphs": [
+              "A neuron first combines its inputs using weights and a bias. Call this result z. The activation transforms z into the value passed onwards. For example, with two features, z might be 2*x1 - x2 + 0.5. The weights decide the combination; the activation decides how that combination is transformed. These are separate operations, so changing the activation does not replace learning the weights.",
+              "Consider two successive affine layers without a nonlinear operation between them. Expanding their equations gives another affine transformation. Additional layers alone do not make that composition express a nonlinear decision boundary. An activation breaks this collapse. In an interview, explain this algebra before listing function names: it shows the reason for the design, rather than recall of an API."
+            ]
+          },
+          {
+            "heading": "Sigmoid: a bounded output with a shrinking derivative",
+            "paragraphs": [
+              "Sigmoid is 1 / (1 + exp(-z)). Its mathematical output is between zero and one for finite real z. At z=0 it returns 0.5. For large positive or negative inputs, its curve becomes nearly flat. The derivative is s*(1-s), where s is the sigmoid output; when s approaches either endpoint, this derivative approaches zero.",
+              "Suppose a binary support-ticket model produces z=0 for an ambiguous ticket and a much larger positive logit for another ticket. The sigmoid outputs differ, but neither number is automatically a calibrated estimate of urgency. Calibration depends on training and evaluation. A decision threshold also encodes a policy choice: the cost of missing an urgent ticket can differ from the cost of sending a routine ticket for review.",
+              "Saturation concerns the local derivative. During backpropagation, this derivative participates in a chain of factors. A small factor can weaken the signal reaching earlier parameters. It does not prove the entire network has stopped learning. Inspect the relevant layer, batch inputs and gradients before diagnosing the whole model."
+            ]
+          },
+          {
+            "heading": "ReLU and a practical debugging comparison",
+            "paragraphs": [
+              "ReLU returns max(0, z). Its positive branch preserves z; its negative branch returns zero. Away from zero, its derivative is one on the positive side and zero on the negative side. The function is not differentiable at zero; automatic-differentiation libraries use a defined convention there.",
+              "Imagine a hidden unit receiving a negative input on every observed training example. Its ReLU output remains zero, so the gradient through that branch can remain zero as well. Before replacing the activation, inspect input scaling, biases, initialization and the learning rate. A batch with many zero outputs is evidence to investigate, rather than proof that every zero-valued unit is permanently unusable.",
+              "A second useful scenario is an image classifier whose loss becomes non-finite. Check logits, loss configuration and numeric ranges before experimenting with another activation. If the loss expects logits, applying sigmoid first changes its input contract. Use a framework loss designed for that contract; PyTorch documents BCEWithLogitsLoss as combining sigmoid and binary cross-entropy with a stable formulation."
+            ]
+          },
+          {
+            "heading": "Run the scalar experiment",
+            "paragraphs": [
+              "Save the following program as activations.py and run python3 activations.py. It uses only Python's standard library. This is an experiment on scalar values and local derivatives, not a training loop or a measurement of model accuracy. The assertions check an ordinary input and extreme magnitudes."
+            ]
+          }
+        ],
+        "code": "import math\n\ndef stable_sigmoid(z):\n    if not math.isfinite(z):\n        raise ValueError(\"z must be finite\")\n    if z >= 0:\n        return 1.0 / (1.0 + math.exp(-z))\n    exp_z = math.exp(z)\n    return exp_z / (1.0 + exp_z)\n\ndef relu(z):\n    return max(0.0, z)\n\nassert stable_sigmoid(0.0) == 0.5\nassert stable_sigmoid(-1000.0) == 0.0\nassert stable_sigmoid(1000.0) == 1.0\nassert relu(-2.0) == 0.0\nfor z in (-10.0, 0.0, 10.0):\n    s = stable_sigmoid(z)\n    print(f\"{z:5.1f} sigmoid={s:.6f} derivative={s*(1-s):.6f} relu={relu(z):.1f}\")\n",
+        "expected": "-10.0 sigmoid=0.000045 derivative=0.000045 relu=0.0\n  0.0 sigmoid=0.500000 derivative=0.250000 relu=0.0\n 10.0 sigmoid=0.999955 derivative=0.000045 relu=10.0",
+        "walkthrough": [
+          "The finite-input check makes the demonstration reject NaN and infinity explicitly. That is this teaching function's input policy, not a claim that all numerical libraries reject them.",
+          "For a nonnegative z, exp(-z) cannot overflow from a large positive exponent. For a negative z, the equivalent expression exp(z)/(1+exp(z)) keeps that exponent nonpositive too.",
+          "At extreme magnitudes, floating-point rounding can produce exact zero or one. The mathematical sigmoid remains strictly inside that interval for finite inputs; distinguish mathematical properties from machine representation.",
+          "The printed derivative is largest at zero among these three values. Change the input list and predict the trend before running again. relu(0) prints zero, which says nothing about a library's chosen derivative at zero."
+        ],
+        "common_mistakes": [
+          "Do not add sigmoid both in a model output layer and before a loss that already expects logits. Write down the expected input of the selected loss and verify the actual tensor passed to it.",
+          "Do not claim ReLU solves every vanishing-gradient problem. Other operations in the graph, persistently negative units, and numerical issues still matter. Compare evidence from the specific network."
+        ],
+        "interview": [
+          {
+            "question": "Why can two affine layers collapse into one?",
+            "answer": "Substitute the first affine expression into the second. Their weights multiply and their biases combine, leaving an affine function. A nonlinear activation prevents that algebraic collapse."
+          },
+          {
+            "question": "What does sigmoid saturation mean?",
+            "answer": "The output is close to zero or one and its local derivative is small. State the input range and affected gradient path rather than asserting that all parameters receive no gradient."
+          },
+          {
+            "question": "Why can the direct sigmoid formula overflow?",
+            "answer": "A very negative input makes -z a very large positive exponent. Branching into an equivalent formula avoids computing that large exponential."
+          },
+          {
+            "question": "How would you investigate an inactive ReLU unit?",
+            "answer": "Inspect pre-activation signs across batches, gradients, bias values and feature scaling. Test one controlled change and check whether activity and validation behavior improve."
+          },
+          {
+            "question": "Is a sigmoid output always a trustworthy probability?",
+            "answer": "No. It lies in the probability range, but calibration and useful thresholds require evidence on representative data. The formula alone does not establish either."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "What is the difference between sigmoid and ReLU?",
+            "answer": "Sigmoid compresses its input into a bounded interval. ReLU zeros negative inputs and preserves positive inputs. Their ranges and local derivatives suit different parts of a model."
+          },
+          {
+            "question": "Why does sigmoid return exactly 1 in Python for a large input?",
+            "answer": "Finite precision can round a value extremely close to one to one. This is a representation effect, distinct from the finite-input mathematical range."
+          },
+          {
+            "question": "Should I always use ReLU in hidden layers?",
+            "answer": "No universal choice follows from this lesson. Start with the architecture's justified baseline and evaluate alternatives under the same data, objective and training conditions."
+          },
+          {
+            "question": "What should I say about activation functions in a beginner interview?",
+            "answer": "Explain the weighted sum, the need for nonlinearity, one function's behavior, and a debugging example. A traced calculation is stronger than an unsupported accuracy claim."
+          }
+        ],
+        "takeaways": [
+          "Separate the affine calculation from the nonlinear activation.",
+          "Relate saturation to a particular derivative and gradient path.",
+          "Match output transformations to the loss input contract and test extreme numeric inputs."
+        ],
+        "related_topics": [
+          {
+            "label": "Previous day: data splits and leakage",
+            "href": "/interview/generative-ai/levels/1/articles/data-splits-leakage/"
+          },
+          {
+            "label": "Next day: NLP and tokenization",
+            "href": "/interview/generative-ai/levels/1/articles/nlp-tokenization/"
+          },
+          {
+            "label": "Parent level: GenAI foundations",
+            "href": "/interview/generative-ai/levels/1/"
+          },
+          {
+            "label": "Parent course: Generative AI",
+            "href": "/interview/generative-ai/"
+          },
+          {
+            "label": "Neurons and multilayer perceptrons",
+            "href": "/interview/generative-ai/levels/1/articles/neurons-and-mlp/"
+          },
+          {
+            "label": "Gradients and backpropagation",
+            "href": "/interview/generative-ai/levels/1/articles/gradients-backprop/"
+          },
+          {
+            "label": "Probability and next-token prediction",
+            "href": "/interview/generative-ai/levels/1/articles/probability-next-token/"
+          }
+        ],
+        "references": [
+          {
+            "title": "Google ML Crash Course: activation functions",
+            "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions"
+          },
+          {
+            "title": "PyTorch Sigmoid reference",
+            "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Sigmoid.html"
+          },
+          {
+            "title": "PyTorch ReLU reference",
+            "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.ReLU.html"
+          },
+          {
+            "title": "PyTorch BCEWithLogitsLoss reference",
+            "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html"
+          }
+        ],
+        "mode": "replacement",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:16:50.879385+00:00"
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-gradients-backprop",
@@ -145,7 +664,77 @@
         "gradients",
         "optimization"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "Gradients and Backpropagation: Check a Scalar Example",
+        "seo_description": "Derive a squared-error gradient, compare it with finite differences, and distinguish backpropagation from parameter updates and gradient accumulation.",
+        "intro": "You will calculate a derivative for one parameter and check it numerically. The small graph exposes the roles of prediction, loss, differentiation and optimization without requiring an automatic-differentiation library or hiding the calculation inside an API.",
+        "sections": [
+          {
+            "heading": "Build the graph and name what the derivative means",
+            "paragraphs": [
+              "The prediction is w*x and the loss is (w*x-y)^2. For w=2, x=3 and y=4, the prediction is six, the residual is two and the loss is four. Differentiating with respect to w gives 2*(w*x-y)*x, which is twelve at this point. The factor x appears because changing w changes the prediction by x times that change.",
+              "That positive derivative says a sufficiently small decrease in w reduces the loss locally. It is not a new parameter value. A simple gradient-descent step with learning rate 0.01 would set w to 1.88, giving prediction 5.64 and loss 2.6896 for this same example. The selected step illustrates an update; backpropagation itself computes the derivative used by such a rule."
+            ]
+          },
+          {
+            "heading": "Understand the finite-difference check",
+            "paragraphs": [
+              "The code evaluates the loss at w+eps and w-eps, subtracts those two losses and divides by 2*eps. This central finite difference approximates the local derivative using forward evaluations. It compares that approximation with the hand-derived expression and asserts that their difference is small. The displayed 12.0 is the analytic gradient rounded for reading.",
+              "The chosen eps is part of a numerical diagnostic. Making it extremely small can amplify floating-point cancellation, while a large value can approximate a wider region rather than the desired local behaviour. This smooth quadratic is a friendly case. Near a nondifferentiable activation boundary, a finite-difference result needs additional care and should not be treated as an unconditional verdict on an entire network."
+            ]
+          },
+          {
+            "heading": "Use the graph to diagnose a missing update",
+            "paragraphs": [
+              "Imagine a training script whose loss prints normally but whose first layer does not change. Check whether the loss depends on those parameters through the recorded computation graph. An accidental detach, a conversion that leaves that graph, or an unused branch can remove the derivative path. A valid numerical loss does not establish that every intended parameter participates in it.",
+              "Also inspect the accumulation policy. Adding gradients across several microbatches can be intentional; carrying old gradients into an unrelated update can be a bug. State where gradients are cleared and which examples each update represents. For an interview, distinguish a zero gradient, a missing gradient and a gradient that exists but is never used by the optimizer. Those observations lead to different investigations."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not call backpropagation and gradient descent the same operation. One computes derivatives through the graph; the other uses derivatives in a parameter-update rule.",
+          "Do not change model depth to fix a missing derivative path. First trace how the scalar loss actually depends on the affected parameter and whether the update includes it."
+        ],
+        "faqs": [
+          {
+            "question": "What does a gradient of twelve mean here?",
+            "answer": "It is the local rate of change of the squared-error loss with respect to w at the specified input and parameter. It is not the prediction, loss or next value of w."
+          },
+          {
+            "question": "Why does the derivative include the input x?",
+            "answer": "The chain rule multiplies the loss derivative with respect to the prediction by the prediction derivative with respect to w. For prediction w*x, that second derivative is x."
+          },
+          {
+            "question": "Can automatic differentiation choose the right loss?",
+            "answer": "No. It differentiates the computation you supply. The objective, labels, graph connections and update procedure remain engineering and modelling choices."
+          },
+          {
+            "question": "Is gradient accumulation always a bug?",
+            "answer": "No. Accumulating across intended microbatches can be deliberate. The issue is whether clearing and updating match the declared policy and the examples represented by each update."
+          }
+        ],
+        "takeaways": [
+          "Name the scalar loss and differentiated parameter.",
+          "Use finite differences as a bounded numerical diagnostic.",
+          "Trace graph connectivity and update policy before changing the architecture."
+        ],
+        "references": [
+          {
+            "title": "PyTorch: automatic differentiation",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+          },
+          {
+            "title": "Google: training with backpropagation",
+            "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-nlp-tokenization",
@@ -167,7 +756,81 @@
         "Unicode",
         "context budgets"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "Tokens, Characters and Bytes: Explain Tokenization",
+        "seo_description": "Distinguish Unicode characters, UTF-8 bytes and model tokens, trace a café example, and avoid prompt-budget and document-offset mistakes.",
+        "intro": "You will inspect a small Unicode string to separate three commonly confused measurements. The lesson then connects those measurements to model-specific token IDs, chat formatting and document offsets used by retrieval or extraction systems.",
+        "sections": [
+          {
+            "heading": "Read the café program carefully",
+            "paragraphs": [
+              "The string café in the example contains four Unicode code points. Its UTF-8 encoding occupies five bytes because the precomposed é takes two bytes while c, a and f each take one. The function therefore prints (4,5). For the ASCII string AI, the code-point and UTF-8 byte counts are both two. The empty-string assertion checks that neither representation adds content.",
+              "Neither number is the number of tokens produced by a language-model tokenizer. The sample intentionally does not import or run one. Calling five bytes five tokens would add a capability the program never demonstrates. Also distinguish code points from user-perceived characters: a visible accented letter can be represented using a base letter and a combining mark."
+            ]
+          },
+          {
+            "heading": "Treat the vocabulary as part of the checkpoint contract",
+            "paragraphs": [
+              "A tokenizer maps text into IDs according to its rules and vocabulary. A model’s embedding lookup gives those IDs their learned numeric representations. Replacing the tokenizer while keeping a checkpoint can make an ID refer to a different piece of text, even when array shapes remain valid. Compatibility requires more than successfully returning a list of integers.",
+              "For a course assistant handling English, Hindi and mixed-language messages, count representative messages with the compatible tokenizer. Do not reuse an English-only characters-per-token shortcut as a guaranteed budget. Punctuation, script and less familiar words can change segmentation. Chat templates add role separators and other control tokens too, so count the input that will actually reach the model rather than only the learner’s visible message."
+            ]
+          },
+          {
+            "heading": "Preserve evidence locations when normalizing documents",
+            "paragraphs": [
+              "Suppose an extraction result highlights a phrase in an uploaded course document. Normalization may combine or change the representation of code points. If offsets were recorded before normalization but applied afterwards, the highlighted region can shift. Preserve a mapping or record offsets against the exact text version used by the extractor.",
+              "A useful debugging case compares visually equivalent precomposed and decomposed accented text, then checks encoding lengths and highlight boundaries. Decide which normalization policy belongs in ingestion and keep that decision consistent with retrieval and display. Whitespace splitting may be useful for a simple word count, but it is not a replacement for the model’s tokenizer or a reliable way to reproduce its context budget."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not rename len(text) as a token counter. Its result measures Python string code points, while the encoded length measures bytes and the model tokenizer supplies a different representation.",
+          "Do not normalize a document after storing source offsets without checking their meaning. The source version, normalization policy and offset units must agree."
+        ],
+        "faqs": [
+          {
+            "question": "Is one token always one word?",
+            "answer": "No. A tokenizer can split words into pieces or represent other units depending on its vocabulary and algorithm. A token can include punctuation or fragments rather than a complete word."
+          },
+          {
+            "question": "Why does café occupy five UTF-8 bytes?",
+            "answer": "The example uses a precomposed é encoded as two UTF-8 bytes. The other three letters each use one byte, while the string still contains four code points."
+          },
+          {
+            "question": "Can two tokenizers share the same model weights safely?",
+            "answer": "Only when their ID meanings and required conventions are compatible. Producing equal-shaped integer arrays does not establish that the checkpoint interprets those IDs correctly."
+          },
+          {
+            "question": "Should token counting include chat roles and separators?",
+            "answer": "Yes when those become part of the model input. Use the supported formatting and counting procedure for the actual request instead of measuring only its plain message text."
+          }
+        ],
+        "takeaways": [
+          "Keep code points, bytes and model tokens distinct.",
+          "Match token IDs and formatting to the checkpoint.",
+          "Track text versions and offset units when normalizing source documents."
+        ],
+        "references": [
+          {
+            "title": "Hugging Face: tokenization algorithms",
+            "url": "https://huggingface.co/docs/transformers/main/en/tokenizer_summary"
+          },
+          {
+            "title": "Hugging Face: chat control tokens",
+            "url": "https://huggingface.co/docs/transformers/main/en/chat_templating"
+          },
+          {
+            "title": "Unicode: normalization forms",
+            "url": "https://www.unicode.org/reports/tr15/"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-embeddings-vectors",
@@ -190,7 +853,156 @@
         "cosine",
         "semantic search"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "content_review_status": "needs_review",
+        "course": "generative-ai",
+        "level": 1,
+        "day": 5,
+        "slug": "embeddings-vectors",
+        "title": "Embeddings and vector representations",
+        "seo_title": "Embeddings and Cosine Similarity: A Python Walkthrough",
+        "seo_description": "Understand embedding spaces, calculate cosine similarity, rank a toy search result, and diagnose incompatible vectors without external packages.",
+        "intro": "You will connect embeddings to a practical search task and calculate a similarity score by hand and in Python. You will also learn why equal vector length does not prove compatibility, and why a nearby result can still be wrong for the user.",
+        "sections": [
+          {
+            "heading": "What an embedding represents",
+            "paragraphs": [
+              "An embedding maps an item into a numeric vector. Depending on the system, the item might be a token, sentence, document, image or product. The representation is useful when its geometry captures relationships relevant to the task. A vector is a representation produced by a procedure; it is not a verified statement about an item.",
+              "Picture a learner searching a course catalogue for a lesson about account access. A useful retrieval system should distinguish an account-permission lesson from a tutorial about making a page load faster, even if both mention a service. You would evaluate that distinction with example queries and relevant documents. Describing a vector as semantic does not establish that it ranks your particular catalogue well.",
+              "The individual coordinates generally do not have fixed human labels such as security or programming. Even when nearby vectors correspond to useful relationships, assigning a meaning to a single coordinate needs evidence. For an interview, start with the mapping, its task and its evaluation; then explain the similarity operation."
+            ]
+          },
+          {
+            "heading": "Similarity is a calculation in a shared space",
+            "paragraphs": [
+              "Cosine similarity divides the dot product of two nonzero vectors by the product of their lengths. It compares direction. Mathematically, its range is from minus one to one. A value near one indicates similar direction, zero indicates orthogonality, and a value near minus one indicates opposing direction. What those directions mean for relevance depends on how the representation was produced.",
+              "For q=(1, 0) and d=(0.8, 0.6), the dot product is 0.8. Both vectors have length one, so cosine is 0.8. For e=(0, 1), cosine with q is zero. These small calculations are enough to explain the denominator and to see why vector magnitudes matter for an ordinary dot product but cancel in cosine.",
+              "A zero vector has no defined cosine direction. Production libraries may apply their own conventions for it; the teaching implementation below rejects it explicitly. Equal dimensions are another necessary check, but dimensions alone are insufficient. Two unrelated models can both emit vectors of the same length while arranging items in incompatible spaces."
+            ]
+          },
+          {
+            "heading": "A toy search ranking you can inspect",
+            "paragraphs": [
+              "The demonstration uses three manually selected document vectors. They are coordinates chosen for arithmetic, not embeddings generated from text. Their labels do not prove that an actual model understands password resets or invoices. This distinction keeps the experiment honest: you are testing a scoring function and sorting procedure, rather than evaluating semantic retrieval.",
+              "Save the program as vector_search.py and run python3 vector_search.py. It needs only the standard library. The ranking places the vector nearest the query direction first. Check the score for each document yourself, then change the query to (0, 1) and predict which result will move up. The vector dimensions stay the same; the chosen direction changes the ranking."
+            ]
+          },
+          {
+            "heading": "Turn the arithmetic into an engineering design",
+            "paragraphs": [
+              "For a real course-search service, record the model identifier, preprocessing, any query/document encoding instructions, and the intended scoring metric. Create document and query representations according to that retrieval model's compatible recipe. Some systems use distinct query and document encoders trained together; requiring literally identical encoders would be too restrictive.",
+              "Suppose an engineer updates the encoder but leaves old document vectors in the index. The new vectors may have the same length, so a shape check passes while relevance becomes unreliable. Keep an index version tied to the encoding recipe. Rebuild and compare a candidate index on held-out queries before switching traffic; a successful storage operation does not validate the representation change.",
+              "A second scenario concerns restricted teaching material. Retrieve only from a set the learner is permitted to access, using authorization enforced by application and storage controls. A high similarity score cannot grant access. Likewise, a retrieved paragraph can be obsolete or unsupported. The system still needs document freshness, provenance and relevance checks; vector proximity is not a factuality guarantee."
+            ]
+          }
+        ],
+        "code": "import math\n\ndef cosine(left, right):\n    if not left or len(left) != len(right):\n        raise ValueError(\"vectors need equal nonzero dimensions\")\n    if not all(math.isfinite(v) for v in (*left, *right)):\n        raise ValueError(\"coordinates must be finite\")\n    left_norm, right_norm = math.hypot(*left), math.hypot(*right)\n    if not math.isfinite(left_norm) or not math.isfinite(right_norm):\n        raise ValueError(\"vector magnitude exceeds this demo's numeric range\")\n    if left_norm == 0.0 or right_norm == 0.0:\n        raise ValueError(\"cosine is undefined for a zero vector\")\n    return sum((a / left_norm) * (b / right_norm)\n               for a, b in zip(left, right))\n\nquery = (1.0, 0.0)\ndocuments = {\"reset password\": (1.0, 0.0),\n             \"account permissions\": (0.8, 0.6),\n             \"invoice format\": (0.0, 1.0)}\nassert math.isclose(cosine(query, query), 1.0)\nassert math.isclose(cosine(query, (-1.0, 0.0)), -1.0)\nfor invalid in ((), (0.0, 0.0), (1.0,), (float(\"nan\"), 1.0)):\n    try:\n        cosine(query, invalid)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"invalid vector accepted\")\nranked = sorted(((cosine(query, vector), name)\n                 for name, vector in documents.items()),\n                key=lambda item: (-item[0], item[1]))\nfor score, name in ranked:\n    print(f\"{name}: {score:.3f}\")\n",
+        "expected": "reset password: 1.000\naccount permissions: 0.800\ninvoice format: 0.000",
+        "walkthrough": [
+          "The input checks reject empty, mismatched, non-finite and zero vectors. These policies prevent undefined or misleading scores from silently entering the small demonstration.",
+          "math.hypot calculates each vector length. Dividing coordinates by their lengths before taking their dot product implements cosine for the finite, nonzero inputs used here.",
+          "The assertions check identical and opposite directions as well as invalid inputs. They verify arithmetic behavior, not the semantic quality of any text encoder.",
+          "Sorting uses descending scores and then the document name to make ties predictable. A production search design must also specify how it handles unavailable documents and access restrictions."
+        ],
+        "common_mistakes": [
+          "Do not mix vectors simply because their arrays have equal lengths. Track the representation recipe, including compatible encoders, preprocessing and index version.",
+          "Do not interpret a cosine score as a probability that a document is correct. Choose retrieval thresholds and result counts using representative queries and a stated relevance target."
+        ],
+        "interview": [
+          {
+            "question": "How does an embedding differ from a document identifier?",
+            "answer": "An identifier names an item. An embedding represents it numerically in a space intended to capture task-relevant relationships. The vector can support similarity calculations; the identifier alone does not provide that geometry."
+          },
+          {
+            "question": "Why normalize vectors for cosine similarity?",
+            "answer": "Normalization removes vector length from the comparison so the dot product compares directions. It also clarifies why a zero vector needs explicit handling."
+          },
+          {
+            "question": "Can you compare vectors from different models?",
+            "answer": "Only when the encoders are designed or aligned to produce compatible representations. Matching dimensions does not demonstrate that compatibility."
+          },
+          {
+            "question": "What does the toy program establish?",
+            "answer": "It checks a cosine implementation, invalid inputs and deterministic ranking of hand-chosen vectors. It does not establish useful retrieval quality for natural-language documents."
+          },
+          {
+            "question": "How would you investigate a relevance drop after an encoder update?",
+            "answer": "Compare the query and index recipes, index version and metric. Reproduce failures on a fixed query set before attributing the problem to approximate search or the generator."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Are embeddings the same as keywords?",
+            "answer": "No. A keyword representation records explicit terms; a learned embedding can encode other task-related patterns. Compare approaches on your actual queries rather than assuming one always wins."
+          },
+          {
+            "question": "Can cosine similarity be negative?",
+            "answer": "Yes, for vectors with an opposing component of direction. Whether negative values arise or have useful meaning depends on the representation and data."
+          },
+          {
+            "question": "Do more dimensions always improve search?",
+            "answer": "No. Dimension is one property of a representation. Retrieval quality, storage and compute need measurement on the intended task; vector length alone cannot establish the tradeoff."
+          },
+          {
+            "question": "Does a similar retrieved document guarantee a correct answer?",
+            "answer": "No. The document may be irrelevant to the precise question, outdated, or incorrect. Evaluate retrieval and any generated answer separately, with source and access checks."
+          }
+        ],
+        "takeaways": [
+          "Identify the representation and its compatible comparison space.",
+          "Treat cosine as a directional score, with defined handling for invalid inputs.",
+          "Evaluate retrieval using real relevance labels; keep access checks outside similarity scoring."
+        ],
+        "related_topics": [
+          {
+            "label": "Previous day: NLP and tokenization",
+            "href": "/interview/generative-ai/levels/1/articles/nlp-tokenization/"
+          },
+          {
+            "label": "Next day: probability and next-token prediction",
+            "href": "/interview/generative-ai/levels/1/articles/probability-next-token/"
+          },
+          {
+            "label": "Parent level: GenAI foundations",
+            "href": "/interview/generative-ai/levels/1/"
+          },
+          {
+            "label": "Parent course: Generative AI",
+            "href": "/interview/generative-ai/"
+          },
+          {
+            "label": "Data splits and leakage",
+            "href": "/interview/generative-ai/levels/1/articles/data-splits-leakage/"
+          },
+          {
+            "label": "Hallucinations and limitations",
+            "href": "/interview/generative-ai/levels/1/articles/hallucinations-and-limits/"
+          },
+          {
+            "label": "Activation functions",
+            "href": "/interview/generative-ai/levels/1/articles/activation-functions/"
+          }
+        ],
+        "references": [
+          {
+            "title": "Google ML Crash Course: obtaining embeddings",
+            "url": "https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings"
+          },
+          {
+            "title": "scikit-learn: cosine similarity definition",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html"
+          },
+          {
+            "title": "PyTorch: embedding lookup representation",
+            "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html"
+          }
+        ],
+        "mode": "replacement",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:16:50.880404+00:00"
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-probability-next-token",
@@ -213,7 +1025,77 @@
         "language models",
         "loss"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "Next-Token Probability: Calculate a Stable Softmax",
+        "seo_description": "Convert logits into probabilities, trace stable softmax on large scores, and separate token likelihood, decoding policy and factual confidence.",
+        "intro": "You will calculate a next-token distribution from three scores and explain why shifting every score by the same constant leaves softmax unchanged. Then you will distinguish predicting likely text from deciding that a statement is supported.",
+        "sections": [
+          {
+            "heading": "Begin with a distribution over alternatives",
+            "paragraphs": [
+              "At one generation step, a language model assigns scores to possible next tokens under the available context. Softmax converts a finite set of logits into nonnegative probabilities summing to one. In the three-item example, the logits are 1000, 1001 and 1002. The largest logit receives the largest probability, but the other candidates remain possible under ordinary sampling.",
+              "These scores belong to the model’s next-token prediction, not directly to a claim such as this learner has paid. A useful application may require consulting a trusted payment record before stating that fact. A likely continuation based on text patterns cannot replace the record lookup or establish the current account state."
+            ]
+          },
+          {
+            "heading": "Trace why subtracting the maximum helps",
+            "paragraphs": [
+              "Directly exponentiating the three large logits would ask for enormous numbers. The example subtracts their maximum first, leaving -2, -1 and zero. Their exponentials are approximately 0.1353, 0.3679 and one. Dividing by their sum gives the displayed probabilities [0.09,0.2447,0.6652] after rounding.",
+              "Subtracting the same constant does not change the softmax ratios: a common exponential factor would cancel in numerator and denominator. The assertion comparing these logits with [0,1,2] checks that shift property. Another assertion checks that the probabilities sum to one within tolerance. The finite-input and nonempty checks reject cases for which this teaching function does not define a valid input contract."
+            ]
+          },
+          {
+            "heading": "Keep prediction, training and decoding in separate boxes",
+            "paragraphs": [
+              "Training compares model predictions with observed targets using an objective. Decoding later chooses tokens using a selection policy, which can alter or filter the distribution. A greedy policy picks a highest-scoring option, while sampling draws from an applicable distribution. Changing the decoding policy does not by itself retrain the checkpoint or supply missing knowledge.",
+              "For a course-facts assistant, test a question whose answer is absent from all permitted evidence. A fluent answer can still be unsupported even if its tokens were individually likely. Track answer support and appropriate abstention alongside language-model metrics. Likewise, a lower token-prediction loss on a dataset does not establish better handling of every product task or a calibrated confidence score for a whole response."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not apply softmax to already normalized probabilities and assume you recovered the original model distribution. Keep track of whether an array contains logits, weights or probabilities.",
+          "Do not interpret one token’s high probability as a confidence score for a multi-sentence factual answer. The event being predicted and the product’s correctness criterion differ."
+        ],
+        "faqs": [
+          {
+            "question": "What is a logit?",
+            "answer": "It is a score before normalization in this example. Softmax uses relative logit values to form a probability distribution over the candidate next tokens."
+          },
+          {
+            "question": "Why can we subtract 1002 from every example logit?",
+            "answer": "Adding or subtracting a common constant leaves softmax unchanged because the same exponential factor cancels. Choosing the maximum helps avoid large positive exponents."
+          },
+          {
+            "question": "Do the rounded probabilities have to sum to exactly one?",
+            "answer": "No. Rounding for display can change their printed sum slightly. Check normalization on the underlying numeric values with an appropriate tolerance."
+          },
+          {
+            "question": "Does a likely next token mean the answer is true?",
+            "answer": "No. Next-token likelihood is conditioned on model context and learned patterns. Real-world answer correctness needs task-specific evidence and validation."
+          }
+        ],
+        "takeaways": [
+          "Identify whether values are scores or probabilities.",
+          "Use shift-invariant normalization and independent arithmetic checks.",
+          "Evaluate factual support separately from token-selection behaviour."
+        ],
+        "references": [
+          {
+            "title": "Hugging Face: autoregressive text generation",
+            "url": "https://huggingface.co/docs/transformers/main/en/llm_tutorial"
+          },
+          {
+            "title": "Hugging Face: decoding methods",
+            "url": "https://huggingface.co/docs/transformers/main/en/generation_strategies"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     },
     {
       "id": "genai-hallucinations-and-limits",
@@ -237,7 +1119,77 @@
         "grounding",
         "abstention"
       ],
-      "status": "THIN"
+      "enrichment": {
+        "mode": "supplement",
+        "content_review_status": "needs_review",
+        "publication_status": "published",
+        "is_public": true,
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "seo_title": "Hallucinations: Check Citations, Evidence and Abstention",
+        "seo_description": "Distinguish valid citations from supported claims, run a source-ID check, and evaluate missing evidence, stale documents and unnecessary refusals.",
+        "intro": "You will follow an answer from retrieved source to final claim and identify which checks can be deterministic. A tiny citation-ID validator provides one useful boundary while making clear why a valid identifier cannot prove that a statement is true.",
+        "sections": [
+          {
+            "heading": "Locate the unsupported step rather than blaming fluency",
+            "paragraphs": [
+              "Suppose a learner asks when a course cohort starts. The assistant retrieves a timetable and confidently gives a date. Several failures are possible: retrieval found the wrong course, the document belongs to an earlier cohort, or the answer changed the supported date. These cases need different fixes even if the visible result is simply a wrong answer.",
+              "Keep the requested entity, source version and quoted supporting passage together during review. A correct quotation about last year’s cohort does not answer the current question. A relevant document title also does not prove that every sentence in the response is supported. Inspect the specific relationship between each material claim and the evidence it cites."
+            ]
+          },
+          {
+            "heading": "Understand exactly what the citation program establishes",
+            "paragraphs": [
+              "The function converts cited IDs and available evidence IDs into sets, then subtracts the available set from the cited set. For citations a,x,x and available sources a,b, the unknown set contains only x. Sorting makes the returned list predictable, and duplicate references to x appear once. The displayed output is therefore ['x'].",
+              "This check can reject an invented or unavailable source identifier before showing the answer. It cannot read a document, judge relevance, compare dates or determine whether the cited passage supports the claim. A reply citing a while making an unrelated refund promise passes the identifier check. Test that case explicitly so a passing structural validator is not reported as verified factuality."
+            ]
+          },
+          {
+            "heading": "Design missing-evidence cases as carefully as successful ones",
+            "paragraphs": [
+              "For a current-cohort question, create test cases with a current timetable, only an old timetable, conflicting approved notices, and no timetable. Define when the assistant should answer, ask for clarification or state that the date is not supported. The exact policy can depend on the product, but its permitted behavior should be inspectable before scoring outputs.",
+              "Abstention also needs evaluation. An assistant that refuses every question avoids some unsupported claims while failing learners whose answers are clearly documented. Review unnecessary refusals alongside unsupported answers. Preserve the source set used for each run so a later content update can be distinguished from a model change. Evidence grounding narrows a problem; it does not remove the need to inspect the resulting claims."
+            ]
+          }
+        ],
+        "common_mistakes": [
+          "Do not attach a genuine source link to a statement it does not support. Identifier validity and semantic support are separate properties.",
+          "Do not declare the assistant fully truthful after several successful examples. Include stale, conflicting and missing evidence, and check which valid questions it refuses unnecessarily."
+        ],
+        "faqs": [
+          {
+            "question": "What is a hallucination in this lesson?",
+            "answer": "It is an unsupported or incorrect generated statement presented as part of the answer. Fluency and confidence of wording do not establish whether that statement is supported."
+          },
+          {
+            "question": "Does adding retrieval eliminate hallucinations?",
+            "answer": "No. Retrieval can provide relevant evidence, but the retrieved material may be wrong for the question or the answer may misrepresent it. Evaluate retrieval and answer support separately."
+          },
+          {
+            "question": "What does an unknown citation ID tell us?",
+            "answer": "The answer refers to an identifier outside the supplied evidence set. That is a deterministic availability failure; correcting it still does not prove the replacement citation supports the claim."
+          },
+          {
+            "question": "When should an assistant say it does not know?",
+            "answer": "When the relevant fact is not supported under the application’s evidence policy, it should avoid inventing it. Also test that the same policy allows useful answers when sufficient evidence is available."
+          }
+        ],
+        "takeaways": [
+          "Trace claim support to the specific source and version.",
+          "Use citation-ID validation without overstating its scope.",
+          "Measure unsupported answers and unnecessary refusals together."
+        ],
+        "references": [
+          {
+            "title": "Microsoft: RAG design and evaluation stages",
+            "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+          },
+          {
+            "title": "OWASP: risks from model output and agency",
+            "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+          }
+        ]
+      },
+      "status": "COMPLETE"
     }
   ],
   "questions": [

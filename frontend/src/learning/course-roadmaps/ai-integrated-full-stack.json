@@ -353,7 +353,8 @@
                 "answer": 0,
                 "explanation": "res.ok is true only for 200–299, so it is false. Math.floor(503 / 100) gives the status class 5 (server error)."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -598,7 +599,8 @@
                 "answer": 1,
                 "explanation": "Without a comparator, sort converts items to strings: '1' < '10' < '9'. Use sort((a, b) => a - b) for numbers."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -838,7 +840,8 @@
                 "answer": 3,
                 "explanation": "The async function runs synchronously until the first await, so 1 prints first. The rest is a microtask, so 3 prints before 2."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

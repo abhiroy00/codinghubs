@@ -12,7 +12,28 @@
         "title": "AI, machine learning and deep learning",
         "id": "genai-ai-ml-deep-learning",
         "summary": "AI is the broad task-oriented field; machine learning fits patterns from data, and deep learning uses multilayer neural networks. Rules, classifiers and generators can coexist inside one product. The correct choice follows the decision and its error costs, not a fashionable model label.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "AI, Machine Learning and Deep Learning: Compare Roles",
+        "seo_description": "Compare rules, learned classifiers and generators using a support-ticket example, confusion counts and practical beginner interview answers.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "Is every AI system trained from data?",
+            "answer": "No. The broad AI field includes explicitly programmed approaches as well as learned models. Explain the task and which behavior is programmed or learned instead of treating the terms as identical."
+          },
+          {
+            "question": "Is deep learning separate from machine learning?",
+            "answer": "Deep learning is commonly treated as a part of machine learning using multilayer neural networks. A product can also combine deep learning with simpler learned models and deterministic rules."
+          },
+          {
+            "question": "What is the difference between training and inference?",
+            "answer": "Training estimates model parameters from examples. Inference applies a chosen model version to new input. Evaluation needs a clear separation so unseen cases are not used to tune those parameters or choices."
+          },
+          {
+            "question": "Can the confusion-count script tell us which model is best?",
+            "answer": "It counts supplied outcomes for one positive label. Selection also needs representative examples, stated error costs and operational constraints; the tuple alone does not choose the application’s priorities."
+          }
+        ],
         "sources": [
           "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
           "https://huggingface.co/docs/transformers/llm_tutorial"
@@ -23,7 +44,28 @@
         "title": "Generative versus discriminative models",
         "id": "genai-generative-discriminative",
         "summary": "A classifier predicts a defined label from features; a generator models and emits data conditioned on context. Token-sequence probability is not a calibrated probability that a real-world claim is true. A product can use both kinds of model without confusing their evaluation contracts.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Generative and Discriminative Models: Compare Outputs",
+        "seo_description": "Separate label prediction from generated text, calculate sequence log probability, and evaluate a fluent explanation independently of a decision.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "Can a generative model perform classification?",
+            "answer": "Yes. Generative modelling can support a label decision, and language models can produce category labels. The output label alone does not identify the modelling objective or calibration quality."
+          },
+          {
+            "question": "Why add log probabilities instead of multiplying probabilities?",
+            "answer": "The logarithm converts a product into a sum and helps avoid underflow from multiplying many tiny probabilities. The example uses natural logarithms and already-supplied conditional probabilities."
+          },
+          {
+            "question": "Why is a sequence log probability usually negative?",
+            "answer": "Probabilities between zero and one have nonpositive logarithms. Adding those terms remains nonpositive; a zero-probability term contributes negative infinity."
+          },
+          {
+            "question": "Does a correct class label make its explanation trustworthy?",
+            "answer": "No. The label and the generated explanation need separate checks. A correct label can accompany an unsupported reason, invented policy or inaccurate description of the decision process."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/transformers/llm_tutorial"
         ]
@@ -33,7 +75,28 @@
         "title": "Data splits and leakage",
         "id": "genai-data-splits-leakage",
         "summary": "Leakage lets information unavailable at prediction time influence training or evaluation. Duplicate document revisions, future labels and transformations fitted on all data can produce optimistic results. The evaluation partition must represent the deployment boundary rather than an arbitrary set of rows.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Train, Validation and Test Splits: Avoid Data Leakage",
+        "seo_description": "Learn train, validation and test roles, spot customer and time leakage, and run a Python example that fits preprocessing on training data only.",
+        "content_updated_at": "2026-11-30T20:16:50.880634+00:00",
+        "faqs": [
+          {
+            "question": "Should I normalize data before or after splitting?",
+            "answer": "Split first, learn normalization parameters using training examples, and apply the same learned transformation to later partitions."
+          },
+          {
+            "question": "Is an 80/20 split always correct?",
+            "answer": "No. Choose partitions that answer the deployment question and contain enough representative examples. A familiar percentage cannot justify mixing groups or future information."
+          },
+          {
+            "question": "What if the same document appears in train and test?",
+            "answer": "For an evaluation that claims unseen documents, identify duplicates and keep the document family on one side. Review whether near copies need the same treatment."
+          },
+          {
+            "question": "Can I improve a model after seeing its final test score?",
+            "answer": "You can continue development, but disclose that the test informed it. A new independent evaluation may be needed for a fresh final estimate."
+          }
+        ],
         "sources": [
           "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
@@ -44,7 +107,28 @@
         "title": "Neurons, perceptrons and MLPs",
         "id": "genai-neurons-and-mlp",
         "summary": "A neuron combines a weighted sum, a bias and usually an activation. A perceptron expresses a linear boundary; an MLP composes layers to learn intermediate representations. These numerical functions do not imply human-like understanding or explainability by themselves.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Neurons, Perceptrons and MLPs: Trace a Forward Pass",
+        "seo_description": "Calculate weighted sums, biases and ReLU outputs by hand, check dense-layer dimensions, and distinguish a forward pass from neural-network training.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "What is a bias in a neuron?",
+            "answer": "It is an added parameter in the weighted-sum calculation. It shifts the pre-activation independently of the input coordinates; it is not another observed input feature."
+          },
+          {
+            "question": "How many outputs does a dense layer produce?",
+            "answer": "In this representation, one output per weight row and matching bias. Each row must consume the complete input feature vector."
+          },
+          {
+            "question": "Why does the second example neuron output zero?",
+            "answer": "Its weighted sum plus bias is -4. ReLU returns zero for a negative pre-activation, while the first neuron’s positive value remains one."
+          },
+          {
+            "question": "What is missing before this becomes a training example?",
+            "answer": "Targets, a defined loss, a gradient calculation and an update procedure are needed, along with suitable data and evaluation. Fixed author-supplied weights only demonstrate a forward pass."
+          }
+        ],
         "sources": [
           "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
         ]
@@ -54,7 +138,28 @@
         "title": "Activation functions and saturation",
         "id": "genai-activation-functions",
         "summary": "Activations introduce nonlinearity into a neural network. Sigmoid, tanh, ReLU and GELU differ in range and gradient behavior. Their effects depend on the architecture, objective and input distribution; naming an activation does not establish a universal accuracy or performance advantage.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Activation Functions: Sigmoid, ReLU and Saturation",
+        "seo_description": "Understand sigmoid and ReLU, trace saturation, run a stable Python example, and practise activation-function interview questions.",
+        "content_updated_at": "2026-11-30T20:16:50.879385+00:00",
+        "faqs": [
+          {
+            "question": "What is the difference between sigmoid and ReLU?",
+            "answer": "Sigmoid compresses its input into a bounded interval. ReLU zeros negative inputs and preserves positive inputs. Their ranges and local derivatives suit different parts of a model."
+          },
+          {
+            "question": "Why does sigmoid return exactly 1 in Python for a large input?",
+            "answer": "Finite precision can round a value extremely close to one to one. This is a representation effect, distinct from the finite-input mathematical range."
+          },
+          {
+            "question": "Should I always use ReLU in hidden layers?",
+            "answer": "No universal choice follows from this lesson. Start with the architecture's justified baseline and evaluate alternatives under the same data, objective and training conditions."
+          },
+          {
+            "question": "What should I say about activation functions in a beginner interview?",
+            "answer": "Explain the weighted sum, the need for nonlinearity, one function's behavior, and a debugging example. A traced calculation is stronger than an unsupported accuracy claim."
+          }
+        ],
         "sources": [
           "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
         ]
@@ -64,7 +169,28 @@
         "title": "Gradients and backpropagation",
         "id": "genai-gradients-backprop",
         "summary": "Backpropagation computes loss derivatives through a computation graph using the chain rule. An optimizer uses those derivatives and its own state to update parameters. Automatic differentiation does not select a valid objective, fix data leakage or prove a model will generalize.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Gradients and Backpropagation: Check a Scalar Example",
+        "seo_description": "Derive a squared-error gradient, compare it with finite differences, and distinguish backpropagation from parameter updates and gradient accumulation.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "What does a gradient of twelve mean here?",
+            "answer": "It is the local rate of change of the squared-error loss with respect to w at the specified input and parameter. It is not the prediction, loss or next value of w."
+          },
+          {
+            "question": "Why does the derivative include the input x?",
+            "answer": "The chain rule multiplies the loss derivative with respect to the prediction by the prediction derivative with respect to w. For prediction w*x, that second derivative is x."
+          },
+          {
+            "question": "Can automatic differentiation choose the right loss?",
+            "answer": "No. It differentiates the computation you supply. The objective, labels, graph connections and update procedure remain engineering and modelling choices."
+          },
+          {
+            "question": "Is gradient accumulation always a bug?",
+            "answer": "No. Accumulating across intended microbatches can be deliberate. The issue is whether clearing and updating match the declared policy and the examples represented by each update."
+          }
+        ],
         "sources": [
           "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
         ]
@@ -74,7 +200,28 @@
         "title": "NLP, tokens and tokenization",
         "id": "genai-nlp-tokenization",
         "summary": "Tokenizers encode text into model-specific discrete units. A token is not necessarily a word, character or fixed byte count. Subword boundaries vary with vocabulary, script, punctuation and tokenizer version. The tokenizer is part of the model contract, not an interchangeable display utility.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Tokens, Characters and Bytes: Explain Tokenization",
+        "seo_description": "Distinguish Unicode characters, UTF-8 bytes and model tokens, trace a café example, and avoid prompt-budget and document-offset mistakes.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "Is one token always one word?",
+            "answer": "No. A tokenizer can split words into pieces or represent other units depending on its vocabulary and algorithm. A token can include punctuation or fragments rather than a complete word."
+          },
+          {
+            "question": "Why does café occupy five UTF-8 bytes?",
+            "answer": "The example uses a precomposed é encoded as two UTF-8 bytes. The other three letters each use one byte, while the string still contains four code points."
+          },
+          {
+            "question": "Can two tokenizers share the same model weights safely?",
+            "answer": "Only when their ID meanings and required conventions are compatible. Producing equal-shaped integer arrays does not establish that the checkpoint interprets those IDs correctly."
+          },
+          {
+            "question": "Should token counting include chat roles and separators?",
+            "answer": "Yes when those become part of the model input. Use the supported formatting and counting procedure for the actual request instead of measuring only its plain message text."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/transformers/llm_tutorial"
         ]
@@ -84,7 +231,28 @@
         "title": "Embeddings and vector representations",
         "id": "genai-embeddings-vectors",
         "summary": "Embeddings represent items as numeric vectors learned for a task. Similarity can propose retrieval candidates, but it does not certify truth, permission or equivalence. Meaningful scores depend on model compatibility, preprocessing, normalization and the chosen distance function.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Embeddings and Cosine Similarity: A Python Walkthrough",
+        "seo_description": "Understand embedding spaces, calculate cosine similarity, rank a toy search result, and diagnose incompatible vectors without external packages.",
+        "content_updated_at": "2026-11-30T20:16:50.880404+00:00",
+        "faqs": [
+          {
+            "question": "Are embeddings the same as keywords?",
+            "answer": "No. A keyword representation records explicit terms; a learned embedding can encode other task-related patterns. Compare approaches on your actual queries rather than assuming one always wins."
+          },
+          {
+            "question": "Can cosine similarity be negative?",
+            "answer": "Yes, for vectors with an opposing component of direction. Whether negative values arise or have useful meaning depends on the representation and data."
+          },
+          {
+            "question": "Do more dimensions always improve search?",
+            "answer": "No. Dimension is one property of a representation. Retrieval quality, storage and compute need measurement on the intended task; vector length alone cannot establish the tradeoff."
+          },
+          {
+            "question": "Does a similar retrieved document guarantee a correct answer?",
+            "answer": "No. The document may be irrelevant to the precise question, outdated, or incorrect. Evaluate retrieval and any generated answer separately, with source and access checks."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://huggingface.co/docs/transformers/llm_tutorial"
@@ -95,7 +263,28 @@
         "title": "Probability and next-token prediction",
         "id": "genai-probability-next-token",
         "summary": "An autoregressive language model predicts a distribution over the next token given context. Training loss and the later decoding policy are distinct. A likely token continuation can be fluent while its resulting claim remains unsupported by the permitted evidence.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Next-Token Probability: Calculate a Stable Softmax",
+        "seo_description": "Convert logits into probabilities, trace stable softmax on large scores, and separate token likelihood, decoding policy and factual confidence.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "What is a logit?",
+            "answer": "It is a score before normalization in this example. Softmax uses relative logit values to form a probability distribution over the candidate next tokens."
+          },
+          {
+            "question": "Why can we subtract 1002 from every example logit?",
+            "answer": "Adding or subtracting a common constant leaves softmax unchanged because the same exponential factor cancels. Choosing the maximum helps avoid large positive exponents."
+          },
+          {
+            "question": "Do the rounded probabilities have to sum to exactly one?",
+            "answer": "No. Rounding for display can change their printed sum slightly. Check normalization on the underlying numeric values with an appropriate tolerance."
+          },
+          {
+            "question": "Does a likely next token mean the answer is true?",
+            "answer": "No. Next-token likelihood is conditioned on model context and learned patterns. Real-world answer correctness needs task-specific evidence and validation."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/transformers/llm_tutorial",
           "https://research.google/pubs/attention-is-all-you-need/"
@@ -106,7 +295,28 @@
         "title": "GPT-style models, hallucinations and limits",
         "id": "genai-hallucinations-and-limits",
         "summary": "GPT-style generation can produce unsupported or incorrect content that remains persuasive. Grounding, validation and abstention reduce particular failure modes but do not guarantee universal correctness. A citation must correspond to accessible evidence that actually supports the relevant claim.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Hallucinations: Check Citations, Evidence and Abstention",
+        "seo_description": "Distinguish valid citations from supported claims, run a source-ID check, and evaluate missing evidence, stale documents and unnecessary refusals.",
+        "content_updated_at": "2026-11-30T20:22:06Z",
+        "faqs": [
+          {
+            "question": "What is a hallucination in this lesson?",
+            "answer": "It is an unsupported or incorrect generated statement presented as part of the answer. Fluency and confidence of wording do not establish whether that statement is supported."
+          },
+          {
+            "question": "Does adding retrieval eliminate hallucinations?",
+            "answer": "No. Retrieval can provide relevant evidence, but the retrieved material may be wrong for the question or the answer may misrepresent it. Evaluate retrieval and answer support separately."
+          },
+          {
+            "question": "What does an unknown citation ID tell us?",
+            "answer": "The answer refers to an identifier outside the supplied evidence set. That is a deterministic availability failure; correcting it still does not prove the replacement citation supports the claim."
+          },
+          {
+            "question": "When should an assistant say it does not know?",
+            "answer": "When the relevant fact is not supported under the application’s evidence policy, it should avoid inventing it. Also test that the same policy allows useful answers when sufficient evidence is available."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://huggingface.co/docs/transformers/llm_tutorial",
@@ -309,7 +519,28 @@
         "title": "Transformer blocks and residual streams",
         "id": "genai-transformer-blocks",
         "summary": "A transformer combines attention, position information, feed-forward transformations and normalization. Residual connections carry representations between sublayers. A decoder used for autoregressive generation applies causal constraints so a position cannot use future tokens during next-token prediction.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Transformer Blocks: Trace Residuals and Tensor Shapes",
+        "seo_description": "Trace attention, feed-forward layers and residual additions with a small transformer example, shape checks and practical interview questions.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "What is a residual stream in a transformer?",
+            "answer": "It is the running representation updated by compatible sublayer outputs. The addition supplies a path for the previous representation while introducing an update; it is not a second independent language model."
+          },
+          {
+            "question": "Does every transformer use the same block order?",
+            "answer": "No. Normalization placement and other details differ. Use the actual architecture configuration and implementation when tracing a checkpoint, instead of assuming a textbook drawing applies unchanged."
+          },
+          {
+            "question": "Why must an attention output match the input width?",
+            "answer": "A residual addition requires compatible operands. Internal head dimensions can differ, but the sublayer output must satisfy the receiving block’s addition contract."
+          },
+          {
+            "question": "Can the residual example train a transformer?",
+            "answer": "No. It demonstrates elementwise addition and a shape guard. Training also requires learned projections, attention, loss computation, gradients and an optimization procedure."
+          }
+        ],
         "sources": [
           "https://research.google/pubs/attention-is-all-you-need/",
           "https://ai.meta.com/research/publications/the-llama-3-herd-of-models"
@@ -320,7 +551,28 @@
         "title": "Query, key, value and scaled attention",
         "id": "genai-qkv-attention",
         "summary": "Queries represent what a position seeks; keys support matching; values provide content to combine. Scaled dot-product attention turns query-key compatibility into normalized weights and uses them to aggregate values. Attention weights are contextual computation, not a universal explanation of model decisions.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Query, Key and Value: Calculate Scaled Attention",
+        "seo_description": "Work through query-key scores, softmax weights and value aggregation, then diagnose padding masks and unstable attention calculations.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "Why are values separate from keys in attention?",
+            "answer": "Keys participate in compatibility scores. Values supply the content combined using those scores. Separating these roles lets a model learn how to match and what information to transmit."
+          },
+          {
+            "question": "Why subtract the maximum before softmax?",
+            "answer": "It preserves relative exponential ratios while reducing overflow risk. This numerical technique complements the attention scaling factor; they solve different problems."
+          },
+          {
+            "question": "What happens if two attention scores are equal?",
+            "answer": "For an unmasked two-item softmax, the corresponding weights are equal. The example then averages the two scalar values, giving fifteen for ten and twenty."
+          },
+          {
+            "question": "Can a padding token be ignored just by its token ID?",
+            "answer": "Its identifier alone does not guarantee exclusion from attention. The relevant attention mask and its broadcast dimensions must correctly remove the padded position’s contribution."
+          }
+        ],
         "sources": [
           "https://research.google/pubs/attention-is-all-you-need/"
         ]
@@ -330,7 +582,28 @@
         "title": "Attention heads, causal masks and KV sharing",
         "id": "genai-heads-masks-kv",
         "summary": "Multi-head attention uses several learned projections to represent different interaction patterns. Causal masks prevent a decoder position from reading future positions. Multi-query and grouped-query variants share key/value representations across query heads in different ways to reduce cache and bandwidth requirements.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Attention Heads, Causal Masks and Shared KV State",
+        "seo_description": "Understand multi-head and grouped-query attention, test causal visibility, and avoid KV-cache estimates based on the wrong head count.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "What is grouped-query attention?",
+            "answer": "It shares each key/value head among a group of query heads. Query projections remain distinct while the stored key/value representation uses fewer heads than ordinary one-to-one multi-head attention."
+          },
+          {
+            "question": "Does a causal mask hide the current position?",
+            "answer": "Under the convention used here, it permits the current and earlier input positions. Next-token prediction aligns targets accordingly. State your indexing and target shift before interpreting the diagonal."
+          },
+          {
+            "question": "Why can the first decoding query see many keys?",
+            "answer": "Its local query index can be zero while its absolute position follows a cached prefix. Visibility depends on that position convention and the keys already stored."
+          },
+          {
+            "question": "Does more attention sharing always make a better model?",
+            "answer": "No. Sharing changes architectural and serving tradeoffs. Task quality and runtime behavior need evidence for the actual checkpoint and workload."
+          }
+        ],
         "sources": [
           "https://research.google/pubs/attention-is-all-you-need/",
           "https://ai.meta.com/research/publications/the-llama-3-herd-of-models",
@@ -342,7 +615,28 @@
         "title": "Position information and RoPE",
         "id": "genai-positions-rope",
         "summary": "Attention without position information does not inherently encode the order of input tokens. Transformers add or otherwise incorporate position signals. Rotary position embeddings apply position-dependent rotations to query/key components, making relative position differences influence their dot products.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "RoPE and Position Information: Trace a Tiny Rotation",
+        "seo_description": "Learn why order needs position information, trace rotary feature pairs, and debug cached position offsets without assuming unlimited context.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "What does RoPE rotate?",
+            "answer": "It applies position-dependent rotations to paired query/key features. Their relative alignment changes the attention compatibility calculation; the operation does not directly rotate the human-readable text."
+          },
+          {
+            "question": "Does a rotation change vector length?",
+            "answer": "An exact ordinary rotation preserves Euclidean length. Floating-point calculations approximate that property, which is why the example uses a tolerance rather than exact equality."
+          },
+          {
+            "question": "Is RoPE the same as an attention mask?",
+            "answer": "No. A mask constrains which interactions are allowed. RoPE changes position-dependent feature alignment for compatibility calculations. A model can use both mechanisms together."
+          },
+          {
+            "question": "Can I enable longer context by changing one setting?",
+            "answer": "A larger setting may allow a longer tensor, but reliable task behavior still depends on the model and its implementation. Verify distant-evidence tasks and cached/uncached agreement."
+          }
+        ],
         "sources": [
           "https://research.google/pubs/attention-is-all-you-need/",
           "https://ai.meta.com/research/publications/the-llama-3-herd-of-models"
@@ -353,7 +647,28 @@
         "title": "Encoder, decoder, BERT, GPT and T5",
         "id": "genai-encoder-decoder-families",
         "summary": "Encoder-only, decoder-only and encoder-decoder families organize attention and training objectives differently. BERT-style encoders are commonly associated with masked-token representation learning; GPT-style decoders use autoregressive prediction; T5-style systems frame tasks as text-to-text sequence transformation.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "BERT, GPT and T5: Choose an Architecture by Task",
+        "seo_description": "Compare encoder, decoder and encoder-decoder data flow with task examples, attention visibility, and realistic architecture interview answers.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "What is the main difference between an encoder and a decoder?",
+            "answer": "In the simplified comparison here, the encoder forms contextual input representations, while an autoregressive decoder generates a continuation under causal output dependencies. Actual architectures and objectives need their own configuration checks."
+          },
+          {
+            "question": "Why does a translation model use cross-attention?",
+            "answer": "Cross-attention lets target-side queries use source representations while target generation remains autoregressive. It connects two streams instead of treating the source and target as the same visibility pattern."
+          },
+          {
+            "question": "Can an encoder produce embeddings for search?",
+            "answer": "Yes, with a representation and pooling/training recipe suitable for retrieval. Merely averaging arbitrary hidden states does not establish that a checkpoint ranks your documents well."
+          },
+          {
+            "question": "Is an open-weight decoder automatically instruction tuned?",
+            "answer": "No. Weight availability does not specify chat adaptation or task behavior. Inspect the exact checkpoint documentation and evaluate the intended interaction format."
+          }
+        ],
         "sources": [
           "https://research.google/pubs/attention-is-all-you-need/",
           "https://huggingface.co/docs/transformers/llm_tutorial",
@@ -365,7 +680,28 @@
         "title": "Context windows, prefill and decoding",
         "id": "genai-context-prefill-decode",
         "summary": "A context window limits the tokens a model can attend to in a request, subject to model and service constraints. Prefill processes the supplied prefix; decoding extends it. KV caching avoids recomputing some prior representations but does not make long prompts or long outputs costless.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Context Windows, Prefill and Decode: Budget Tokens",
+        "seo_description": "Trace prompt and output budgets, separate first-token and decode latency, and understand why KV caching does not make long requests free.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "What is prefill in an autoregressive model?",
+            "answer": "It processes the supplied token prefix to prepare the representations needed to continue generation. Its work contributes to the wait before the first generated token."
+          },
+          {
+            "question": "Why does a KV cache still consume memory?",
+            "answer": "It retains key/value state for processed tokens so later steps can reuse it. Retention avoids some recomputation but creates state whose size depends on active histories and model architecture."
+          },
+          {
+            "question": "Does a context window measure characters?",
+            "answer": "Usually it is described in tokens, but the exact model/service contract matters. A character count is not an interchangeable measurement."
+          },
+          {
+            "question": "Why can relevant evidence be missed inside an accepted prompt?",
+            "answer": "Acceptance only establishes that the request satisfied the applicable input constraints. It does not prove uniform retrieval or reasoning quality across positions; test the relevant task and placement."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/transformers/llm_tutorial",
           "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
@@ -376,7 +712,28 @@
         "title": "Temperature, top-k and top-p sampling",
         "id": "genai-sampling-temperature",
         "summary": "Decoding transforms a model distribution into output choices. Temperature rescales logits, top-k limits a fixed number of candidates and top-p retains a probability-mass nucleus. These are sampling controls, not mechanisms that supply missing factual knowledge or guarantee valid output.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Temperature, Top-k and Top-p: Trace Token Sampling",
+        "seo_description": "Calculate a nucleus candidate set, compare temperature with truncation, and avoid treating low randomness as a guarantee of factual answers.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "How is top-p different from top-k?",
+            "answer": "Top-p retains a ranked set reaching a probability-mass threshold; top-k retains a fixed count under the implementation’s policy. The number retained by top-p depends on the current distribution."
+          },
+          {
+            "question": "Why does top-p 0.8 keep mass 0.85 in the example?",
+            "answer": "Whole token candidates are included until cumulative mass reaches or exceeds the threshold. The function cannot retain only a fraction of the second candidate."
+          },
+          {
+            "question": "Does lowering temperature stop hallucinations?",
+            "answer": "No. It changes token-selection preferences, not source verification. A model can give the same unsupported answer repeatedly at low randomness."
+          },
+          {
+            "question": "Do I need to renormalize after filtering tokens?",
+            "answer": "Yes when sampling from the remaining probabilities: the retained weights must form a valid distribution. The example selects names only and deliberately leaves sampling to a later step."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/transformers/llm_tutorial"
         ]
@@ -386,7 +743,28 @@
         "title": "Prompt engineering, examples and reasoning",
         "id": "genai-prompting-reasoning",
         "summary": "Prompts specify a task, context and output contract, but they do not replace system permissions or evaluation. Zero-shot instructions and few-shot examples differ in the demonstrations supplied. A useful explanation can show a concise rationale or verifiable calculation without requiring disclosure of private internal chain-of-thought.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Prompt Engineering: Examples, Evidence and Boundaries",
+        "seo_description": "Design an extraction prompt with held-out examples, preserve trusted instructions, and test concise explanations without relying on hidden reasoning.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "What is the difference between zero-shot and few-shot prompting?",
+            "answer": "Zero-shot uses task instructions without task demonstrations. Few-shot includes examples of desired input/output behavior. Their usefulness must be checked on unseen cases rather than assumed."
+          },
+          {
+            "question": "Can I request a useful explanation without hidden chain-of-thought?",
+            "answer": "Yes. Ask for a concise rationale, supporting evidence or a verifiable calculation appropriate to the task. Those can be checked independently without requiring a private internal reasoning transcript."
+          },
+          {
+            "question": "Why can adding examples reduce extraction accuracy?",
+            "answer": "Examples can introduce a misleading shortcut, conflicting formats or leaked answers. Inspect the failure pattern and compare held-out results before keeping the added example."
+          },
+          {
+            "question": "Do system instructions replace access control?",
+            "answer": "No. Application permissions determine which data and operations a user may access. A model’s interpretation of instructions cannot grant a permission the authenticated user lacks."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/transformers/llm_tutorial",
           "https://www.anthropic.com/research/building-effective-agents",
@@ -398,7 +776,28 @@
         "title": "Structured outputs and function calling",
         "id": "genai-structured-tools",
         "summary": "Structured outputs target a declared response shape; tool calling proposes an application operation with arguments. Neither valid JSON nor a tool name grants authorization. The host must validate types, business rules, user permissions and side effects before executing a model-proposed action.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Structured Outputs and Tools: Validate Before Acting",
+        "seo_description": "Distinguish JSON shape from valid actions, validate a lookup call, and handle authorization, retries and malformed tool arguments safely.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "Is structured output the same as tool calling?",
+            "answer": "No. Structured output describes a response shape, while tool calling proposes an operation and arguments for the host. A tool proposal still needs host-side execution policy."
+          },
+          {
+            "question": "Can schema-valid JSON be wrong?",
+            "answer": "Yes. It may contain an unsupported amount, another person’s identifier or a nonexistent resource. Syntax and field types do not establish business truth or permission."
+          },
+          {
+            "question": "Who actually executes a model tool call?",
+            "answer": "The host application executes an approved operation through its implementation. Model output alone does not perform the lookup or change application state."
+          },
+          {
+            "question": "Why make a consequential tool idempotent?",
+            "answer": "A retry can occur after an unclear network outcome. Recognising the same operation helps avoid repeating its side effect and lets the host return a consistent recorded result."
+          }
+        ],
         "sources": [
           "https://www.anthropic.com/research/building-effective-agents",
           "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
@@ -410,7 +809,28 @@
         "title": "Model comparison, LLaMA and deployment choices",
         "id": "genai-model-comparison",
         "summary": "Model selection balances measured task capability, license terms, data handling, hardware, latency and operating cost. Open-weight availability is not identical to unrestricted open-source licensing. A hosted proprietary API and a self-hosted checkpoint expose different operational responsibilities and control surfaces.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Compare Language Models Using Your Task and Constraints",
+        "seo_description": "Build a model comparison around representative queries, latency, access and deployment requirements instead of relying on a benchmark ranking.",
+        "content_updated_at": "2026-11-30T20:18:41Z",
+        "faqs": [
+          {
+            "question": "Does a larger model always produce a better product?",
+            "answer": "No. Measured task capability, response time, cost, data handling and deployment constraints jointly determine suitability. A larger parameter count cannot resolve every operational requirement."
+          },
+          {
+            "question": "What does open-weight mean for a deployment decision?",
+            "answer": "It indicates weight availability under applicable terms. It does not by itself establish an unrestricted license, instruction-following behavior or acceptable performance on your task."
+          },
+          {
+            "question": "How should I compare a hosted API with self-hosting?",
+            "answer": "Evaluate the same task outcomes and workload while making the operational differences explicit: infrastructure ownership, update control, access boundaries and current service or model terms."
+          },
+          {
+            "question": "What if no model meets both quality and latency targets?",
+            "answer": "Report the failed constraints, inspect the workload and test clearly identified alternatives. Do not quietly lower a threshold and present the new result as satisfying the original requirement."
+          }
+        ],
         "sources": [
           "https://ai.meta.com/research/publications/the-llama-3-herd-of-models",
           "https://huggingface.co/docs/transformers/llm_tutorial",
@@ -613,7 +1033,28 @@
         "title": "RAG pipeline and evidence contracts",
         "id": "genai-rag-pipeline",
         "summary": "Retrieval-augmented generation conditions a language model on retrieved evidence. Retrieval supplies information; it does not train the generator or prove that an answer is true.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "RAG Pipelines: Evidence, Citations and Failure Diagnosis",
+        "seo_description": "Trace a RAG answer from source revision to citation, diagnose missing evidence, and distinguish citation validity from factual support.",
+        "content_updated_at": "2026-11-30T20:18:59.770578Z",
+        "faqs": [
+          {
+            "question": "Does RAG stop all hallucinations?",
+            "answer": "No. Retrieved material may be wrong or incomplete, and generation can misuse it. Evaluate evidence coverage and claim support independently, including questions the corpus cannot answer."
+          },
+          {
+            "question": "Should every answer sentence have a citation?",
+            "answer": "Cite factual claims that depend on source evidence. Link each such claim to an identifiable supporting passage; punctuation-level citation density is less useful than a clear support relationship."
+          },
+          {
+            "question": "What should happen when a cited document is deleted?",
+            "answer": "The application should stop serving its text and handle the citation as unavailable under the document lifecycle policy. Cached answers need the same access and deletion considerations."
+          },
+          {
+            "question": "How do I debug an incorrect RAG answer?",
+            "answer": "Inspect the source revision, authorized candidates, selected passages and generated claim in order. Identify the first stage that lost or distorted the required information."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
@@ -625,7 +1066,28 @@
         "title": "Document loading, chunking and metadata",
         "id": "genai-chunking-metadata",
         "summary": "Chunking turns documents into retrievable units while preserving enough context to answer questions. Chunk size is a tradeoff between semantic completeness and retrieval specificity.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Chunking Documents Without Losing Context",
+        "seo_description": "Keep headings, table context and revision metadata with document chunks, and learn what a fixed-width chunking demo does and does not prove.",
+        "content_updated_at": "2026-11-30T20:18:59.770685Z",
+        "faqs": [
+          {
+            "question": "What is the best chunk size for RAG?",
+            "answer": "There is no universal value. Choose candidates based on document structure and encoder constraints, then evaluate the evidence needed for representative questions."
+          },
+          {
+            "question": "Should I split a document at every heading?",
+            "answer": "Headings are useful signals, but a section may be too long or may depend on a neighbouring table. Retain structure and check the resulting evidence units."
+          },
+          {
+            "question": "Why store chunk offsets?",
+            "answer": "Offsets help locate and display source material, investigate wrong citations and identify which parts require reprocessing after a document revision."
+          },
+          {
+            "question": "Does overlap guarantee better retrieval?",
+            "answer": "No. It can preserve information near boundaries but also produces repeated material. Measure distinct evidence coverage and the context consumed by duplicates."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
@@ -636,7 +1098,28 @@
         "title": "Vector databases and similarity search",
         "id": "genai-vector-indexes",
         "summary": "A vector index finds nearby embeddings under a chosen similarity metric. Approximate nearest-neighbor search trades some exact recall for speed and memory efficiency.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Vector Indexes: Exact Baselines and Search Recall",
+        "seo_description": "Compare approximate vector search with an exact baseline, trace filtering losses, and explain stable ranking in a small Python search example.",
+        "content_updated_at": "2026-11-30T20:18:59.770690Z",
+        "faqs": [
+          {
+            "question": "How is approximate search different from exact search?",
+            "answer": "Exact search evaluates the chosen comparison over all eligible items. Approximate methods use an index strategy that can reduce work while potentially missing some exact nearest neighbours."
+          },
+          {
+            "question": "Can two documents receive the same vector score?",
+            "answer": "Yes. Specify a deterministic secondary ordering if the application needs stable results, rather than depending on incidental dictionary or index iteration order."
+          },
+          {
+            "question": "Why can filtering reduce the number of search results?",
+            "answer": "A limited candidate list may contain ineligible items. Removing them afterwards leaves fewer valid candidates unless retrieval obtains additional eligible results."
+          },
+          {
+            "question": "When should an embedding index be rebuilt?",
+            "answer": "Reconsider it when the encoding recipe changes or documents are revised. Version the change and verify compatibility, relevance and lifecycle behaviour before switching."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
@@ -647,7 +1130,28 @@
         "title": "Hybrid retrieval and reranking",
         "id": "genai-hybrid-reranking",
         "summary": "Hybrid search combines lexical and semantic retrieval. A reranker then scores a smaller candidate set with more expensive query-document interaction.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Hybrid Search and Reranking: Trace the Candidate Pool",
+        "seo_description": "Learn rank fusion, exact-identifier retrieval and reranking limits with a worked candidate example and a deterministic Python fusion calculation.",
+        "content_updated_at": "2026-11-30T20:18:59.770695Z",
+        "faqs": [
+          {
+            "question": "Do I need hybrid search for every RAG application?",
+            "answer": "No. Use representative queries to identify failures one retrieval method does not address. Keep the additional retrieval path only when its benefits justify its cost and complexity."
+          },
+          {
+            "question": "Is rank fusion the same as reranking?",
+            "answer": "No. Fusion combines retrieval lists using a chosen rule. Reranking applies another relevance model or scoring procedure to the resulting candidate set."
+          },
+          {
+            "question": "Why should candidates be deduplicated before reranking?",
+            "answer": "Duplicate evidence spends scoring and context budget repeatedly. Stable identifiers help consolidate repeated hits while retaining their retrieval provenance."
+          },
+          {
+            "question": "Can a reranker fix low candidate recall?",
+            "answer": "It cannot recover a passage it never receives. Inspect whether required evidence is present in the candidate pool before changing the reranker."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
@@ -658,7 +1162,28 @@
         "title": "Advanced RAG and retrieval evaluation",
         "id": "genai-advanced-rag-evaluation",
         "summary": "Advanced RAG adds selective query rewriting, decomposition, or iterative retrieval when a single lookup cannot supply sufficient evidence. Extra steps must justify their complexity.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Evaluate RAG: Evidence Coverage and Bounded Retrieval",
+        "seo_description": "Define required evidence, distinguish retrieval recall from answer support, and evaluate when another RAG search step is worth taking.",
+        "content_updated_at": "2026-11-30T20:18:59.770698Z",
+        "faqs": [
+          {
+            "question": "What is retrieval recall in a RAG evaluation?",
+            "answer": "State the chosen definition. In this lesson it is the fraction of annotated required evidence units present in the retrieved set, which differs from approximate-index neighbour recall."
+          },
+          {
+            "question": "Can a grounded answer still be incomplete?",
+            "answer": "Yes. It can faithfully repeat one source while failing to cover another part of the question. Evaluate completeness separately from support."
+          },
+          {
+            "question": "When should a RAG workflow search again?",
+            "answer": "When it identifies a specific evidence gap that another permitted retrieval step could plausibly resolve, while staying inside its budget. Repetition alone is not a reason."
+          },
+          {
+            "question": "Should an automated evaluator replace human review?",
+            "answer": "Use it as one measurement aid. Review scoring criteria, inspect disagreements and retain representative human checks, especially where source evidence is ambiguous."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.ragas.io/en/stable/concepts/metrics/",
@@ -670,7 +1195,28 @@
         "title": "Fine-tuning, LoRA, QLoRA and PEFT",
         "id": "genai-lora-qlora-peft",
         "summary": "Parameter-efficient fine-tuning adapts selected trainable parameters while keeping most pretrained weights frozen. LoRA expresses weight updates through two low-rank matrices.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "LoRA and QLoRA: Parameters, Memory and Evaluation",
+        "seo_description": "Calculate LoRA parameter counts, distinguish frozen-weight storage from trainable updates, and review adapter compatibility and held-out behaviour.",
+        "content_updated_at": "2026-11-30T20:18:59.770701Z",
+        "faqs": [
+          {
+            "question": "Does LoRA reduce the size of the original base model?",
+            "answer": "Not by itself. It reduces the trainable update representation. The base weights still exist, although some training approaches also quantize their storage."
+          },
+          {
+            "question": "Is a higher LoRA rank always better?",
+            "answer": "No. Rank changes update capacity and parameter count. Select it using the task, data and measured validation behaviour rather than a universal rule."
+          },
+          {
+            "question": "How does QLoRA differ from ordinary LoRA?",
+            "answer": "QLoRA uses a quantized frozen base with low-rank adaptation. Quantized storage and computation or optimizer precision are separate implementation choices."
+          },
+          {
+            "question": "Should I fine-tune a model to store changing course policies?",
+            "answer": "For frequently changing facts, maintain an authoritative information source and appropriate retrieval. Fine-tuning is better justified by a tested behavioural adaptation requirement."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
           "https://huggingface.co/docs/transformers/llm_tutorial"
@@ -681,7 +1227,28 @@
         "title": "Quantization and precision tradeoffs",
         "id": "genai-quantization",
         "summary": "Quantization represents numbers with a smaller set of discrete values. Scale and zero point map values between integer storage and an approximate floating-point representation.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Quantization: Rounding, Clipping and Serving Tradeoffs",
+        "seo_description": "Trace a symmetric quantization example, distinguish reconstruction error from task quality, and investigate when a smaller model is not faster.",
+        "content_updated_at": "2026-11-30T20:18:59.770704Z",
+        "faqs": [
+          {
+            "question": "Does quantization always make inference faster?",
+            "answer": "No. Performance depends on the device, kernels, conversion overhead and workload. Compare the actual serving path using a controlled benchmark."
+          },
+          {
+            "question": "What is quantization scale?",
+            "answer": "It relates the discrete stored values to the represented numeric range. In the symmetric demonstration, reconstruction multiplies the integer by that scale."
+          },
+          {
+            "question": "What happens to values outside the quantizer range?",
+            "answer": "The illustrated scheme clips them to an endpoint. Several distinct values may then share the same representation, so relevant information can be lost."
+          },
+          {
+            "question": "How should an all-zero tensor be quantized?",
+            "answer": "The implementation needs a defined zero-range policy that avoids division by zero and represents zeros consistently. The small displayed example does not implement that general case."
+          }
+        ],
         "sources": [
           "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
           "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
@@ -693,7 +1260,28 @@
         "title": "LangChain, LangGraph and durable state",
         "id": "genai-langchain-langgraph",
         "summary": "Workflow orchestration connects model calls, retrieval, and tools. A state graph makes transitions explicit and can support checkpoints and controlled resumptions.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "LangGraph Workflows: State, Checkpoints and Replay",
+        "seo_description": "Trace workflow state and bounded routing, distinguish checkpoints from external effects, and reason about safe recovery after a tool timeout.",
+        "content_updated_at": "2026-11-30T20:18:59.770707Z",
+        "faqs": [
+          {
+            "question": "What does a LangGraph checkpoint preserve?",
+            "answer": "It preserves graph-state progress for its configured scope and backend. It is distinct from the authoritative records of external systems that tools may change."
+          },
+          {
+            "question": "Will an in-memory checkpointer survive a server restart?",
+            "answer": "No. Its state is held in process memory. Select an appropriate persistent backend when the workflow must recover after the process ends."
+          },
+          {
+            "question": "Why use explicit state instead of one long prompt?",
+            "answer": "Explicit state makes transitions, stopping conditions and recovery decisions easier to inspect. The model can still help with a step without owning every control decision."
+          },
+          {
+            "question": "Can restarting a node repeat an external action?",
+            "answer": "Yes, depending on where the failure occurred. Use an operation identity and the external system’s supported protections, and reconcile ambiguous outcomes."
+          }
+        ],
         "sources": [
           "https://docs.langchain.com/oss/python/langgraph/overview",
           "https://www.anthropic.com/research/building-effective-agents"
@@ -704,7 +1292,28 @@
         "title": "MCP, tools, memory and multi-agent systems",
         "id": "genai-mcp-tools-multiagent",
         "summary": "MCP standardizes communication between AI applications and external capabilities. Tool availability does not imply that an agent is authorized to execute every exposed operation.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "MCP Tools and Agents: Capability Is Not Authorization",
+        "seo_description": "Understand MCP host, client and server roles, validate tool arguments, scope agent memory, and diagnose permission boundaries with a small allowlist demo.",
+        "content_updated_at": "2026-11-30T20:18:59.770710Z",
+        "faqs": [
+          {
+            "question": "What is the difference between an MCP tool and an agent?",
+            "answer": "A tool exposes an operation through a defined interface. An agent chooses steps toward a task; its choices may include tool calls, subject to application permissions."
+          },
+          {
+            "question": "Does listing a tool mean a user approved its execution?",
+            "answer": "No. Discovery exposes a capability. The application still needs to enforce identity, access policy and the user-authorized scope for the particular action."
+          },
+          {
+            "question": "Can two agents verify each other’s answer?",
+            "answer": "They can provide useful review, but shared evidence and assumptions limit independence. Check sources and reproducible results rather than counting agreeing messages."
+          },
+          {
+            "question": "What should an agent store in shared memory?",
+            "answer": "Only information needed for the authorized collaboration, with clear provenance and ownership. Avoid copying secrets or unrelated personal context into a general shared store."
+          }
+        ],
         "sources": [
           "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
           "https://www.anthropic.com/research/building-effective-agents",
@@ -716,7 +1325,28 @@
         "title": "Building a grounded GenAI application",
         "id": "genai-grounded-app-integration",
         "summary": "A complete application combines ingestion, retrieval, generation, user identity, and a usable evidence display. Correctness depends on the boundaries between these components.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Build a Grounded GenAI App Across Document Lifecycles",
+        "seo_description": "Trace upload, ingestion, authorized retrieval and citation display, and test deletion and permission changes across a complete document assistant.",
+        "content_updated_at": "2026-11-30T20:18:59.770714Z",
+        "faqs": [
+          {
+            "question": "Why can an uploaded file be missing from answers?",
+            "answer": "Processing may still be running or may have failed, access may exclude it, or retrieval may miss it. Expose ingestion state and inspect those stages separately."
+          },
+          {
+            "question": "Should the browser supply the tenant used for retrieval?",
+            "answer": "The server should derive authorization context from trusted identity and membership checks. A browser parameter alone must not determine which tenant’s documents are readable."
+          },
+          {
+            "question": "What should a source citation display?",
+            "answer": "An authorized document identity, the relevant supporting passage and its revision or context. A link title alone does not let the reader verify the claim."
+          },
+          {
+            "question": "How do I test document deletion in a GenAI application?",
+            "answer": "Query before deletion, withdraw the document, then check search, source resolution and applicable cached responses. Verify that removed text is no longer exposed through those paths."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
@@ -926,7 +1556,28 @@
         "title": "Production APIs and FastAPI concurrency",
         "id": "genai-production-api",
         "summary": "A production model API coordinates authentication, validation, model access, deadlines, and response delivery. Asynchronous handlers improve concurrency only when blocking work is managed correctly.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "FastAPI Model APIs: Concurrency, Deadlines and Retries",
+        "seo_description": "Trace blocking model calls, deadline budgets, streaming failures and retry safety in a production API, with interview-focused examples.",
+        "content_updated_at": "2026-11-30T20:18:53.717814+00:00",
+        "faqs": [
+          {
+            "question": "Does async def make a model run faster?",
+            "answer": "It changes how waiting work can share an event loop; it does not automatically speed up inference. Measure scheduling, upstream waits and actual compute separately."
+          },
+          {
+            "question": "Can a failed HTTP request have already generated an answer?",
+            "answer": "Yes. The response may have been lost after upstream work completed. That uncertainty is why retry and idempotency behavior must be designed together."
+          },
+          {
+            "question": "What should happen when a streaming client disconnects?",
+            "answer": "Stop unnecessary downstream work when cancellation is supported, release local capacity, and record the interrupted outcome. Cancellation capability and usage accounting depend on the integration."
+          },
+          {
+            "question": "How do I explain backpressure in an interview?",
+            "answer": "Describe the exact admission point, finite queue or concurrency budget, and the response when capacity is unavailable. Then show how a load test exercises that boundary."
+          }
+        ],
         "sources": [
           "https://fastapi.tiangolo.com/async/",
           "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
@@ -937,7 +1588,28 @@
         "title": "Scalable RAG system design",
         "id": "genai-rag-system-design",
         "summary": "Scalable RAG separates ingestion throughput from interactive retrieval and generation latency. Consistency, tenant isolation, and freshness are architectural concerns rather than prompt settings.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Scalable RAG: Ingestion, Revisions and Tenant Isolation",
+        "seo_description": "Design searchable document revisions, isolated tenants and independent ingestion capacity for a RAG system that serves changing content.",
+        "content_updated_at": "2026-11-30T20:18:53.717906+00:00",
+        "faqs": [
+          {
+            "question": "Why do different users receive old and new RAG answers?",
+            "answer": "They may hit replicas, caches or retrievers using different active revisions. Trace the corpus identifier used for each request before blaming generation randomness."
+          },
+          {
+            "question": "Should every RAG application use a separate vector database?",
+            "answer": "No. Choose storage and search capabilities from retrieval, update and operational requirements. A component category alone does not establish relevance or isolation."
+          },
+          {
+            "question": "How should failed document ingestion be retried?",
+            "answer": "Use recorded stage and revision identity to retry safely. Avoid activating incomplete artifacts, and make duplicate submissions distinguishable from a new document version."
+          },
+          {
+            "question": "What makes a RAG system-design answer convincing?",
+            "answer": "State freshness and access expectations, walk through an update and a failed import, and identify which data and index revision an answer can use."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
@@ -949,7 +1621,28 @@
         "title": "LLM evaluation, RAGAS and model judges",
         "id": "genai-evaluation-judges",
         "summary": "Evaluation measures behavior against a defined task and evidence standard. Retrieval metrics, answer correctness, faithfulness, and user outcomes describe different properties.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "LLM Evaluation: Evidence, Rubrics and Judge Calibration",
+        "seo_description": "Separate retrieval coverage, factual correctness and evidence support; build an evaluation rubric and investigate unreliable model-judge scores.",
+        "content_updated_at": "2026-11-30T20:18:53.717910+00:00",
+        "faqs": [
+          {
+            "question": "Can an LLM judge replace human evaluation?",
+            "answer": "It can help score well-defined properties, but it needs calibration and inspection of disagreements. Human review remains useful for ambiguous labels, consequential errors and changes outside the evaluated task."
+          },
+          {
+            "question": "Why do two judge runs give different scores?",
+            "answer": "Sampling settings, input order, ambiguous rubrics and model changes can affect judgments. Preserve configurations and compare repeated decisions on the same cases."
+          },
+          {
+            "question": "What if I have no reference answer?",
+            "answer": "Use checks whose interpretation does not require one, or collect suitable references. Do not label an unsupported proxy as answer correctness or full evidence recall."
+          },
+          {
+            "question": "How should an empty evaluation set be reported?",
+            "answer": "Report no data and the zero denominator. Returning a perfect score would turn missing evidence into an unjustified success claim."
+          }
+        ],
         "sources": [
           "https://docs.ragas.io/en/stable/concepts/metrics/",
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
@@ -960,7 +1653,28 @@
         "title": "Guardrails, prompt injection and AI security",
         "id": "genai-guardrails-injection",
         "summary": "Prompt injection occurs when untrusted content attempts to redirect application behavior. It is a trust-boundary problem, including indirect instructions hidden in retrieved documents or tool results.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Prompt Injection: Trust Boundaries and Safe Tool Actions",
+        "seo_description": "Trace indirect prompt injection through retrieved text and tool calls, then design controls that prevent unauthorized actions and data exposure.",
+        "content_updated_at": "2026-11-30T20:18:53.717913+00:00",
+        "faqs": [
+          {
+            "question": "What is indirect prompt injection?",
+            "answer": "It is an attempt to influence model behavior through material such as a retrieved page or tool response, rather than only through the current user's direct message."
+          },
+          {
+            "question": "Can a read-only tool still leak data?",
+            "answer": "Yes. A request can transmit information through a URL or search parameter even if the destination operation is described as reading. Inspect outbound arguments and destinations."
+          },
+          {
+            "question": "Should suspicious source text always stop every answer?",
+            "answer": "Decide according to the task and evidence needed. Ignore unauthorized instructions and preserve permitted behavior when safe; abstain or escalate when the remaining evidence cannot support the answer."
+          },
+          {
+            "question": "How do I demonstrate a prompt-injection fix?",
+            "answer": "Show the original unauthorized action path, the execution policy that blocks it, and regression cases that test both malicious input and the legitimate workflow."
+          }
+        ],
         "sources": [
           "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/",
           "https://www.anthropic.com/research/building-effective-agents",
@@ -972,7 +1686,28 @@
         "title": "Responsible AI, privacy and human oversight",
         "id": "genai-responsible-ai-privacy",
         "summary": "Responsible deployment requires understanding affected users, sensitive data, failure consequences, and appropriate human control. Average quality metrics can hide unequal or harmful outcomes.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Responsible AI: Privacy, Segments and Human Review",
+        "seo_description": "Map personal data across a GenAI workflow, evaluate language-specific failures, and make human review meaningful for consequential outputs.",
+        "content_updated_at": "2026-11-30T20:18:53.717915+00:00",
+        "faqs": [
+          {
+            "question": "What should a GenAI service log by default?",
+            "answer": "Prefer the operational details needed to investigate service behavior. Treat raw prompts and tool results as deliberate diagnostic collection with access and retention controls, rather than an automatic logging default."
+          },
+          {
+            "question": "Is pseudonymized text anonymous?",
+            "answer": "Not necessarily. A remaining identifier or contextual combination can permit a person to be linked back to the text. Assess that possibility in the actual data flow."
+          },
+          {
+            "question": "When is a human review step meaningful?",
+            "answer": "When the reviewer receives usable evidence, can reject or change the recommendation, and acts before the consequence occurs. The product also needs a clear route for unresolved cases."
+          },
+          {
+            "question": "How should a student discuss privacy in a project interview?",
+            "answer": "Name the collected fields, where they travel, who can access them, and what the prototype deliberately excludes. Separate demonstrated technical controls from requirements needing qualified review."
+          }
+        ],
         "sources": [
           "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/",
           "https://ai.meta.com/research/publications/the-llama-3-herd-of-models"
@@ -983,7 +1718,28 @@
         "title": "LLMOps, observability and controlled releases",
         "id": "genai-llmops-monitoring",
         "summary": "LLMOps manages the versions and operational behavior of model-powered applications. Model, prompt, retriever, corpus, and tool changes can each alter outcomes.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "LLMOps: Traces, Version Bundles and Safe Releases",
+        "seo_description": "Diagnose GenAI regressions with stage traces and compatible model, prompt and index versions; design a useful canary and rollback check.",
+        "content_updated_at": "2026-11-30T20:18:53.717919+00:00",
+        "faqs": [
+          {
+            "question": "What is different about monitoring a GenAI application?",
+            "answer": "Alongside availability and latency, changes to prompts, evidence and model behavior can alter answer quality. Track those versions and evaluate the task outcomes the product actually needs."
+          },
+          {
+            "question": "What should a useful GenAI trace contain?",
+            "answer": "A request correlation identity, stage relationships or timings, status, and relevant component versions. The exact payload must respect the application's data-access and retention choices."
+          },
+          {
+            "question": "How can a canary give a misleading result?",
+            "answer": "Its traffic may differ from the baseline, or too few cases may be observed. Compare request characteristics and known failure segments before trusting an overall average."
+          },
+          {
+            "question": "Why can rollback fail to fix a regression?",
+            "answer": "A cache, schema, queued job or dependent component can remain incompatible. Verify a complete user-facing path using the intended restored version bundle."
+          }
+        ],
         "sources": [
           "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
           "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
@@ -995,7 +1751,28 @@
         "title": "Latency, token cost and caching",
         "id": "genai-latency-token-cost",
         "summary": "GenAI cost and latency depend on prompt length, generated length, model choice, concurrency, and caching. Optimize against an explicit quality target rather than minimizing one metric in isolation.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "LLM Latency and Cost: Token Budgets and Cache Tradeoffs",
+        "seo_description": "Measure time to first token and total response time, calculate illustrative token cost, and evaluate cache misses and stale evidence.",
+        "content_updated_at": "2026-11-30T20:18:53.717921+00:00",
+        "faqs": [
+          {
+            "question": "Is streaming always lower latency?",
+            "answer": "Streaming changes when output becomes visible; it does not guarantee that the full answer completes earlier. Measure first-token and completion times for the same workload."
+          },
+          {
+            "question": "How do I estimate token cost safely in a project?",
+            "answer": "Record actual input and output counts and the configured service's current metering rules. Label toy prices explicitly and keep other charge categories separate."
+          },
+          {
+            "question": "When should an answer cache be invalidated?",
+            "answer": "When a change makes the stored answer inappropriate for its retrieval and access context, such as an active document revision or permission change. The exact policy follows product requirements."
+          },
+          {
+            "question": "What is a useful cost-optimization interview example?",
+            "answer": "Show one controlled change, its effect on measured units and latency, and checks that required answer content remains correct. State what the experiment did not measure."
+          }
+        ],
         "sources": [
           "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
           "https://huggingface.co/docs/transformers/llm_tutorial"
@@ -1006,7 +1783,28 @@
         "title": "GPU inference, batching and KV memory",
         "id": "genai-gpu-inference",
         "summary": "GPU inference performance depends on model weights, activations, KV cache, memory bandwidth, and scheduling. Different request phases stress hardware differently.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "GPU Inference: Prefill, KV Cache and Batching",
+        "seo_description": "Reason about prefill and decoding, calculate a small KV-cache example, and explain why batching throughput can conflict with response latency.",
+        "content_updated_at": "2026-11-30T20:18:53.717924+00:00",
+        "faqs": [
+          {
+            "question": "What is the KV cache used for?",
+            "answer": "It retains attention key and value state so decoding can reuse earlier computation. The exact memory layout and optimization strategy depend on the model and serving implementation."
+          },
+          {
+            "question": "Does doubling batch size always double useful throughput?",
+            "answer": "No. Memory capacity, scheduling and the workload can change the result, and response delays may become unacceptable. Measure throughput together with user-facing latency."
+          },
+          {
+            "question": "Why can longer conversations cause memory pressure?",
+            "answer": "More retained tokens can require more cached state for active sequences. Other runtime allocations and the system's cache-management policy also affect actual memory use."
+          },
+          {
+            "question": "Can the toy formula predict a real model's exact memory?",
+            "answer": "No. It counts specified KV arrays under simple assumptions. It excludes weights and other allocations and needs the actual architecture and storage policy for a realistic estimate."
+          }
+        ],
         "sources": [
           "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
           "https://ai.meta.com/research/publications/the-llama-3-herd-of-models"
@@ -1017,7 +1815,28 @@
         "title": "Docker, Kubernetes and cloud deployment",
         "id": "genai-docker-k8s-cloud",
         "summary": "Containers package an application runtime, while orchestration manages replicas, networking, rollout, and recovery. Successful deployment also requires model readiness, secrets, and external dependencies.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "Docker and Kubernetes: Model Readiness and Rollouts",
+        "seo_description": "Distinguish startup, readiness and liveness for a model service; reason about cold starts, draining requests and compatible rollbacks.",
+        "content_updated_at": "2026-11-30T20:18:53.717926+00:00",
+        "faqs": [
+          {
+            "question": "What is the difference between readiness and liveness?",
+            "answer": "Readiness concerns whether a Pod should receive traffic; liveness concerns whether a container needs restarting. A process can be alive yet temporarily unready."
+          },
+          {
+            "question": "Why use a startup probe for a model service?",
+            "answer": "Model initialization may legitimately take longer than an ordinary request. A separate startup check lets probe behavior reflect that phase instead of treating loading as immediate failure."
+          },
+          {
+            "question": "Does a Docker image contain all model behavior?",
+            "answer": "Only if all relevant artifacts and configuration are fixed through it. Externally loaded weights, prompts, tools and indexes can change the behavior independently."
+          },
+          {
+            "question": "What proves a rollout succeeded for users?",
+            "answer": "A request through the intended traffic path reaches a ready replica, uses the expected compatible configuration, and completes correctly. Deployment status is one part of that evidence."
+          }
+        ],
         "sources": [
           "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
           "https://fastapi.tiangolo.com/async/",
@@ -1029,7 +1848,28 @@
         "title": "Production debugging and MNC mock interviews",
         "id": "genai-incident-response-projects",
         "summary": "Production debugging starts with a reproducible symptom, bounded impact, and evidence. Interview preparation should demonstrate reasoning and truthful engineering ownership rather than memorized claims.",
-        "status": "THIN",
+        "status": "COMPLETE",
+        "seo_title": "GenAI Incidents: Debugging Evidence and Honest Interviews",
+        "seo_description": "Investigate a RAG answer regression, verify mitigation, and turn a real or clearly simulated incident into a truthful technical interview story.",
+        "content_updated_at": "2026-11-30T20:18:53.717928+00:00",
+        "faqs": [
+          {
+            "question": "How do I debug a sudden increase in unsupported answers?",
+            "answer": "Collect representative failures and trace evidence selection, component versions and generation inputs. Identify the first boundary where expected behavior differs before selecting a fix."
+          },
+          {
+            "question": "What if I have never managed a production incident?",
+            "answer": "Say so. Explain a clearly labelled local failure exercise or describe a reasoned approach. Interviewers can assess your diagnosis without a fabricated operational history."
+          },
+          {
+            "question": "Why must mitigation and root cause be separate?",
+            "answer": "A rollback may reduce impact without explaining why the failure occurred. Keep a record of the symptom and candidate cause so the underlying mechanism can still be tested."
+          },
+          {
+            "question": "What belongs in a capstone incident report?",
+            "answer": "Include the reproduction, affected path, timeline, evidence, safe mitigation, recovery checks and one verified regression test. State remaining unknowns and your own contribution."
+          }
+        ],
         "sources": [
           "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
           "https://docs.ragas.io/en/stable/concepts/metrics/",

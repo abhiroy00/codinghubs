@@ -14,7 +14,9 @@ const get = async path => {
 }
 const sitemap = await get('/sitemap.xml')
 assert.equal(sitemap.status, 200)
-const urls = [...sitemap.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+const interviewSitemap=await get('/sitemap-interview.xml')
+assert.equal(interviewSitemap.status,200)
+const urls = [...(sitemap.html+interviewSitemap.html).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 assert.equal(new Set(urls).size, urls.length)
 const rows = []
 for (const url of urls) {
@@ -53,7 +55,7 @@ for (const [slug, primary] of [['data-science-pro', 'data-science'], ['aws-solut
   const { html: _, ...row } = await get(`/interview/${slug}/`)
   assert.equal(row.status, 200)
   assert.deepEqual(row.canonicals, [`${SITE}/interview/${primary}/`])
-  assert.equal(row.noindex || excludesIndexing(row.xRobotsTag ?? ''), false)
+  assert.equal(row.noindex || excludesIndexing(row.xRobotsTag ?? ''), true)
   assert.ok(!urls.includes(SITE + row.path))
   aliases.push(row)
 }

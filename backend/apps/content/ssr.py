@@ -195,7 +195,7 @@ def blog_list(request):
     from .serializers import BlogCardSerializer
 
     items = BlogCardSerializer(pg.object_list, many=True).data
-    seo = listing_seo('blog', page, [('category', cat)], indexable=not query and paginator.count > 0, topic=topic, items=items)
+    seo = listing_seo('blog', page, [('category', cat)], indexable=not query and not cat and paginator.count > 0, topic=topic, items=items)
     public = Blog.objects.public().values('pk')
     cats = [{'name': c.name, 'slug': c.slug, 'blog_count': c.n} for c in BlogCategory.objects.annotate(n=Count('blogs', filter=Q(blogs__pk__in=public))).filter(n__gt=0).order_by('name')]
     html = render_to_string('content/blog_list.html', {'items': card_ctx(items, '/blog'), 'page': pg, 'cat': cat, 'topic': topic, 'categories': cats, 'query': query})
@@ -244,7 +244,7 @@ def case_list(request):
     from .serializers import CaseCardSerializer
 
     items = CaseCardSerializer(pg.object_list, many=True).data
-    seo = listing_seo('case', page, [('industry', industry)], indexable=not query and paginator.count > 0)
+    seo = listing_seo('case', page, [('industry', industry)], indexable=not query and not industry and paginator.count > 0)
     industries = sorted(set(public_case_qs().exclude(industry='').values_list('industry', flat=True)))
     html = render_to_string('content/case_list.html', {'items': card_ctx(items, '/case-studies'), 'page': pg, 'query': query, 'industries': industries, 'industry': industry})
     data = {'kind': 'case-list', 'page': page, 'industry': industry, 'q': query, 'results': items, 'count': paginator.count, 'industries': industries}

@@ -4,7 +4,7 @@ const root = path.resolve(import.meta.dirname, '..')
 const generated = path.join(root, 'src/learning/genai-generated')
 const dist = path.join(root, 'dist')
 const manifest = JSON.parse(fs.readFileSync(path.join(generated, 'manifest.json'), 'utf8'))
-const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')+fs.readFileSync(path.join(dist,'sitemap-interview.xml'),'utf8')
 const redirects = fs.readFileSync(path.join(root, 'dist-nginx/lesson-days.map'), 'utf8')
 const site = 'https://codinghubs.in'
 const assert = (ok, message) => { if (!ok) throw new Error(message) }
@@ -38,7 +38,9 @@ for (const level of manifest) {
     const nodes = graph(html)
     const resource = nodes.find(n => n['@type'] === 'LearningResource' && n.url === site + url)
     if (indexed) assert(resource?.name && resource.isAccessibleForFree === true, 'Missing truthful resource schema: ' + url)
-    assert(!nodes.some(n => ['FAQPage', 'QAPage', 'Review', 'AggregateRating'].includes(n['@type'])), 'Unsupported rich-result markup: ' + url)
+    assert(!nodes.some(n => ['QAPage', 'Review', 'AggregateRating'].includes(n['@type'])), 'Unsupported rich-result markup: ' + url)
+    const faq=nodes.find(n=>n['@type']==='FAQPage')
+    if(faq)for(const q of faq.mainEntity){assert(html.includes(q.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;').replaceAll("'",'&#x27;')), 'FAQ question must be visible: '+url)}
     if (route.article) {
       if (indexed) for (const source of route.article.sources) assert(resource.citation?.includes(source), 'Missing article citation: ' + url)
       for (const q of data.questions.filter(q => q.article === route.article.slug)) {
@@ -53,3 +55,4 @@ const landing = fs.readFileSync(path.join(dist, 'interview/generative-ai/index.h
 assert(graph(landing).some(n => n['@type'] === 'ItemList' && n.numberOfItems === 4), 'Missing four-level roadmap schema')
 assert(answers === 400, 'Not all interview answers are discoverable in article HTML')
 console.log(`PASS: ${pages} GenAI pages (${indexedPages} indexed by the completeness rule), 30 day URLs redirected to articles, distinct descriptions, first-paint CSS and ${answers} prerendered question answers.`)
+await import('./validate-interview-sitemap.mjs')

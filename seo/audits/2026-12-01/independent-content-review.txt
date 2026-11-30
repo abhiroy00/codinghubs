@@ -1,0 +1,57 @@
+PASS: 4 x 10 source units match 4 x 10 enrichment records; 37 supplements and 3 replacement lessons.
+PASS: no repeated intro across 40 records.
+PASS: no repeated title across 40 records.
+PASS: no repeated description across 40 records.
+PASS: no repeated paragraph across 40 records.
+PASS: no repeated FAQ question across 40 records.
+PASS: no repeated FAQ answer across 40 records.
+PASS: all 40 titles <=60 characters, descriptions <=155, flags needs_review/published/public, valid update timestamps, 4 visible-FAQ source records per lesson.
+PASS: all 40 original Python programs execute and exactly match displayed output (ignoring trailing newline).
+PASS: replacement Python program data-splits-leakage executes and matches displayed output.
+PASS: replacement Python program activation-functions executes and matches displayed output.
+PASS: replacement Python program embeddings-vectors executes and matches displayed output.
+PASS: nucleus rejects invalid negative-tail distribution, NaN threshold, NaN probability and infinite probability.
+Maximum cross-page directional 8-word containment for combined source teaching: 0.0022 (qkv-attention / vector-indexes).
+Maximum directional containment against another original unit: 0.0022 (vector-indexes / qkv-attention).
+Independent unique teaching-token count: min 891, max 1365. All >=800: True.
+  activation-functions: 1188
+  advanced-rag-evaluation: 912
+  ai-ml-deep-learning: 1048
+  chunking-metadata: 911
+  context-prefill-decode: 1023
+  data-splits-leakage: 1260
+  docker-k8s-cloud: 891
+  embeddings-vectors: 1365
+  encoder-decoder-families: 1010
+  evaluation-judges: 913
+  generative-discriminative: 1008
+  gpu-inference: 898
+  gradients-backprop: 1040
+  grounded-app-integration: 973
+  guardrails-injection: 917
+  hallucinations-and-limits: 993
+  heads-masks-kv: 1041
+  hybrid-reranking: 905
+  incident-response-projects: 927
+  langchain-langgraph: 919
+  latency-token-cost: 917
+  llmops-monitoring: 912
+  lora-qlora-peft: 928
+  mcp-tools-multiagent: 931
+  model-comparison: 1040
+  neurons-and-mlp: 1004
+  nlp-tokenization: 992
+  positions-rope: 995
+  probability-next-token: 1004
+  production-api: 931
+  prompting-reasoning: 1054
+  qkv-attention: 1058
+  quantization: 911
+  rag-pipeline: 956
+  rag-system-design: 896
+  responsible-ai-privacy: 945
+  sampling-temperature: 1066
+  structured-tools: 1031
+  transformer-blocks: 1007
+  vector-indexes: 916
+LIMIT: this is source/content verification, not a rendered browser check. Original-question bank repetition and page controls are excluded from these independent counts. No shared source or generated output changed.

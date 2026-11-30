@@ -21,6 +21,7 @@ from apps.accounts.tokens import revoke_all_tokens
 from apps.courses.models import Course, CourseCategory, CourseQuestion
 from apps.enrollments.models import Enrollment
 from apps.leads.models import Lead
+from apps.leads.serializers import LeadSerializer as PublicLeadSerializer
 from apps.payments.models import Order
 from apps.tutors.models import TutorBooking
 from apps.tutors.serializers import TutorBookingAdminSerializer
@@ -167,6 +168,18 @@ class LeadSerializer(serializers.ModelSerializer):
         read_only_fields = ('id', 'name', 'phone', 'course', 'mode', 'source_page', 'utm_source', 'utm_medium', 'utm_campaign', 'created_at', 'email', 'education', 'whatsapp_consent', 'campaign')
 
     campaign_title = serializers.CharField(source='campaign.title', read_only=True, default='')
+
+    def validate_notes(self, value):
+        existing = self.instance.notes if self.instance else ''
+        prefix = PublicLeadSerializer.DEMO_PREFERENCE_PREFIX
+        if not existing.startswith(prefix):
+            return value
+        # The public form's first line is scheduling metadata. Staff may replace or
+        # clear their own notes without changing that preference or retry identity.
+        preference = existing.partition('\n')[0]
+        if value.startswith(prefix):
+            value = value.partition('\n')[2]
+        return preference + '\n' + value
 
 
 def filtered_leads(request):

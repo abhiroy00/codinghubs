@@ -28,7 +28,7 @@ export function learningMeta(kind: 'courses' | 'interview', slug?: string): Seo 
   const completeLessons = !prep || !course ? 0 : course.slug === 'generative-ai'
     ? GENAI_LEVELS.filter(l => genaiHubStatus(l) === 'COMPLETE').length
     : COURSE_ROADMAPS[course.slug]?.completeLessons ?? 0
-  const status: ContentStatus = slug && !course ? 'PLACEHOLDER' : prep && course ? hubStatus(completeLessons) : 'COMPLETE'
+  const status: ContentStatus = prep && source && source.primary !== slug ? 'THIN' : slug && !course ? 'PLACEHOLDER' : prep && course ? hubStatus(completeLessons) : 'COMPLETE'
   const robots = getRobotsDirective({ kind: 'content', status })
   const description = course
     ? prep ? 'Prepare for ' + course.name + ' interviews with topic-wise answers, practical examples and ' + (source?.complete ? 'a 30-day study roadmap.' : 'available subject-specific lessons.')

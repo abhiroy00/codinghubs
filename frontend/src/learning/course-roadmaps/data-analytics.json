@@ -348,7 +348,8 @@
                 "answer": 3,
                 "explanation": "Act is where the business changes something and the analyst tracks the impact, which feeds the next cycle."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -597,7 +598,8 @@
                 "answer": 2,
                 "explanation": "Many 'drops' are caused by broken tracking, late data loads or definition changes. Ruling these out first prevents chasing a false cause."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -856,7 +858,8 @@
                 "answer": 2,
                 "explanation": "Preserving raw data and logging rules lets anyone reproduce the cleaned dataset and understand its differences from the source."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

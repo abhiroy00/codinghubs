@@ -51,12 +51,19 @@ describe('published interview indexing', () => {
         ? 'index, follow, max-image-preview:large' : 'noindex, follow')
     }
   })
+  it('only describes FAQs while the lesson can display them',()=>{
+    const article=GENAI_LEVELS[0].articleSlugs.find(a=>a.slug==='activation-functions')!
+    const visible=JSON.stringify(genaiMeta(1,article.slug).json_ld)
+    expect(visible).toContain('FAQPage')
+    expect(visible).toContain(article.faqs[0].question)
+    expect(JSON.stringify(genaiMeta(1,article.slug,undefined,false).json_ld)).not.toContain('FAQPage')
+  })
   it('keeps a course without any COMPLETE lesson out of the index', () => {
     expect(learningMeta('interview', 'cissp').robots).toBe('noindex, follow')
   })
   it('consolidates the Data Science alias on its published primary', () => {
     const seo = learningMeta('interview', 'data-science-pro')
-    expect(seo.robots).not.toContain('noindex')
+    expect(seo.robots).toBe('noindex, follow')
     expect(seo.canonical).toBe('https://codinghubs.in/interview/data-science/')
   })
   it('keeps a workspace without a published source excluded', () => {

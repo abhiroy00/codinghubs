@@ -332,6 +332,13 @@ class SeoTests(ShopBase):
     def ld(self, html):
         return json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
 
+    def test_project_filters_remain_noindex(self):
+        Project.objects.create(title='Filtered demo', slug='filtered-demo', category='Python', status='published', published_at=timezone.now())
+        for query in ('category=Python', 'difficulty=beginner', 'q=demo'):
+            response = self.anon.get('/projects?' + query)
+            self.assertEqual(response.status_code, 200)
+            self.assertIn('<meta name="robots" content="noindex, follow">', response.content.decode())
+
 
     def test_unknown_and_draft_pages_are_real_404s(self):
         for u in ('/store/nope', '/projects/nope', '/project-guides/nope'):

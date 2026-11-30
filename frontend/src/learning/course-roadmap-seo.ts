@@ -5,7 +5,7 @@ import type { Seo } from '../content-pages/api'
 import { getRobotsDirective,hubStatus,type ContentStatus } from '../seo/robots'
 const truncate=(text:string,max:number)=>text.length<=max?text:text.slice(0,max-1).replace(/\s+\S*$/,'')+'…'
 /** Article title with its course as a suffix when it fits; otherwise the article title alone, never cut mid-suffix. */
-const fitTitle=(article:string,course:string)=>`${article} | ${course}`.length<=65?`${article} | ${course}`:truncate(article,65)
+const fitTitle=(article:string,course:string)=>`${article} | ${course}`.length<=60?`${article} | ${course}`:truncate(article,60)
 export function courseRoadmapMeta(slug:string,number:number,article?:string,day?:number):Seo {
  const course=COURSE_ROADMAPS[slug],level=course?.levels.find(l=>l.level===number)
  const reading=level?.articles.find(a=>a.slug===article),daily=level?.days.find(d=>d.day===day)
@@ -15,10 +15,10 @@ export function courseRoadmapMeta(slug:string,number:number,article?:string,day?
  // A day whose lesson is published is the same content as its article: the article is the one URL (days/<n>/ 301s there).
  const canonical=SITE_URL+(daily?.article?courseLevelPath(primary,number)+`articles/${daily.article}/`:path)
  const name=reading?.title??daily?.title??`${course?.name??'Course'}: ${level?.title??'Page unavailable'}`
- const title=reading?fitTitle(reading.title,course.name):truncate(daily?`${course.name}: Day ${day} Study Guide | Coding Hubs`:`${course?.name??'Course'}: Level ${number} Interview | Coding Hubs`,65)
- const description=truncate(reading?.description??`${course?.name??'Course'} ${daily?'day '+day:level?.title.toLowerCase()??'study plan'}: ${daily?'objectives, practical tasks and revision':`${level?.articleCount??0} available lessons, ${level?.questionCount??0} questions and a daily plan`}. Read freely and save practice progress.`,165)
+ const title=reading?fitTitle(reading.title,course.name):truncate(daily?`${course.name}: Day ${day} Study Guide | Coding Hubs`:`${course?.name??'Course'}: Level ${number} Interview | Coding Hubs`,60)
+ const description=truncate(reading?.description??`${course?.name??'Course'} ${daily?'day '+day:level?.title.toLowerCase()??'study plan'}: ${daily?'objectives, practical tasks and revision':`${level?.articleCount??0} available lessons, ${level?.questionCount??0} questions and a daily plan`}. Read freely and save practice progress.`,155)
  // Articles are exported only when the lesson is COMPLETE (scripts/sync-course-roadmaps.mjs); days without one are study briefs.
- const status:ContentStatus=!valid?'PLACEHOLDER':reading?'COMPLETE':day!==undefined?(daily?.article?'THIN':'PLACEHOLDER'):hubStatus(level?.articleCount??0)
+ const status:ContentStatus=primary!==slug?'THIN':!valid?'PLACEHOLDER':reading?'COMPLETE':day!==undefined?(daily?.article?'THIN':'PLACEHOLDER'):hubStatus(level?.articleCount??0)
  const robots=getRobotsDirective({kind:'content',status})
  const indexable=robots.startsWith('index')
  const trail=[['Home','/'],['Interview','/interview/'],[course?.name??'Course',`/interview/${primary}/`],[`Level ${number}`,courseLevelPath(primary,number)],...(article||day!==undefined?[[name,path]]:[])]

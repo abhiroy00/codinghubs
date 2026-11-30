@@ -16,10 +16,12 @@ const rows = []
 try {
   for (const width of [390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+    await context.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'application/javascript', body: '' }))
     await context.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname
       if (/\/brochures\/[^/]+\/$/.test(path) || path.startsWith('/api/courses/prep/')) return route.fulfill({ status: 404, json: { detail: 'Not in the public API fixture dataset; use the repository content.' } })
       const json = path.endsWith('/gigs/status/') ? { enabled: false }
+        : path === '/api/newsletter/feed/' ? { refreshed_at: null, stale: false, categories: [], sources: [], items: [] }
         : path === '/api/interview/resources/' ? { count: 0, results: [], categories: [], difficulties: [] }
         : /^\/api\/(blogs|case-studies|newsletter\/issues|projects|project-guides)\/$/.test(path) ? { count: 0, next: null, previous: null, results: [] }
         : []
@@ -50,7 +52,14 @@ try {
         if (course) {
           await expect(page.getByRole('region', { name: `${course.name} brochure`, exact: true })).toBeAttached()
           await expect(page.locator('.course-facts > div')).toHaveCount(4)
-          for (const name of ['Course overview', 'What you will learn', 'Tools and concepts', 'Curriculum', 'Practical projects', 'Career directions', 'Frequently asked questions']) {
+          const overview = page.locator('#cd-overview')
+          await expect(overview.getByRole('heading', { level: 2 })).toHaveText(`About ${course.name} at Coding Hub`)
+          for (const name of ['What you will learn', 'Tools and concepts', 'Career directions']) {
+            await expect(overview.getByRole('heading', { name, level: 3, exact: true })).toBeAttached()
+          }
+          const modules = await page.locator('#curriculum .learn-modules > details').count()
+          await expect(page.locator('.course-facts > div').nth(1).locator('dd')).toHaveText(String(modules))
+          for (const name of ['Curriculum', 'Practical projects', 'Frequently asked questions']) {
             if (!info.sections.includes(name)) throw Error(`Missing course section: ${name}`)
           }
         }

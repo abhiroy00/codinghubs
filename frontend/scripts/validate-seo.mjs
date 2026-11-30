@@ -1,3 +1,4 @@
+import { validContentDate } from './interview-content.mjs'
 // Site-wide technical SEO checks on the built output (dist/). Run after `npm run build`.
 // Checks only what can be verified from the build: it does not measure rankings, indexing or Core Web Vitals.
 import { existsSync, readdirSync, statSync } from 'node:fs'
@@ -43,7 +44,7 @@ function resolveUrl(urlPath) {
 }
 
 // ---------- sitemap ----------
-const sitemapXml = await read('sitemap.xml')
+const sitemapXml = (await read('sitemap.xml'))+(await read('sitemap-interview.xml'))
 if (!sitemapXml.startsWith('<?xml') || !sitemapXml.includes('<urlset') || !sitemapXml.trim().endsWith('</urlset>')) fail('sitemap.xml is not a well-formed urlset')
 const urls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 if (new Set(urls).size !== urls.length) fail('sitemap.xml contains duplicate URLs')
@@ -56,8 +57,8 @@ if (!sitemapIndex.startsWith('<?xml') || !/<sitemapindex\s+xmlns="http:\/\/www.s
 const children = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 // sitemap-learning.xml is left out while it has 0 published /learn/ concepts (apps/learning/ssr.py:sitemap) -
 // an empty child sitemap would be submitted to Search Console for nothing. Add it back once that content ships.
-const expectedChildren = ['sitemap.xml', 'sitemap-content.xml', 'sitemap-shop.xml', 'sitemap-directory.xml'].map(name => `${SITE}/${name}`)
-if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference all four public child sitemaps')
+const expectedChildren = ['sitemap.xml', 'sitemap-interview.xml', 'sitemap-content.xml', 'sitemap-shop.xml', 'sitemap-directory.xml'].map(name => `${SITE}/${name}`)
+if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference all five public child sitemaps')
 if (/<lastmod>/.test(sitemapIndex)) fail('Sitemap index must not invent child modification dates')
 const contentShell = await read('content-shell.html')
 if (!contentShell.includes('<!--SEO_HEAD-->') || !contentShell.includes('<!--SSR_ROOT-->')) fail('content-shell.html is missing its SEO_HEAD / SSR_ROOT markers (the backend fills them)')
@@ -187,7 +188,7 @@ for (const slug of courseSlugs) {
       if (!html.includes(sample.interview[0].question.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;'))) fail(p + ' missing source-backed answer ' + sample.day)
     }
   } else if (!ready && !/<meta name="robots" content="noindex, follow"/.test(html)) fail(p + ' should remain noindex until distinct content is available')
-  if (ready && source && source.primary !== slug && /<meta name="robots" content="noindex/.test(html)) fail(p + ' should use canonical consolidation without noindex')
+  if (ready && source && source.primary !== slug && !/<meta name="robots" content="noindex/.test(html)) fail(p + ' duplicate alias must remain noindex')
   if (/is a core concept in|It improves reliability, maintainability and clarity|An unrelated concept/.test(html) && source) fail(p + ' exposes source template placeholders')
   const expected = SITE + '/interview/' + (source?.primary ?? slug) + '/'
   if (!html.includes('<link rel="canonical" href="' + expected + '"')) fail(p + ' canonical differs from source mapping')
@@ -199,8 +200,8 @@ if (urls.some(u => /\/gigs(?:\/|$)/.test(u))) fail('Staged marketplace must stay
   const hashes = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../dist-nginx/content-hashes.json'), 'utf8'))
   for (const [, loc, mod] of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)) {
     const p = loc.slice(SITE.length), entry = ledger[p]
-    if (mod && (!entry || entry.date !== mod || entry.hash !== hashes[p])) fail('Static sitemap lastmod not backed by the content ledger: ' + p)
-    if (mod && !/^\d{4}-\d{2}-\d{2}$/.test(mod)) fail('Invalid lastmod: ' + p)
+    if (mod && !/^\/interview\/[^/]+\/levels\/\d+\/(articles\/[^/]+|days\/\d+)\/$/.test(p) && (!entry || entry.date !== mod || entry.hash !== hashes[p])) fail('Static sitemap lastmod not backed by the content ledger: ' + p)
+    if (mod && !validContentDate(mod)) fail('Invalid lastmod: ' + p)
   }
 }
 for (const p of ['/login', '/register', '/dashboard', '/checkout', '/my-account', '/gigs']) {

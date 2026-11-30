@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1024, 3], [1440, 3]]) {
+for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1024, 2], [1440, 3]]) {
   test(`catalogue fits ${width}px with ${columns} columns and 16:9 artwork`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
@@ -22,6 +22,8 @@ for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1024, 3], [1440, 
 
 test('all thumbnails load locally and all course actions keep their destinations', async ({ page, request }) => {
   test.setTimeout(120000)
+  // This test traverses all 43 courses; promotional timing is covered separately.
+  await page.addInitScript(() => localStorage.setItem('ch_enquired', '1'))
   await page.goto('/courses/')
   await expect(page.locator('.csx-card')).toHaveCount(43)
   const cards = await page.locator('.csx-card').evaluateAll(els => els.map(el => ({
@@ -52,7 +54,7 @@ test('all thumbnails load locally and all course actions keep their destinations
 
 test('category filters preserve data, pressed state and keyboard focus', async ({ page }) => {
   await page.goto('/courses/')
-  const filters = page.getByRole('group', { name: 'Filter by category' })
+  const filters = page.getByRole('group', { name: 'Categories', exact: true })
   for (const [category, count] of [['AI & Data', 11], ['Full Stack', 9], ['Cloud', 12], ['Programs', 2], ['Cyber Security', 7], ['Design & Digital', 2]] as const) {
     const button = filters.getByRole('button', { name: `${category} ${count}`, exact: true })
     await button.focus()

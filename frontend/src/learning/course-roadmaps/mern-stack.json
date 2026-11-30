@@ -343,7 +343,8 @@
                 "answer": 0,
                 "explanation": "HTTP/1.1 connections are persistent by default; only 'Connection: close' asks for the connection to be closed."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

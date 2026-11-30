@@ -146,6 +146,7 @@ test("registration validates, reports API failure, retries and sends all collect
   await dialog
     .getByRole("checkbox", { name: /Send me session updates/ })
     .check();
+  const preferredDate = await dialog.getByLabel('Preferred demo date').inputValue();
   await dialog.getByRole("button", { name: "Reserve My Free Seat" }).click();
   await expect(
     dialog.getByText(
@@ -171,6 +172,7 @@ test("registration validates, reports API failure, retries and sends all collect
     course: "Vibe Coding with AI",
     mode: "demo",
     source_page: "/",
+    demo_date: preferredDate,
   });
   expect(attempts).toBe(2);
 });

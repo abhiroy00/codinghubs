@@ -27,6 +27,8 @@
     "prep:sync": "node scripts/sync-prep-content.mjs",
     "prep:check": "node scripts/sync-prep-content.mjs --check",
     "test": "vitest run",
+    "test:audit": "playwright test --config playwright.audit.config.ts",
+    "test:devices": "playwright test --config playwright.devices.config.ts",
     "test:analytics": "node --experimental-strip-types --test scripts/analytics.test.mjs",
     "test:performance": "playwright test --config playwright.performance.config.ts e2e/performance.spec.ts",
     "interview:sync": "node scripts/sync-interview-index.mjs",
@@ -43,6 +45,7 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.10",

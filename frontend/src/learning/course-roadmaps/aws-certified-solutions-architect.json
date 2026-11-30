@@ -350,7 +350,8 @@
                 "answer": 3,
                 "explanation": "Hosting also uses third-party data centres and the internet. On-demand self-service, rapid elasticity and measured service are what make it cloud."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -575,7 +576,8 @@
                 "answer": 2,
                 "explanation": "Low utilisation signals over-provisioning. Rightsizing and elastic scaling reduce cost; the other options address reliability or security and add cost."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

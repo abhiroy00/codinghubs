@@ -207,7 +207,7 @@
 .auth-eye:hover { color: var(--ink); }
 
 .auth-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; font-size: 0.79rem; }
-.auth-hint { color: var(--faint); font-size: 0.76rem; }
+.auth-hint { color: var(--muted); font-size: 0.76rem; }
 .auth-link { color: var(--blue); text-decoration: none; }
 .auth-link:hover { text-decoration: underline; }
 

@@ -132,16 +132,15 @@ test('AI tools search narrows results and offers a reset', async ({ page }) => {
   await expect(page.locator('.at-card').first()).toBeVisible()
 })
 
-test('hero banner uses AVIF, the phone-sized file, and is not downloaded twice', async ({ page }) => {
+test('course hero uses the optimized supplied robot without downloading its GIF twice', async ({ page }) => {
   const images: string[] = []
   page.on('request', (request) => { if (request.resourceType() === 'image') images.push(new URL(request.url()).pathname) })
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/courses/', { waitUntil: 'networkidle' })
-  const banners = images.filter((path) => path.includes('/assets/banners/'))
-  // Inner pages show static banner art (PageBannerArt): the hero is the neural art, the CTA band the network art.
-  expect(banners.filter((path) => path.includes('ai-neural'))).toEqual(['/assets/banners/ai-neural-768.avif'])
-  expect(banners.every((path) => path.endsWith('-768.avif'))).toBe(true)
-  expect(new Set(banners).size).toBe(banners.length)
+  // Courses now use the supplied robot rather than the retired neural banner artwork.
+  const robots = images.filter(path => /coding-hubs-ai-courses\.(webp|gif)$/.test(path))
+  expect(robots).toEqual(['/assets/coding-hubs-ai-courses.webp'])
+  await expect(page.getByRole('img', { name: 'Animated Coding Hubs AI robot' })).toBeVisible()
 })
 
 test('reduced motion stops decorative animation in the new sections', async ({ browser, baseURL }) => {

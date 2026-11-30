@@ -12,10 +12,10 @@ test('homepage replaces newsletter signup with the original Campus Connect banne
   await page.route('**/api/leads/campaigns/active/**', route => route.fulfill({ json: { campaign: null } }))
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'A useful note for your next step.' })).toHaveCount(0)
-  const campus = page.getByRole('region', { name: 'Campus Connect' })
+  const campus = page.getByRole('region', { name: 'Campus Connect', exact: true })
   await campus.scrollIntoViewIfNeeded()
   await expect(campus.getByRole('img')).toBeVisible()
-  expect(await campus.getByRole('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+  await expect.poll(() => campus.getByRole('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
 })
 
 test('online tools showcase uses a white background and readable cards', async ({ page }) => {
@@ -105,7 +105,7 @@ for (const width of [320, 768, 1024, 1440]) {
     await dialog.getByRole('button', { name: 'Dismiss offer' }).scrollIntoViewIfNeeded()
     await page.screenshot({ path: `../artifacts/ui-reference/offer-${width}.png` })
     await page.keyboard.press('Escape')
-    const campus = page.getByRole('region', { name: 'Campus Connect' })
+    const campus = page.getByRole('region', { name: 'Campus Connect', exact: true })
     await campus.scrollIntoViewIfNeeded()
     expect(await campus.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
     expect(await campus.getByRole('img').evaluate(element => element.getBoundingClientRect().width)).toBeLessThanOrEqual(1176)

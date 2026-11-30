@@ -1,0 +1,212 @@
+{
+  "_status": "DRAFT – needs review",
+  "content_review_status": "needs_review",
+  "course": "generative-ai",
+  "level": 1,
+  "day": 5,
+  "slug": "embeddings-vectors",
+  "title": "Embeddings and vector representations",
+  "url": "https://codinghubs.in/interview/generative-ai/levels/1/articles/embeddings-vectors/",
+  "target_source": "backend/apps/courses/roadmap_content/units-1.json",
+  "original_unit_sha256": "6ff5fb0d8c25c3257322beb725ff20850a94eeb3585e5a2f4b74f586ca9f9544",
+  "seo_title": "Embeddings and Cosine Similarity: A Python Walkthrough",
+  "seo_description": "Understand embedding spaces, calculate cosine similarity, rank a toy search result, and diagnose incompatible vectors without external packages.",
+  "intro": "You will connect embeddings to a practical search task and calculate a similarity score by hand and in Python. You will also learn why equal vector length does not prove compatibility, and why a nearby result can still be wrong for the user.",
+  "sections": [
+    {
+      "heading": "What an embedding represents",
+      "paragraphs": [
+        "An embedding maps an item into a numeric vector. Depending on the system, the item might be a token, sentence, document, image or product. The representation is useful when its geometry captures relationships relevant to the task. A vector is a representation produced by a procedure; it is not a verified statement about an item.",
+        "Picture a learner searching a course catalogue for a lesson about account access. A useful retrieval system should distinguish an account-permission lesson from a tutorial about making a page load faster, even if both mention a service. You would evaluate that distinction with example queries and relevant documents. Describing a vector as semantic does not establish that it ranks your particular catalogue well.",
+        "The individual coordinates generally do not have fixed human labels such as security or programming. Even when nearby vectors correspond to useful relationships, assigning a meaning to a single coordinate needs evidence. For an interview, start with the mapping, its task and its evaluation; then explain the similarity operation."
+      ]
+    },
+    {
+      "heading": "Similarity is a calculation in a shared space",
+      "paragraphs": [
+        "Cosine similarity divides the dot product of two nonzero vectors by the product of their lengths. It compares direction. Mathematically, its range is from minus one to one. A value near one indicates similar direction, zero indicates orthogonality, and a value near minus one indicates opposing direction. What those directions mean for relevance depends on how the representation was produced.",
+        "For q=(1, 0) and d=(0.8, 0.6), the dot product is 0.8. Both vectors have length one, so cosine is 0.8. For e=(0, 1), cosine with q is zero. These small calculations are enough to explain the denominator and to see why vector magnitudes matter for an ordinary dot product but cancel in cosine.",
+        "A zero vector has no defined cosine direction. Production libraries may apply their own conventions for it; the teaching implementation below rejects it explicitly. Equal dimensions are another necessary check, but dimensions alone are insufficient. Two unrelated models can both emit vectors of the same length while arranging items in incompatible spaces."
+      ]
+    },
+    {
+      "heading": "A toy search ranking you can inspect",
+      "paragraphs": [
+        "The demonstration uses three manually selected document vectors. They are coordinates chosen for arithmetic, not embeddings generated from text. Their labels do not prove that an actual model understands password resets or invoices. This distinction keeps the experiment honest: you are testing a scoring function and sorting procedure, rather than evaluating semantic retrieval.",
+        "Save the program as vector_search.py and run python3 vector_search.py. It needs only the standard library. The ranking places the vector nearest the query direction first. Check the score for each document yourself, then change the query to (0, 1) and predict which result will move up. The vector dimensions stay the same; the chosen direction changes the ranking."
+      ]
+    },
+    {
+      "heading": "Turn the arithmetic into an engineering design",
+      "paragraphs": [
+        "For a real course-search service, record the model identifier, preprocessing, any query/document encoding instructions, and the intended scoring metric. Create document and query representations according to that retrieval model's compatible recipe. Some systems use distinct query and document encoders trained together; requiring literally identical encoders would be too restrictive.",
+        "Suppose an engineer updates the encoder but leaves old document vectors in the index. The new vectors may have the same length, so a shape check passes while relevance becomes unreliable. Keep an index version tied to the encoding recipe. Rebuild and compare a candidate index on held-out queries before switching traffic; a successful storage operation does not validate the representation change.",
+        "A second scenario concerns restricted teaching material. Retrieve only from a set the learner is permitted to access, using authorization enforced by application and storage controls. A high similarity score cannot grant access. Likewise, a retrieved paragraph can be obsolete or unsupported. The system still needs document freshness, provenance and relevance checks; vector proximity is not a factuality guarantee."
+      ]
+    }
+  ],
+  "code": "import math\n\ndef cosine(left, right):\n    if not left or len(left) != len(right):\n        raise ValueError(\"vectors need equal nonzero dimensions\")\n    if not all(math.isfinite(v) for v in (*left, *right)):\n        raise ValueError(\"coordinates must be finite\")\n    left_norm, right_norm = math.hypot(*left), math.hypot(*right)\n    if not math.isfinite(left_norm) or not math.isfinite(right_norm):\n        raise ValueError(\"vector magnitude exceeds this demo's numeric range\")\n    if left_norm == 0.0 or right_norm == 0.0:\n        raise ValueError(\"cosine is undefined for a zero vector\")\n    return sum((a / left_norm) * (b / right_norm)\n               for a, b in zip(left, right))\n\nquery = (1.0, 0.0)\ndocuments = {\"reset password\": (1.0, 0.0),\n             \"account permissions\": (0.8, 0.6),\n             \"invoice format\": (0.0, 1.0)}\nassert math.isclose(cosine(query, query), 1.0)\nassert math.isclose(cosine(query, (-1.0, 0.0)), -1.0)\nfor invalid in ((), (0.0, 0.0), (1.0,), (float(\"nan\"), 1.0)):\n    try:\n        cosine(query, invalid)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"invalid vector accepted\")\nranked = sorted(((cosine(query, vector), name)\n                 for name, vector in documents.items()),\n                key=lambda item: (-item[0], item[1]))\nfor score, name in ranked:\n    print(f\"{name}: {score:.3f}\")\n",
+  "expected": "reset password: 1.000\naccount permissions: 0.800\ninvoice format: 0.000",
+  "walkthrough": [
+    "The input checks reject empty, mismatched, non-finite and zero vectors. These policies prevent undefined or misleading scores from silently entering the small demonstration.",
+    "math.hypot calculates each vector length. Dividing coordinates by their lengths before taking their dot product implements cosine for the finite, nonzero inputs used here.",
+    "The assertions check identical and opposite directions as well as invalid inputs. They verify arithmetic behavior, not the semantic quality of any text encoder.",
+    "Sorting uses descending scores and then the document name to make ties predictable. A production search design must also specify how it handles unavailable documents and access restrictions."
+  ],
+  "common_mistakes": [
+    "Do not mix vectors simply because their arrays have equal lengths. Track the representation recipe, including compatible encoders, preprocessing and index version.",
+    "Do not interpret a cosine score as a probability that a document is correct. Choose retrieval thresholds and result counts using representative queries and a stated relevance target."
+  ],
+  "interview": [
+    {
+      "question": "How does an embedding differ from a document identifier?",
+      "answer": "An identifier names an item. An embedding represents it numerically in a space intended to capture task-relevant relationships. The vector can support similarity calculations; the identifier alone does not provide that geometry."
+    },
+    {
+      "question": "Why normalize vectors for cosine similarity?",
+      "answer": "Normalization removes vector length from the comparison so the dot product compares directions. It also clarifies why a zero vector needs explicit handling."
+    },
+    {
+      "question": "Can you compare vectors from different models?",
+      "answer": "Only when the encoders are designed or aligned to produce compatible representations. Matching dimensions does not demonstrate that compatibility."
+    },
+    {
+      "question": "What does the toy program establish?",
+      "answer": "It checks a cosine implementation, invalid inputs and deterministic ranking of hand-chosen vectors. It does not establish useful retrieval quality for natural-language documents."
+    },
+    {
+      "question": "How would you investigate a relevance drop after an encoder update?",
+      "answer": "Compare the query and index recipes, index version and metric. Reproduce failures on a fixed query set before attributing the problem to approximate search or the generator."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are embeddings the same as keywords?",
+      "answer": "No. A keyword representation records explicit terms; a learned embedding can encode other task-related patterns. Compare approaches on your actual queries rather than assuming one always wins."
+    },
+    {
+      "question": "Can cosine similarity be negative?",
+      "answer": "Yes, for vectors with an opposing component of direction. Whether negative values arise or have useful meaning depends on the representation and data."
+    },
+    {
+      "question": "Do more dimensions always improve search?",
+      "answer": "No. Dimension is one property of a representation. Retrieval quality, storage and compute need measurement on the intended task; vector length alone cannot establish the tradeoff."
+    },
+    {
+      "question": "Does a similar retrieved document guarantee a correct answer?",
+      "answer": "No. The document may be irrelevant to the precise question, outdated, or incorrect. Evaluate retrieval and any generated answer separately, with source and access checks."
+    }
+  ],
+  "takeaways": [
+    "Identify the representation and its compatible comparison space.",
+    "Treat cosine as a directional score, with defined handling for invalid inputs.",
+    "Evaluate retrieval using real relevance labels; keep access checks outside similarity scoring."
+  ],
+  "related_topics": [
+    {
+      "label": "Previous day: NLP and tokenization",
+      "href": "/interview/generative-ai/levels/1/articles/nlp-tokenization/"
+    },
+    {
+      "label": "Next day: probability and next-token prediction",
+      "href": "/interview/generative-ai/levels/1/articles/probability-next-token/"
+    },
+    {
+      "label": "Parent level: GenAI foundations",
+      "href": "/interview/generative-ai/levels/1/"
+    },
+    {
+      "label": "Parent course: Generative AI",
+      "href": "/interview/generative-ai/"
+    },
+    {
+      "label": "Data splits and leakage",
+      "href": "/interview/generative-ai/levels/1/articles/data-splits-leakage/"
+    },
+    {
+      "label": "Hallucinations and limitations",
+      "href": "/interview/generative-ai/levels/1/articles/hallucinations-and-limits/"
+    },
+    {
+      "label": "Activation functions",
+      "href": "/interview/generative-ai/levels/1/articles/activation-functions/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Google ML Crash Course: obtaining embeddings",
+      "url": "https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings"
+    },
+    {
+      "title": "scikit-learn: cosine similarity definition",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html"
+    },
+    {
+      "title": "PyTorch: embedding lookup representation",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html"
+    }
+  ],
+  "existing_unit": {
+    "slug": "embeddings-vectors",
+    "title": "Embeddings and vector representations",
+    "concept": "Embeddings represent items as numeric vectors learned for a task. Similarity can propose retrieval candidates, but it does not certify truth, permission or equivalence. Meaningful scores depend on model compatibility, preprocessing, normalization and the chosen distance function.",
+    "mechanism": "Encode documents and queries in compatible spaces, validate dimensions and evaluate relevance on labeled examples. Cosine divides the dot product by norms, so zero vectors require a policy. Keep source versions and access metadata beside vectors rather than relying on geometry to encode permissions.",
+    "boundary": "Mixing old document embeddings with a new query model can return plausible-looking numbers with meaningless rankings. Index migrations need evaluation and rollback.",
+    "example": "A two-dimensional toy search compares identical, orthogonal and zero vectors using an explicit cosine implementation.",
+    "application": "Retrieve candidate evidence semantically, then enforce authorization, freshness and support checks before generating text.",
+    "angles": [
+      {
+        "question": "What does embedding similarity capture rather than guarantee?",
+        "answer": "It captures learned relationships useful to an objective. It is neither a truth certificate nor an authorization decision and must be assessed with relevance examples."
+      },
+      {
+        "question": "Why can dot product and cosine produce different rankings?",
+        "answer": "Dot product includes magnitude; cosine normalizes it. Choose according to the embedding model contract and validate on task-specific relevance data."
+      },
+      {
+        "question": "When can a high similarity score be operationally wrong?",
+        "answer": "A topically similar passage may be stale, contradictory or unauthorized. Separate semantic relevance from source authority and the user's access rights."
+      },
+      {
+        "question": "How would you migrate embedding models safely?",
+        "answer": "Build a versioned new index, encode compatible queries and run the same relevance benchmark. Switch through a measured rollout with rollback available."
+      },
+      {
+        "question": "Implement cosine similarity with zero-vector handling.",
+        "answer": "Check dimensions, calculate dot product and norms, and define the zero-norm result. Test identical, orthogonal, zero and mismatched inputs."
+      },
+      {
+        "question": "What metadata must accompany a stored embedding?",
+        "answer": "Retain chunk ID, source version, model version, access rules and freshness information. A numeric vector alone cannot support auditing or safe serving."
+      },
+      {
+        "question": "A domain acronym retrieves irrelevant documents. What alternative helps?",
+        "answer": "Test lexical or hybrid retrieval on exact-identifier examples. Inspect chunking and vocabulary behavior instead of assuming embeddings encode every acronym correctly."
+      },
+      {
+        "question": "Rankings become arbitrary after a model upgrade. What is the first check?",
+        "answer": "Verify query/document embedding versions, dimensions and normalization. A successful database call does not establish representation compatibility."
+      },
+      {
+        "question": "How would you justify a similarity threshold to an interviewer?",
+        "answer": "Show positive and negative relevance distributions and explain miss costs versus unsupported context. Do not copy a universal threshold from another model."
+      },
+      {
+        "question": "What should an embedding-search portfolio report disclose?",
+        "answer": "Document corpus permission, relevance labels, model versions and failures. Distinguish retrieval quality from downstream grounded-answer quality."
+      }
+    ],
+    "code": "import math\ndef cosine(a,b):\n    if len(a)!=len(b):raise ValueError('dimensions')\n    denominator=math.sqrt(sum(x*x for x in a)*sum(y*y for y in b))\n    return sum(x*y for x,y in zip(a,b))/denominator if denominator else 0.0\nassert cosine([0,0],[1,2])==0\nassert cosine([1,0],[0,1])==0\nprint(round(cosine([1,1],[1,1]),3))\n",
+    "expected": "1.0",
+    "sources": [
+      "rag",
+      "generation"
+    ],
+    "tags": [
+      "embeddings",
+      "vectors",
+      "cosine",
+      "semantic search"
+    ]
+  }
+}

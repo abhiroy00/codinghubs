@@ -6,7 +6,7 @@ test('subject cards open complete notes, topic search and shareable selections',
   await page.goto('/notes/')
   await expect(page.getByRole('heading', { name: 'Free Programming & AI Notes Library' })).toBeVisible()
   await expect(page.locator('.nt-card')).toHaveCount(7)
-  await expect(page.getByText('1,078 learning notes', { exact: false })).toBeVisible()
+  await expect(page.getByText('1,078 learning notes', { exact: true })).toBeVisible()
   await page.getByRole('searchbox', { name: 'Search notebooks' }).fill('Python')
   await expect(page.locator('#subject-python')).toBeVisible()
   await page.locator('#subject-python').click()

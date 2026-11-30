@@ -1,8 +1,12 @@
 /* Every inner-page banner is the same height on desktop: the 400px robot with 5px above and below it. */
-:root { --banner-h: 410px; }
+:root { --banner-h: 410px; --banner-robot: url('/assets/coding-hubs-ai-courses.webp'); }
+.hv-host:has(> .hv-light[data-paused='true']) { --banner-robot: url('/assets/coding-hubs-ai-courses-still.webp'); }
+@media (prefers-reduced-motion: reduce) {
+  :root { --banner-robot: url('/assets/coding-hubs-ai-courses-still.webp'); }
+}
 @media (min-width: 801px) {
   html body main .csx-hero-robot:not(#_) { box-sizing: border-box; min-height: var(--banner-h) !important; padding-block: 5px !important; align-content: center; }
-  html body main .csx-hero-robot .csx-robot:not(#_) { width: min(100%, 380px); height: 400px; max-height: 400px; }
+  html body main .csx-hero-robot .csx-robot:not(#_) { width: min(100%, 380px); height: auto; max-height: 400px; }
   /* Text in the banners is spaced to fit that height. */
   html body main .csx-hero-robot .csx-strip:not(#_) { margin-top: 1.25rem; }
   /* Course detail has the most content (facts and a note), so its spacing is tighter. */
@@ -46,7 +50,7 @@ html body main .lv-intro:not(#_) { padding-block: 2rem 0; }
     border: 0;
     border-radius: 20px;
     transform: translateY(-50%);
-    background: url('/assets/coding-hubs-ai-courses.gif') center / contain no-repeat !important;
+    background: var(--banner-robot) center / contain no-repeat !important;
     filter: none !important;
     mask-image: none !important;
     box-shadow: none !important;
@@ -74,7 +78,7 @@ html body main .lv-intro:not(#_) { padding-block: 2rem 0; }
     border: 0;
     border-radius: 20px;
     transform: none;
-    background: url('/assets/coding-hubs-ai-courses.gif') center / contain no-repeat !important;
+    background: var(--banner-robot) center / contain no-repeat !important;
     filter: none !important;
     mask-image: none !important;
     box-shadow: none !important;
