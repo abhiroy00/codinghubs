@@ -70,6 +70,7 @@ export interface PrerenderedPage {
   image: string
   indexable: boolean
   canonical?: string
+  contentUpdatedAt?: string
   robots?: string
   /** true when the page uses the free-session design, so its stylesheet is linked statically in <head> */
   fsDesign: boolean
@@ -131,7 +132,7 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
         const path=courseLevelPath(course.slug,level.level)+route.suffix
         const seo=courseRoadmapMeta(course.slug,level.level,route.article,route.day)
         const pattern='/interview/:slug/levels/:level/'+(route.article?'articles/:article/':route.day?'days/:day/':'')
-        pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:sitemapEligible(seo,path),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,
+        pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:sitemapEligible(seo,path),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,contentUpdatedAt:level.articles.find(a=>a.slug===route.article)?.content_updated_at,
           html:renderToString(<AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes><Route path={pattern} element={<CourseRoadmapLearning initialData={data}/>}/></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
       }
     }
@@ -143,7 +144,7 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
       const path=genaiPath(level.level)+route.suffix
       const seo=genaiMeta(level.level,route.article,route.day)
       const pattern='/interview/generative-ai/levels/:level/'+(route.article?'articles/:article/':route.day?'days/:day/':'')
-      pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:sitemapEligible(seo,path),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,
+      pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:sitemapEligible(seo,path),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,contentUpdatedAt:route.article ? level.articleSlugs.find(a=>a.slug===route.article)?.content_updated_at??undefined : undefined,
         html:renderToString(<AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes><Route path={pattern} element={<GenAILearning initialData={data}/>}/></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
     }
   }

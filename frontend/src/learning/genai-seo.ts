@@ -9,13 +9,13 @@ function snippet(text: string) {
 }
 
 /** Browser and prerender metadata describe the same visible learning material. */
-export function genaiMeta(level: number, article?: string, day?: number): Seo {
+export function genaiMeta(level: number, article?: string, day?: number, visibleFaqs = true): Seo {
   const entry = GENAI_LEVELS.find(l => l.level === level)
   const reading = entry?.articleSlugs.find(a => a.slug === article)
   const daily = entry?.days.find(d => d.day === day)
   const valid = !!entry && (!article || !!reading) && (day === undefined || !!daily)
   const name = reading?.title ?? (daily ? `Day ${daily.day}: ${daily.title}` : entry?.title ?? 'Learning page unavailable')
-  const title = reading ? `${reading.title} | GenAI Guide`
+  const title = reading ? reading.seo_title ?? `${reading.title} | GenAI Guide`
     : daily ? `Day ${daily.day}: GenAI Learning & Practice | Coding Hubs`
       : `GenAI Level ${level}: ${['Foundations', 'Transformers', 'RAG & Agents', 'Production & Interviews'][level - 1] ?? 'Unavailable'} | Coding Hubs`
   const path = genaiPath(level) + (article ? `articles/${article}/` : day !== undefined ? `days/${day}/` : '')
@@ -26,7 +26,7 @@ export function genaiMeta(level: number, article?: string, day?: number): Seo {
     : genaiHubStatus(entry)
   const robots = getRobotsDirective({ kind: 'content', status })
   const indexable = robots.startsWith('index')
-  const description = snippet(reading ? reading.summary
+  const description = snippet(reading ? reading.seo_description ?? reading.summary
     : daily ? `Day ${daily.day}: study ${daily.title.toLowerCase()}. Explore worked Python examples, interview answers, a practical assignment and revision checklist.`
       : `Study ${entry?.title.toLowerCase() ?? 'GenAI'} with ${entry?.articleCount ?? 0} articles, ${entry?.questionCount ?? 0} original interview questions, Python exercises and a daily learning plan.`)
   const trail = [['Home', '/'], ['Interview', '/interview/'], ['Generative AI', '/interview/generative-ai/'], [`Level ${level}`, genaiPath(level)], ...(article || day !== undefined ? [[name, path]] : [])]
@@ -37,6 +37,9 @@ export function genaiMeta(level: number, article?: string, day?: number): Seo {
   }, {
     '@type': 'BreadcrumbList', itemListElement: trail.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + url })),
   }]
+  if (visibleFaqs && reading?.faqs.length) graph.push({
+    '@type':'FAQPage', mainEntity:reading.faqs.map(q=>({'@type':'Question',name:q.question,acceptedAnswer:{'@type':'Answer',text:q.answer}})),
+  })
   if (indexable && entry) {
     graph.push({
       '@type': 'LearningResource', '@id': resourceId, url: canonical, name, description,

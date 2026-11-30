@@ -341,7 +341,8 @@
                 "answer": 3,
                 "explanation": "Dictionary keys must be hashable. A tuple of immutable items is hashable; lists, dicts and sets are mutable and are not."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -576,7 +577,8 @@
                 "answer": 0,
                 "explanation": "Negating salary sorts it descending while the name stays ascending. reverse=True would also reverse the name order."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -818,7 +820,8 @@
                 "answer": 1,
                 "explanation": "pd.cut uses right-closed intervals by default (right=True), so 18 belongs to (0, 18]."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1060,7 +1063,8 @@
                 "answer": 2,
                 "explanation": "JSON uses lowercase true and null and double quotes, so Python True and None are converted."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

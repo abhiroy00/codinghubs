@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 const root=path.resolve(import.meta.dirname,'..'),dir=path.join(root,'src/learning/course-roadmaps'),dist=path.join(root,'dist')
 const manifest=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8'))
-const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8')
+const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8')+fs.readFileSync(path.join(dist,'sitemap-interview.xml'),'utf8')
 const redirects=fs.readFileSync(path.join(dist,'..','dist-nginx','lesson-days.map'),'utf8')
 const assert=(ok,message)=>{if(!ok)throw new Error(message)}
 const catalog=fs.readFileSync(path.join(root,'src/learning/catalog.ts'),'utf8')
@@ -37,8 +37,8 @@ for(const course of Object.values(manifest)){
   const routes=[{suffix:'',ready:level.articles.length>0},...level.articles.map(a=>({suffix:`articles/${a.slug}/`,ready:true})),...level.days.filter(d=>!d.article).map(d=>({suffix:`days/${d.day}/`,ready:false}))]
   for(const route of routes){
    const url=base+route.suffix,html=fs.readFileSync(path.join(dist,url.slice(1),'index.html'),'utf8')
-   // Alias courses keep the robots status of their content and consolidate via rel=canonical; only primaries are in the sitemap.
-   const shouldIndex=route.ready,inSitemap=course.primary===course.slug&&route.ready
+   // Alias duplicates stay noindex and point at the primary course; only primaries enter the sitemap.
+   const shouldIndex=course.primary===course.slug&&route.ready,inSitemap=shouldIndex
    assert((html.match(/<h1[\s>]/g)??[]).length===1,'H1 mismatch: '+url)
    assert((html.match(/<main[\s>]/g)??[]).length===1,'Main landmark mismatch: '+url)
    assert(sitemap.includes(`<loc>https://codinghubs.in${url}</loc>`)===inSitemap,'Sitemap gate mismatch: '+url)

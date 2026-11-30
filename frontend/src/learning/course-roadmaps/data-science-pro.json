@@ -345,7 +345,8 @@
                 "answer": 0,
                 "explanation": "max with key=hours.get returns the key with the largest value, 'clean'. Its share is 24 / 40 = 60%."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -590,7 +591,8 @@
                 "answer": 1,
                 "explanation": "Plain split ignores quoting and breaks 'Rao, S' into two fields. The csv module understands quoted fields."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

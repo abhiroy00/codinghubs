@@ -340,7 +340,8 @@
                 "answer": 0,
                 "explanation": "Small reviewable steps with tests and review keep the fast loop while catching mistakes early."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -584,7 +585,8 @@
                 "answer": 3,
                 "explanation": "Training cut-off and the prevalence of older examples cause outdated suggestions. Provide current docs and versions."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -827,7 +829,8 @@
                 "answer": 0,
                 "explanation": "<article> represents self-contained content that makes sense independently, like a product card or post."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1075,7 +1078,8 @@
                 "answer": 2,
                 "explanation": "Flex items default to min-width: auto (their content size). min-width: 0 lets them shrink; overflow-wrap handles the long word."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

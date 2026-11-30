@@ -343,7 +343,8 @@
                 "answer": 1,
                 "explanation": "Binary floats cannot represent most decimal fractions exactly; Decimal or integer minor units give exact currency arithmetic."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -592,7 +593,8 @@
                 "answer": 2,
                 "explanation": "Parameters after a bare * are keyword-only, which prevents callers from mixing up positional arguments."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -841,7 +843,8 @@
                 "answer": 3,
                 "explanation": "Keys must be hashable; a tuple of immutable items is hashable, while lists, dicts and sets are not."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1086,7 +1089,8 @@
                 "answer": 3,
                 "explanation": "The MRO lists LoginRequiredMixin before ListView, so its dispatch runs first and calls super().dispatch()."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

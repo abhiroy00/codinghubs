@@ -75,7 +75,7 @@ def projects_list(request):
         return not_found('Page not found')
     gmap = payloads.guides_by_project([p.pk for p in pg.object_list])
     cards = with_urls([payloads.project_card(p, gmap.get(p.pk)) for p in pg.object_list], '/projects')
-    seo = listing_seo('projects', pg.number, ''.join(f'{k}={v}&' for k, v in (('category', cat), ('difficulty', diff)) if v), indexable=not query)
+    seo = listing_seo('projects', pg.number, ''.join(f'{k}={v}&' for k, v in (('category', cat), ('difficulty', diff)) if v), indexable=not query and not cat and not diff)
     html = render_to_string('shop/project_list.html', {'items': cards, 'page': pg, 'query': query})
     all_pub = payloads.public_projects()
     return respond(seo, html, data={'kind': 'project-list', 'page': pg.number, 'category': cat, 'difficulty': diff, 'q': query, 'results': cards, 'count': pager.count,

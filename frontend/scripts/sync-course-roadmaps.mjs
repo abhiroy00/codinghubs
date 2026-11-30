@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
+import {createHash} from 'node:crypto'
 const root=path.resolve(import.meta.dirname,'../..')
 const learning=path.join(root,'frontend/src/learning')
 const source=path.join(root,'backend/apps/courses/prep_content')
@@ -36,6 +37,7 @@ const levelTitleOverrides={
  cissp:['Security, risk and asset foundations','Architecture, cryptography and networks','Identity, assessment and operations','Operations, secure development and exam readiness'],
 }
 const manifest={}
+const lessonDates=JSON.parse(fs.readFileSync(path.join(root,'backend/apps/courses/roadmap_content/lesson-dates.json'),'utf8'))
 function write(file,value){
  const text=JSON.stringify(value,null,2)+'\n'
  if(process.argv.includes('--check')){if(!fs.existsSync(file)||fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')!==text)throw new Error('Outdated roadmap: '+file)}
@@ -49,6 +51,8 @@ for(const course of COURSE_CATALOG.filter(c=>c.slug!=='generative-ai')){
   const file=content&&path.join(content,`day-${String(day).padStart(2,'0')}.json`)
   if(!file||!fs.existsSync(file))continue
   const lesson=JSON.parse(fs.readFileSync(file,'utf8'))
+  const recorded=lessonDates[path.relative(root,file).split(path.sep).join('/')]
+  if(!lesson.content_updated_at&&recorded?.sha256===createHash('sha256').update(fs.readFileSync(file)).digest('hex'))lesson.content_updated_at=recorded.updated_at
   // A draft must never be published, even if it is copied into the source folder by mistake.
   if(lesson._status)continue
   const text=[lesson.title,lesson.definition,...lesson.interview.map(q=>q.answer),...lesson.quiz.flatMap(q=>q.options)].join(' ')
@@ -76,7 +80,7 @@ for(const course of COURSE_CATALOG.filter(c=>c.slug!=='generative-ai')){
  })
  const data={slug:course.slug,name:course.name,focus:course.focus,track:course.track,tools:course.tools,projects:course.projects,hasCoding:course.hasCoding,primary:mapping?.primary??course.slug,levels}
  manifest[course.slug]={slug:course.slug,name:course.name,primary:data.primary,availableLessons:lessons.length,levels:levels.map(l=>({level:l.level,title:l.title,start:l.start,end:l.end,articleCount:l.articles.length,questionCount:l.questions.length,
-  articles:l.articles.map(a=>({slug:a.slug,id:a.id,title:a.lesson.title,description:a.lesson.definition})),days:l.days.map(d=>({day:d.day,id:d.id,title:d.title,available:d.available,...(d.article?{article:d.article}:{})})),progressIds:l.progressIds}))}
+  articles:l.articles.map(a=>({slug:a.slug,id:a.id,title:a.lesson.title,description:a.lesson.definition,content_updated_at:a.lesson.content_updated_at})),days:l.days.map(d=>({day:d.day,id:d.id,title:d.title,available:d.available,...(d.article?{article:d.article}:{})})),progressIds:l.progressIds}))}
  write(path.join(output,`${course.slug}.json`),data)
 }
 write(path.join(output,'manifest.json'),manifest)

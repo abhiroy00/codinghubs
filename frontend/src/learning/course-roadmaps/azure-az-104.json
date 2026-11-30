@@ -350,7 +350,8 @@
                 "answer": 3,
                 "explanation": "Azure staggers planned updates across the two regions of a pair and prioritises recovering one region of each pair in a widespread outage."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -596,7 +597,8 @@
                 "answer": 2,
                 "explanation": "The resource group is part of the resource ID, so the ID changes. Role assignments made directly on the resource are not carried over."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -835,7 +837,8 @@
                 "answer": 2,
                 "explanation": "listKeys is a POST on the management plane, which ReadOnly locks block. Use CanNotDelete unless a full freeze is needed."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1058,7 +1061,8 @@
                 "answer": 2,
                 "explanation": "Repeatable, scheduled, reviewable work belongs in scripts or runbooks, not manual portal actions."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

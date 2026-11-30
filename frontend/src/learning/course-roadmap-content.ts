@@ -2,7 +2,7 @@ import manifestData from './course-roadmaps/manifest.json'
 import type { Lesson } from './DayLesson'
 import type { CourseDefinition } from './catalog'
 export type RoadmapIds=Record<'articles'|'questions'|'coding'|'assignments',string[]>
-export type CourseRoadmapSummary={slug:string;name:string;primary:string;availableLessons:number;levels:{level:number;title:string;start:number;end:number;articleCount:number;questionCount:number;articles:{slug:string;id:string;title:string;description:string}[];days:{day:number;id:string;title:string;available:boolean;article?:string}[];progressIds:RoadmapIds}[]}
+export type CourseRoadmapSummary={slug:string;name:string;primary:string;availableLessons:number;levels:{level:number;title:string;start:number;end:number;articleCount:number;questionCount:number;articles:{slug:string;id:string;title:string;description:string;content_updated_at?:string}[];days:{day:number;id:string;title:string;available:boolean;article?:string}[];progressIds:RoadmapIds}[]}
 export const COURSE_ROADMAPS:Record<string,CourseRoadmapSummary>=manifestData
 export interface CourseRoadmapQuestion {id:string;day:number;topic:string;difficulty:string;category:string;question:string;answer:string;explanation:string;follow_ups?:string[];provenance:string}
 export interface CourseRoadmapDay {day:number;id:string;title:string;available:boolean;article?:string;focus:string;objectives:string[];assignment:string;steps:string[];revision:string[]}

@@ -343,7 +343,8 @@
                 "answer": 0,
                 "explanation": "The model lacks the knowledge. Supplying the policy as context (or with RAG) fixes the gap; wording tricks cannot add missing facts."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -588,7 +589,8 @@
                 "answer": 0,
                 "explanation": "System costs 2 + 2 = 4. The user message costs 5 + 2 = 7, and 4 + 7 = 11 exceeds 10, so only the system message is kept."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -836,7 +838,8 @@
                 "answer": 2,
                 "explanation": "Small floating-point and batching differences can change near-tied logits, so greedy decoding is not perfectly reproducible in practice."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

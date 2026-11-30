@@ -2,3 +2,5 @@
 .genai-day-links .genai-day-soon{padding:10px 14px;border:1px dashed #dce4ee;border-radius:10px;color:#5c6c81}
 .lesson-nav{margin:40px 0 24px;padding-top:24px;border-top:1px solid #dce4ee}.lesson-nav-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lesson-nav-steps a{display:block;padding:14px 16px;border:1px solid #dce4ee;border-radius:12px;text-decoration:none;font-weight:650;line-height:1.5}.lesson-nav-steps a[rel=next]{text-align:right}.lesson-nav-steps small{display:block;font-weight:500;color:#5c6c81}.lesson-nav h2{font-size:19px;margin:28px 0 10px}@media(max-width:650px){.lesson-nav-steps{grid-template-columns:1fr}.lesson-nav-steps a[rel=next]{text-align:left}}
 .course-roadmap-lessons{max-width:920px;margin:48px auto 0}.course-roadmap-lessons h2{font-size:25px;color:#15263d}
+
+.lesson-breadcrumbs{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0;font-size:.85rem}.lesson-breadcrumbs li+li::before{content:"/";margin-right:1rem;color:#65717e}.lesson-enrichment{max-width:78ch}.lesson-enrichment p{margin-bottom:1rem}

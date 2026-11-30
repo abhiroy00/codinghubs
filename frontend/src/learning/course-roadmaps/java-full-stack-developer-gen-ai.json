@@ -352,7 +352,8 @@
                 "answer": 0,
                 "explanation": "Java 8 removed PermGen and moved class metadata into Metaspace, which uses native memory and grows dynamically unless limited with -XX:MaxMetaspaceSize."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

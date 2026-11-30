@@ -19,12 +19,14 @@ const ledger = fs.existsSync(ledgerFile) ? JSON.parse(fs.readFileSync(ledgerFile
 const mode = process.argv.includes('--check') ? 'check' : process.argv.includes('--seed') ? 'seed' : 'update'
 
 if (mode === 'check') {
-  const stale = Object.keys(hashes).filter(p => ledger[p]?.hash !== hashes[p])
+  // Interview lesson dates are guarded against their authored sources by validate-interview-sitemap.
+  const ledgerPaths=Object.keys(hashes).filter(p=>!/^\/interview\/[^/]+\/levels\/\d+\/(articles\/[^/]+|days\/\d+)\/$/.test(p))
+  const stale = ledgerPaths.filter(p => ledger[p]?.hash !== hashes[p])
   if (stale.length) {
     console.error(`lastmod ledger is stale for ${stale.length} sitemap pages (e.g. ${stale.slice(0, 3).join(', ')}). Run: npm run seo:lastmod`)
     process.exit(1)
   }
-  console.log(`lastmod ledger matches all ${Object.keys(hashes).length} sitemap pages`)
+  console.log(`lastmod ledger matches ${ledgerPaths.length} static pages; interview lesson dates use authored source timestamps`)
   process.exit(0)
 }
 

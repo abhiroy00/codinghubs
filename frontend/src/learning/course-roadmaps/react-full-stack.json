@@ -347,7 +347,8 @@
                 "answer": 1,
                 "explanation": "Every invocation of the outer function creates fresh local variables, so each returned closure set has its own state."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -597,7 +598,8 @@
                 "answer": 2,
                 "explanation": "Structural sharing keeps unchanged branches identical; a full deep clone breaks reference-based change detection and wastes memory."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -842,7 +844,8 @@
                 "answer": 2,
                 "explanation": "some short-circuits as soon as a callback returns true, which happens at 5."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1095,7 +1098,8 @@
                 "answer": 3,
                 "explanation": "An async function wraps its return value in a promise, and a thrown error becomes a rejected promise."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

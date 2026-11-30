@@ -1,0 +1,274 @@
+{
+  "backend/apps/courses/prep_content/agentic-ai/day-01.json": {
+    "sha256": "6aa87e9bb782abdff0c38163a8e4588a99b18c2fe259ea2b8aa6d73176d5ad8c",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-02.json": {
+    "sha256": "4591ec9de78f96cb62805a2442a23e9bb7e8b4f8d70ed965db80583a062d7d3f",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-03.json": {
+    "sha256": "fd9320d536e0a469a86d1a4339170ebf06e034fac1660934386316c1fafd0583",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-04.json": {
+    "sha256": "04e28aaa3995be14d62999d73a4588766b500d43d498b01b4a7b2a6e42cf2535",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-05.json": {
+    "sha256": "00c888cfd22464b0541656201ff2fa0b073b9bb283cf4d0489f4a681495e5c1c",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-06.json": {
+    "sha256": "4ead25d8c2db2ad765b269f7deff0e2553ca1cd0071c46e774f7d6529dd0e5c7",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-07.json": {
+    "sha256": "59b1dc879a6eb1b492a4304a80736e3d806b43a05f801e8b60b3435490862fd6",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/agentic-ai/day-08.json": {
+    "sha256": "8b71610e0f88e8cf41adcc29c02251e810416e1b340d3cc96bcd1ccb9755f878",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/prompt-engineering/day-01.json": {
+    "sha256": "e95b0d178f2a10f1f45391b65daf55a0febd9710f59ffc2e3cf25a675daec267",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/prompt-engineering/day-02.json": {
+    "sha256": "55a8fe1858ed74cc6456e540c93da4b95bc17108e1ed502382f23f1c4b0f0d2c",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/prompt-engineering/day-03.json": {
+    "sha256": "4d247cfc2deca06cec9ff38a5375d2b05d5c95394069557f616fd74e5f0c3094",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-engineering/day-01.json": {
+    "sha256": "ea2da91062d1233cac47f86a9b2718aa4b11e5eb46a54a1a18d48406f6e97e33",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-engineering/day-02.json": {
+    "sha256": "d0b7715e90e0bafc394087786e4ed279178670fcae004fa077015ba23b89d1a4",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-engineering/day-03.json": {
+    "sha256": "e8378b640493bcd25cfbcefff4549176dd077cd72ce8b972f4b6498afcfe48a3",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-engineering/day-04.json": {
+    "sha256": "c78d73b2ff9007c408a0f8e9a47f6532922e5fe87fa4fd64570cc368bd4923bb",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-science/day-01.json": {
+    "sha256": "ca4548f696f0b4a250e0d933b6f5cf0b5c555c4a92f7e96190e32e71cdf94033",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-science/day-02.json": {
+    "sha256": "74576d4efa028ebc3147c5c67dabf830a1892909086b94be89997ab7ca0daeb3",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics/day-01.json": {
+    "sha256": "7de80590f05ecc59095e17368fb20b021f5bbc453ae60b5989a598bdc560c10f",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics/day-02.json": {
+    "sha256": "db794080ef0b094b4d453fec1a28cb277e1b4c77f2359e45f7f28a734d81c60e",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics/day-03.json": {
+    "sha256": "daefd26de2c00f10c49cf7b48f43e1c11385ef67adcd9e57636dcc1d8f3eded3",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/vibe-coding/day-01.json": {
+    "sha256": "17163693f63f4233ee7aa5a4a20a12962049ff4dfdd98bb00aaed25f31e60a13",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/vibe-coding/day-02.json": {
+    "sha256": "822f379ad258407fa84b2d58ec74d6c1bbbc8f62e6731eb09a390e11bc2415f2",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/vibe-coding/day-03.json": {
+    "sha256": "cd93350f0c58fd79c069470b42123bd5c64be083b605a4d14e46ca61fa1c7860",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/vibe-coding/day-04.json": {
+    "sha256": "ceb16e97b895c6b4d7c91bb8bedba5a4834e84f4acbc1b08fc3f90c75bee7939",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics-python/day-01.json": {
+    "sha256": "6e9aecf5d12bdc07f178915d4e04574dce4e257f625317cf9cca2637bffeea0c",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics-python/day-02.json": {
+    "sha256": "8b908f9dd2c7f15416e0c1a8687f12a0ce810ce3faeaf7d7b17e0bc36f5e0948",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics-python/day-03.json": {
+    "sha256": "70e3ad683745e1666e127404acbd79c08962aa6536a3a038e0574163a1dbcb32",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/data-analytics-python/day-04.json": {
+    "sha256": "a5c1f7e5fb5bd6dbfeab8d782734a115ff2e3e092927eaf214bc5fd6410f4a8d",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-full-stack/day-01.json": {
+    "sha256": "6a328d1100be0796a40a704938867255a0d8ce34f21b3008021f51a7b2c58b77",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-full-stack/day-02.json": {
+    "sha256": "7c8014612a671041a87e59bf7a93b7eeb12625c728d4f41892662b811ecefe27",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/ai-full-stack/day-03.json": {
+    "sha256": "1504a7e0222e1967a7501cbdf074fc8daf922d02dccf1bd6a1ae69d56365c40d",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-full-stack/day-01.json": {
+    "sha256": "143c1d0e2a6a6b7c5ce346a8c91ce6a4122073cbda6f4db9b107eb04911893c4",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-full-stack/day-02.json": {
+    "sha256": "12a140f3acb7a1ae5f3e85a014ea6058db06b77212e485f73b8f28540aeed555",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-full-stack/day-03.json": {
+    "sha256": "7d5c15a19df767465a09b8bcc9a5f69f86f0f57e4aaea6a756e99a18897f97cf",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-full-stack/day-04.json": {
+    "sha256": "5bffe509c13b93008aa0a820396e9bdf18bd942c56427272b4b75a2ffbdfa775",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mern-stack/day-01.json": {
+    "sha256": "0645fac18e395f4072620ab6445e7488f3797f3cd6de7d41eef53329d3945094",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mean-stack/day-01.json": {
+    "sha256": "a2346e4c53f7eab0a80df003780cd65407f227ae96ad35a95b3783596789e4f1",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mean-stack/day-02.json": {
+    "sha256": "78bd77d870c8f46b0407bae326d4067417aa854baeba4f6fbf7dd48d126c4251",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mean-stack/day-03.json": {
+    "sha256": "f5e8c589d7852b05a2c7d12d38eeab23674872056afe6c16b41a4755bec5702a",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mean-stack/day-04.json": {
+    "sha256": "a32ff570242336c6b2790dda7721abac19eb7a42527647e79ee7338fb203b888",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/react-full-stack/day-01.json": {
+    "sha256": "5aae49c3f51deddb5d3b15ed60c4e2cae33c1b4cb4f13664f3ae095af80b87de",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/react-full-stack/day-02.json": {
+    "sha256": "96e78ed8bb1e954dea4d7223ae8183a8f81e5c9038ca94b058452c8e703bb6d9",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/react-full-stack/day-03.json": {
+    "sha256": "3a8fdf79954459f09c7dba86d2a0ae36b444b5d075f746372b95e69b99f667b8",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/react-full-stack/day-04.json": {
+    "sha256": "2cdb7454dd1b6b99cb1a2a8b63b2145a958c27099a3ca7eb8ef1860cdf4475d6",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/dotnet-full-stack/day-01.json": {
+    "sha256": "75cd982d61285f875e55fad5bcdcdae2031ca5bc30eaf42918eaadda2774dc17",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/dotnet-full-stack/day-02.json": {
+    "sha256": "9d94d57519956a587015c1a2f1faa36b184af878d8c3e1a64d54e38bf0302626",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/dotnet-full-stack/day-03.json": {
+    "sha256": "6a2157ec7f16c09ed6918ee364baefb1983cc6b1e7a623dd413b3ac6d0227f3f",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/java-full-stack-genai/day-01.json": {
+    "sha256": "1eb540af1499939f274288f0c1ed6621a6e2acc16602e09fe1e5a5c4228e0ad6",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mern-genai/day-01.json": {
+    "sha256": "925ee7784aee4db71c8de4b535cb6f8f265778aea62fe4d085e09018cfb3754a",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mern-genai/day-02.json": {
+    "sha256": "4a6203b285f8a17378e7cad3c3d70468559877a30e2acf4867c8ceb59348bf8a",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/mern-genai/day-03.json": {
+    "sha256": "8e81bb1816608f7f69bf0a0ae0597e96cf0c2de2a60d71d45d362f957ea83f8f",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-01.json": {
+    "sha256": "05bb290471be78e0884ed669c40949db977e4b7015cf85d4704863ed05a4f100",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-02.json": {
+    "sha256": "2cba100c9abe95aba430e75c2bf755aa0caa362aa4f2a3582f39d54221294eca",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-03.json": {
+    "sha256": "09c2b25e8f61919a7e97e4476ed0081a0100cc5a5a84639d2a57dd3260a1cf8e",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-04.json": {
+    "sha256": "25778910dc2e16f2ba16481024a1023d47377940aad915268d76d76239c9217d",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-05.json": {
+    "sha256": "6603c47e542c8ad8b4b84c4dc0d0a09f284db8d8b02e16530877c16e3e59f82f",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-06.json": {
+    "sha256": "80adb5efd164ace34454582b76ee2f75ff24700532ccea8c9842c16333cdd5b9",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-07.json": {
+    "sha256": "aa117aef870667327eb774c09919de5a3e52f989ce202291a3e4abd2890b7ed2",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-08.json": {
+    "sha256": "6af39748c186984162c6b9e2a451646b6f0b18c798adf33c02d165cadba10b1a",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/python-programming/day-09.json": {
+    "sha256": "6c2a8004e8ab69b7308d6e36ddf2e1fdc467ea6d51e1c23b12472d459ca8f940",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/aws-developer/day-01.json": {
+    "sha256": "a01de35d064eadfe36a0acea086e9f251a772b064a6d2fbec2686e8ce2b98ee4",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/aws-developer/day-02.json": {
+    "sha256": "77255fbae1c1f79d1a21ca6bca84e21b72ec7f8881ecc8ccf6383ff8dc67fec0",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/aws-solutions-architect/day-01.json": {
+    "sha256": "9e564e63aef278b3cd4384d1ef2225b1b31bb0c73cb67b2dea10cb34c0846f98",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/aws-solutions-architect/day-02.json": {
+    "sha256": "99ad916be7e464f56ecec7d17bca2d9a03721303752619374e84b16d9c0908f0",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/azure-administrator/day-01.json": {
+    "sha256": "b0a126defc67041d869b6bd8822b3da504ef43945a1b4d3d1990081a2f636558",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/azure-administrator/day-02.json": {
+    "sha256": "dc7ca75f639e25dd288110888b3095954c479fd5bb4d0cd36c155b83b5262b00",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/azure-administrator/day-03.json": {
+    "sha256": "d34684e30b289de594b4fd2ed362942eb766235a3229f5e75c83ee7ec1c35ba4",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  },
+  "backend/apps/courses/prep_content/azure-administrator/day-04.json": {
+    "sha256": "1ace719fe7b34bb9abaef64141fcc2a7a242cf2e48b872942db3362120d678e7",
+    "updated_at": "2026-11-01T20:46:10+05:30"
+  }
+}

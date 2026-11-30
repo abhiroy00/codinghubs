@@ -623,13 +623,14 @@ class SeoTests(ContentBase):
             self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
         anon = self.as_user(None)
         html = anon.get('/blog?category=python').content.decode()
-        self.assertIn('<link rel="canonical" href="https://codinghubs.in/blog?category=python">', html)
+        self.assertIn('<meta name="robots" content="noindex, follow">', html)
+        self.assertNotIn('<link rel="canonical"', html)  # noindex filter results use no public canonical
         self.assertIn('<title>Python Articles | Coding Hubs Blog</title>', html)
         self.assertIn('<h1>Python <span>Articles</span></h1>', html)
         self.assertIn('href="/blog?category=python"', html)  # crawlable category link
         self.assertIn('href="/blog?category=python&amp;page=2"', html)
         page2 = anon.get('/blog?category=python&page=2').content.decode()
-        self.assertIn('href="https://codinghubs.in/blog?category=python&amp;page=2"', page2)
+        self.assertNotIn('<link rel="canonical"', page2)
         self.assertIn('rel="prev" href="/blog?category=python"', page2)  # page 1 has no page parameter
         self.assertEqual(anon.get('/blog?page=2').status_code, 200)
         self.assertIn('rel="prev" href="/blog"', anon.get('/blog?page=2').content.decode())

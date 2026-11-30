@@ -345,7 +345,8 @@
                 "answer": 0,
                 "explanation": "The whole file is compiled before execution starts, so a syntax error anywhere prevents every line from running."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -592,7 +593,8 @@
                 "answer": 0,
                 "explanation": "None is a singleton, so identity comparison with is is correct, fast and cannot be fooled by a custom __eq__."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -840,7 +842,8 @@
                 "answer": 1,
                 "explanation": "Strings are immutable, so item assignment raises TypeError. Slicing past the end returns an empty string rather than raising."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1085,7 +1088,8 @@
                 "answer": 2,
                 "explanation": "The assignment expression, added in Python 3.8, binds a name and also evaluates to the value, e.g. while (line := f.readline()):."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1333,7 +1337,8 @@
                 "answer": 3,
                 "explanation": "enumerate gives you both the position and the object directly, removing manual indexing and off-by-one mistakes."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1582,7 +1587,8 @@
                 "answer": 3,
                 "explanation": "*args is a tuple because positional arguments are ordered; **kwargs is a dict because keyword arguments are named."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -1831,7 +1837,8 @@
                 "answer": 1,
                 "explanation": "Assignment makes a name local for the entire function, so reading it before rebinding raises UnboundLocalError; declare global or pass the value in."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],
@@ -2753,7 +2760,8 @@
                 "answer": 2,
                 "explanation": "A list is ordered and mutable, so it supports positional access and efficient appends at the end."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -3001,7 +3009,8 @@
                 "answer": 0,
                 "explanation": "encode goes from str to bytes and decode goes from bytes to str, using the same encoding in reverse."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],

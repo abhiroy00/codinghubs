@@ -350,7 +350,8 @@
                 "answer": 0,
                 "explanation": "The returned middleware is a closure over requireRole's parameter, a common factory pattern."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -593,7 +594,8 @@
                 "answer": 0,
                 "explanation": "Class methods are placed on ClassName.prototype; only class fields are created per instance."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -846,7 +848,8 @@
                 "answer": 0,
                 "explanation": "forEach ignores the returned promises, so execution continues immediately and rejections go unhandled."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],
