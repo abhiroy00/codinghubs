@@ -243,7 +243,6 @@ function Shell({ name, onLogout }: { name: string; onLogout: () => void }) {
           <button type="button" className="ad-signout" onClick={signOut}>⎋ Sign Out</button>
           <div className="ad-side-foot">
             <a href={SITE_URL} target="_blank" rel="noopener noreferrer">View website ↗</a>
-            <a href={new URL('/seo/', SITE_URL).toString()} target="_blank" rel="noopener noreferrer">SEO workspace ↗</a>
             <a href="/admin/" target="_blank" rel="noopener noreferrer">Django admin ↗</a>
           </div>
         </div>
