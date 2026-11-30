@@ -5,6 +5,7 @@ import { COURSE_OPTIONS, EDUCATION_OPTIONS, WHATSAPP } from './data'
 import { FsIcon } from './icons'
 import { COURSE_CATALOG } from '../../learning/catalog'
 import './enrollment.css'
+import { formatDemoPreference, nextDemoDate, validDemoDate } from './demoSchedule'
 
 export function normalizePhone(v: string): string | null {
   let d = String(v).replace(/[\s\-().]/g, '')
@@ -47,10 +48,12 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
   const [education, setEducation] = useState('')
   const [waConsent, setWaConsent] = useState(false)
   const [company, setCompany] = useState('') // honeypot
+  const [demoDate, setDemoDate] = useState(nextDemoDate)
+  const [demoTime, setDemoTime] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<{ msg: string; type: 'error' | 'info' | '' }>({ msg: '', type: '' })
   const [submitting, setSubmitting] = useState(false)
-  const [thanks, setThanks] = useState<{ firstName: string; course: string } | null>(null)
+  const [thanks, setThanks] = useState<{ firstName: string; course: string; preference?: string } | null>(null)
 
   useEffect(() => {
     onThanksChange?.(!!thanks)
@@ -72,6 +75,10 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
     ;(Object.keys(validators) as (keyof typeof validators)[]).forEach((key) => {
       if (!validators[key](values[key])) next[key] = messages[key]
     })
+    if (!enrollment) {
+      if (!validDemoDate(demoDate)) next.demo_date = 'Choose tomorrow or a later date for your demo request.'
+      if (demoTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(demoTime)) next.demo_time = 'Choose a valid time in IST.'
+    }
     setErrors(next)
     return next
   }
@@ -91,7 +98,7 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
     }
 
     const normalized = normalizePhone(phone)!
-    const dupKey = `${enrollment ? 'enrollment_enquiry' : 'lp_reg'}_${normalized}_${course}`
+    const dupKey = `${enrollment ? 'enrollment_enquiry' : 'lp_reg'}_${normalized}_${course}${enrollment ? '' : `_${demoDate}_${demoTime}`}`
     let prev: { ts?: number } | null = null
     try {
       const stored = localStorage.getItem(dupKey)
@@ -106,6 +113,7 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
 
     setSubmitting(true)
     try {
+      let duplicate = false
       const lead = {
         name: name.trim().replace(/\s+/g, ' '),
         phone: '+91' + normalized,
@@ -115,22 +123,25 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
         course,
         mode: enrollment ? 'expert' : 'demo',
         source_page: window.location.pathname,
+        ...(!enrollment ? { demo_date: demoDate, ...(demoTime ? { demo_time: demoTime } : {}) } : {}),
       }
       try {
-        await api.post('/leads/', campaignId ? { ...lead, campaign: campaignId } : lead)
+        const response = await api.post('/leads/', campaignId ? { ...lead, campaign: campaignId } : lead)
+        duplicate = response.data?.duplicate === true
       } catch (error) {
         // If the offer ended while the form was open, keep the enquiry and drop only the offer reference.
         const data = (error as { response?: { status?: number; data?: Record<string, unknown> } }).response
         if (!(campaignId && data?.status === 400 && data.data?.campaign)) throw error
-        await api.post('/leads/', lead)
+        const response = await api.post('/leads/', lead)
+        duplicate = response.data?.duplicate === true
       }
       try {
         localStorage.setItem(dupKey, JSON.stringify({ ts: Date.now() }))
       } catch {
         // The server accepted the lead even when local storage is unavailable.
       }
-      setThanks({ firstName: name.trim().split(' ')[0], course })
-      trackLead(enrollment ? 'enquiry' : 'demo', course, campaignId)
+      setThanks({ firstName: name.trim().split(' ')[0], course, ...(!enrollment ? { preference: formatDemoPreference(demoDate, demoTime) } : {}) })
+      if (!duplicate) trackLead(enrollment ? 'enquiry' : 'demo', course, campaignId)
     } catch {
       setStatus({ msg: enrollment ? 'Your enquiry could not be sent. Please try again.' : 'Something went wrong and your registration was not submitted. Please try again.', type: 'error' })
     } finally {
@@ -146,6 +157,8 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
     setCourse('')
     setEducation('')
     setWaConsent(false)
+    setDemoDate(nextDemoDate())
+    setDemoTime('')
     setErrors({})
     setStatus({ msg: '', type: '' })
   }
@@ -166,12 +179,13 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
           <strong>{thanks.course}</strong>
         </div>
         <h3>What happens next?</h3>
+        {thanks.preference && <p>Preferred demo: {thanks.preference}</p>}
         {enrollment ? <ol className="next">
           <li>Our team will contact you at the mobile number or email you provided.</li>
           <li>Discuss course availability, fees and admission steps with our counsellor.</li>
           <li>This enquiry does not confirm enrollment or take a payment.</li>
         </ol> : <ol className="next">
-          <li>We'll share the confirmed session date, time and joining link on the mobile number / email you provided.</li>
+          <li>Our team will confirm your requested slot and share the session date, time and joining link on the mobile number / email you provided.</li>
           <li>Keep a laptop or phone with a stable internet connection ready for the live session.</li>
           <li>Note down your questions — you can ask the trainer during the Q&amp;A.</li>
         </ol>}
@@ -304,6 +318,23 @@ export function RegisterForm({ onThanksChange, prefillCourse, prefillToken, idPr
             ))}
           </select>
         </div>
+        {!enrollment && <>
+          <div className="field">
+            <label htmlFor={`${idPrefix}f-demo-date`}>Preferred demo date</label>
+            <input id={`${idPrefix}f-demo-date`} name="demo_date" type="date" required min={nextDemoDate()} value={demoDate}
+              aria-invalid={!!errors.demo_date} aria-describedby={`${idPrefix}demo-help ${idPrefix}e-demo-date`}
+              onChange={e => setDemoDate(e.target.value)} />
+            <p className="err" id={`${idPrefix}e-demo-date`}>{errors.demo_date}</p>
+          </div>
+          <div className="field">
+            <label htmlFor={`${idPrefix}f-demo-time`}>Preferred time (IST, optional)</label>
+            <input id={`${idPrefix}f-demo-time`} name="demo_time" type="time" value={demoTime}
+              aria-invalid={!!errors.demo_time} aria-describedby={`${idPrefix}demo-help ${idPrefix}e-demo-time`}
+              onChange={e => setDemoTime(e.target.value)} />
+            <p className="err" id={`${idPrefix}e-demo-time`}>{errors.demo_time}</p>
+          </div>
+          <p id={`${idPrefix}demo-help`}>Request tomorrow or choose a later date and a time that suits you. All times are in India Standard Time (IST). Our team will confirm availability.</p>
+        </>}
         <label className="check">
           <input type="checkbox" name="whatsapp_consent" id={`${idPrefix}f-wa`} checked={waConsent} onChange={(e) => setWaConsent(e.target.checked)} />
           <span>

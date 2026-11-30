@@ -14,7 +14,7 @@ export const INSTITUTE = {
   },
 }
 
-export const SESSION = { date: 'To Be Announced', time: 'To Be Announced' }
+export const SESSION = { date: 'Tomorrow or your preferred date', time: 'Choose your preferred time (IST); our team will confirm' }
 
 export const WHATSAPP = {
   number: '917464099059',
