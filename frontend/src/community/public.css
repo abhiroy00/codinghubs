@@ -419,6 +419,10 @@
   margin-block: 2rem 3rem;
   line-height: 1.7;
 }
+.brochure-empty > a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 @media (max-width: 700px) {
   .brochure-card {
     padding: 1.15rem;
