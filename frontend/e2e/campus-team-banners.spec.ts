@@ -60,6 +60,8 @@ for (const width of [320, 768, 1024, 1440]) {
       await section.screenshot({ animations: 'disabled', path: `../artifacts/campus-team-banners/${file}-${width}.png` })
     }
     await page.goto('/courses/')
+    // Inner routes replace prerendered markup after their lazy chunks load.
+    await page.waitForLoadState('networkidle')
     const hero = page.locator('.csx-hero')
     const robot = hero.getByRole('img', { name: 'Animated Coding Hubs AI robot' })
     await robot.scrollIntoViewIfNeeded()

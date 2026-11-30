@@ -745,7 +745,8 @@ section[id],#register,#contact{scroll-margin-top:calc(var(--hdr-h) + 12px)}
 .loc-toc-h{font:700 .85rem var(--f-head);color:var(--navy);margin-bottom:.5rem}
 .loc-toc ol{margin:0;padding-left:1.25rem;columns:1;font-size:.92rem;line-height:1.6}
 @media (min-width:700px){.loc-toc ol{columns:2;column-gap:2rem}}
-.loc-toc a{text-decoration:none}
+.loc-toc li{break-inside:avoid}
+.loc-toc a{display:block;min-height:24px;padding-block:2px;text-decoration:none}
 .loc-toc a:hover{text-decoration:underline}
 .loc-sec{scroll-margin-top:calc(var(--hdr-h) + 16px);margin-bottom:2.75rem}
 .loc-sec h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.015em;margin-bottom:1rem}
