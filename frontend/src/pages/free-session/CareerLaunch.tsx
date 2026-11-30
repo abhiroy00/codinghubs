@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from '../../components/ui'
 import { useLenisRef } from '../../lib/lenis-context'
 import './career-launch.css'
+import { RobotAnimation } from '../../components/RobotAnimation'
 
 const BENEFITS = ['Industry-aligned AI curriculum', 'Hands-on GenAI projects', 'Delhi classrooms + live online', 'Placement support & job alerts', '1:1 mentor guidance', 'Certificate on completion'] as const
 const EXPLORE = [
@@ -64,7 +65,7 @@ export function CareerLaunch() {
           </nav>
         </Reveal>
         <div className="cl-stage">
-          <img className="cl-animation" src="/assets/coding-hubs-ai-courses.gif" alt="Animated Coding Hubs AI robot" width={760} height={800} loading="lazy" decoding="async" />
+          <RobotAnimation className="cl-animation" />
         </div>
       </div>
     </section>

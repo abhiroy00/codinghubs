@@ -9,6 +9,7 @@ import { HeroVideo } from '../components/HeroVideo'
 import { AnimatedCard, Reveal, Section } from '../components/ui'
 import { useRegisterPopup } from '../lib/register-popup'
 import { useCustomCourses } from './customCourses'
+import { RobotAnimation } from '../components/RobotAnimation'
 
 /** Hand-written blurbs and icons for the flagship courses shown on the homepage. */
 const FLAGSHIP = new Map(COURSES.map((c) => [c.title, c]))
@@ -65,7 +66,7 @@ export function CoursesHero() {
           <li>{COURSE_CATALOG.length}+ courses</li>
         </ul>
       </div>
-      <img className="csx-robot" src="/assets/coding-hubs-ai-courses.gif" alt="Animated Coding Hubs AI robot" width={760} height={800} loading="lazy" decoding="async" />
+      <RobotAnimation className="csx-robot" />
     </header>
   )
 }
@@ -115,7 +116,7 @@ function CourseCard({ c, rating }: { c: CourseDefinition; rating?: Rating }) {
       <div className="csx-badges">
         <span className="csx-cat">{c.category}</span>
         {c.level && <span className="ui-chip ui-chip-brand">{c.level}</span>}
-        {c.custom ? c.duration && <span className="ui-chip">{c.duration}</span> : <span className="ui-chip">30 days</span>}
+        {c.custom ? c.duration && <span className="ui-chip">{c.duration}</span> : <span className="ui-chip">30-day roadmap</span>}
         <span className="ui-chip">{c.modules.length} modules</span>
       </div>
       <h3 className="csx-title"><Link to={`/courses/${c.slug}/`}>{c.name}</Link></h3>

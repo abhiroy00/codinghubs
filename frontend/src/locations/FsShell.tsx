@@ -8,7 +8,17 @@ import { Header } from '../components/Header'
 import { useOptionalAuth } from '../lib/auth-context'
 import { BRAND_LOGO_SRCSET } from '../lib/brand-images'
 import './footer-cta.css'
-import { COURSE_NAMES, GROUP_LABELS, GROUP_ORDER, HEAD_OFFICE, LOCATIONS } from './registry'
+import { GROUP_LABELS, GROUP_ORDER, HEAD_OFFICE, LOCATIONS } from './registry'
+
+const FOOTER_COURSES = [
+  { name: 'Generative AI', slug: 'generative-ai' },
+  { name: 'Agentic AI', slug: 'agentic-ai' },
+  { name: 'AI Engineering', slug: 'ai-engineering' },
+  { name: 'Vibe Coding', slug: 'vibe-coding' },
+  { name: 'Cyber Security + Gen AI', slug: 'cyber-security-gen-ai' },
+  { name: 'Java Full Stack + Gen AI', slug: 'java-full-stack-developer-gen-ai' },
+  { name: 'MERN Stack + Gen AI', slug: 'mern-stack-gen-ai' },
+] as const
 
 /** Official Coding Hubs School of AI logo (transparent PNG) on a white pill so it reads on the dark header. */
 /** In-page anchor on the home page, client-side route to it from every other page (no full reload). */
@@ -107,9 +117,9 @@ export function FsFooter({ home = false }: { home?: boolean }) {
           <nav className="fx-col" aria-label="Courses and programs">
             <h2>Popular Courses</h2>
             <ul>
-              {COURSE_NAMES.slice(0, 7).map((c) => (
-                <li key={c}>
-                  <Link to="/courses/">{c}</Link>
+              {FOOTER_COURSES.map((course) => (
+                <li key={course.slug}>
+                  <Link to={`/courses/${course.slug}/`}>{course.name}</Link>
                 </li>
               ))}
             </ul>
