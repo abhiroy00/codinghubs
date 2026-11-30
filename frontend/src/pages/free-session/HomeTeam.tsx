@@ -1,5 +1,8 @@
 import team from './team.json'
+import { INSTITUTE } from './data'
 import './home-team.css'
+
+const isInstituteProfile = (url: string) => url.replace(/\/$/, '') === INSTITUTE.social.linkedin.replace(/\/$/, '')
 
 /** Team profiles and links supplied by the reference Coding Hubs website. */
 export function HomeTeam() {
@@ -15,7 +18,7 @@ export function HomeTeam() {
               <blockquote>{person.bio}</blockquote>
               <h3 id={`team-person-${index}`}>{person.name}</h3>
               <p className="home-team-role">{person.role}</p>
-              <a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Connect with ${person.name} on LinkedIn`}>Connect on LinkedIn</a>
+              <a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={isInstituteProfile(person.linkedin) ? 'Coding Hubs on LinkedIn' : `Connect on LinkedIn with ${person.name}`}>{isInstituteProfile(person.linkedin) ? 'Coding Hubs on LinkedIn' : 'Connect on LinkedIn'}</a>
             </article>
           ))}
         </div>

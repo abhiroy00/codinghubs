@@ -465,7 +465,10 @@
 .lw-row { display: flex; width: max-content; }
 .lw-track { display: flex; gap: 1.1rem; margin: 0; padding: 0 0.55rem; list-style: none; animation: lwMove 46s linear infinite; }
 .lw-rev .lw-track { animation-direction: reverse; animation-duration: 52s; }
-.lw-rows:hover .lw-track { animation-play-state: paused; }
+.lw[data-paused="true"] .lw-track, .lw-rows:hover .lw-track, .lw-rows:focus-within .lw-track { animation-play-state: paused; }
+.lw-rows:focus-visible { outline: 3px solid #60a5fa; outline-offset: -3px; }
+.lw-pause { min-height: 44px; margin: 1.5rem auto 0; padding: .5rem 1rem; border: 1px solid #93c5fd; border-radius: 999px; background: #111b2e; color: #dbeafe; font: 500 .875rem/1.5 var(--f-body); cursor: pointer; }
+.lw-pause:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
 @keyframes lwMove { to { transform: translateX(-100%); } }
 .lw-tile {
   display: flex; align-items: center; gap: 0.8rem; min-width: 210px; height: 92px; padding: 0 1.4rem; border: 1px solid rgba(148, 163, 184, 0.14);
@@ -482,6 +485,7 @@
 @media (max-width: 640px) { .lw-tile { min-width: 170px; height: 76px; padding: 0 1rem; } .lw-mark { width: 38px; height: 38px; } .lw-name { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) {
   .lw-track { animation: none; }
+  .lw-pause { display: none; }
   .lw-row { width: auto; flex-wrap: wrap; justify-content: center; }
   .lw-row .lw-track[aria-hidden="true"] { display: none; }
   .lw-track { flex-wrap: wrap; justify-content: center; }
