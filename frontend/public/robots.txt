@@ -2,6 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Disallow: /interview/*/levels/
 
 Sitemap: https://codinghubs.in/sitemap-index.xml

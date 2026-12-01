@@ -14,3 +14,12 @@ export function inspectSeoHtml(html) {
 }
 
 export const excludesIndexing = value => /(?:^|[\s,:;])(?:noindex|none)(?=$|[\s,;])/i.test(value)
+
+// Match one robots.txt path rule, including '*' and an optional trailing '$'.
+export function matchesRobotsPath(pathname, pattern) {
+  if (!pattern) return false
+  const anchored = pattern.endsWith('$')
+  const pathRule = anchored ? pattern.slice(0, -1) : pattern
+  const expression = pathRule.split('*').map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*')
+  return new RegExp('^' + expression + (anchored ? '$' : '')).test(pathname)
+}
