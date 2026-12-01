@@ -78,7 +78,8 @@ class AdminPasswordResetTests(unittest.TestCase):
 
     def test_workflow_transport_delivers_decoded_python_to_the_host(self):
         workflow = (SOURCE.parents[1] / '.github/workflows/deployment-status.yml').read_text()
-        transport = next(line.strip() for line in workflow.splitlines() if line.strip().startswith('COMMAND="printf'))
+        transport = next(line.strip() for line in workflow.splitlines()
+                         if line.strip().startswith('COMMAND="printf') and "'$RESET_SCRIPT'" in line)
         # Exercise the actual workflow pipeline with harmless code and inspect its received arguments.
         script = 'import json,sys; print(json.dumps({"received":sys.argv[1:]}))'
         import os
@@ -88,6 +89,18 @@ class AdminPasswordResetTests(unittest.TestCase):
                                 env=environment, capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(result.stdout)['received'],
                          ['--public-key-base64', 'synthetic-public-key', '--expected-release', 'a' * 40])
+
+    def test_repair_transport_delivers_decoded_shell_and_release_argument(self):
+        workflow = (SOURCE.parents[1] / '.github/workflows/deployment-status.yml').read_text()
+        transport = next(line.strip() for line in workflow.splitlines()
+                         if line.strip().startswith('COMMAND="printf') and "'$REPAIR_SCRIPT'" in line)
+        import os
+        script = 'printf "%s\\n" "$1"'
+        environment = {**os.environ, 'REPAIR_SCRIPT': base64.b64encode(script.encode()).decode(),
+                       'RELEASE_SHA': 'a' * 40}
+        result = subprocess.run(['bash', '-euc', transport + '\neval "$COMMAND"'],
+                                env=environment, capture_output=True, text=True, check=True)
+        self.assertEqual(result.stdout.strip(), 'a' * 40)
 
 
 if __name__ == '__main__':

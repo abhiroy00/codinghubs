@@ -6,6 +6,10 @@ on:
         description: Release commit to inspect
         required: true
         type: string
+      repair_frontend_map_order:
+        description: Validate and repair only nginx map directive ordering on the specified deployed release
+        type: boolean
+        default: false
       admin_reset_public_key:
         description: One-time base64 RSA public key; when provided, reset only the existing configured admin and return encrypted credentials
         type: string
@@ -28,17 +32,24 @@ jobs:
           RELEASE_SHA: ${{ inputs.release_sha }}
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
           ADMIN_RESET_PUBLIC_KEY: ${{ inputs.admin_reset_public_key }}
+          REPAIR_FRONTEND_MAP_ORDER: ${{ inputs.repair_frontend_map_order }}
         run: |
           [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
           COMMAND="uname -sm; free -m; df -h /; docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}'; tail -n 20 /opt/codinghubs/deploy-logs/${RELEASE_SHA}.log; cd /opt/codinghubs && docker compose -f docker-compose.prod.yml --env-file .env --profile learning ps --format '{{.Service}} {{.State}} {{.Health}} {{.Image}}'"
+          COMMAND="$COMMAND; docker logs --tail 30 codinghubs-frontend-1 2>&1; docker logs --tail 20 codinghubs-learning-worker-1 2>&1"
+          if [ "$REPAIR_FRONTEND_MAP_ORDER" = true ]; then
+            [ -z "$ADMIN_RESET_PUBLIC_KEY" ] || exit 1
+            REPAIR_SCRIPT=$(base64 -w0 infra/repair-frontend-nginx.sh)
+            COMMAND="printf '%s' '$REPAIR_SCRIPT' | base64 -d | bash -s -- '$RELEASE_SHA'"
+          fi
           if [ -n "$ADMIN_RESET_PUBLIC_KEY" ]; then
             [[ "$ADMIN_RESET_PUBLIC_KEY" =~ ^[A-Za-z0-9+/=]{100,2048}$ ]] || exit 1
             RESET_SCRIPT=$(base64 -w0 infra/reset-admin-password.py)
             COMMAND="printf '%s' '$RESET_SCRIPT' | base64 -d | python3 - --public-key-base64 '$ADMIN_RESET_PUBLIC_KEY' --expected-release '$RELEASE_SHA'"
           fi
-          PARAMETERS=$(jq -nc --arg command "$COMMAND" '{commands:[$command],executionTimeout:["60"]}')
+          PARAMETERS=$(jq -nc --arg command "$COMMAND" '{commands:[$command],executionTimeout:["120"]}')
           ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript --parameters "$PARAMETERS" --query Command.CommandId --output text)
-          for i in $(seq 1 20); do
+          for i in $(seq 1 40); do
             STATUS=$(aws ssm get-command-invocation --command-id "$ID" --instance-id "$INSTANCE_ID" --query Status --output text 2>/dev/null || echo Pending)
             if [ "$STATUS" = Success ]; then
               aws ssm get-command-invocation --command-id "$ID" --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text
