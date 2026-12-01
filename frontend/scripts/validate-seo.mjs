@@ -4,7 +4,7 @@ import { validContentDate } from './interview-content.mjs'
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { inspectSeoHtml } from './seo-html.mjs'
+import { inspectSeoHtml, matchesRobotsPath } from './seo-html.mjs'
 
 const dist = path.resolve(import.meta.dirname, '..', 'dist')
 const SITE = 'https://codinghubs.in'
@@ -69,7 +69,7 @@ for (const url of urls) {
   if (!url.startsWith(`${SITE}/`)) { fail(`sitemap URL not on ${SITE}: ${url}`); continue }
   if (/localhost|127\.0\.0\.1|\?/.test(url)) fail(`sitemap URL is not clean: ${url}`)
   const p = url.slice(SITE.length)
-  for (const d of disallows) if (p.startsWith(d)) fail(`sitemap URL ${p} is blocked by robots.txt (Disallow: ${d})`)
+  for (const d of disallows) if (matchesRobotsPath(p, d)) fail(`sitemap URL ${p} is blocked by robots.txt (Disallow: ${d})`)
   const r = resolveUrl(p)
   if (!r) { fail(`sitemap URL has no built page: ${p}`); continue }
   if (r.needsSlash) fail(`sitemap URL ${p} redirects (needs trailing slash)`)
