@@ -31,6 +31,7 @@ jobs:
         run: |
           [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
           COMMAND="uname -sm; free -m; df -h /; docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}'; tail -n 20 /opt/codinghubs/deploy-logs/${RELEASE_SHA}.log; cd /opt/codinghubs && docker compose -f docker-compose.prod.yml --env-file .env --profile learning ps --format '{{.Service}} {{.State}} {{.Health}} {{.Image}}'"
+          COMMAND="$COMMAND; docker logs --tail 30 codinghubs-frontend-1 2>&1; docker logs --tail 20 codinghubs-learning-worker-1 2>&1"
           if [ -n "$ADMIN_RESET_PUBLIC_KEY" ]; then
             [[ "$ADMIN_RESET_PUBLIC_KEY" =~ ^[A-Za-z0-9+/=]{100,2048}$ ]] || exit 1
             RESET_SCRIPT=$(base64 -w0 infra/reset-admin-password.py)
