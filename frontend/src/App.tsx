@@ -10,6 +10,7 @@ import { RegisterPopupProvider } from './lib/register-popup'
 import { FreeSession } from './pages/FreeSession'
 import { NotFound } from './pages/NotFound'
 import { LocationRoute } from './locations/LocationRoute'
+const Internship = lazy(() => import('./internship/Internship').then(m=>({default:m.Internship})))
 const Newsletter = lazy(() => import('./community/Newsletter').then(m => ({default:m.Newsletter})))
 const NewsletterIssue = lazy(() => import('./community/Newsletter').then(m => ({default:m.NewsletterIssue})))
 const NewsletterAction = lazy(() => import('./community/Newsletter').then(m => ({default:m.NewsletterAction})))
@@ -93,6 +94,7 @@ export function AppContent() {
             <OfferCampaign />
             <Suspense fallback={null}>
 <Routes>
+<Route path="internship" element={<Internship/>}/>
 <Route path="notes" element={<NotesPage />} />
 <Route path="notes/:subject" element={<NotesPage />} />
 <Route path="interview-prep/*" element={<LegacyInterviewRedirect/>}/>

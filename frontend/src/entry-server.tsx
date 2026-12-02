@@ -1,3 +1,5 @@
+import { Internship } from './internship/Internship'
+import { INTERNSHIP_META } from './internship/seo'
 import { InterviewHub } from './interview/InterviewHub'
 import { InterviewGuide } from './interview/InterviewGuide'
 import interviewGuides from './interview/guides.json'
@@ -104,6 +106,10 @@ const sitemapEligible = (seo: { robots: string; canonical: string }, path: strin
 
 export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedPage[] {
   const pages: PrerenderedPage[] = []
+  for (const [meta, element] of [[INTERNSHIP_META,<Internship/>]] as const) {
+    pages.push({...meta, file:meta.path.slice(1)+'index.html',fsDesign:true,robots:meta.indexable?'index, follow':'noindex, nofollow',
+      html:renderToString(<AuthProvider><StaticRouter location={meta.path}><LenisProvider><ModalProvider>{element}</ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
+  }
   for (const subject of [undefined, ...NOTE_SUBJECTS]) {
     const meta = notesMeta(subject)
     pages.push({ ...meta, file: meta.path.slice(1) + 'index.html', fsDesign: true,

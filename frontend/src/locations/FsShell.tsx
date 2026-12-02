@@ -96,6 +96,7 @@ export function FsFooter({ home = false }: { home?: boolean }) {
               <li><a href={home ? '#home' : '/'}>Home</a></li>
               <li><HLink home={home} to="/demo-videos">Free Demo Classes</HLink></li>
               <li><Link to="/courses/">All Courses</Link></li>
+              <li><Link to="/internship/">Internship</Link></li>
               <li><Link to="/locations/">AI Course Locations</Link></li>
               <li><Link to="/blog">Blog</Link></li>
               <li><Link to="/case-studies">Case Studies</Link></li>
