@@ -181,6 +181,7 @@ function buildHead(page) {
   if (page.path === '/our-work') {
     for (const file of ourWorkCss) tags.push(`<link rel="stylesheet" href="/${file}" />`)
   }
+  if (page.path.startsWith('/internship/')) for (const file of chunkCss('src/internship/Internship.tsx')) tags.push(`<link rel="stylesheet" href="/${file}" />`)
   if (page.path.startsWith('/notes/')) {
     for (const file of chunkCss('src/notes/NotesPage.tsx')) tags.push(`<link rel="stylesheet" href="/${file}" />`)
   }

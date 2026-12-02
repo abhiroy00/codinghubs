@@ -38,6 +38,7 @@ async function start() {
   if (/^\/interview\/?$/.test(path)) await import('./interview/InterviewHub').catch(()=>null)
   if (/^\/newsletter(?:\/|$)/.test(path)) await import('./community/Newsletter').catch(()=>null)
   if (/^\/brochures(?:\/|$)/.test(path)) await import('./community/Brochures').catch(()=>null)
+  if (/^\/internship\/?$/.test(path)) await import('./internship/Internship').catch(()=>null)
   const lazyPage = /^\/program\//.test(path) ? import('./pages/Curriculum')
     : /^\/visual-lab\/?$/.test(path) ? import('./learning/VisualLab')
     : /^\/learn\/?$/.test(path) ? import('./learning/Academy')
