@@ -28,6 +28,7 @@ urlpatterns = [
     path('blogs/<int:pk>/', views.AdminBlogDetail.as_view()),
     path('blog-categories/', views.AdminCategoryList.as_view()),
     path('case-studies/', views.AdminCaseList.as_view()),
+    path('case-studies/search-console/', views.CaseSearchConsoleSync.as_view()),
     path('case-studies/<int:pk>/', views.AdminCaseDetail.as_view()),
     *actions('blogs', Blog, BlogAdminSerializer, 'Blog'),
     *actions('case-studies', CaseStudy, CaseStudyAdminSerializer, 'Case'),

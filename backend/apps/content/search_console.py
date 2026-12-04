@@ -111,24 +111,35 @@ def page_stats(session, days=28):
     return {row['keys'][0]: (int(row.get('clicks', 0)), int(row.get('impressions', 0))) for row in result['rows']}
 
 
-def sync_blogs(limit=15, session=None):
-    """Refreshes clicks/impressions for every public post and the index status of the `limit` least recently checked.
+def sync_content(model_class, base_path, limit=15, session=None, stats=None):
+    """Refreshes clicks/impressions for every public post of `model_class` and the index status of the
+    `limit` least recently checked. `base_path` is the public URL prefix, e.g. '/blog' or '/case-studies'.
 
     Kept small per call so a click in the admin finishes quickly and stays far below the daily inspection quota.
     """
-    from .models import Blog
-
     session = session or _session()
-    stats = page_stats(session)
-    posts = list(Blog.objects.public().only('id', 'slug', 'gsc_checked_at'))
+    stats = stats if stats is not None else page_stats(session)
+    posts = list(model_class.objects.public().only('id', 'slug', 'gsc_checked_at'))
     for post in posts:
-        clicks, impressions = stats.get(f'{settings.SITE_URL}/blog/{post.slug}', (0, 0))
-        Blog.objects.filter(pk=post.pk).update(gsc_clicks=clicks, gsc_impressions=impressions)
+        clicks, impressions = stats.get(f'{settings.SITE_URL}{base_path}/{post.slug}', (0, 0))
+        model_class.objects.filter(pk=post.pk).update(gsc_clicks=clicks, gsc_impressions=impressions)
     stale = sorted(posts, key=lambda p: p.gsc_checked_at or timezone.make_aware(timezone.datetime.min.replace(year=2000)))[:limit]
     checked = 0
     for post in stale:
-        status, coverage = inspect(session, f'{settings.SITE_URL}/blog/{post.slug}')
-        Blog.objects.filter(pk=post.pk).update(gsc_status=status, gsc_coverage=coverage, gsc_checked_at=timezone.now())
+        status, coverage = inspect(session, f'{settings.SITE_URL}{base_path}/{post.slug}')
+        model_class.objects.filter(pk=post.pk).update(gsc_status=status, gsc_coverage=coverage, gsc_checked_at=timezone.now())
         checked += 1
-    remaining = Blog.objects.public().filter(gsc_checked_at__isnull=True).count()
+    remaining = model_class.objects.public().filter(gsc_checked_at__isnull=True).count()
     return {'posts': len(posts), 'inspected': checked, 'never_checked': remaining}
+
+
+def sync_blogs(limit=15, session=None):
+    from .models import Blog
+
+    return sync_content(Blog, '/blog', limit=limit, session=session)
+
+
+def sync_case_studies(limit=15, session=None):
+    from .models import CaseStudy
+
+    return sync_content(CaseStudy, '/case-studies', limit=limit, session=session)

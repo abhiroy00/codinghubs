@@ -105,6 +105,7 @@ $COMPOSE exec -T backend python manage.py seed_genai_lessons
 $COMPOSE exec -T backend python manage.py seed_genai_pilot
 $COMPOSE --profile learning up -d learning-worker
 $COMPOSE --profile jobs up -d jobs-worker
+$COMPOSE --profile gsc up -d gsc-worker
 
 # Remove the obsolete one-time maintenance file from archived deployment bundles.
 python3 - <<'CLEANUP'

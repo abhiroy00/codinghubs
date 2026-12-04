@@ -583,6 +583,46 @@ class SeoTests(ContentBase):
             self.assertFalse(self.api.get('/api/admin/blogs/search-console/').json()['configured'])
             self.assertEqual(self.api.post('/api/admin/blogs/search-console/').status_code, 400)
 
+    def test_search_console_sync_covers_case_studies_too(self):
+        from unittest import mock
+
+        from . import search_console
+        c = self.api.post('/api/admin/case-studies/', {'title': 'Logistics rollout', 'overview': '<p>x</p>'}, format='json').json()
+        self.api.post(f'/api/admin/case-studies/{c["id"]}/publish/')
+
+        class Resp:
+            def __init__(self, data):
+                self.data = data
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return self.data
+
+        class FakeSession:
+            def post(self, url, json, timeout):
+                if 'urlInspection' in url:
+                    return Resp({'inspectionResult': {'indexStatusResult': {'verdict': 'PASS', 'coverageState': 'Submitted and indexed'}}})
+                return Resp({'rows': [{'keys': [f'https://codinghubs.in/case-studies/{c["slug"]}'], 'clicks': 2, 'impressions': 25}]})
+
+        # Direct call (exercises the shared sync_content path with CaseStudy + '/case-studies').
+        result = search_console.sync_case_studies(session=FakeSession())
+        self.assertEqual(result['inspected'], 1)
+        row = self.api.get(f'/api/admin/case-studies/{c["id"]}/').json()
+        self.assertEqual((row['gsc_status'], row['gsc_clicks'], row['gsc_impressions']), ('indexed', 2, 25))
+
+        # The admin endpoint (CaseSearchConsoleSync) routes to sync_case_studies, not sync_blogs.
+        with mock.patch.object(search_console, 'is_configured', return_value=False):
+            self.assertFalse(self.api.get('/api/admin/case-studies/search-console/').json()['configured'])
+            self.assertEqual(self.api.post('/api/admin/case-studies/search-console/').status_code, 400)
+        with mock.patch.object(search_console, 'is_configured', return_value=True), \
+             mock.patch.object(search_console, 'sync_case_studies', return_value={'posts': 1, 'inspected': 1, 'never_checked': 0}) as mocked:
+            resp = self.api.post('/api/admin/case-studies/search-console/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json(), {'posts': 1, 'inspected': 1, 'never_checked': 0})
+        mocked.assert_called_once_with()
+
     def test_newest_post_is_listed_first_in_admin_and_on_the_blog(self):
         older = self.make_blog('Older post')
         self.api.post(f'/api/admin/blogs/{older["id"]}/publish/')

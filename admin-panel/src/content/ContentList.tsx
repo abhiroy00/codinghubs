@@ -88,15 +88,15 @@ export function ContentList({ kind }: { kind: Kind }) {
     }
   }
   useEffect(() => {
-    if (kind === 'blogs') adminApi.get<{ configured: boolean }>('/blogs/search-console/').then((r) => setGsc(r.data)).catch(() => setGsc(null))
+    adminApi.get<{ configured: boolean }>(`/${kind}/search-console/`).then((r) => setGsc(r.data)).catch(() => setGsc(null))
   }, [kind])
   const refreshGoogle = async () => {
     setGscBusy(true)
     setNotice('')
     setError('')
     try {
-      const { data: r } = await adminApi.post<{ posts: number; inspected: number; never_checked: number }>('/blogs/search-console/')
-      setNotice(`Google data updated: index status checked for ${r.inspected} posts${r.never_checked ? `, ${r.never_checked} still to check — click again` : ''}.`)
+      const { data: r } = await adminApi.post<{ posts: number; inspected: number; never_checked: number }>(`/${kind}/search-console/`)
+      setNotice(`Google data updated: impressions/clicks refreshed for ${r.posts} ${noun}s, index status checked for ${r.inspected}${r.never_checked ? `, ${r.never_checked} still to check — click again` : ''}.`)
       load()
     } catch (err) {
       const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
@@ -158,7 +158,7 @@ export function ContentList({ kind }: { kind: Kind }) {
         <header className="cx-card-head">
           <h1><span className="cx-head-ico"><Icon name="posts" /></span>All {kind === 'blogs' ? 'Blog Posts' : 'Case Studies'}</h1>
           <div className="cx-head-actions">
-            {kind === 'blogs' && gsc?.configured && (
+            {gsc?.configured && (
               <button type="button" className="cx-btn-outline" disabled={gscBusy} onClick={() => void refreshGoogle()}>{gscBusy ? 'Checking Google…' : 'Refresh Google status'}</button>
             )}
             <Link className="cx-btn-primary" to={`/${kind}/create`}><Icon name="plus" />{kind === 'blogs' ? 'Write New Post' : 'Add New Study'}</Link>
@@ -204,6 +204,7 @@ export function ContentList({ kind }: { kind: Kind }) {
                   <th>Status</th>
                   <th>Featured</th>
                   <th>Views</th>
+                  <th title="Google Search impressions (28-day), from Search Console">Impressions</th>
                   <th>Date</th>
                   <th>Actions</th>
                 </tr>
@@ -225,6 +226,7 @@ export function ContentList({ kind }: { kind: Kind }) {
                       <td><span className={`cx-status st-${r.status}`}>{r.status === 'published' ? '✅ ' : r.status === 'scheduled' ? '🕒 ' : r.status === 'draft' ? '📝 ' : ''}{r.status[0].toUpperCase() + r.status.slice(1)}</span></td>
                       <td>{r.is_featured ? <span className="cx-star" title="Featured">⭐</span> : <span className="cx-muted">—</span>}</td>
                       <td className="cx-views" title="Article page views: one per visitor per post every 30 minutes (refreshes and bots excluded)">{(r.view_count ?? 0).toLocaleString('en-IN')}</td>
+                      <td className="cx-views" title="Google Search impressions in the last 28 days (last refreshed via 'Refresh Google status')">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>
                       <td className="cx-date">{fmtDate(r.published_at || r.updated_at)}</td>
                       <td>
                         <div className="cx-acts">
