@@ -24,6 +24,7 @@ export function BlogEditor() {
   const [uploading, setUploading] = useState(false)
   const [imageError, setImageError] = useState('')
   const [keywordsText, setKeywordsText] = useState<string | null>(null)
+  const [tagsText, setTagsText] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -147,6 +148,12 @@ export function BlogEditor() {
               <Label htmlFor="read_time">Read time</Label>
               <input id="read_time" className="cx-input" readOnly value={`${readingMinutes(form.content)} min`} title="Article ke words se apne aap calculate hota hai" />
             </div>
+          </div>
+
+          <div className="cx-field">
+            <Label htmlFor="tags" note="(comma separated, max 15)">Tags</Label>
+            <input id="tags" className="cx-input" placeholder="AI, RAG, automation, LLM" value={tagsText ?? form.tag_names.join(', ')} onChange={(e) => setTagsText(e.target.value)} onBlur={() => { if (tagsText !== null) { set('tag_names', list(tagsText).slice(0, 15)); setTagsText(null) } }} />
+            {err('tag_names')}
           </div>
 
           <div className="cx-grid-2">
