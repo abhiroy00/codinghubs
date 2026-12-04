@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { isLiveNow, PUBLIC_BASE, publicUrl } from './liveUrl'
+import { isLiveNow, PUBLIC_BASE, publicUrl, SITE_URL } from './liveUrl'
 import { Link } from 'react-router-dom'
 import { adminApi, type Paged } from '../api'
 import { ConfirmDelete } from './EditorShell'
@@ -123,7 +123,7 @@ export function ContentList({ kind }: { kind: Kind }) {
     const win = window.open('', '_blank')
     try {
       const { data: p } = await adminApi.post<{ url: string }>(`/${kind}/${row.id}/preview/`)
-      if (win) win.location.href = p.url
+      if (win) win.location.href = `${SITE_URL}${p.url}`
     } catch {
       win?.close()
       setError('Could not open the preview.')
@@ -204,7 +204,7 @@ export function ContentList({ kind }: { kind: Kind }) {
                   <th>Status</th>
                   <th>Featured</th>
                   <th>Views</th>
-                  <th title="Google Search impressions (28-day), from Search Console">Impressions</th>
+                  {kind !== 'blogs' && <th title="Google Search impressions (28-day), from Search Console">Impressions</th>}
                   <th>Date</th>
                   <th>Actions</th>
                 </tr>
@@ -226,7 +226,7 @@ export function ContentList({ kind }: { kind: Kind }) {
                       <td><span className={`cx-status st-${r.status}`}>{r.status === 'published' ? '✅ ' : r.status === 'scheduled' ? '🕒 ' : r.status === 'draft' ? '📝 ' : ''}{r.status[0].toUpperCase() + r.status.slice(1)}</span></td>
                       <td>{r.is_featured ? <span className="cx-star" title="Featured">⭐</span> : <span className="cx-muted">—</span>}</td>
                       <td className="cx-views" title="Article page views: one per visitor per post every 30 minutes (refreshes and bots excluded)">{(r.view_count ?? 0).toLocaleString('en-IN')}</td>
-                      <td className="cx-views" title="Google Search impressions in the last 28 days (last refreshed via 'Refresh Google status')">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>
+                      {kind !== 'blogs' && <td className="cx-views" title="Google Search impressions in the last 28 days (last refreshed via 'Refresh Google status')">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>}
                       <td className="cx-date">{fmtDate(r.published_at || r.updated_at)}</td>
                       <td>
                         <div className="cx-acts">
