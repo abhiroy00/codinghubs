@@ -1,9 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { useAuth } from '../../frontend/src/lib/auth-context'
 import type { User } from '../../frontend/src/lib/types'
 import { Learning } from '../../frontend/src/learning/Learning'
+import { LiveClasses } from './LiveClasses'
+import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 
 interface Enrollment {
@@ -33,33 +35,6 @@ interface Certificate {
   course_slug: string
   course_name: string
   completed_at: string
-}
-
-function usePortalData<T>(path: string) {
-  const [attempt, setAttempt] = useState(0)
-  const key = `${path}:${attempt}`
-  const [result, setResult] = useState<{ key: string; data?: T; error?: boolean }>()
-  useEffect(() => {
-    const abort = new AbortController()
-    api.get<T>(path, { signal: abort.signal })
-      .then(({ data }) => { if (!abort.signal.aborted) setResult({ key, data }) })
-      .catch(() => { if (!abort.signal.aborted) setResult({ key, error: true }) })
-    return () => abort.abort()
-  }, [path, key])
-  return {
-    data: result?.key === key ? result.data : undefined,
-    error: result?.key === key && result.error,
-    loading: result?.key !== key,
-    retry: () => setAttempt(value => value + 1),
-  }
-}
-
-function RequestStatus({ loading, error, retry }: { loading: boolean; error?: boolean; retry: () => void }) {
-  if (loading) return <p role="status">Loading…</p>
-  if (!error) return null
-  return <div className="lp-panel"><p role="alert">We couldn't load this information.</p>
-    <button className="lp-button lp-secondary" onClick={retry}>Try again</button>
-  </div>
 }
 
 function LessonCard({ entry }: { entry: Enrollment }) {
@@ -213,6 +188,7 @@ export function StudentPortal() {
       <nav aria-label="Student portal">
         <NavLink to="/lms/" end>My Learning</NavLink>
         <NavLink to="/lms/catalog">Catalog</NavLink>
+        <NavLink to="/lms/classes">Classes</NavLink>
         <NavLink to="/lms/certificates">Certificates</NavLink>
         <NavLink to="/lms/profile">Profile</NavLink>
       </nav>
@@ -222,6 +198,7 @@ export function StudentPortal() {
       <Routes>
         <Route index element={<main><MyLearning /></main>} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
+        <Route path="classes" element={<main><LiveClasses /></main>} />
         <Route path="certificates" element={<main><Certificates /></main>} />
         <Route path="profile" element={<main><ProfileScreen /></main>} />
         <Route path="learn/:course/:slug?" element={<Learning portal />} />

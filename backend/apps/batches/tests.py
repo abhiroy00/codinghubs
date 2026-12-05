@@ -1,20 +1,27 @@
 from datetime import timedelta
+from unittest.mock import patch
 from uuid import uuid4
 
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
+from django.core import mail
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APIClient
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.accounts.roles import EDUCATORS_GROUP
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
 from apps.learning.models import AssignmentSubmission, Chapter, Concept, LearningCourse, Module
-from .models import AttendanceRecord, Batch, BatchMembership, Classroom, Session
+from .models import (
+    AttendanceRecord, Batch, BatchMembership, Classroom, ClassDelivery, ClassNotification,
+    ClassNotificationPreference, ExpoDevice, Session,
+)
+from .notifications import check_push_receipts, dispatch, notify_class, queue_reminders
 
 
 class BatchTests(TestCase):
@@ -225,3 +232,97 @@ class BatchTests(TestCase):
         self.assertEqual(self.api.post(path, grade, format='json').status_code, 409)
         self.trainer.groups.clear()
         self.assertEqual(self.api.get(path).status_code, 403)
+
+    def test_join_url_requires_current_membership_and_opens_within_window(self):
+        path = reverse('batch-session-join', args=[self.session.pk])
+        self.assertEqual(self.api.get(path).status_code, 401)
+        self.api.force_authenticate(self.other_student)
+        self.assertEqual(self.api.get(path).status_code, 404)
+        self.api.force_authenticate(self.student)
+        now = timezone.now()
+        self.session.starts_at = now + timedelta(minutes=20)
+        self.session.ends_at = now + timedelta(hours=1)
+        self.session.join_url = 'https://meet.google.com/abc-defg-hij'
+        self.session.save()
+        result = self.api.get(path).json()
+        self.assertEqual(result['provider'], 'Google Meet')
+        self.assertEqual(result['join_state'], 'upcoming')
+        self.assertIsNone(result['join_url'])
+        classes = self.api.get(reverse('student-live-classes')).json()['results']
+        self.assertEqual([item['id'] for item in classes], [self.session.pk])
+        self.assertIsNone(classes[0]['join_url'])
+        with patch('apps.batches.views.timezone.now', return_value=now + timedelta(minutes=10)):
+            self.assertEqual(self.api.get(path).json()['join_url'], self.session.join_url)
+        self.session.cancelled = True
+        self.session.save(update_fields=['cancelled'])
+        self.assertIsNone(self.api.get(path).json()['join_url'])
+        self.student_enrollment.revoked_at = now
+        self.student_enrollment.save(update_fields=['revoked_at'])
+        self.assertEqual(self.api.get(path).status_code, 404)
+
+    def test_inbox_is_private_and_reminder_generation_is_idempotent(self):
+        now = timezone.now()
+        self.session.starts_at = now + timedelta(minutes=10)
+        self.session.ends_at = now + timedelta(hours=1)
+        self.session.save()
+        queue_reminders(now)
+        queue_reminders(now)
+        notice = ClassNotification.objects.get()
+        self.assertEqual(notice.user, self.student)
+        self.assertEqual(notice.kind, ClassNotification.Kind.REMINDER)
+        inbox = reverse('class-notifications')
+        read = reverse('class-notification-read', args=[notice.pk])
+        self.api.force_authenticate(self.other_student)
+        self.assertEqual(self.api.get(inbox).json()['count'], 0)
+        self.assertEqual(self.api.post(read).status_code, 404)
+        self.api.force_authenticate(self.student)
+        self.assertEqual(self.api.get(inbox).json()['unread_count'], 1)
+        self.assertEqual(self.api.post(read).status_code, 204)
+        self.assertEqual(self.api.post(read).status_code, 204)
+        self.assertEqual(self.api.get(inbox).json()['unread_count'], 0)
+
+    def test_logout_can_only_unregister_a_device_owned_by_the_token_user(self):
+        own = ExpoDevice.objects.create(user=self.student, token='ExpoPushToken[own_device]')
+        other = ExpoDevice.objects.create(user=self.other_student, token='ExpoPushToken[other_device]')
+        logout = reverse('auth-logout')
+        self.assertEqual(self.api.post(logout, {
+            'refresh': str(RefreshToken.for_user(self.student)), 'device_token': other.token,
+        }, format='json').status_code, 204)
+        self.assertTrue(ExpoDevice.objects.filter(pk=other.pk).exists())
+        self.assertEqual(self.api.post(logout, {
+            'refresh': str(RefreshToken.for_user(self.student)), 'device_token': own.token,
+        }, format='json').status_code, 204)
+        self.assertFalse(ExpoDevice.objects.filter(pk=own.pk).exists())
+
+    @override_settings(
+        CLASS_EMAIL_ENABLED=True, CLASS_PUSH_ENABLED=True,
+        EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    )
+    def test_opted_in_transports_are_dispatched_once_and_invalid_push_device_is_removed(self):
+        self.student.email = 'student@example.com'
+        self.student.save(update_fields=['email'])
+        self.api.force_authenticate(self.student)
+        settings_path = reverse('class-notification-settings')
+        self.assertEqual(self.api.patch(settings_path, {'email_enabled': True}, format='json').status_code, 200)
+        self.assertTrue(ClassNotificationPreference.objects.get(user=self.student).email_enabled)
+        token = 'ExpoPushToken[test_device_one]'
+        device_path = reverse('class-notification-device')
+        self.assertEqual(self.api.post(device_path, {'token': token}, format='json').status_code, 204)
+        device = ExpoDevice.objects.get(user=self.student)
+        notify_class(self.session, ClassNotification.Kind.SCHEDULED, 'scheduled')
+        notify_class(self.session, ClassNotification.Kind.SCHEDULED, 'scheduled')
+        self.assertEqual(ClassDelivery.objects.count(), 2)
+        with patch('apps.batches.notifications._request_expo', return_value={'status': 'ok', 'id': 'ticket-one'}) as send:
+            dispatch()
+            dispatch()
+        send.assert_called_once()
+        self.assertEqual(send.call_args.args[1]['to'], token)
+        self.assertNotIn(self.session.join_url, str(send.call_args))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertNotIn(self.session.join_url, mail.outbox[0].body)
+        now = timezone.now() + timedelta(minutes=20)
+        with patch('apps.batches.notifications._request_expo', return_value={
+            'ticket-one': {'status': 'error', 'details': {'error': 'DeviceNotRegistered'}},
+        }):
+            check_push_receipts(now)
+        self.assertFalse(ExpoDevice.objects.filter(pk=device.pk).exists())

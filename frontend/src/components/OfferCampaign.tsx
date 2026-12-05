@@ -25,8 +25,8 @@ interface Campaign {
   updated_at: string
 }
 
-/** Offers never appear on sign-in, account, checkout or admin screens. */
-const PRIVATE = /^\/(login|register|forgot-password|reset-password|my-account|dashboard|enroll|admin-panel|interview-studio|ai)(\/|$)/
+/** Offers are limited to public screens. */
+const PRIVATE = /^\/(login|register|forgot-password|reset-password|my-account|dashboard|lms|enroll|admin-panel|interview-studio|ai)(\/|$)/
 const DAY = 86_400_000
 
 const dismissKey = (c: Campaign) => `ch_offer_${c.id}_${c.updated_at}`
@@ -98,7 +98,7 @@ export function OfferCampaign() {
     return () => clearInterval(timer)
   }, [campaign])
   const expired = !!campaign?.ends_at && new Date(campaign.ends_at).getTime() <= now
-  const visible = campaign && !expired ? campaign : null
+  const visible = campaign && !expired && !PRIVATE.test(pathname) ? campaign : null
 
   useEffect(() => {
     if (visible && viewed.current !== visible.id) {

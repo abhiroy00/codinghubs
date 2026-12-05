@@ -16,8 +16,10 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.settings import api_settings
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.serializers import TokenObtainSerializer
+from apps.batches.models import ExpoDevice
 from .sessions import browser_request, login_response, restore_session, end_session
 
 from .emails import send_password_reset
@@ -203,7 +205,11 @@ class LogoutView(APIView):
         refresh = str(request.data.get('refresh', '')).strip()
         if refresh:
             try:
-                RefreshToken(refresh).blacklist()
+                token = RefreshToken(refresh)
+                token.blacklist()
+                device_token = request.data.get('device_token')
+                if isinstance(device_token, str) and len(device_token) <= 160:
+                    ExpoDevice.objects.filter(user_id=token.get(api_settings.USER_ID_CLAIM), token=device_token).delete()
             except TokenError:
                 pass
         return end_session(request)

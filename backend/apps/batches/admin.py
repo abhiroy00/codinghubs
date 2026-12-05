@@ -2,9 +2,11 @@ from django import forms
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.db.models import Exists, OuterRef, Q
+from uuid import uuid4
 
 from apps.enrollments.models import Enrollment
-from .models import AttendanceRecord, Batch, BatchMembership, Classroom, Session
+from .models import AttendanceRecord, Batch, BatchMembership, ClassNotification, Classroom, Session
+from .notifications import notify_class
 
 
 def lock_schedule_resources(trainers, classrooms):
@@ -114,6 +116,14 @@ class SessionAdmin(admin.ModelAdmin):
 
     def get_readonly_fields(self, request, obj=None):
         return ('batch',) if obj else ()
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if not change and not obj.cancelled:
+            notify_class(obj, ClassNotification.Kind.SCHEDULED, 'scheduled')
+        elif change and {'starts_at', 'ends_at', 'title', 'join_url', 'cancelled'}.intersection(form.changed_data):
+            kind = ClassNotification.Kind.CANCELLED if obj.cancelled else ClassNotification.Kind.CHANGED
+            notify_class(obj, kind, uuid4().hex)
 
 
 @admin.register(AttendanceRecord)

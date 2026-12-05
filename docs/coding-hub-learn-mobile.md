@@ -4,7 +4,7 @@ Students use their existing account or register from the sign-in screen. The nat
 
 Use Home to resume learning and open Class reminders. Catalog lists academy courses and available curriculum. My courses shows the student's enrollments and completion counts. The lesson player supports approved HTTPS video, transcripts and resource links. Learners can complete lesson parts, answer quizzes, submit assignment evidence and revisit educator feedback. Profile shows current account details, name editing and issued institute certificates.
 
-Class reminders use the student's timetable and schedule a local device notification after the student requests it. A reminder is scheduled about ten minutes before the class, or shortly after setting it if the class is closer. Device delivery timing depends on operating-system scheduling. Remote push delivery follows in the live classes and notifications phase.
+Class reminders can be scheduled locally on the device. The Classes screen also displays the server inbox and supports opt-in email and Expo push when the environment is configured. See the [live classes guide](coding-hub-learn-live-classes.md) for the provider and worker setup.
 
 ## Pilot verification
 

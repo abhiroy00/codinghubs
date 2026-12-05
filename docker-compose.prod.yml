@@ -60,6 +60,30 @@ services:
       db:
         condition: service_healthy
 
+  class-notifications-worker:
+    profiles: ['class-notifications']
+    image: ${BACKEND_IMAGE:-codinghubs-backend}
+    restart: unless-stopped
+    entrypoint: ['python', 'manage.py', 'run_class_notifications', '--watch']
+    healthcheck:
+      disable: true
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-codinghubs}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-codinghubs}
+      SITE_URL: https://${DOMAIN:-codinghubs.in}
+      PYTHONDONTWRITEBYTECODE: '1'
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    mem_limit: 256m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    depends_on:
+      db:
+        condition: service_healthy
+
   jobs-worker:
     profiles: ['jobs']
     image: ${BACKEND_IMAGE:-codinghubs-backend}

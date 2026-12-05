@@ -178,3 +178,49 @@ class AttendanceRecord(models.Model):
             raise ValidationError('This enrollment was revoked before the session.')
         if session.cancelled or session.starts_at > timezone.now():
             raise ValidationError('Attendance is available only after an uncancelled session starts.')
+
+
+class ClassNotification(models.Model):
+    class Kind(models.TextChoices):
+        SCHEDULED = 'scheduled', 'Class scheduled'
+        CHANGED = 'changed', 'Class updated'
+        CANCELLED = 'cancelled', 'Class cancelled'
+        REMINDER = 'reminder', 'Class reminder'
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='class_notifications')
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name='notifications')
+    event_key = models.CharField(max_length=64)
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at', '-pk']
+        constraints = [models.UniqueConstraint(fields=['user', 'session', 'event_key'], name='one_class_event_per_student')]
+        indexes = [models.Index(fields=['user', '-created_at'], name='class_notification_inbox')]
+
+
+class ClassNotificationPreference(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    email_enabled = models.BooleanField(default=False)
+
+
+class ExpoDevice(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='class_push_devices')
+    token = models.CharField(max_length=160, unique=True)
+
+
+class ClassDelivery(models.Model):
+    notification = models.ForeignKey(ClassNotification, on_delete=models.CASCADE, related_name='deliveries')
+    target = models.CharField(max_length=35)
+    device = models.ForeignKey(ExpoDevice, null=True, blank=True, on_delete=models.CASCADE)
+    available_at = models.DateTimeField(default=timezone.now)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    stopped_at = models.DateTimeField(null=True, blank=True)
+    ticket = models.CharField(max_length=100, blank=True)
+    receipt_checked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['notification', 'target'], name='one_class_delivery_per_target')]
+        indexes = [models.Index(fields=['available_at', 'id'], name='class_delivery_ready')]

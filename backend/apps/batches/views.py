@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from apps.accounts.roles import is_educator
 from apps.enrollments.access import eligible_enrollments
 from apps.learning.views import PrivateLearningView
+from .live import join_details
 from .models import AttendanceRecord, Batch, BatchMembership, Session
 
 
@@ -34,6 +35,10 @@ def manageable_batches(user, *permissions):
 
 def during_session(starts_at):
     return Q(starts_at__lte=starts_at) & (Q(ends_at__isnull=True) | Q(ends_at__gt=starts_at))
+
+
+def session_membership(user):
+    return student_memberships(user).filter(during_session(OuterRef('starts_at')), batch_id=OuterRef('batch_id'))
 
 
 def attendance_payload(record):
@@ -84,7 +89,7 @@ class TimetableView(BatchAPI):
         memberships = student_memberships(request.user).filter(batch_id=batch_id)
         if not managed and not memberships.exists():
             raise Http404
-        sessions = Session.objects.filter(batch_id=batch_id)
+        sessions = Session.objects.filter(batch_id=batch_id).select_related('batch')
         if not managed:
             sessions = sessions.filter(Exists(memberships.filter(during_session(OuterRef('starts_at')))))
         if request.query_params.get('upcoming') == '1':
@@ -99,11 +104,44 @@ class TimetableView(BatchAPI):
             {
                 'id': session.pk, 'title': session.title, 'starts_at': session.starts_at, 'ends_at': session.ends_at,
                 'cancelled': session.cancelled,
-                'join_url': (session.join_url or None) if managed or (not session.cancelled and session.ends_at > now) else None,
+                **join_details(session, now, managed=managed),
                 'attendance': own_attendance.get(session.pk),
             }
             for session in rows
         ])
+
+
+def session_payload(session, now, *, managed=False, include_link=True):
+    classroom = session.batch.classroom
+    details = join_details(session, now, managed=managed)
+    if not include_link:
+        details['join_url'] = None
+    return {
+        'id': session.pk, 'title': session.title, 'starts_at': session.starts_at, 'ends_at': session.ends_at,
+        'batch': session.batch.name, 'mode': session.batch.mode,
+        'classroom': {'name': classroom.name, 'address': classroom.address} if classroom else None,
+        **details,
+    }
+
+
+class ClassListView(BatchAPI):
+    def get(self, request):
+        now = timezone.now()
+        sessions = Session.objects.filter(
+            Exists(session_membership(request.user)), batch__is_active=True, cancelled=False, ends_at__gt=now,
+        ).select_related('batch__classroom')
+        pagination, rows = self.page(request, sessions)
+        return pagination.get_paginated_response([session_payload(row, now, include_link=False) for row in rows])
+
+
+class SessionJoinView(BatchAPI):
+    def get(self, request, session_id):
+        managed = manageable_batches(request.user, 'batches.view_batch', 'batches.view_session')
+        sessions = Session.objects.select_related('batch__classroom').annotate(
+            manages=Exists(managed.filter(pk=OuterRef('batch_id'))), enrolled=Exists(session_membership(request.user)),
+        ).filter(Q(manages=True) | Q(enrolled=True))
+        session = get_object_or_404(sessions, pk=session_id)
+        return Response(session_payload(session, timezone.now(), managed=session.manages))
 
 
 class RosterView(BatchAPI):

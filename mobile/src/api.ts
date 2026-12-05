@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store'
+import { forgetPushDevice, storedPushDevice } from './push-device'
 
 const base = (process.env.EXPO_PUBLIC_API_BASE_URL ?? 'https://codinghubs.in/api').replace(/\/+$/, '')
 const storageKey = 'coding-hub-learn.session.v1'
@@ -65,8 +66,8 @@ async function send<T>(path: string, options: RequestInit = {}, token?: string):
 
 const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) })
 
-function revoke(refresh: string) {
-  return send('/auth/logout/', json('POST', { refresh })).catch(() => undefined)
+function revoke(refresh: string, deviceToken?: string) {
+  return send('/auth/logout/', json('POST', { refresh, device_token: deviceToken })).catch(() => undefined)
 }
 
 function clearSession() {
@@ -151,9 +152,13 @@ export async function signIn(path: '/auth/login/' | '/auth/register/', fields: R
 }
 
 export async function signOut() {
+  const device = await storedPushDevice().catch(() => null)
   const refresh = tokens?.refresh
   try { await clearSession() }
-  finally { if (refresh) void revoke(refresh) }
+  finally {
+    if (refresh) void revoke(refresh, device ?? undefined)
+    void forgetPushDevice().catch(() => undefined)
+  }
 }
 
 export interface Page<T> { count: number; next: string | null; previous: string | null; results: T[] }

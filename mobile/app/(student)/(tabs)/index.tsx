@@ -13,7 +13,7 @@ export default function Home() {
   const resume = learning.data?.find(entry => entry.availability === 'ready')
   return <Screen>
     <Text style={styles.title} accessibilityRole="header">Hi, {user?.first_name || user?.username}</Text>
-    <Button label="Class reminders" secondary onPress={() => router.push('/notifications')} />
+    <Button label="Classes & notifications" secondary onPress={() => router.push('/notifications')} />
     <Status pending={learning.isPending} error={learning.error} retry={() => void learning.refetch()} />
     {resume ? <>
       <Text style={styles.heading} accessibilityRole="header">Continue learning</Text>

@@ -7,6 +7,94 @@
   },
   "servers": [{ "url": "/" }],
   "paths": {
+    "/api/lms/v1/classes/": {
+      "get": {
+        "operationId": "getStudentClasses",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "responses": {
+          "200": { "description": "Paginated upcoming and in-progress sessions for the signed-in student." },
+          "401": { "description": "A valid access token is required." }
+        }
+      }
+    },
+    "/api/lms/v1/sessions/{session_id}/join/": {
+      "parameters": [{ "$ref": "#/components/parameters/SessionId" }],
+      "get": {
+        "operationId": "getClassJoinDetails",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Class state with meeting link only when authorized and available, or classroom details." },
+          "401": { "description": "A valid access token is required." },
+          "404": { "description": "This session is unavailable for the current account." }
+        }
+      }
+    },
+    "/api/lms/v1/notifications/": {
+      "get": {
+        "operationId": "getClassNotificationInbox",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "responses": {
+          "200": { "description": "Paginated class notifications and total unread count for the current user." },
+          "401": { "description": "A valid access token is required." }
+        }
+      }
+    },
+    "/api/lms/v1/notifications/{notification_id}/read/": {
+      "parameters": [{ "name": "notification_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+      "post": {
+        "operationId": "readClassNotification",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "204": { "description": "This notification is now read." },
+          "401": { "description": "A valid access token is required." },
+          "404": { "description": "This notification is unavailable for the current account." }
+        }
+      }
+    },
+    "/api/lms/v1/notifications/settings/": {
+      "get": {
+        "operationId": "getClassNotificationSettings",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Current email preference and available notification channels." } }
+      },
+      "patch": {
+        "operationId": "updateClassEmailPreference",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object", "required": ["email_enabled"], "properties": { "email_enabled": { "type": "boolean" } }
+          } } }
+        },
+        "responses": {
+          "200": { "description": "Preference saved." },
+          "400": { "description": "Email delivery is unavailable for this account." }
+        }
+      }
+    },
+    "/api/lms/v1/notifications/device/": {
+      "post": {
+        "operationId": "registerClassPushDevice",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/PushDevice" },
+        "responses": {
+          "204": { "description": "Expo push token registered to the current account." },
+          "400": { "description": "Invalid Expo push token." },
+          "503": { "description": "Push delivery is disabled in this environment." }
+        }
+      },
+      "delete": {
+        "operationId": "unregisterClassPushDevice",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/PushDevice" },
+        "responses": {
+          "204": { "description": "Device unregistered if it belonged to the current account." },
+          "400": { "description": "Invalid Expo push token." }
+        }
+      }
+    },
     "/api/lms/v1/workspace/": {
       "get": {
         "operationId": "getStaffWorkspaceIdentity",
@@ -373,6 +461,14 @@
     }
   },
   "components": {
+    "requestBodies": {
+      "PushDevice": {
+        "required": true,
+        "content": { "application/json": { "schema": {
+          "type": "object", "required": ["token"], "properties": { "token": { "type": "string", "maxLength": 160 } }
+        } } }
+      }
+    },
     "parameters": {
       "Page": { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
       "SessionId": { "name": "session_id", "in": "path", "required": true, "schema": { "type": "integer" } }

@@ -1,11 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Linking, Text, View } from 'react-native'
+import { api, change, errorMessage, list } from '../../src/api'
 import { upcomingClasses, type ScheduledClass } from '../../src/learning'
-import { scheduleReminder } from '../../src/reminders'
+import { storedPushDevice } from '../../src/push-device'
+import { disablePush, enablePush, scheduleReminder } from '../../src/reminders'
 import { Button, Screen, Status, styles } from '../../src/ui'
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
+interface Notice { id: number; label: string; title: string; starts_at: string; read_at: string | null }
+interface Settings { email_enabled: boolean; email_available: boolean; push_available: boolean }
 
 function ClassCard({ session }: { session: ScheduledClass }) {
   const [message, setMessage] = useState('')
@@ -21,25 +25,96 @@ function ClassCard({ session }: { session: ScheduledClass }) {
       setBusy(false)
     }
   }
-  const url = session.join_url
+  async function join() {
+    setBusy(true)
+    setMessage('')
+    try {
+      const details = await api<ScheduledClass>(`/lms/v1/sessions/${session.id}/join/`)
+      if (details.join_url && /^https:\/\//i.test(details.join_url)) await Linking.openURL(details.join_url)
+      else setMessage(details.join_state === 'upcoming' ? 'Joining opens 15 minutes before class.' : 'This meeting is unavailable.')
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
   return <View style={styles.card}>
     <Text accessibilityRole="header" style={styles.heading}>{session.title}</Text>
     <Text style={styles.text}>{dateFormat.format(new Date(session.starts_at))} IST</Text>
-    <Text style={styles.muted}>{session.batch.name} · {session.batch.mode}</Text>
-    {session.batch.classroom && <Text style={styles.text}>{session.batch.classroom.name} · {session.batch.classroom.address}</Text>}
-    {url && /^https:\/\//i.test(url) && <Button label="Open meeting" secondary
-      onPress={() => void Linking.openURL(url).catch(() => setMessage('The meeting could not be opened.'))} />}
+    <Text style={styles.muted}>{session.batch} · {session.provider ?? session.mode}</Text>
+    {session.classroom && <Text style={styles.text}>{session.classroom.name} · {session.classroom.address}</Text>}
+    {session.mode === 'online' && <Button label="Join class" secondary disabled={busy} onPress={() => void join()} />}
     {Date.parse(session.starts_at) > Date.now() && <Button label={busy ? 'Setting reminder…' : 'Set reminder'} disabled={busy} onPress={() => void remind()} />}
     {message ? <Text style={styles.muted} accessibilityLiveRegion="polite">{message}</Text> : null}
   </View>
 }
 
+function NotificationSettings() {
+  const settings = useQuery({ queryKey: ['notification-settings'], queryFn: () => api<Settings>('/lms/v1/notifications/settings/') })
+  const device = useQuery({ queryKey: ['push-device'], queryFn: storedPushDevice })
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function update(kind: 'push' | 'email') {
+    setBusy(true)
+    setMessage('')
+    try {
+      if (kind === 'push') {
+        await (device.data ? disablePush() : enablePush())
+        await device.refetch()
+      } else {
+        await change('/lms/v1/notifications/settings/', 'PATCH', { email_enabled: !settings.data?.email_enabled })
+        await settings.refetch()
+      }
+      setMessage('Notification preference saved.')
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not save your preference.') }
+    finally { setBusy(false) }
+  }
+
+  return <View style={styles.card}>
+    <Text accessibilityRole="header" style={styles.heading}>Delivery preferences</Text>
+    <Status pending={settings.isPending || device.isPending} error={settings.error || device.error}
+      retry={() => { void settings.refetch(); void device.refetch() }} />
+    {settings.data && <>
+      {(settings.data.push_available || device.data) ? <Button secondary
+        label={device.data ? 'Turn off push on this device' : 'Turn on push notifications'}
+        disabled={busy || device.isPending} onPress={() => void update('push')} /> : null}
+      {(settings.data.email_available || settings.data.email_enabled) && <Button secondary
+        label={settings.data.email_enabled ? 'Turn off class emails' : 'Turn on class emails'}
+        disabled={busy} onPress={() => void update('email')} />}
+      {!settings.data.push_available && !settings.data.email_available && <Text style={styles.muted}>In-app notices and device reminders are available.</Text>}
+    </>}
+    {message ? <Text accessibilityLiveRegion="polite" style={styles.muted}>{message}</Text> : null}
+  </View>
+}
+
 export default function NotificationsScreen() {
   const query = useQuery({ queryKey: ['upcoming-classes'], queryFn: upcomingClasses })
+  const inbox = useQuery({ queryKey: ['class-inbox'], queryFn: () => list<Notice>('/lms/v1/notifications/') })
+  const [marking, setMarking] = useState<number>()
+  const [error, setError] = useState('')
+  async function read(id: number) {
+    setMarking(id)
+    setError('')
+    try {
+      await change(`/lms/v1/notifications/${id}/read/`, 'POST', {})
+      await inbox.refetch()
+    } catch (failure) { setError(errorMessage(failure)) }
+    finally { setMarking(undefined) }
+  }
   return <Screen>
     <Text style={styles.title} accessibilityRole="header">Upcoming classes</Text>
     <Status pending={query.isPending} error={query.error} retry={() => void query.refetch()} />
     {query.data?.length === 0 && <Text style={styles.text}>No upcoming classes are scheduled.</Text>}
     {query.data?.map(session => <ClassCard key={session.id} session={session} />)}
+    {query.data && <Button label="Refresh timetable" secondary onPress={() => void query.refetch()} disabled={query.isFetching} />}
+    <NotificationSettings />
+    <Text style={styles.heading} accessibilityRole="header">Notifications</Text>
+    <Status pending={inbox.isPending} error={inbox.error} retry={() => void inbox.refetch()} />
+    {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
+    {inbox.data?.length === 0 && <Text style={styles.muted}>No class notifications yet.</Text>}
+    {inbox.data?.map(item => <View key={item.id} style={styles.card}>
+      <Text style={styles.heading}>{item.label}</Text><Text style={styles.text}>{item.title}</Text>
+      <Text style={styles.muted}>{dateFormat.format(new Date(item.starts_at))} IST</Text>
+      {!item.read_at && <Button label="Mark as read" disabled={marking !== undefined} secondary onPress={() => void read(item.id)} />}
+    </View>)}
+    {inbox.data && <Button label="Refresh notifications" secondary disabled={inbox.isFetching} onPress={() => void inbox.refetch()} />}
   </Screen>
 }

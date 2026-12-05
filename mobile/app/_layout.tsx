@@ -1,5 +1,6 @@
 import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Stack } from 'expo-router'
+import { clearLastNotificationResponse, useLastNotificationResponse } from 'expo-notifications'
+import { Stack, useRootNavigationState, useRouter } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { useEffect } from 'react'
 import { AppState, Text } from 'react-native'
@@ -10,6 +11,15 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30
 
 function Routes() {
   const { checking, failed, retry, logout, user } = useAuth()
+  const router = useRouter()
+  const navigation = useRootNavigationState()
+  const response = useLastNotificationResponse()
+  useEffect(() => {
+    if (user && navigation?.key && response?.notification.request.content.data?.screen === 'notifications') {
+      clearLastNotificationResponse()
+      router.push('/notifications')
+    }
+  }, [navigation?.key, response, router, user])
   if (checking || failed) return <Screen topInset>
     <Text style={styles.title}>Coding Hub Learn</Text>
     {checking ? <Status pending /> : <>

@@ -28,21 +28,14 @@ export type Progress = { slug: string; version: number; parts: Part[]; best_scor
 export type Submission = {
   id: string; title: string; status: 'submitted' | 'reviewed'; score: number | null; feedback: string; is_current_version: boolean
 }
-type Batch = { id: number; name: string; mode: 'online' | 'offline'; classroom: { name: string; address: string } | null }
-type Session = { id: number; title: string; starts_at: string; ends_at: string; cancelled: boolean; join_url: string | null }
-export type ScheduledClass = Session & { batch: Batch }
+export interface ScheduledClass {
+  id: number; title: string; starts_at: string; ends_at: string; join_url: string | null
+  join_state: string; provider: string | null; batch: string; mode: 'online' | 'offline'
+  classroom: { name: string; address: string } | null
+}
 
 export const enrollments = () => list<Enrollment>('/lms/v1/my-learning/')
 export const catalog = () => api<Course[]>('/learning/courses/')
 export const progress = () => api<Progress[]>('/learning/progress/')
 
-export async function upcomingClasses() {
-  const batches = await list<Batch>('/lms/v1/batches/')
-  const now = Date.now()
-  const groups = await Promise.all(batches.map(async batch => {
-    const sessions = await list<Session>(`/lms/v1/batches/${batch.id}/sessions/?upcoming=1`)
-    return sessions.filter(session => !session.cancelled && Date.parse(session.ends_at) > now)
-      .map(session => ({ ...session, batch }))
-  }))
-  return groups.flat().sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at))
-}
+export const upcomingClasses = () => list<ScheduledClass>('/lms/v1/classes/')
