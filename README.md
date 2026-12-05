@@ -41,6 +41,8 @@ npm run dev
 
 Open http://localhost:5173.
 
+Open `/lms/` on the same development server for the signed-in student portal. See the [student web guide](docs/coding-hub-learn-student-web.md) for the course pilot.
+
 **Admin panel** (Vite, port 5174; run the backend at `127.0.0.1:8000` in another terminal):
 
 ```powershell

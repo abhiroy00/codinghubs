@@ -54,7 +54,7 @@ class CourseCatalogView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        courses = LearningCourse.objects.filter(is_active=True)
+        courses = LearningCourse.objects.filter(is_active=True).select_related('commerce_course')
         if search := request.query_params.get('q', '').strip()[:120]:
             courses = courses.filter(Q(title__icontains=search) | Q(summary__icontains=search) | Q(category__icontains=search))
         for field in ('category', 'level'):
@@ -70,6 +70,7 @@ class CourseCatalogView(APIView):
             result.append({
                 **{key: getattr(course, key) for key in ('slug', 'title', 'category', 'summary', 'level', 'effort_hours', 'prerequisites', 'outcomes', 'skills', 'projects', 'sources')},
                 'requires_enrollment': course.requires_enrollment,
+                'commerce_course_slug': course.commerce_course.slug if course.commerce_course and course.commerce_course.is_active else None,
                 'module_count': course.module_count, 'concept_count': course.concept_count,
                 'published_count': course.published_count,
             })

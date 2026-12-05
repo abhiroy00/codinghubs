@@ -103,9 +103,9 @@ export function CourseCheckout() {
         {success ? (
           <div style={{ marginTop: '2rem' }}>
             <p style={{ color: 'var(--color-success)', fontWeight: 600 }}>Payment successful — you're enrolled! 🎉</p>
-            <Link to="/dashboard" className="btn btn-ink" style={{ marginTop: '1rem', display: 'inline-flex' }}>
+            <Link to="/lms/" className="btn btn-ink" style={{ marginTop: '1rem', display: 'inline-flex' }}>
               <span className="shine"></span>
-              <span>Go to dashboard</span>
+              <span>Open My Learning</span>
             </Link>
           </div>
         ) : (

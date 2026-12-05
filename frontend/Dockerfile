@@ -20,6 +20,7 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 
 COPY frontend/ .
+COPY lms/ /workspace/lms/
 COPY backend/apps/courses/prep_schema.py /workspace/backend/apps/courses/prep_schema.py
 COPY backend/apps/courses/prep_content/ /workspace/backend/apps/courses/prep_content/
 COPY backend/apps/courses/roadmap_content/ /workspace/backend/apps/courses/roadmap_content/

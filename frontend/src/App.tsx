@@ -13,6 +13,7 @@ import { LocationRoute } from './locations/LocationRoute'
 const LearnFrame = lazy(() => import('./learning/LearnFrame').then(m => ({ default: m.LearnFrame })))
 const Academy = lazy(() => import('./learning/Academy').then(m => ({ default: m.Academy })))
 const Learning = lazy(() => import('./learning/Learning').then(m => ({ default: m.Learning })))
+const StudentPortal = lazy(() => import('../../lms/src/StudentPortal').then(m => ({ default: m.StudentPortal })))
 const VisualLab = lazy(() => import('./learning/VisualLab').then(m => ({ default: m.VisualLab })))
 const Faq = lazy(() => import('./pages/Faq').then(m => ({ default: m.Faq })))
 
@@ -77,6 +78,7 @@ export function App() {
               <Route path="learn" element={<LearnFrame trail={[{ label: 'Learning library' }]}><Academy /></LearnFrame>} />
               <Route path="learn/:course" element={<Learning />} />
               <Route path="learn/:course/:slug" element={<Learning />} />
+              <Route element={<ProtectedRoute />}><Route path="lms/*" element={<StudentPortal />} /></Route>
               <Route path="visual-lab" element={<LearnFrame trail={[{ label: 'Visual lab' }]}><VisualLab /></LearnFrame>} />
               {/* Main page. Has its own header/footer, not the shared Layout chrome. */}
               <Route path="/" element={<FreeSession />} />

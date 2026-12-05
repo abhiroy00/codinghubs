@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from .roles import is_educator
-from .serializers import RegisterSerializer, UserSerializer
+from .serializers import ProfileNameSerializer, RegisterSerializer, UserSerializer
 
 
 class RegisterView(generics.CreateAPIView):
@@ -48,3 +48,12 @@ class ProfileView(APIView):
         response = Response({'user': UserSerializer(user).data, 'roles': roles})
         response['Cache-Control'] = 'private, no-store'
         return response
+
+    def patch(self, request):
+        serializer = ProfileNameSerializer(request.user, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        for field, value in serializer.validated_data.items():
+            setattr(request.user, field, value)
+        if serializer.validated_data:
+            request.user.save(update_fields=list(serializer.validated_data))
+        return self.get(request)

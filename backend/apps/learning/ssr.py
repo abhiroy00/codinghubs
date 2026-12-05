@@ -40,6 +40,9 @@ def learning_page(request, course='ai-engineering', slug=None):
                 body += f'<h3>{escape(block.get("title", ""))}</h3>'
                 if block['type'] in ('code', 'diagram'):
                     body += f'<pre>{escape(block["body"])}</pre>'
+                elif block['type'] == 'video':
+                    body += '<h4>Video transcript</h4>'
+                    body += ''.join(f'<p>{escape(p)}</p>' for p in block.get('transcript', '').split('\n\n'))
                 else:
                     body += ''.join(f'<p>{escape(p)}</p>' for p in block['body'].split('\n\n'))
             if key == 'assessment':

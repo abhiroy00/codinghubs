@@ -332,6 +332,26 @@
           "401": { "description": "A valid access token is required." },
           "429": { "description": "Request limit exceeded." }
         }
+      },
+      "patch": {
+        "operationId": "updateCurrentProfileName",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "properties": {
+              "first_name": { "type": "string", "maxLength": 150 },
+              "last_name": { "type": "string", "maxLength": 150 }
+            }
+          } } }
+        },
+        "responses": {
+          "200": { "description": "Current profile and roles, with the updated name." },
+          "400": { "description": "Name failed validation." },
+          "401": { "description": "A valid access token is required." },
+          "429": { "description": "Request limit exceeded." }
+        }
       }
     },
     "/api/auth/me/": {

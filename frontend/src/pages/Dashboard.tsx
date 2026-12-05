@@ -32,6 +32,7 @@ export function Dashboard() {
         <h1 id="dashboard-heading" className="display-lg mt-4">
           Hi, {user?.username}.
         </h1>
+        <Link className="btn btn-ink" to="/lms/">Open My Learning</Link>
 
         <h2 className="display-md mt-14" style={{ fontSize: '1.5rem' }}>
           My enrollments

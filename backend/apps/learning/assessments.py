@@ -69,6 +69,7 @@ def passed_assignments(user, concept_ids=None):
 
 
 class SubmissionThrottle(UserRateThrottle):
+    scope = 'assignment_submission'
     rate = '10/hour'
 
 

@@ -1,9 +1,22 @@
 """Publication gates. Passing these checks still requires editorial review."""
 import re
 from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
 
 PARTS = ('concept', 'practice', 'industry', 'assessment')
 MIN_WORDS = (2000, 700, 600, 300)
+HTTPS_URL = URLValidator(schemes=['https'])
+
+
+def validate_video(block):
+    HTTPS_URL(block['body'])
+    if 'captions_url' in block:
+        if not isinstance(block['captions_url'], str):
+            raise ValidationError('Captions must use an HTTPS URL.')
+        if block['captions_url']:
+            HTTPS_URL(block['captions_url'])
+    if not isinstance(block.get('transcript'), str) or not block['transcript'].strip():
+        raise ValidationError('Video requires a transcript.')
 
 
 def question_keys(content):
@@ -24,10 +37,15 @@ def validate_content(content, publishing=False):
             errors.append(f'{name}: blocks must be a list.')
             continue
         for block in part['blocks']:
-            if not isinstance(block, dict) or block.get('type') not in ('text', 'code', 'diagram') or not isinstance(block.get('body'), str):
+            if not isinstance(block, dict) or block.get('type') not in ('text', 'code', 'diagram', 'video') or not isinstance(block.get('body'), str):
                 errors.append(f'{name}: invalid content block.')
             elif any(key in block and not isinstance(block[key], str) for key in ('title', 'expected_output')):
                 errors.append(f'{name}: block titles and expected output must be text.')
+            elif block['type'] == 'video':
+                try:
+                    validate_video(block)
+                except ValidationError:
+                    errors.append(f'{name}: video requires an HTTPS source, a transcript, and an HTTPS captions URL if provided.')
         text = ' '.join(b['body'] for b in part['blocks'] if isinstance(b, dict) and b.get('type') == 'text' and isinstance(b.get('body'), str))
         if publishing and len(text.split()) < MIN_WORDS[index]:
             errors.append(f'{name}: requires at least {MIN_WORDS[index]} editorial words, excluding code and questions.')

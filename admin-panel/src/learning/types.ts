@@ -1,7 +1,7 @@
 export const PARTS = ['concept', 'practice', 'industry', 'assessment'] as const
 export type Part = typeof PARTS[number]
 export const PART_LABELS = ['Deep concept learning', 'Practical examples and code', 'Industry implementation', 'Assessments and tasks']
-export interface Block { type: 'text' | 'code' | 'diagram'; title?: string; body: string; expected_output?: string }
+export interface Block { type: 'text' | 'code' | 'diagram' | 'video'; title?: string; body: string; expected_output?: string; transcript?: string; captions_url?: string }
 export interface Question { question: string; answer: string }
 export interface Quiz { question: string; options: string[]; answer: number; explanation: string }
 export const CATEGORIES = ['beginner', 'technical', 'scenarios', 'advanced', 'design', 'interview', 'tasks'] as const

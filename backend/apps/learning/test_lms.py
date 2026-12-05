@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -11,6 +12,7 @@ from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
 from apps.payments.models import Order
 from .models import Chapter, Concept, LearningCourse, Module, Progress, empty_content
+from .quality import validate_content
 
 
 class CoreLMSTests(TestCase):
@@ -129,3 +131,53 @@ class CoreLMSTests(TestCase):
         self.assertEqual(self.api.get(catalog, {'level': 'advanced'}).json(), [])
         self.api.force_authenticate(self.student)
         self.assertEqual(self.api.get(self.lesson).status_code, 200)
+
+    def test_video_sources_and_transcripts_follow_lesson_access(self):
+        video = {
+            'type': 'video', 'title': 'Demonstration', 'body': 'https://media.example.com/lesson.mp4',
+            'transcript': 'Private video notes', 'captions_url': '',
+        }
+        content = self.first.published['content']
+        content['concept']['blocks'].append(video)
+        validate_content(content)
+        for replacement in ({'body': 'http://media.example.com/lesson.mp4'}, {'transcript': ''}, {'captions_url': 42}):
+            with self.subTest(replacement=replacement):
+                content['concept']['blocks'][-1] = {**video, **replacement}
+                with self.assertRaises(ValidationError):
+                    validate_content(content)
+        content['concept']['blocks'][-1] = video
+        self.first.save(update_fields=['published'])
+        self.assertEqual(self.api.get(self.lesson).status_code, 404)
+        response = self.api.get(f'/learn/{self.course.slug}/{self.first.slug}/')
+        self.assertNotContains(response, 'Private video notes')
+        self.assertNotContains(response, 'media.example.com')
+        self.api.force_authenticate(self.student)
+        published = self.api.get(self.lesson).json()['content']['concept']['blocks']
+        self.assertEqual(published[-1], video)
+
+    def test_profile_updates_only_signed_in_account_names(self):
+        path = reverse('auth-profile')
+        self.assertEqual(self.api.patch(path, {'first_name': 'Learner'}, format='json').status_code, 401)
+        self.api.force_authenticate(self.student)
+        response = self.api.patch(path, {
+            'first_name': 'Learner', 'last_name': 'One', 'email': 'replacement@example.com', 'id': self.other.pk,
+        }, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.student.refresh_from_db()
+        self.other.refresh_from_db()
+        self.assertEqual(self.student.get_full_name(), 'Learner One')
+        self.assertEqual(self.student.email, '')
+        self.assertEqual(self.other.first_name, '')
+
+    def test_lesson_navigation_does_not_consume_submission_quota(self):
+        self.first.published['content']['assessment']['assignment'] = {
+            'title': 'Python exercise', 'problem': 'Explain your approach.',
+        }
+        self.first.save(update_fields=['published'])
+        self.api.force_authenticate(self.student)
+        for _ in range(12):
+            self.assertEqual(self.api.get(self.lesson).status_code, 200)
+        response = self.api.post(self.lesson + 'submissions/', {
+            'version': self.first.version, 'request_key': str(uuid4()), 'response': 'My completed implementation and evidence.',
+        }, format='json')
+        self.assertEqual(response.status_code, 201)
