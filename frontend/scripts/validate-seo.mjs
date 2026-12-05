@@ -8,7 +8,7 @@ import { inspectSeoHtml, matchesRobotsPath } from './seo-html.mjs'
 
 const dist = path.resolve(import.meta.dirname, '..', 'dist')
 const SITE = 'https://codinghubs.in'
-const APP_ONLY = /^\/(login|register|dashboard|enroll|cart|checkout|payment|my-account|admin-panel|ai|gigs|certificates\/verify)(\/|$)/
+const APP_ONLY = /^\/(login|register|dashboard|lms|enroll|cart|checkout|payment|my-account|admin-panel|ai|gigs|certificates\/verify)(\/|$)/
 const PROXIED = /^\/(api|admin|static)\//
 const failures = []
 const warnings = []
