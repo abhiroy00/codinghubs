@@ -27,6 +27,9 @@ test("home content and layout fit phone, tablet and desktop screens", async ({
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(overflow, `Horizontal overflow at ${width}px`).toBe(false);
+    const portal = page.locator(".join-actions").getByRole("link", { name: "Student Portal" });
+    await expect(portal).toBeVisible();
+    await expect(portal).toHaveAttribute("href", "/lms/");
     await expect(
       page
         .locator(".join-actions")
