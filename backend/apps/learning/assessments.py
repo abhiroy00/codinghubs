@@ -1,7 +1,7 @@
 """Assignments are human reviewed. Submitted code is stored as text and never executed."""
 from copy import deepcopy
 from django.db import IntegrityError, transaction
-from django.db.models import F, Max
+from django.db.models import F, Max, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import permissions, serializers
@@ -10,7 +10,8 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
-from .models import AssignmentReview, AssignmentSubmission, Concept, Module, Progress, QuizAttempt
+from .models import AssignmentReview, AssignmentSubmission, Module, Progress, QuizAttempt
+from .access import accessible_courses, accessible_lesson
 
 
 class StrictInput(serializers.Serializer):
@@ -82,7 +83,7 @@ class SubmissionsView(PrivateAssessmentView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, slug):
-        concept = get_object_or_404(Concept, slug=slug)
+        concept = accessible_lesson(request.user, slug)
         qs = AssignmentSubmission.objects.filter(user=request.user, concept=concept).select_related('concept', 'reviewer')
         page = PageNumberPagination()
         page.page_size = 10
@@ -99,7 +100,7 @@ class SubmissionsView(PrivateAssessmentView):
         data.is_valid(raise_exception=True)
         values = data.validated_data
         # Serializes submissions against publication of this same concept.
-        concept = get_object_or_404(Concept.objects.select_for_update(), slug=slug, version__gt=0)
+        concept = accessible_lesson(request.user, slug, lock=True)
         existing = AssignmentSubmission.objects.filter(user=request.user, request_key=values['request_key']).select_related('concept', 'reviewer').first()
         if existing:
             same = (existing.concept_id == concept.pk and existing.concept_version == values['version']
@@ -128,7 +129,7 @@ class QuizHistoryView(PrivateAssessmentView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, slug):
-        concept = get_object_or_404(Concept, slug=slug)
+        concept = accessible_lesson(request.user, slug)
         qs = QuizAttempt.objects.filter(user=request.user, concept=concept)
         page = PageNumberPagination()
         page.page_size = 10
@@ -151,8 +152,11 @@ class ReviewPermissions(permissions.BasePermission):
 class ReviewQueueView(PrivateAssessmentView):
     permission_classes = [ReviewPermissions]
 
+    def submissions(self, request):
+        return AssignmentSubmission.objects.all()
+
     def get(self, request):
-        qs = AssignmentSubmission.objects.select_related('concept', 'reviewer', 'user')
+        qs = self.submissions(request).select_related('concept', 'reviewer', 'user')
         if status := request.query_params.get('status'):
             if status not in ('submitted', 'reviewed'):
                 raise serializers.ValidationError({'status': 'Choose submitted or reviewed.'})
@@ -168,19 +172,27 @@ class ReviewQueueView(PrivateAssessmentView):
 class ReviewDetailView(PrivateAssessmentView):
     permission_classes = [ReviewPermissions]
 
+    def submissions(self, request):
+        return AssignmentSubmission.objects.all()
+
+    def can_grade(self, request, submission):
+        return request.user.has_perm('learning.grade_assignmentsubmission') and submission.user_id != request.user.pk
+
     def get(self, request, pk):
-        s = get_object_or_404(AssignmentSubmission.objects.select_related('concept', 'reviewer', 'user'), pk=pk)
+        s = get_object_or_404(self.submissions(request).select_related('concept', 'reviewer', 'user'), pk=pk)
         return Response({**submission_payload(s), 'learner': s.user.get_username(),
-            'can_grade': request.user.has_perm('learning.grade_assignmentsubmission') and s.user_id != request.user.pk,
+            'can_grade': self.can_grade(request, s),
             'reviews': [{'version': r.version, 'score': r.score, 'acceptance_confirmed': r.acceptance_confirmed,
                          'feedback': r.feedback, 'reviewer': r.reviewer.get_username() if r.reviewer else None,
                          'created_at': r.created_at} for r in s.reviews.select_related('reviewer')]})
 
     @transaction.atomic
     def post(self, request, pk):
-        s = get_object_or_404(AssignmentSubmission.objects.select_for_update().select_related('concept', 'reviewer'), pk=pk)
+        s = get_object_or_404(self.submissions(request).select_for_update(of=('self',)), pk=pk)
         if s.user_id == request.user.pk:
             raise PermissionDenied('You cannot grade your own submission.')
+        if not self.can_grade(request, s):
+            raise PermissionDenied('You do not have permission to grade this submission.')
         data = GradeInput(data=request.data)
         data.is_valid(raise_exception=True)
         values = data.validated_data
@@ -204,7 +216,7 @@ class LearningSummaryView(PrivateAssessmentView):
         progress = {p.concept_id: p for p in Progress.objects.filter(user=request.user)}
         passed = passed_assignments(request.user)
         modules = []
-        qs = Module.objects.prefetch_related('chapters__concepts')
+        qs = Module.objects.filter(Q(course__isnull=True) | accessible_courses(request.user, 'course__')).prefetch_related('chapters__concepts')
         if request.query_params.get('course'):
             qs = qs.filter(course__slug=request.query_params['course'])
         for index, m in enumerate(qs, 1):

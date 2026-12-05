@@ -1,0 +1,24 @@
+:root {
+  --learn-brand: #153b73;
+  --learn-action: #2563eb;
+  --learn-accent: #f4c542;
+  --learn-canvas: #f7f9fc;
+  --learn-surface: #ffffff;
+  --learn-ink: #172033;
+  --learn-muted: #475569;
+  --learn-divider: #dbe3ee;
+  --learn-control-border: #64748b;
+  --learn-success: #166534;
+  --learn-warning: #854d0e;
+  --learn-danger: #b91c1c;
+  --learn-space-1: 4px;
+  --learn-space-2: 8px;
+  --learn-space-3: 12px;
+  --learn-space-4: 16px;
+  --learn-space-6: 24px;
+  --learn-space-8: 32px;
+  --learn-radius: 8px;
+  --learn-panel-radius: 12px;
+  --learn-target: 48px;
+  --learn-font: system-ui, sans-serif;
+}

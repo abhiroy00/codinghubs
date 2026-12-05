@@ -10,6 +10,12 @@ from .models import Concept, LearningCourse, Module
 BASE = '/learn/ai-engineering/'
 
 
+def private_learning_shell():
+    seo = {'title': 'Learning workspace | Coding Hubs', 'description': 'Open your learning workspace.',
+           'robots': 'noindex, nofollow', 'canonical': ''}
+    return respond(seo, '<main><h1>Learning workspace</h1><p>Sign in with an enrolled account to view this course.</p></main>', preview=True)
+
+
 @require_GET
 def learning_page(request, course='ai-engineering', slug=None):
     base = f'/learn/{course}/'
@@ -22,6 +28,8 @@ def learning_page(request, course='ai-engineering', slug=None):
             concept = None
         if not concept:
             return not_found('This concept has not been published')
+        if concept.chapter.module.course_id and concept.chapter.module.course.requires_enrollment:
+            return private_learning_shell()
         snapshot = concept.published
         title, description = snapshot['title'], snapshot['seo_description']
         canonical += slug + '/'
@@ -43,6 +51,8 @@ def learning_page(request, course='ai-engineering', slug=None):
         info = LearningCourse.objects.filter(slug=course, is_active=True).first()
         if not info:
             return not_found('Learning path not found')
+        if info.requires_enrollment:
+            return private_learning_shell()
         title, description = info.title, info.summary
         body = f'<main><h1>{escape(title)}</h1><p>{escape(description)}</p><p>Curriculum development in progress.</p>'
         body += '<h2>Learning outcomes</h2><ul>' + ''.join(f'<li>{escape(str(o))}</li>' for o in info.outcomes) + '</ul>'
@@ -62,7 +72,10 @@ def learning_page(request, course='ai-engineering', slug=None):
 
 @require_GET
 def sitemap(request):
-    concepts = Concept.objects.filter(Q(chapter__module__course__is_active=True) | Q(chapter__module__course__isnull=True), version__gt=0).select_related('chapter__module__course')
+    concepts = Concept.objects.filter(
+        Q(chapter__module__course__is_active=True, chapter__module__course__requires_enrollment=False)
+        | Q(chapter__module__course__isnull=True), version__gt=0,
+    ).select_related('chapter__module__course')
     urls = [settings.SITE_URL + '/learn/'] + [settings.SITE_URL + f'/learn/{c.chapter.module.course.slug if c.chapter.module.course_id else "ai-engineering"}/{c.slug}/' for c in concepts]
     return HttpResponse('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{xml_escape(u)}</loc></url>' for u in urls) + '</urlset>', content_type='application/xml')
 

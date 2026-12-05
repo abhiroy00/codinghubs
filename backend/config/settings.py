@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
     'apps.accounts',
     'apps.courses',
@@ -33,6 +34,7 @@ INSTALLED_APPS = [
     'apps.aicoach',
     'apps.gigs',
     'apps.learning',
+    'apps.batches',
     'apps.studio',
 ]
 
@@ -75,6 +77,7 @@ DATABASES = {
 }
 
 AUTH_USER_MODEL = 'accounts.User'
+PASSWORD_RESET_TIMEOUT = 3600
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -129,6 +132,7 @@ REST_FRAMEWORK = {
         'resume_upload': '10/hour',
         'gigs_write': '20/hour',
         'gigs_report': '5/hour',
+        'password_reset': '5/hour',
     },
 }
 
@@ -136,7 +140,8 @@ SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
     'ROTATE_REFRESH_TOKENS': True,
-    'BLACKLIST_AFTER_ROTATION': False,
+    'BLACKLIST_AFTER_ROTATION': True,
+    'CHECK_REVOKE_TOKEN': True,
 }
 
 # All 30 interview-prep days are open: learners can open and complete any day. Set to True to make days unlock

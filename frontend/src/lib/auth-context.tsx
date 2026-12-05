@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { api, tokenStore } from './api'
+import { api, logoutSession, tokenStore } from './api'
 import type { User } from './types'
 
 interface RegisterPayload {
@@ -55,8 +55,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function logout() {
-    tokenStore.clear()
     setUser(null)
+    void logoutSession().catch(() => {
+      // Local credentials are cleared even if the revocation request fails.
+    })
   }
 
   return (

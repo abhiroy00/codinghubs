@@ -1,0 +1,131 @@
+from uuid import uuid4
+
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+from rest_framework.test import APIClient
+
+from apps.courses.models import Course, CourseCategory
+from apps.enrollments.models import Enrollment
+from apps.payments.models import Order
+from .models import Chapter, Concept, LearningCourse, Module, Progress, empty_content
+
+
+class CoreLMSTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        users = get_user_model()
+        cls.student = users.objects.create_user('enrolled')
+        cls.other = users.objects.create_user('visitor')
+        cls.staff = users.objects.create_superuser('publisher')
+        category = CourseCategory.objects.create(slug='engineering', name='Engineering')
+        cls.product = Course.objects.create(category=category, slug='engineering-program', name='Engineering program')
+        cls.course = LearningCourse.objects.create(
+            slug='engineering-labs', title='Engineering labs', category='Engineering', summary='Project-based Python',
+            commerce_course=cls.product, requires_enrollment=True,
+        )
+        module = Module.objects.create(number=1, slug='python', title='Python', course=cls.course)
+        cls.chapter = Chapter.objects.create(module=module, position=1, title='Basics')
+        content = empty_content()
+        content['concept']['blocks'] = [{'type': 'text', 'body': 'Private course material'}]
+        content['assessment']['quiz'] = [{'question': 'Is this a quiz?', 'options': ['Yes', 'No'], 'answer': 0, 'explanation': 'This is a quiz.'}]
+        snapshot = {'title': 'Private lesson', 'seo_description': 'Private summary', 'content': content}
+        cls.first = Concept.objects.create(chapter=cls.chapter, position=1, slug='first-lesson', title='First', version=1, published=snapshot)
+        cls.second = Concept.objects.create(chapter=cls.chapter, position=2, slug='second-lesson', title='Second', version=2, published=snapshot)
+        order = Order.objects.create(
+            user=cls.student, course=cls.product, razorpay_order_id='order_lms', amount=1000, status=Order.STATUS_PAID,
+        )
+        cls.enrollment = Enrollment.objects.create(user=cls.student, course=cls.product, order=order)
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.api = APIClient()
+        self.lesson = f'/api/learning/concepts/{self.first.slug}/'
+        self.curriculum = f'/api/learning/curriculum/?course={self.course.slug}'
+
+    def test_restricted_content_requires_verified_enrollment_on_every_student_surface(self):
+        self.assertEqual(self.api.get(self.lesson).status_code, 404)
+        self.assertEqual(self.api.get(self.curriculum).json(), [])
+        page = self.api.get(f'/learn/{self.course.slug}/{self.first.slug}/')
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('no-store', page['Cache-Control'])
+        self.assertNotContains(page, 'Private course material')
+        self.assertNotContains(self.api.get('/sitemap-learning.xml'), self.first.slug)
+
+        self.api.force_authenticate(self.other)
+        grant = Enrollment.objects.create(user=self.other, course=self.product)
+        self.assertEqual(self.api.get(self.lesson).status_code, 404)
+        self.assertEqual(self.api.get(self.lesson + 'submissions/').status_code, 404)
+        self.assertEqual(self.api.get(self.lesson + 'quiz-attempts/').status_code, 404)
+        self.assertEqual(self.api.patch(self.lesson + 'progress/', {'version': 1}, format='json').status_code, 404)
+        self.assertEqual(self.api.post(self.lesson + 'quiz/', {'version': 1, 'answers': [0]}, format='json').status_code, 404)
+        submission = {'version': 1, 'request_key': str(uuid4()), 'response': 'A valid assignment response.'}
+        self.assertEqual(self.api.post(self.lesson + 'submissions/', submission, format='json').status_code, 404)
+
+        grant.granted_by = self.staff
+        grant.save()
+        self.assertEqual(self.api.get(self.lesson).status_code, 200)
+        self.api.force_authenticate(self.student)
+        self.assertEqual(self.api.get(self.curriculum).json()[0]['title'], 'Python')
+        self.assertIn('no-store', self.api.get(self.lesson)['Cache-Control'])
+        self.assertEqual(self.api.post(self.lesson + 'quiz/', {'version': 1, 'answers': [0]}, format='json').status_code, 200)
+        self.assertEqual(len(self.api.get('/api/learning/progress/').json()), 1)
+        self.enrollment.revoked_at = timezone.now()
+        self.enrollment.save()
+        self.assertEqual(self.api.get(self.lesson).status_code, 404)
+        self.assertEqual(self.api.get('/api/learning/progress/').json(), [])
+        summary = self.api.get(f'/api/learning/summary/?course={self.course.slug}').json()
+        self.assertEqual(summary['modules'], [])
+
+    def test_my_learning_tracks_current_progress_and_preserves_unmapped_enrollments(self):
+        path = reverse('my-learning')
+        self.assertEqual(self.api.get(path).status_code, 401)
+        self.api.force_authenticate(self.student)
+        manual = Course.objects.create(category=self.product.category, slug='unmapped', name='Unmapped')
+        Enrollment.objects.create(user=self.student, course=manual, granted_by=self.staff)
+        other_product = Course.objects.create(category=self.product.category, slug='other', name='Other')
+        Enrollment.objects.create(user=self.other, course=other_product, granted_by=self.staff)
+        Progress.objects.create(user=self.student, concept=self.second, version=1, best_score=100)
+        first_response = self.api.get(path)
+        self.assertIn('no-store', first_response['Cache-Control'])
+        unmapped, published = first_response.json()['results']
+        self.assertEqual(unmapped['availability'], 'materials_pending')
+        self.assertIsNone(unmapped['progress'])
+        self.assertEqual(published['resume_lesson_slug'], self.first.slug)
+        self.assertEqual(published['progress'], {'published_lessons': 2, 'completed_lessons': 0})
+        Progress.objects.filter(user=self.student, concept=self.second).update(
+            version=2, parts=list(empty_content()), best_score=80,
+        )
+        published = self.api.get(path).json()['results'][1]
+        self.assertEqual(published['resume_lesson_slug'], self.second.slug)
+        self.assertEqual(published['progress']['completed_lessons'], 1)
+        self.enrollment.order.status = Order.STATUS_FAILED
+        self.enrollment.order.save()
+        published = self.api.get(path).json()['results'][1]
+        self.assertEqual(published['availability'], 'access_unavailable')
+        self.assertIsNone(published['resume_lesson_slug'])
+
+    def test_staff_can_publish_a_complete_course_and_search_catalog(self):
+        self.course.is_active = False
+        self.course.save()
+        draft = Concept.objects.create(chapter=self.chapter, position=3, slug='draft', title='Draft')
+        self.client.force_login(self.staff)
+        admin_url = reverse('admin:learning_learningcourse_changelist')
+        action = {'action': 'publish_complete_courses', '_selected_action': self.course.pk, 'index': 0}
+        self.assertRedirects(self.client.post(admin_url, action), admin_url)
+        self.course.refresh_from_db()
+        self.assertFalse(self.course.is_active)
+        draft.published = self.first.published
+        draft.version = 1
+        draft.save()
+        self.assertRedirects(self.client.post(admin_url, action), admin_url)
+        catalog = '/api/learning/courses/'
+        result = self.api.get(catalog, {'q': 'python', 'category': 'engineering', 'level': 'beginner'}).json()
+        self.assertEqual([course['slug'] for course in result], [self.course.slug])
+        self.assertEqual(result[0]['published_count'], 3)
+        self.assertEqual(self.api.get(catalog, {'level': 'advanced'}).json(), [])
+        self.api.force_authenticate(self.student)
+        self.assertEqual(self.api.get(self.lesson).status_code, 200)

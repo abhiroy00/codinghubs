@@ -1,0 +1,424 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Coding Hub Learn Foundation API",
+    "version": "1.0.0",
+    "description": "Backend readiness and existing account endpoints shared by student clients."
+  },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/api/lms/v1/workspace/": {
+      "get": {
+        "operationId": "getStaffWorkspaceIdentity",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Display identity and workspace permissions for a staff or educator account." },
+          "401": { "description": "A valid access token is required." },
+          "403": { "description": "The account has no workspace role." }
+        }
+      }
+    },
+    "/api/lms/v1/batches/overview/": {
+      "get": {
+        "operationId": "getBatchOverview",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Active online and offline batch counts and upcoming sessions in management scope." },
+          "401": { "description": "A valid access token is required." }
+        }
+      }
+    },
+    "/api/lms/v1/educators/": {
+      "get": {
+        "operationId": "listEducators",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "responses": {
+          "200": { "description": "Paginated educator directory." },
+          "401": { "description": "A valid access token is required." },
+          "403": { "description": "Staff user-directory permission is required." }
+        }
+      }
+    },
+    "/api/lms/v1/educator/login/": {
+      "post": {
+        "operationId": "createEducatorSession",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object", "required": ["username", "password"],
+            "properties": {
+              "username": { "type": "string" },
+              "password": { "type": "string", "format": "password", "writeOnly": true }
+            }
+          } } }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/TokenPair" },
+          "400": { "description": "Required fields are missing or invalid." },
+          "401": { "description": "Credentials or educator role were rejected." }
+        }
+      }
+    },
+    "/api/lms/v1/educator/submissions/": {
+      "get": {
+        "operationId": "listEducatorSubmissions",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/Page" },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["submitted", "reviewed"] } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated assignment submissions in the educator's assigned batches." },
+          "401": { "description": "A valid access token is required." },
+          "403": { "description": "The educator role is required." }
+        }
+      }
+    },
+    "/api/lms/v1/educator/submissions/{submission_id}/": {
+      "parameters": [{
+        "name": "submission_id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" }
+      }],
+      "get": {
+        "operationId": "getEducatorSubmission",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Submission evidence, assignment rubric and revision history." },
+          "404": { "description": "The submission is unavailable to the educator." }
+        }
+      },
+      "post": {
+        "operationId": "gradeEducatorSubmission",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["review_version", "score", "acceptance_confirmed", "feedback"],
+            "properties": {
+              "review_version": { "type": "integer", "minimum": 0 },
+              "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "acceptance_confirmed": { "type": "boolean" },
+              "feedback": { "type": "string", "minLength": 20, "maxLength": 20000 }
+            }
+          } } }
+        },
+        "responses": {
+          "200": { "description": "Grade and feedback saved." },
+          "400": { "description": "The review payload failed validation." },
+          "403": { "description": "Educators cannot grade their own submissions." },
+          "404": { "description": "The submission is unavailable to the educator." },
+          "409": { "description": "The review version has changed." }
+        }
+      }
+    },
+    "/api/lms/v1/batches/": {
+      "get": {
+        "operationId": "listBatches",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "responses": {
+          "200": { "description": "Paginated batches visible to the current student, trainer or operator." },
+          "401": { "description": "A valid access token is required." }
+        }
+      }
+    },
+    "/api/lms/v1/batches/{batch_id}/sessions/": {
+      "parameters": [{ "name": "batch_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+      "get": {
+        "operationId": "getBatchTimetable",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "responses": {
+          "200": { "description": "Paginated timetable with own attendance and eligible meeting links." },
+          "401": { "description": "A valid access token is required." },
+          "404": { "description": "The batch or page is unavailable." }
+        }
+      }
+    },
+    "/api/lms/v1/sessions/{session_id}/roster/": {
+      "parameters": [{ "$ref": "#/components/parameters/SessionId" }],
+      "get": {
+        "operationId": "getSessionRoster",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "responses": {
+          "200": { "description": "Paginated roster and attendance visible to the assigned trainer or operator." },
+          "401": { "description": "A valid access token is required." },
+          "404": { "description": "The session or page is unavailable." }
+        }
+      }
+    },
+    "/api/lms/v1/sessions/{session_id}/attendance/{membership_id}/": {
+      "parameters": [
+        { "$ref": "#/components/parameters/SessionId" },
+        { "name": "membership_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "put": {
+        "operationId": "setSessionAttendance",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["status"],
+            "properties": { "status": { "type": "string", "enum": ["present", "absent", "late", "excused"] } }
+          } } }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/AttendanceMark" },
+          "201": { "$ref": "#/components/responses/AttendanceMark" },
+          "400": { "description": "The status is invalid or attendance is unavailable for this membership or session." },
+          "401": { "description": "A valid access token is required." },
+          "404": { "description": "The session or membership is unavailable." }
+        }
+      }
+    },
+    "/api/lms/v1/my-learning/": {
+      "get": {
+        "operationId": "listMyLearning",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "query", "name": "page", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Up to 25 course enrollments with availability, resume lesson and current progress.",
+            "content": { "application/json": { "schema": {
+              "type": "object",
+              "required": ["count", "next", "previous", "results"],
+              "properties": {
+                "count": { "type": "integer", "minimum": 0 },
+                "next": { "type": "string", "nullable": true },
+                "previous": { "type": "string", "nullable": true },
+                "results": { "type": "array", "items": { "$ref": "#/components/schemas/MyLearningEntry" } }
+              }
+            } } }
+          },
+          "401": { "description": "A valid access token is required." },
+          "404": { "description": "Requested page is outside the enrollment list." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    },
+    "/api/health/ready/": {
+      "get": {
+        "operationId": "checkReadiness",
+        "responses": {
+          "200": {
+            "description": "Application can query the database.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Readiness" }, "example": { "status": "ready" } } }
+          },
+          "503": {
+            "description": "Database probe failed.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Readiness" }, "example": { "status": "unavailable" } } }
+          }
+        }
+      }
+    },
+    "/api/auth/login/": {
+      "post": {
+        "operationId": "createSession",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["username", "password"],
+            "properties": { "username": { "type": "string" }, "password": { "type": "string", "format": "password", "writeOnly": true } }
+          } } }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/TokenPair" },
+          "400": { "description": "Required fields are missing or invalid." },
+          "401": { "description": "Credentials were rejected." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    },
+    "/api/auth/refresh/": {
+      "post": {
+        "operationId": "refreshSession",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["refresh"],
+            "properties": { "refresh": { "type": "string" } }
+          } } }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/TokenPair" },
+          "400": { "description": "Required refresh token is missing." },
+          "401": { "description": "Refresh token was rejected." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    },
+    "/api/auth/logout/": {
+      "post": {
+        "operationId": "revokeSession",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["refresh"],
+            "properties": { "refresh": { "type": "string", "maxLength": 4096 } }
+          } } }
+        },
+        "responses": {
+          "204": { "description": "Refresh token revoked or already unusable." },
+          "400": { "description": "A refresh token value is required." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    },
+    "/api/auth/password-reset/": {
+      "post": {
+        "operationId": "requestPasswordReset",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["email"],
+            "properties": { "email": { "type": "string", "format": "email" } }
+          } } }
+        },
+        "responses": {
+          "202": { "description": "Request accepted. A link is sent if the account is eligible." },
+          "400": { "description": "Invalid request." },
+          "429": { "description": "Request limit exceeded." },
+          "503": { "description": "Recovery email is unavailable." }
+        }
+      }
+    },
+    "/api/auth/password-reset/confirm/": {
+      "post": {
+        "operationId": "confirmPasswordReset",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["uid", "token", "password"],
+            "properties": {
+              "uid": { "type": "string" },
+              "token": { "type": "string" },
+              "password": { "type": "string", "format": "password", "writeOnly": true }
+            }
+          } } }
+        },
+        "responses": {
+          "204": { "description": "Password updated." },
+          "400": { "description": "Invalid or expired link, or password failed validation." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    },
+    "/api/auth/profile/": {
+      "get": {
+        "operationId": "getCurrentProfile",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Profile and current roles of the authenticated account.",
+            "content": { "application/json": { "schema": {
+              "type": "object",
+              "required": ["user", "roles"],
+              "properties": {
+                "user": { "$ref": "#/components/schemas/User" },
+                "roles": { "type": "array", "items": { "type": "string", "enum": ["student", "educator", "staff", "administrator"] } }
+              }
+            } } }
+          },
+          "401": { "description": "A valid access token is required." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    },
+    "/api/auth/me/": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Profile of the authenticated account.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+          },
+          "401": { "description": "A valid access token is required." },
+          "429": { "description": "Request limit exceeded." }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Page": { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+      "SessionId": { "name": "session_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+    },
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "responses": {
+      "AttendanceMark": {
+        "description": "Saved attendance status and timestamp.",
+        "content": { "application/json": { "schema": {
+          "type": "object",
+          "required": ["status", "marked_at"],
+          "properties": {
+            "status": { "type": "string", "enum": ["present", "absent", "late", "excused"] },
+            "marked_at": { "type": "string", "format": "date-time" }
+          }
+        } } }
+      },
+      "TokenPair": {
+        "description": "Access and refresh tokens.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TokenPair" } } }
+      }
+    },
+    "schemas": {
+      "MyLearningEntry": {
+        "type": "object",
+        "required": ["enrollment_id", "course_slug", "course_title", "learning_course_slug", "availability", "resume_lesson_slug", "progress"],
+        "properties": {
+          "enrollment_id": { "type": "integer" },
+          "course_slug": { "type": "string" },
+          "course_title": { "type": "string" },
+          "learning_course_slug": { "type": "string", "nullable": true },
+          "availability": { "type": "string", "enum": ["ready", "materials_pending", "access_unavailable"] },
+          "resume_lesson_slug": { "type": "string", "nullable": true },
+          "progress": {
+            "type": "object",
+            "nullable": true,
+            "required": ["published_lessons", "completed_lessons"],
+            "properties": {
+              "published_lessons": { "type": "integer", "minimum": 0 },
+              "completed_lessons": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      },
+      "Readiness": {
+        "type": "object",
+        "required": ["status"],
+        "properties": { "status": { "type": "string", "enum": ["ready", "unavailable"] } }
+      },
+      "TokenPair": {
+        "type": "object",
+        "required": ["access", "refresh"],
+        "properties": { "access": { "type": "string" }, "refresh": { "type": "string" } }
+      },
+      "User": {
+        "type": "object",
+        "required": ["id", "username", "email", "phone", "first_name", "last_name", "date_joined"],
+        "properties": {
+          "id": { "type": "integer" },
+          "username": { "type": "string" },
+          "email": { "type": "string" },
+          "phone": { "type": "string" },
+          "first_name": { "type": "string" },
+          "last_name": { "type": "string" },
+          "date_joined": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

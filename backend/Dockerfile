@@ -20,7 +20,7 @@ USER appuser
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
-    CMD curl -f http://localhost:8000/api/courses/ || exit 1
+    CMD curl --fail --silent --show-error --max-time 4 -H 'X-Forwarded-Proto: https' http://localhost:8000/api/health/ready/ || exit 1
 
 COPY --chown=appuser:appuser docker-entrypoint.sh /app/docker-entrypoint.sh
 ENTRYPOINT ["/bin/sh", "/app/docker-entrypoint.sh"]

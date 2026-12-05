@@ -2,9 +2,15 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from apps.foundation import views as foundation
+from apps.learning.lms import MyLearningView
 from apps.learning.ssr import academy_page, learning_page, sitemap as learning_sitemap
 
 urlpatterns = [
+    path('api/health/ready/', foundation.readiness, name='database-readiness'),
+    path('api/schema/', foundation.schema, name='foundation-schema'),
+    path('api/lms/v1/my-learning/', MyLearningView.as_view(), name='my-learning'),
+    path('api/lms/v1/', include('apps.batches.urls')),
     path('learn/', academy_page),
     path('learn/<slug:course>/', learning_page),
     path('learn/<slug:course>/<slug:slug>/', learning_page),

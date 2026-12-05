@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
-import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { adminApi, adminTokens } from './api'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { adminApi, adminTokens, educatorLogin, logoutAdminSession, workspaceApi } from './api'
 import { BlogEditor } from './content/BlogEditor'
 import { CaseEditor } from './content/CaseEditor'
 import { ContentList } from './content/ContentList'
@@ -20,6 +20,8 @@ const ResearchDesk = lazy(() => import('./learning/ResearchDesk').then(m => ({de
 const LearningEditor = lazy(() => import('./learning/LearningEditor').then(m => ({default:m.LearningEditor})))
 import { AssignmentReviewEditor, AssignmentReviewQueue } from './learning/AssignmentReviews'
 import { StudioAdmin } from './StudioAdmin'
+import { BatchDirectory, BatchTimetable, EducatorDirectory, SessionRoster } from './batches/BatchWorkspace'
+import { EducatorWorkspace } from './batches/EducatorWorkspace'
 import './admin.css'
 
 const NAV: { heading: string; items: { to: string; label: string; icon: string; end?: boolean; count?: 'blogs' | 'cases' }[] }[] = [
@@ -43,6 +45,8 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
     items: [
       { to: '/leads', label: 'Manage Leads', icon: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-12 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Z' },
       { to: '/enrollments', label: 'Enrollments', icon: 'M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-6 9.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3-6-3Z' },
+      { to: '/batches', label: 'Batches & attendance', icon: 'M3 5h18v16H3V5Zm3 4v2h12V9H6Zm0 5v2h4v-2H6Z' },
+      { to: '/educators', label: 'Educators', icon: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-12 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Z' },
       { to: '/orders', label: 'Course Orders', icon: 'M7 4h10l1 4H6l1-4ZM5 10h14l-1 10H6L5 10Z' },
       { to: '/users', label: 'Users', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z' },
       { to: '/courses', label: 'Courses', icon: 'M4 5h16v3H4V5Zm0 5h16v3H4v-3Zm0 5h10v3H4v-3Z' },
@@ -95,9 +99,21 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
   },
 ]
 
+interface WorkspaceIdentity {
+  name: string
+  email: string
+  staff: boolean
+  educator: boolean
+  can_view_educators: boolean
+}
+
 export function AdminApp() {
+  const location = useLocation()
   const [authed, setAuthed] = useState(() => !!adminTokens.access())
-  const [name, setName] = useState(() => localStorage.getItem('ch_admin_name') ?? '')
+  const [identity, setIdentity] = useState<WorkspaceIdentity>()
+  const [error, setError] = useState('')
+  const [retry, setRetry] = useState(0)
+  const educatorPath = /^\/educator(?:\/|$)/.test(location.pathname)
 
   useEffect(() => {
     document.title = 'Admin Panel | Coding Hubs'
@@ -105,7 +121,7 @@ export function AdminApp() {
     meta.name = 'robots'
     meta.content = 'noindex, nofollow'
     document.head.appendChild(meta)
-    const onLogout = () => setAuthed(false)
+    const onLogout = () => { setIdentity(undefined); setAuthed(false); setError('') }
     window.addEventListener('admin-logout', onLogout)
     return () => {
       document.head.removeChild(meta)
@@ -113,32 +129,39 @@ export function AdminApp() {
     }
   }, [])
 
-  if (!authed) {
-    return (
-      <Login
-        onDone={(display, email) => {
-          localStorage.setItem('ch_admin_name', display)
-          localStorage.setItem('ch_admin_email', email)
-          setName(display)
-          setAuthed(true)
-        }}
-      />
-    )
+  useEffect(() => {
+    if (!authed) return
+    let active = true
+    workspaceApi.get<WorkspaceIdentity>('/workspace/').then(({ data }) => {
+      if (active) setIdentity(data)
+    }).catch(() => {
+      if (active) setError('Unable to verify access to this workspace. Retry or sign in with an authorized account.')
+    })
+    return () => { active = false }
+  }, [authed, retry])
+
+  function logout() {
+    setIdentity(undefined)
+    setError('')
+    setAuthed(false)
+    void logoutAdminSession().catch(() => {
+      // Local credentials are cleared even if the revocation request fails.
+    })
   }
 
-  return (
-    <Shell
-      name={name}
-      onLogout={() => {
-        adminTokens.clear()
-        setAuthed(false)
-      }}
-    />
-  )
+  if (!authed) return <Login key={educatorPath ? 'educator' : 'admin'} educator={educatorPath} onDone={() => setAuthed(true)} />
+  if (!identity) return <div className="ad-login"><div className="ad-login-card">
+    {error ? <><p role="alert">{error}</p><button className="ad-btn" onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry</button>
+      <button className="ad-btn" onClick={logout}>Sign out</button></> : <p role="status">Checking workspace access…</p>}
+  </div></div>
+  if (identity.educator && (educatorPath || !identity.staff)) {
+    return <EducatorWorkspace name={identity.name} staff={identity.staff} onLogout={logout} />
+  }
+  return <Shell identity={identity} onLogout={logout} />
 }
 
-function Login({ onDone }: { onDone: (name: string, email: string) => void }) {
-  const [email, setEmail] = useState('')
+function Login({ educator, onDone }: { educator: boolean; onDone: () => void }) {
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const [error, setError] = useState('')
@@ -149,12 +172,14 @@ function Login({ onDone }: { onDone: (name: string, email: string) => void }) {
     setError('')
     setBusy(true)
     try {
-      const { data } = await adminApi.post('/login/', { email, password })
+      const { data } = educator
+        ? await educatorLogin(identifier, password)
+        : await adminApi.post('/login/', { email: identifier, password })
       adminTokens.set(data.access, data.refresh)
-      onDone(data.user.name, data.user.email ?? email)
+      onDone()
     } catch (err) {
       const status = (err as { response?: { status?: number } }).response?.status
-      setError(status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'Invalid email or password.')
+      setError(status === 429 ? 'Too many attempts. Please wait a minute and try again.' : 'Invalid sign-in credentials.')
     } finally {
       setBusy(false)
     }
@@ -166,10 +191,10 @@ function Login({ onDone }: { onDone: (name: string, email: string) => void }) {
         <div className="ad-logo">
           <img src="/assets/coding-hubs-school-of-ai-logo-wide.png" alt="Coding Hubs School of AI" width={720} height={208} />
         </div>
-        <h1>Admin Panel</h1>
-        <p>Sign in to manage leads, enrollments and courses.</p>
-        <label htmlFor="ad-email">Email</label>
-        <input id="ad-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <h1>{educator ? 'Educator sign in' : 'Admin Panel'}</h1>
+        <p>{educator ? 'Sign in to view your batches and review student work.' : 'Sign in to manage leads, enrollments and courses.'}</p>
+        <label htmlFor="ad-identifier">{educator ? 'Username' : 'Email'}</label>
+        <input id="ad-identifier" type={educator ? 'text' : 'email'} autoComplete="username" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
         <label htmlFor="ad-pass">Password</label>
         <div className="ad-pass">
           <input id="ad-pass" type={show ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -185,17 +210,18 @@ function Login({ onDone }: { onDone: (name: string, email: string) => void }) {
         <button type="submit" className="ad-btn ad-btn-primary" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
+        <Link to={educator ? '/' : '/educator'}>{educator ? 'Admin sign in' : 'Educator sign in'}</Link>
       </form>
     </div>
   )
 }
 
-function Shell({ name, onLogout }: { name: string; onLogout: () => void }) {
+function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: () => void }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [counts, setCounts] = useState<{ blogs?: number; cases?: number }>({})
   const [open, setOpen] = useState(false)
-  const email = localStorage.getItem('ch_admin_email') ?? ''
+  const { name, email } = identity
   useEffect(() => {
     adminApi.get('/content/stats/').then((r) => setCounts({ blogs: r.data.blogs.total, cases: r.data.case_studies.total })).catch(() => undefined)
     setOpen(false)
@@ -213,7 +239,7 @@ function Shell({ name, onLogout }: { name: string; onLogout: () => void }) {
           {NAV.map((g) => (
             <div key={g.heading} className="ad-nav-group">
               <p className="ad-nav-head">{g.heading}</p>
-              {g.items.map((n) => (
+              {g.items.filter(n => n.to !== '/educators' || identity.can_view_educators).map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'on' : '')}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} /></svg>
                   <span>{n.label}</span>
@@ -224,6 +250,7 @@ function Shell({ name, onLogout }: { name: string; onLogout: () => void }) {
           ))}
         </nav>
         <div className="ad-side-user">
+          {identity.educator && <Link to="/educator/batches">Educator workspace</Link>}
           <div className="ad-user-card">
             <span className="ad-avatar" aria-hidden="true">{initial}</span>
             <span className="ad-user-text"><strong>{name || 'Admin'}</strong>{email && <small>{email}</small>}</span>
@@ -238,6 +265,10 @@ function Shell({ name, onLogout }: { name: string; onLogout: () => void }) {
       <div className="ad-main">
         <main className="ad-content">
           <Suspense fallback={<p role="status">Loading admin workspace…</p>}><Routes>
+            <Route path="batches" element={<BatchDirectory root="/batches" staff />} />
+            <Route path="batches/:batchId" element={<BatchTimetable root="/batches" />} />
+            <Route path="batches/:batchId/sessions/:sessionId" element={<SessionRoster root="/batches" />} />
+            {identity.can_view_educators && <Route path="educators" element={<EducatorDirectory />} />}
             <Route path="learning" element={<LearningList />} />
             <Route path="learning-research" element={<ResearchDesk />} />
             <Route path="learning-reviews" element={<AssignmentReviewQueue />} />

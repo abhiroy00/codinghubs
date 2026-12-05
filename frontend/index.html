@@ -3,12 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MJPWGGEYJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-MJPWGGEYJG');
+      function gtag() { window.dataLayer.push(arguments); }
+      if (!/^\/password-reset\/?$/.test(location.pathname)) {
+        const analytics = document.createElement('script');
+        analytics.async = true;
+        analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-MJPWGGEYJG';
+        document.head.appendChild(analytics);
+        gtag('js', new Date());
+        gtag('config', 'G-MJPWGGEYJG');
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0A1A3F" />

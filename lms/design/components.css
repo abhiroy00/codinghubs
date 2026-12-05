@@ -1,0 +1,94 @@
+@import url("./tokens.css");
+
+.learn-design {
+  margin: 0;
+  background: var(--learn-canvas);
+  color: var(--learn-ink);
+  font: 1rem/1.55 var(--learn-font);
+}
+
+.learn-design *, .learn-design *::before, .learn-design *::after {
+  box-sizing: border-box;
+}
+
+.learn-design :focus-visible {
+  outline: 3px solid var(--learn-action);
+  outline-offset: 3px;
+}
+
+.ld-shell {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.ld-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--learn-space-4);
+}
+
+.ld-panel {
+  min-width: 0;
+  padding: var(--learn-space-6);
+  border: 1px solid var(--learn-divider);
+  border-radius: var(--learn-panel-radius);
+  background: var(--learn-surface);
+}
+
+.ld-panel h2, .ld-panel h3 {
+  margin-block: 0 var(--learn-space-2);
+}
+
+.ld-button, .ld-input, .ld-row {
+  min-height: var(--learn-target);
+  font: inherit;
+}
+
+.ld-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--learn-space-4);
+  border: 1px solid var(--learn-brand);
+  border-radius: var(--learn-radius);
+  background: var(--learn-brand);
+  color: var(--learn-surface);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ld-button:hover { background: var(--learn-action); }
+.ld-button:disabled { opacity: .65; }
+
+.ld-input {
+  display: block;
+  width: 100%;
+  margin-block: var(--learn-space-2);
+  padding: var(--learn-space-3);
+  border: 1px solid var(--learn-control-border);
+  border-radius: var(--learn-radius);
+  color: inherit;
+}
+
+.ld-progress {
+  display: block;
+  width: 100%;
+  margin-block: var(--learn-space-2) var(--learn-space-4);
+  accent-color: var(--learn-action);
+}
+
+.ld-row {
+  padding: var(--learn-space-3) var(--learn-space-2);
+  cursor: pointer;
+}
+
+.ld-status {
+  border-inline-start: 4px solid currentColor;
+  padding-inline-start: var(--learn-space-3);
+  color: var(--learn-muted);
+}
+
+.ld-status[data-tone="success"] { color: var(--learn-success); }
+.ld-status[data-tone="warning"] { color: var(--learn-warning); }
+.ld-status[data-tone="danger"] { color: var(--learn-danger); }

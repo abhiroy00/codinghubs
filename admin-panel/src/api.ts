@@ -12,7 +12,6 @@ export const adminTokens = {
     localStorage.setItem(ACCESS, access)
     localStorage.setItem(REFRESH, refresh)
   },
-  setAccess: (access: string) => localStorage.setItem(ACCESS, access),
   clear: () => {
     localStorage.removeItem(ACCESS)
     localStorage.removeItem(REFRESH)
@@ -29,11 +28,25 @@ adminApi.interceptors.request.use((config) => {
 
 let refreshing: Promise<string | null> | null = null
 
+function withSessionLock<T>(action: () => Promise<T>): Promise<T> {
+  return navigator.locks ? navigator.locks.request('ch-admin-session', action) : action()
+}
+
+export async function logoutAdminSession() {
+  await refreshing
+  await withSessionLock(async () => {
+    const refresh = adminTokens.refresh()
+    adminTokens.clear()
+    if (refresh) await axios.post(`${BASE}/auth/logout/`, { refresh }, { timeout: 5000 })
+  })
+}
+
 async function refreshAccess() {
   const refresh = adminTokens.refresh()
   if (!refresh) return null
   try {
-    const { data } = await axios.post(`${BASE}/auth/refresh/`, { refresh })
+    const { data } = await axios.post(`${BASE}/auth/refresh/`, { refresh }, { timeout: 5000 })
+    if (adminTokens.refresh() !== refresh) return adminTokens.access()
     adminTokens.set(data.access, data.refresh ?? refresh)
     return data.access as string
   } catch {
@@ -49,7 +62,11 @@ adminApi.interceptors.response.use(
     const isLogin = original?.url?.includes('/login/')
     if (status === 401 && original && !original._retried && !isLogin) {
       original._retried = true
-      refreshing ??= refreshAccess().finally(() => {
+      refreshing ??= withSessionLock(async () => {
+        const current = adminTokens.access()
+        if (current && original.headers.Authorization !== `Bearer ${current}`) return current
+        return refreshAccess()
+      }).finally(() => {
         refreshing = null
       })
       const token = await refreshing
@@ -62,13 +79,25 @@ adminApi.interceptors.response.use(
     }
     // 403 on a content endpoint = signed in but not allowed to do that (the page shows it); anywhere else = not a staff session
     const isContent = /\/(blogs|case-studies|blog-categories|blog-tags|media|content|learning)\//.test(original?.url ?? '')
-    if (status === 403 && !isLogin && !isContent) {
+    if (status === 403 && original?.baseURL === adminApi.defaults.baseURL && !isLogin && !isContent) {
       adminTokens.clear()
       window.dispatchEvent(new Event('admin-logout'))
     }
     return Promise.reject(error)
   },
 )
+
+const workspaceBase = `${BASE}/lms/v1`
+
+export const workspaceApi = {
+  get: <T>(url: string, params?: Record<string, string | number>) => adminApi.get<T>(url, { baseURL: workspaceBase, params }),
+  post: <T>(url: string, data: unknown) => adminApi.post<T>(url, data, { baseURL: workspaceBase }),
+  put: <T>(url: string, data: unknown) => adminApi.put<T>(url, data, { baseURL: workspaceBase }),
+}
+
+export function educatorLogin(username: string, password: string) {
+  return axios.post<{ access: string; refresh: string }>(`${workspaceBase}/educator/login/`, { username, password })
+}
 
 export interface Paged<T> {
   count: number

@@ -9,6 +9,7 @@ export interface AcademyCourse {
   prerequisites: string[]; outcomes: string[]; skills: string[];
   projects: { name: string; brief: string; deliverables: string[] }[];
   sources: { title: string; url: string }[]; module_count: number; concept_count: number; published_count: number;
+  requires_enrollment?: boolean;
 }
 
 export function Academy() {

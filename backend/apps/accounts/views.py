@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from .roles import is_educator
 from .serializers import RegisterSerializer, UserSerializer
 
 
@@ -30,3 +31,20 @@ class MeView(APIView):
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+
+class ProfileView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        roles = ['student']
+        if is_educator(user):
+            roles.append('educator')
+        if user.is_staff:
+            roles.append('staff')
+        if user.is_superuser:
+            roles.append('administrator')
+        response = Response({'user': UserSerializer(user).data, 'roles': roles})
+        response['Cache-Control'] = 'private, no-store'
+        return response

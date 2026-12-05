@@ -2,7 +2,7 @@
 
 Full rewrite of the original static HTML site as:
 
-- **`backend/`** — Django 5 + Django REST Framework. JWT auth, course catalog,
+- **`backend/`** — Django + Django REST Framework. See `backend/requirements.txt` for the supported dependency range. JWT auth, course catalog,
   lead capture, and Razorpay-powered course enrollment payments.
 - **`frontend/`** — React 19 + Vite + TypeScript. Home/FAQ/Policies are
   pixel-matched to the original marketing site; `/free-session` is a separate

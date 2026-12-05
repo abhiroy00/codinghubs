@@ -1,12 +1,14 @@
 from copy import deepcopy
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .models import Concept, LearningCourse, Module, Progress, QuizAttempt
 from .assessments import passed_assignments
+from .access import accessible_concepts, accessible_courses, accessible_lesson, can_preview
 from .quality import PARTS
 
 
@@ -19,13 +21,23 @@ def public_content(snapshot):
     return result
 
 
-class CurriculumView(APIView):
+class PrivateLearningView(APIView):
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response['Cache-Control'] = 'private, no-store'
+        return response
+
+
+class CurriculumView(PrivateLearningView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
         modules = Module.objects.prefetch_related('chapters__concepts')
-        if request.query_params.get('course'):
-            modules = modules.filter(course__slug=request.query_params['course'], course__is_active=True)
+        if course := request.query_params.get('course'):
+            allowed = LearningCourse.objects.filter(slug=course, is_active=True)
+            if not (request.query_params.get('preview') == '1' and can_preview(request.user)):
+                allowed = allowed.filter(accessible_courses(request.user))
+            modules = modules.filter(course__in=allowed)
         else:
             modules = modules.filter(course__isnull=True)
         return Response([{
@@ -42,14 +54,24 @@ class CourseCatalogView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        courses = LearningCourse.objects.filter(is_active=True).prefetch_related('modules__chapters__concepts')
+        courses = LearningCourse.objects.filter(is_active=True)
+        if search := request.query_params.get('q', '').strip()[:120]:
+            courses = courses.filter(Q(title__icontains=search) | Q(summary__icontains=search) | Q(category__icontains=search))
+        for field in ('category', 'level'):
+            if value := request.query_params.get(field, '').strip()[:100]:
+                courses = courses.filter(**{f'{field}__iexact': value})
+        courses = courses.annotate(
+            module_count=Count('modules', distinct=True),
+            concept_count=Count('modules__chapters__concepts'),
+            published_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
+        ).order_by('position', 'title', 'pk')
         result = []
         for course in courses:
-            concepts = [c for m in course.modules.all() for ch in m.chapters.all() for c in ch.concepts.all()]
             result.append({
                 **{key: getattr(course, key) for key in ('slug', 'title', 'category', 'summary', 'level', 'effort_hours', 'prerequisites', 'outcomes', 'skills', 'projects', 'sources')},
-                'module_count': len(course.modules.all()), 'concept_count': len(concepts),
-                'published_count': sum(bool(c.version) for c in concepts),
+                'requires_enrollment': course.requires_enrollment,
+                'module_count': course.module_count, 'concept_count': course.concept_count,
+                'published_count': course.published_count,
             })
         return Response(result)
 
@@ -63,7 +85,7 @@ class DeploymentStatusView(APIView):
         return response
 
 
-class ConceptView(APIView):
+class ConceptView(PrivateLearningView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request, slug):
@@ -75,17 +97,18 @@ class ConceptView(APIView):
                 return Response({'detail': 'This lesson does not belong to the requested course.'}, status=404)
         preview = request.query_params.get('preview') == '1'
         if preview:
-            if not request.user.is_authenticated or not request.user.is_active or not request.user.is_staff:
-                self.permission_denied(request)
-            if not (request.user.has_perm('learning.view_concept') or request.user.has_perm('learning.change_concept')):
+            if not can_preview(request.user):
                 self.permission_denied(request)
             data = {k: deepcopy(getattr(concept, k)) for k in ('title', 'content', 'difficulty', 'outcomes', 'references', 'seo_description')}
             data['prerequisites'] = list(concept.prerequisites.values_list('slug', flat=True))
         elif concept.version:
+            get_object_or_404(Concept.objects.filter(accessible_concepts(request.user)), pk=concept.pk)
             data = public_content(concept.published)
         else:
             return Response({'detail': 'This concept is being prepared and has not been published.'}, status=404)
+        course_info = concept.chapter.module.course
         data.update(slug=concept.slug, version=concept.version, preview=preview, module=concept.chapter.module.title,
+                    requires_enrollment=bool(course_info and course_info.requires_enrollment),
                     minutes=max(1, sum(len(b['body'].split()) for p in data['content'].values() for b in p['blocks']) // 180))
         return Response(data)
 
@@ -108,16 +131,17 @@ def progress_data(p, assignment_scores=None):
             'mastered': completed and assignment_score is not None}
 
 
-class ProgressView(APIView):
+class ProgressView(PrivateLearningView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
         scores = passed_assignments(request.user)
-        return Response([progress_data(p, scores) for p in Progress.objects.filter(user=request.user).select_related('concept')])
+        rows = Progress.objects.filter(accessible_concepts(request.user, 'concept__'), user=request.user).select_related('concept')
+        return Response([progress_data(p, scores) for p in rows])
 
     @transaction.atomic
     def patch(self, request, slug):
-        concept = get_object_or_404(Concept.objects.select_for_update(), slug=slug, version__gt=0)
+        concept = accessible_lesson(request.user, slug, lock=True)
         serializer = ProgressInput(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
@@ -134,12 +158,12 @@ class ProgressView(APIView):
         return Response(progress_data(p))
 
 
-class QuizView(APIView):
+class QuizView(PrivateLearningView):
     permission_classes = [permissions.IsAuthenticated]
 
     @transaction.atomic
     def post(self, request, slug):
-        concept = get_object_or_404(Concept.objects.select_for_update(), slug=slug, version__gt=0)
+        concept = accessible_lesson(request.user, slug, lock=True)
         quiz = concept.published['content']['assessment'].get('quiz', [])
         answers = request.data.get('answers')
         if type(request.data.get('version')) is not int or request.data.get('version') != concept.version:

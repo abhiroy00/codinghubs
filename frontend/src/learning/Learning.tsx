@@ -25,7 +25,7 @@ export function Learning() {
   const { user } = useAuth()
   const [modules, setModules] = useState<Module[]>([])
   const [lesson, setLesson] = useState<Lesson | null>(null)
-  useAcademySeo(`${lesson?.title ?? courseInfo?.title ?? 'Learning path'} | Coding Hubs`,lesson?.seo_description ?? courseInfo?.summary ?? 'Explore the engineering learning roadmap.',`${base}${slug ? `${slug}/` : ''}`,!!lesson && !lesson.preview)
+  useAcademySeo(`${lesson?.title ?? courseInfo?.title ?? 'Learning path'} | Coding Hubs`,lesson?.seo_description ?? courseInfo?.summary ?? 'Explore the engineering learning roadmap.',`${base}${slug ? `${slug}/` : ''}`,!!lesson && !lesson.preview && !lesson.requires_enrollment)
   const [progress, setProgress] = useState<Progress[]>([])
   const [progressReady, setProgressReady] = useState(false)
   const [part, setPart] = useState<Part>('concept')
@@ -42,10 +42,28 @@ export function Learning() {
   const [assessmentTick, setAssessmentTick] = useState(0)
   useEffect(() => {
     let active = true
-    setLoading(true); setError(''); setLesson(null); setPart('concept'); setAnswers({}); setFeedback(null); setMessage('')
-    Promise.all([api.get<Module[]>(`/learning/curriculum/?course=${encodeURIComponent(course)}`), slug ? api.get<Lesson>(`/learning/concepts/${slug}/?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(location.search)), course })}`) : Promise.resolve(null), api.get<AcademyCourse[]>('/learning/courses/')]).then(([m, l, catalog]) => { if (active) { setModules(m.data); setLesson(l?.data ?? null); setCourseInfo(catalog.data.find(c => c.slug === course) ?? null) } }).catch(() => { if (active) setError('This lesson is unavailable or has not been published. You can explore the curriculum below.') }).finally(() => { if (active) setLoading(false) })
+    setLoading(true); setError(''); setLesson(null); setModules([]); setCourseInfo(null)
+    setPart('concept'); setAnswers({}); setFeedback(null); setMessage('')
+    const params = new URLSearchParams({ course })
+    if (new URLSearchParams(location.search).get('preview') === '1') params.set('preview', '1')
+    const lessonRequest = slug
+      ? api.get<Lesson>(`/learning/concepts/${slug}/?${params}`).catch(() => null)
+      : Promise.resolve(null)
+    Promise.all([
+      api.get<Module[]>(`/learning/curriculum/?${params}`),
+      lessonRequest,
+      api.get<AcademyCourse[]>('/learning/courses/'),
+    ]).then(([curriculum, nextLesson, catalog]) => {
+      if (!active) return
+      setModules(curriculum.data)
+      setLesson(nextLesson?.data ?? null)
+      setCourseInfo(catalog.data.find(item => item.slug === course) ?? null)
+      if (slug && !nextLesson) setError('This lesson is unavailable for your account or has not been published.')
+    }).catch(() => {
+      if (active) setError('The learning workspace could not be loaded. Please reload and try again.')
+    }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [slug, course, location.search])
+  }, [slug, course, location.search, user?.id])
   useEffect(() => {
     let active = true
     setProgress([])
@@ -53,7 +71,7 @@ export function Learning() {
     if (user) api.get<Progress[]>('/learning/progress/').then(r => { if (active) { setProgress(r.data); setProgressReady(true) } }).catch(() => { if (active) setMessage('Progress could not be loaded. Please reload before making changes.') })
     return () => { active = false }
   }, [user])
-  const current = progress.find(p => p.slug === slug)
+  const current = user ? progress.find(p => p.slug === slug) : undefined
   const currentParts = current?.version === lesson?.version ? current?.parts ?? [] : []
   useEffect(() => { setNotes(current?.notes ?? '') }, [current?.notes, slug])
   useEffect(() => {

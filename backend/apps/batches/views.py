@@ -1,0 +1,175 @@
+from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.db.models import Count, Exists, OuterRef, Q
+from django.http import Http404
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from rest_framework import permissions, serializers, status
+from rest_framework.pagination import PageNumberPagination
+from rest_framework.response import Response
+
+from apps.accounts.roles import is_educator
+from apps.enrollments.access import eligible_enrollments
+from apps.learning.views import PrivateLearningView
+from .models import AttendanceRecord, Batch, BatchMembership, Session
+
+
+def operator_can(user, *permissions):
+    return user.is_staff and user.has_perms(permissions)
+
+
+def student_memberships(user):
+    eligible = eligible_enrollments().filter(user=user).values('pk')
+    return BatchMembership.objects.filter(enrollment_id__in=eligible)
+
+
+def manageable_batches(user, *permissions):
+    if operator_can(user, *permissions):
+        return Batch.objects.all()
+    if is_educator(user):
+        return Batch.objects.filter(trainer=user)
+    return Batch.objects.none()
+
+
+def during_session(starts_at):
+    return Q(starts_at__lte=starts_at) & (Q(ends_at__isnull=True) | Q(ends_at__gt=starts_at))
+
+
+def attendance_payload(record):
+    if record is None:
+        return None
+    return {'status': record.status, 'marked_at': record.marked_at}
+
+
+class BatchAPI(PrivateLearningView):
+    permission_classes = (permissions.IsAuthenticated,)
+
+    def page(self, request, rows):
+        pagination = PageNumberPagination()
+        pagination.page_size = 25
+        return pagination, pagination.paginate_queryset(rows, request)
+
+
+class BatchListView(BatchAPI):
+    def get(self, request):
+        managed = manageable_batches(request.user, 'batches.view_batch')
+        memberships = student_memberships(request.user)
+        batches = Batch.objects.annotate(
+            manages=Exists(managed.filter(pk=OuterRef('pk'))),
+            enrolled=Exists(memberships.filter(batch_id=OuterRef('pk'))),
+        ).filter(Q(manages=True) | Q(enrolled=True)).select_related('course', 'trainer', 'classroom')
+        if request.query_params.get('managed') == '1':
+            batches = batches.filter(manages=True)
+        if mode := request.query_params.get('mode'):
+            if mode not in Batch.Mode.values:
+                raise serializers.ValidationError({'mode': 'Choose online or offline.'})
+            batches = batches.filter(mode=mode)
+        pagination, rows = self.page(request, batches)
+        return pagination.get_paginated_response([
+            {
+                'id': batch.pk, 'name': batch.name, 'course_slug': batch.course.slug,
+                'course_title': batch.course.name, 'mode': batch.mode, 'is_active': batch.is_active,
+                'trainer': batch.trainer.get_full_name() or batch.trainer.get_username(),
+                'classroom': {'name': batch.classroom.name, 'address': batch.classroom.address} if batch.classroom else None,
+                'manages_batch': batch.manages,
+            }
+            for batch in rows
+        ])
+
+
+class TimetableView(BatchAPI):
+    def get(self, request, batch_id):
+        managed = manageable_batches(request.user, 'batches.view_batch', 'batches.view_session').filter(pk=batch_id).exists()
+        memberships = student_memberships(request.user).filter(batch_id=batch_id)
+        if not managed and not memberships.exists():
+            raise Http404
+        sessions = Session.objects.filter(batch_id=batch_id)
+        if not managed:
+            sessions = sessions.filter(Exists(memberships.filter(during_session(OuterRef('starts_at')))))
+        pagination, rows = self.page(request, sessions)
+        records = AttendanceRecord.objects.filter(
+            session_id__in=[session.pk for session in rows], membership_id__in=memberships.values('pk'),
+        )
+        own_attendance = {record.session_id: attendance_payload(record) for record in records}
+        now = timezone.now()
+        return pagination.get_paginated_response([
+            {
+                'id': session.pk, 'title': session.title, 'starts_at': session.starts_at, 'ends_at': session.ends_at,
+                'cancelled': session.cancelled,
+                'join_url': (session.join_url or None) if managed or (not session.cancelled and session.ends_at > now) else None,
+                'attendance': own_attendance.get(session.pk),
+            }
+            for session in rows
+        ])
+
+
+class RosterView(BatchAPI):
+    def get(self, request, session_id):
+        batches = manageable_batches(request.user, 'batches.view_session', 'batches.view_attendancerecord')
+        session = get_object_or_404(Session.objects.filter(batch__in=batches), pk=session_id)
+        memberships = session.batch.memberships.filter(
+            during_session(session.starts_at),
+            Q(enrollment__revoked_at__isnull=True) | Q(enrollment__revoked_at__gt=session.starts_at),
+        ).select_related('enrollment__user')
+        pagination, rows = self.page(request, memberships)
+        records = session.attendance.filter(membership_id__in=[row.pk for row in rows])
+        attendance = {record.membership_id: attendance_payload(record) for record in records}
+        response = pagination.get_paginated_response([
+            {
+                'membership_id': row.pk,
+                'student_name': row.enrollment.user.get_full_name() or row.enrollment.user.get_username(),
+                'attendance': attendance.get(row.pk),
+            }
+            for row in rows
+        ])
+        totals = {
+            row['status']: row['total']
+            for row in session.attendance.filter(membership__in=memberships).values('status').annotate(total=Count('pk'))
+        }
+        response.data['attendance_totals'] = {
+            **{state: totals.get(state, 0) for state in AttendanceRecord.Status.values},
+            'unmarked': response.data['count'] - sum(totals.values()),
+        }
+        response.data['can_mark'] = (
+            manageable_batches(request.user, 'batches.add_attendancerecord', 'batches.change_attendancerecord')
+            .filter(pk=session.batch_id).exists() and not session.cancelled and session.starts_at <= timezone.now()
+        )
+        response.data['session_title'] = session.title
+        return response
+
+
+class AttendanceInput(serializers.Serializer):
+    status = serializers.ChoiceField(choices=AttendanceRecord.Status.choices)
+
+
+class AttendanceView(BatchAPI):
+    @transaction.atomic
+    def put(self, request, session_id, membership_id):
+        managed = manageable_batches(request.user, 'batches.add_attendancerecord', 'batches.change_attendancerecord')
+        session_batch = Session.objects.filter(pk=session_id).values('batch_id')
+        batch = get_object_or_404(managed.select_for_update().filter(pk__in=session_batch))
+        session = get_object_or_404(Session.objects.select_for_update(), batch=batch, pk=session_id)
+        membership = get_object_or_404(BatchMembership.objects.select_for_update(), batch=batch, pk=membership_id)
+        serializer = AttendanceInput(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        record = AttendanceRecord.objects.filter(session=session, membership=membership).first()
+        created = record is None
+        if created:
+            record = AttendanceRecord(session=session, membership=membership)
+        value = serializer.validated_data['status']
+        if not created and record.status == value:
+            return Response(attendance_payload(record))
+        record.status = value
+        record.marked_by = request.user
+        try:
+            record.full_clean()
+        except ValidationError as error:
+            detail = error.message_dict if hasattr(error, 'error_dict') else error.messages
+            raise serializers.ValidationError(detail)
+        record.save()
+        LogEntry.objects.log_actions(
+            user_id=request.user.pk, queryset=[record], action_flag=ADDITION if created else CHANGE,
+            change_message=f'Set attendance to {value}.',
+        )
+        return Response(attendance_payload(record), status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Hub Learn component preview</title>
+  <link rel="stylesheet" href="components.css">
+</head>
+<body class="learn-design">
+  <main class="ld-shell">
+    <h1>My Learning</h1>
+    <div class="ld-grid">
+      <article class="ld-panel">
+        <h2>Python Fundamentals</h2>
+        <label for="course-progress">3 of 8 published lessons complete</label>
+        <progress class="ld-progress" id="course-progress" value="3" max="8"></progress>
+        <a class="ld-button" href="#lesson-title">Resume lesson</a>
+      </article>
+      <article class="ld-panel">
+        <h2>Machine Learning</h2>
+        <p class="ld-status" data-tone="warning">Course materials are being prepared.</p>
+      </article>
+    </div>
+    <section class="ld-panel" aria-labelledby="lesson-title" style="margin-top: var(--learn-space-4)">
+      <h2 id="lesson-title">Lists and iteration</h2>
+      <details>
+        <summary class="ld-row">Lesson outline</summary>
+        <ol>
+          <li>Read values from a list</li>
+          <li>Loop over a list</li>
+          <li>Practice with a quiz</li>
+        </ol>
+      </details>
+      <p class="ld-status" data-tone="success">Quiz passed</p>
+      <label for="lesson-notes">Lesson notes</label>
+      <textarea class="ld-input" id="lesson-notes" rows="3" aria-describedby="notes-hint"></textarea>
+      <p id="notes-hint">Notes entered in this preview are temporary.</p>
+    </section>
+  </main>
+</body>
+</html>

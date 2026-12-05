@@ -54,6 +54,7 @@ export function Login() {
             <span>{loading ? 'Logging in…' : 'Log in'}</span>
           </button>
         </form>
+        <p><Link to="/password-reset">Forgot your password?</Link></p>
         <p style={{ marginTop: '1.5rem', fontSize: '.875rem', color: 'var(--color-muted)' }}>
           New here?{' '}
           <Link to="/register" state={location.state} style={{ textDecoration: 'underline', textUnderlineOffset: '2px' }}>

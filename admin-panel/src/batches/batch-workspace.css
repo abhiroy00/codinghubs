@@ -1,0 +1,21 @@
+.bw-page { display: grid; gap: 1rem; min-width: 0; }
+.bw-page h1, .bw-page p { margin: 0; }
+.bw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.bw-actions .ad-input, .bw-field .ad-input { width: auto; }
+.bw-field { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.bw-grid, .bw-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bw-grid .ad-panel { display: grid; gap: .5rem; margin: 0; }
+.bw-grid .ad-btn { justify-self: start; margin-top: .35rem; }
+.bw-metrics > div { padding: .85rem 1rem; background: #fff; border: 1px solid var(--line, #dbe3ee); border-radius: 12px; }
+.bw-metrics dd { margin: .2rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.bw-educator { max-width: 78rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
+.bw-educator-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.bw-educator-header nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.bw-educator-header a[aria-current="page"] { font-weight: 700; text-decoration: underline; }

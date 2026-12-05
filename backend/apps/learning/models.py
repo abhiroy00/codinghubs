@@ -13,6 +13,10 @@ def empty_content():
 
 
 class LearningCourse(models.Model):
+    commerce_course = models.OneToOneField(
+        'courses.Course', on_delete=models.PROTECT, null=True, blank=True, related_name='learning_course',
+    )
+    requires_enrollment = models.BooleanField(default=False)
     slug = models.SlugField(unique=True)
     title = models.CharField(max_length=180)
     category = models.CharField(max_length=100)
@@ -32,6 +36,10 @@ class LearningCourse(models.Model):
 
     def __str__(self):
         return self.title
+
+    def clean(self):
+        if self.requires_enrollment and not self.commerce_course_id:
+            raise ValidationError({'commerce_course': 'Select a commerce course before restricting enrollment.'})
 
 
 class Module(models.Model):

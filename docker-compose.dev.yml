@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: codinghubs_dev
+      POSTGRES_USER: codinghubs_dev
+      POSTGRES_PASSWORD: codinghubs_local
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "codinghubs_dev", "-d", "codinghubs_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - development_pgdata:/var/lib/postgresql/data
+
+volumes:
+  development_pgdata:

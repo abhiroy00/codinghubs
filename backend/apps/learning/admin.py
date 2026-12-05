@@ -112,10 +112,44 @@ class ExtractedConceptAdmin(admin.ModelAdmin):
 
 @admin.register(LearningCourse)
 class LearningCourseAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'level', 'is_active')
-    list_filter = ('category', 'level', 'is_active')
+    list_display = ('title', 'category', 'level', 'requires_enrollment', 'is_active')
+    list_filter = ('category', 'level', 'is_active', 'requires_enrollment')
     search_fields = ('title', 'summary')
     prepopulated_fields = {'slug': ('title',)}
+    readonly_fields = ('is_active',)
+    actions = ['publish_complete_courses', 'unpublish_courses']
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.is_active = False
+        super().save_model(request, obj, form, change)
+
+    def has_publish_permission(self, request):
+        return self.has_change_permission(request) and request.user.has_perm('learning.publish_concept')
+
+    @admin.action(description='Publish complete courses', permissions=['publish'])
+    def publish_complete_courses(self, request, queryset):
+        for course in queryset:
+            concepts = Concept.objects.filter(chapter__module__course=course)
+            if not concepts.exists() or concepts.filter(version=0).exists() or course.modules.exclude(chapters__concepts__isnull=False).exists():
+                self.message_user(request, f'{course.title}: every module must have published lessons and every lesson must be published.', messages.ERROR)
+                continue
+            course.is_active = True
+            try:
+                course.full_clean()
+            except ValidationError as error:
+                self.message_user(request, f'{course.title}: {"; ".join(error.messages)}', messages.ERROR)
+                continue
+            course.save(update_fields=['is_active'])
+            self.log_change(request, course, 'Published reviewed course.')
+            self.message_user(request, f'Published {course.title}.')
+
+    @admin.action(description='Unpublish courses', permissions=['publish'])
+    def unpublish_courses(self, request, queryset):
+        for course in queryset.filter(is_active=True):
+            course.is_active = False
+            course.save(update_fields=['is_active'])
+            self.log_change(request, course, 'Unpublished course.')
 
 
 @admin.register(ResearchSource)
