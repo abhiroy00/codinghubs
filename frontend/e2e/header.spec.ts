@@ -26,6 +26,7 @@ test('all shells share the requested primary order and existing destinations', a
       await trigger.click()
       await expect(trigger).toHaveAttribute('aria-expanded', 'true')
       for (const [label, href] of links) await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href)
+      if (name === 'Courses') await expect(nav.getByRole('link', { name: 'Student Portal', exact: true })).toHaveAttribute('href', '/lms/')
       await page.keyboard.press('Escape')
       await expect(trigger).toHaveAttribute('aria-expanded', 'false')
       await expect(trigger).toBeFocused()

@@ -35,6 +35,7 @@ export function JoinHero() {
           <div className="join-actions">
             <a href="#register" className="btn btn-yellow btn-lg" data-cta="hero-primary">Book free demo class <FsIcon id="i-arrow" /></a>
             <a href="/courses/" className="btn btn-lg join-explore">Explore courses</a>
+            <a href="/lms/" className="btn btn-lg join-explore">Student Portal</a>
           </div>
         </div>
 
