@@ -260,6 +260,7 @@ class BatchTests(TestCase):
         self.student_enrollment.save(update_fields=['revoked_at'])
         self.assertEqual(self.api.get(path).status_code, 404)
 
+    @override_settings(CLASS_EMAIL_ENABLED=False, CLASS_PUSH_ENABLED=False)
     def test_inbox_is_private_and_reminder_generation_is_idempotent(self):
         now = timezone.now()
         self.session.starts_at = now + timedelta(minutes=10)
@@ -267,6 +268,9 @@ class BatchTests(TestCase):
         self.session.save()
         queue_reminders(now)
         queue_reminders(now)
+        self.assertFalse(ClassDelivery.objects.exists())
+        with self.assertNumQueries(0):
+            dispatch()
         notice = ClassNotification.objects.get()
         self.assertEqual(notice.user, self.student)
         self.assertEqual(notice.kind, ClassNotification.Kind.REMINDER)
@@ -326,3 +330,24 @@ class BatchTests(TestCase):
         }):
             check_push_receipts(now)
         self.assertFalse(ExpoDevice.objects.filter(pk=device.pk).exists())
+
+    @override_settings(CLASS_PUSH_ENABLED=True)
+    def test_receipt_for_reassigned_device_is_finalized_without_removing_it(self):
+        now = timezone.now()
+        device = ExpoDevice.objects.create(user=self.student, token='ExpoPushToken[reassigned]')
+        notify_class(self.session, ClassNotification.Kind.SCHEDULED, 'scheduled')
+        delivery = ClassDelivery.objects.get(device=device)
+        delivery.ticket = 'old-owner-ticket'
+        delivery.sent_at = now - timedelta(minutes=20)
+        delivery.save(update_fields=['ticket', 'sent_at'])
+        ExpoDevice.objects.filter(pk=device.pk).update(user=self.other_student)
+
+        receipt = {'old-owner-ticket': {'status': 'error', 'details': {'error': 'DeviceNotRegistered'}}}
+        with patch('apps.batches.notifications._request_expo', return_value=receipt) as provider:
+            check_push_receipts(now)
+            check_push_receipts(now)
+
+        provider.assert_called_once()
+        delivery.refresh_from_db()
+        self.assertEqual(delivery.receipt_checked_at, now)
+        self.assertTrue(ExpoDevice.objects.filter(pk=device.pk, user=self.other_student).exists())

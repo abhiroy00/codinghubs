@@ -7,19 +7,57 @@ import razorpay
 import requests
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.http import HttpResponse
 from rest_framework import permissions, status
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-logger = logging.getLogger(__name__)
-
 from apps.courses.models import Course
+from apps.enrollments.access import eligible_enrollments
 from apps.enrollments.models import Enrollment
 
 from .models import Order
 from .razorpay_client import get_client
 from .serializers import CreateOrderSerializer, VerifyPaymentSerializer
+
+logger = logging.getLogger(__name__)
+
+
+class MyOrdersView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response['Cache-Control'] = 'private, no-store'
+        return response
+
+    def get(self, request):
+        eligible = eligible_enrollments().filter(user=request.user, course_id=OuterRef('course_id'))
+        orders = Order.objects.filter(user=request.user).select_related('course').annotate(
+            access_active=Exists(eligible)).order_by('-created_at', '-pk')
+        paginator = PageNumberPagination()
+        paginator.page_size = 20
+        page = paginator.paginate_queryset(orders, request)
+        return paginator.get_paginated_response([
+            {'id': order.pk, 'course_name': order.course.name, 'amount_paise': order.amount, 'currency': 'INR',
+             'status': order.status, 'order_reference': order.razorpay_order_id,
+             'payment_reference': order.razorpay_payment_id if order.status == Order.STATUS_PAID else '',
+             'created_at': order.created_at, 'access_active': order.access_active}
+            for order in page
+        ])
+
+
+def confirm_order(order_id, payment_id):
+    with transaction.atomic():
+        order = Order.objects.select_for_update().get(pk=order_id)
+        if order.status != Order.STATUS_PAID or not order.razorpay_payment_id:
+            order.status = Order.STATUS_PAID
+            order.razorpay_payment_id = payment_id
+            order.save(update_fields=['status', 'razorpay_payment_id', 'updated_at'])
+        if order.user_id:
+            Enrollment.objects.get_or_create(user_id=order.user_id, course_id=order.course_id, defaults={'order': order})
 
 
 class CreateOrderView(APIView):
@@ -92,8 +130,6 @@ class VerifyPaymentView(APIView):
                 'razorpay_signature': data['razorpay_signature'],
             })
         except razorpay.errors.SignatureVerificationError:
-            order.status = Order.STATUS_FAILED
-            order.save(update_fields=['status'])
             return Response({'detail': 'Signature verification failed.'}, status=status.HTTP_400_BAD_REQUEST)
 
         # The signature proves the callback came from Razorpay; it does not prove the payment
@@ -118,22 +154,13 @@ class VerifyPaymentView(APIView):
             )
             return Response({'detail': 'The payment does not match this order.'}, status=status.HTTP_400_BAD_REQUEST)
         if info.get('status') == 'failed':
-            order.status = Order.STATUS_FAILED
-            order.save(update_fields=['status'])
-            return Response({'detail': 'The payment failed.', 'status': order.status}, status=status.HTTP_400_BAD_REQUEST)
+            Order.objects.filter(pk=order.pk).exclude(status=Order.STATUS_PAID).update(status=Order.STATUS_FAILED)
+            return Response({'detail': 'The payment failed.', 'status': Order.STATUS_FAILED}, status=status.HTTP_400_BAD_REQUEST)
         if info.get('status') != 'captured':
             return Response({'detail': 'The payment is not captured yet.', 'status': order.status}, status=status.HTTP_202_ACCEPTED)
 
-        with transaction.atomic():
-            order = Order.objects.select_for_update().get(pk=order.pk)
-            if order.status != Order.STATUS_PAID:
-                order.status = Order.STATUS_PAID
-                order.razorpay_payment_id = data['razorpay_payment_id']
-                order.save(update_fields=['status', 'razorpay_payment_id'])
-            if order.user_id:
-                Enrollment.objects.get_or_create(user=order.user, course=order.course, defaults={'order': order})
-
-        return Response({'detail': 'Payment verified.', 'status': order.status})
+        confirm_order(order.pk, data['razorpay_payment_id'])
+        return Response({'detail': 'Payment verified.', 'status': Order.STATUS_PAID})
 
 
 class RazorpayWebhookView(APIView):
@@ -159,27 +186,29 @@ class RazorpayWebhookView(APIView):
             payload = json.loads(body)
         except ValueError:
             return Response({'detail': 'Bad payload.'}, status=status.HTTP_400_BAD_REQUEST)
+        if not isinstance(payload, dict):
+            return Response({'detail': 'Bad payload.'}, status=status.HTTP_400_BAD_REQUEST)
         event = payload.get('event', '')
-        entity = payload.get('payload', {}).get('payment', {}).get('entity', {})
-        order_entity = payload.get('payload', {}).get('order', {}).get('entity', {})
-        razorpay_order_id = entity.get('order_id') or order_entity.get('id')
+        if event not in ('payment.captured', 'order.paid', 'payment.failed'):
+            return HttpResponse(status=200)
+        try:
+            entity = payload.get('payload', {}).get('payment', {}).get('entity', {})
+            razorpay_order_id = entity.get('order_id')
+        except AttributeError:
+            return Response({'detail': 'Bad payment payload.'}, status=status.HTTP_400_BAD_REQUEST)
+        if not razorpay_order_id:
+            return HttpResponse(status=200)
         razorpay_payment_id = entity.get('id')
 
-        if event in ('payment.captured', 'order.paid') and razorpay_order_id:
+        if event in ('payment.captured', 'order.paid'):
             order = Order.objects.filter(razorpay_order_id=razorpay_order_id).first()
-            if order and order.status != Order.STATUS_PAID:
-                with transaction.atomic():
-                    order = Order.objects.select_for_update().get(pk=order.pk)
-                    if order.status != Order.STATUS_PAID:
-                        order.status = Order.STATUS_PAID
-                        if razorpay_payment_id:
-                            order.razorpay_payment_id = razorpay_payment_id
-                        order.save(update_fields=['status', 'razorpay_payment_id'])
-                        if order.user_id:
-                            Enrollment.objects.get_or_create(
-                                user=order.user, course=order.course, defaults={'order': order}
-                            )
-        elif event == 'payment.failed' and razorpay_order_id:
+            if order:
+                if (not isinstance(razorpay_payment_id, str) or not 1 <= len(razorpay_payment_id) <= 64
+                        or entity.get('status') != 'captured'
+                        or entity.get('amount') != order.amount or entity.get('currency') != 'INR'):
+                    return Response({'detail': 'Captured payment does not match this order.'}, status=status.HTTP_400_BAD_REQUEST)
+                confirm_order(order.pk, razorpay_payment_id)
+        else:
             Order.objects.filter(razorpay_order_id=razorpay_order_id).exclude(status=Order.STATUS_PAID).update(
                 status=Order.STATUS_FAILED
             )

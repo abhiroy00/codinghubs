@@ -197,6 +197,7 @@ GROQ_MODEL = config('GROQ_MODEL', default='openai/gpt-oss-120b')  # checked agai
 AI_PROVIDER_ORDER = config('AI_PROVIDER_ORDER', default='gemini,groq', cast=Csv())  # first = primary, rest = fallbacks
 AI_REQUEST_TIMEOUT = config('AI_REQUEST_TIMEOUT', default=20, cast=int)  # seconds per provider call
 AI_TOTAL_BUDGET = config('AI_TOTAL_BUDGET', default=45, cast=int)  # seconds for one request across all providers
+LESSON_MENTOR_AI_ENABLED = config('LESSON_MENTOR_AI_ENABLED', default=False, cast=bool)
 AI_MAX_RETRIES = config('AI_MAX_RETRIES', default=1, cast=int)  # retries for network errors / 5xx only; quota errors are never retried
 AI_DAILY_LIMIT_PER_USER = config('AI_DAILY_LIMIT_PER_USER', default=30, cast=int)  # successful AI calls per user per day
 AI_GLOBAL_DAILY_LIMIT = config('AI_GLOBAL_DAILY_LIMIT', default=1000, cast=int)  # across all users, protects the shared free quota

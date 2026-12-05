@@ -139,7 +139,8 @@ class PaymentFlowTests(TestCase):
     def test_verify_payment_bad_signature_fails(self, mock_get_client):
         import razorpay
 
-        Order.objects.create(user=self.user, course=self.course, razorpay_order_id='order_BAD', amount=499900)
+        order = Order.objects.create(user=self.user, course=self.course, razorpay_order_id='order_BAD', amount=499900,
+                                     status=Order.STATUS_PAID, razorpay_payment_id='pay_existing')
         mock_client = MagicMock()
         mock_client.utility.verify_payment_signature.side_effect = razorpay.errors.SignatureVerificationError('bad')
         mock_get_client.return_value = mock_client
@@ -151,6 +152,8 @@ class PaymentFlowTests(TestCase):
         }, format='json')
 
         self.assertEqual(resp.status_code, 400)
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.STATUS_PAID)
         self.assertFalse(Enrollment.objects.filter(user=self.user, course=self.course).exists())
 
 
@@ -178,13 +181,49 @@ class WebhookTests(TestCase):
     def test_webhook_marks_order_paid(self):
         payload = {
             'event': 'payment.captured',
-            'payload': {'payment': {'entity': {'order_id': 'order_WH1', 'id': 'pay_WH1'}}},
+            'payload': {'payment': {'entity': {'order_id': 'order_WH1', 'id': 'pay_WH1', 'status': 'captured',
+                                                'amount': 999900, 'currency': 'INR'}}},
         }
         resp = self._signed_post(payload)
         self.assertEqual(resp.status_code, 200)
         self.order.refresh_from_db()
         self.assertEqual(self.order.status, Order.STATUS_PAID)
         self.assertTrue(Enrollment.objects.filter(user=self.user, course=self.course).exists())
+        self.assertEqual(self._signed_post(payload).status_code, 200)
+        self.assertEqual(Enrollment.objects.filter(user=self.user, course=self.course).count(), 1)
+        self.assertEqual(self._signed_post({**payload, 'event': 'payment.failed'}).status_code, 200)
+        self.order.refresh_from_db()
+        self.assertEqual(self.order.status, Order.STATUS_PAID)
+
+    def test_webhook_rejects_capture_for_wrong_amount(self):
+        payload = {'event': 'order.paid', 'payload': {'payment': {'entity': {
+            'order_id': 'order_WH1', 'id': 'pay_WH1', 'status': 'captured', 'amount': 1, 'currency': 'INR',
+        }}}}
+        self.assertEqual(self._signed_post(payload).status_code, 400)
+        self.order.refresh_from_db()
+        self.assertEqual(self.order.status, Order.STATUS_CREATED)
+
+    def test_order_history_is_private_and_tracks_revocation(self):
+        from django.utils import timezone
+
+        other = User.objects.create_user(username='another-student')
+        Order.objects.create(user=other, course=self.course, razorpay_order_id='order_OTHER', amount=999900)
+        path = '/api/payments/orders/me/'
+        self.assertEqual(self.client.get(path).status_code, 401)
+        self.order.status = Order.STATUS_PAID
+        self.order.razorpay_payment_id = 'pay_WH1'
+        self.order.save()
+        enrollment = Enrollment.objects.create(user=self.user, course=self.course, order=self.order)
+        self.client.force_authenticate(self.user)
+        response = self.client.get(path)
+        self.assertEqual(response['Cache-Control'], 'private, no-store')
+        self.assertEqual(response.json()['count'], 1)
+        row = response.json()['results'][0]
+        self.assertEqual(row['payment_reference'], 'pay_WH1')
+        self.assertTrue(row['access_active'])
+        enrollment.revoked_at = timezone.now()
+        enrollment.save(update_fields=['revoked_at'])
+        self.assertFalse(self.client.get(path).json()['results'][0]['access_active'])
 
     def test_webhook_records_a_failed_payment(self):
         payload = {

@@ -42,7 +42,7 @@
     "monaco-editor": "^0.56.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -62,6 +62,6 @@
     "vitest": "^5.1.0"
   },
   "overrides": {
-    "dompurify": "^3.4.17"
+    "dompurify": "^3.5.1"
   }
 }

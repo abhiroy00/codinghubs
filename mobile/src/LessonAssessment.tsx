@@ -14,6 +14,7 @@ export function updateProgress(queryClient: ReturnType<typeof useQueryClient>, i
 }
 
 type QuizResult = { score: number; progress: Progress; feedback: { correct: boolean; explanation: string }[] }
+type QuizAttempt = { id: number; score: number; correct_count: number; question_count: number; is_current_version: boolean; created_at: string }
 
 function Quiz({ lesson }: { lesson: Lesson }) {
   const items = lesson.content.assessment.quiz ?? []
@@ -21,7 +22,11 @@ function Quiz({ lesson }: { lesson: Lesson }) {
   const [result, setResult] = useState<QuizResult>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [page, setPage] = useState(1)
   const queries = useQueryClient()
+  const historyKey = ['quiz-attempts', lesson.slug, lesson.version]
+  const history = useQuery({ queryKey: [...historyKey, page], enabled: items.length > 0,
+    queryFn: () => api<Page<QuizAttempt>>(`/learning/concepts/${lesson.slug}/quiz-attempts/?page=${page}`) })
   async function grade() {
     setBusy(true)
     setError('')
@@ -31,6 +36,8 @@ function Quiz({ lesson }: { lesson: Lesson }) {
       })
       updateProgress(queries, response.progress)
       setResult(response)
+      setPage(1)
+      void queries.invalidateQueries({ queryKey: historyKey })
     } catch (failure) {
       setError(errorMessage(failure))
     } finally {
@@ -56,6 +63,14 @@ function Quiz({ lesson }: { lesson: Lesson }) {
     {result && <Text accessibilityLiveRegion="polite" style={styles.heading}>Score: {result.score}%</Text>}
     <Button label={busy ? 'Submitting…' : 'Submit quiz'} disabled={busy || Object.keys(answers).length !== items.length}
       onPress={() => void grade()} />
+    <Text accessibilityRole="header" style={styles.heading}>Quiz history</Text>
+    <Status pending={history.isPending} error={history.error} retry={() => void history.refetch()} />
+    {history.data?.count === 0 && <Text style={styles.muted}>No quiz attempts yet.</Text>}
+    {history.data?.results.map(attempt => <View key={attempt.id} style={styles.field}>
+      <Text style={styles.text}>{attempt.score}% · {attempt.correct_count} of {attempt.question_count} correct</Text>
+      <Text style={styles.muted}>{new Date(attempt.created_at).toLocaleDateString()}{attempt.is_current_version ? '' : ' · Earlier lesson version'}</Text>
+    </View>)}
+    <HistoryPages page={page} hasNext={!!history.data?.next} changePage={setPage} />
   </View>
 }
 
@@ -70,12 +85,13 @@ function Assignment({ lesson }: { lesson: Lesson }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [retry, setRetry] = useState(false)
+  const [page, setPage] = useState(1)
+  const queries = useQueryClient()
   const pending = useRef<SubmissionRequest | null>(null)
   const endpoint = `/learning/concepts/${lesson.slug}/submissions/`
-  const history = useQuery({
-    queryKey: ['submissions', lesson.slug, lesson.version], enabled: !!assignment,
-    queryFn: () => api<AssignmentPage>(endpoint),
-  })
+  const historyKey = ['submissions', lesson.slug, lesson.version]
+  const history = useQuery({ queryKey: [...historyKey, page], enabled: !!assignment,
+    queryFn: () => api<AssignmentPage>(`${endpoint}?page=${page}`) })
 
   async function submit() {
     if (busy) return
@@ -90,7 +106,8 @@ function Assignment({ lesson }: { lesson: Lesson }) {
       setRepository('')
       setRetry(false)
       setMessage('Assignment submitted for review.')
-      await history.refetch()
+      setPage(1)
+      await queries.invalidateQueries({ queryKey: historyKey })
     } catch (failure) {
       const uncertain = !(failure instanceof ApiError) || failure.status >= 500
       setRetry(uncertain)
@@ -107,11 +124,14 @@ function Assignment({ lesson }: { lesson: Lesson }) {
       <Text style={styles.muted}>{label.replaceAll('_', ' ')}</Text><Text style={styles.text}>{value}</Text>
     </View>)}
     <Status pending={history.isPending} error={history.error} retry={() => void history.refetch()} />
+    <Text accessibilityRole="header" style={styles.heading}>Assignment history</Text>
+    {history.data?.count === 0 && <Text style={styles.muted}>No submissions yet.</Text>}
     {history.data?.results.map(row => <View key={row.id} style={styles.field}>
-      <Text style={styles.text}>{row.status === 'submitted' ? 'Awaiting review' : `Score: ${row.score}%`}{!row.is_current_version ? ' · Earlier lesson' : ''}</Text>
+      <Text style={styles.text}>{row.status === 'submitted' ? 'Awaiting review' : `${row.score}% · ${row.passed ? 'Accepted' : 'Needs more work'}`}{!row.is_current_version ? ' · Earlier lesson version' : ''}</Text>
       {row.feedback ? <Text style={styles.muted}>{row.feedback}</Text> : null}
     </View>)}
-    {history.data?.pending_current ? <Text style={styles.muted}>This lesson has a submission awaiting review.</Text> : <>
+    <HistoryPages page={page} hasNext={!!history.data?.next} changePage={setPage} />
+    {history.data?.pending_current && !retry ? <Text style={styles.muted}>This lesson has a submission awaiting review.</Text> : <>
       <Field label="Implementation and evidence" multiline maxLength={50000} value={response} onChangeText={setResponse} editable={!busy && !retry} />
       <Field label="Repository URL (optional)" keyboardType="url" autoCapitalize="none" value={repository}
         onChangeText={setRepository} editable={!busy && !retry} />
@@ -122,6 +142,14 @@ function Assignment({ lesson }: { lesson: Lesson }) {
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {message && <Text accessibilityLiveRegion="polite" style={styles.text}>{message}</Text>}
     {history.data && <Button label="Refresh review history" secondary onPress={() => void history.refetch()} disabled={history.isFetching} />}
+  </View>
+}
+
+function HistoryPages({ page, hasNext, changePage }: { page: number; hasNext: boolean; changePage: (page: number) => void }) {
+  if (page === 1 && !hasNext) return null
+  return <View style={styles.row}>
+    <Button label="Newer" secondary disabled={page === 1} onPress={() => changePage(page - 1)} />
+    <Button label="Older" secondary disabled={!hasNext} onPress={() => changePage(page + 1)} />
   </View>
 }
 

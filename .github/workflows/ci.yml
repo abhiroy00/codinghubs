@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   backend-tests:
@@ -134,8 +133,24 @@ jobs:
       - run: npm run build
         working-directory: admin-panel
 
+  mobile-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx expo export --platform android --platform ios --output-dir dist/ci
+
   deploy:
-    needs: [backend-tests, frontend-build, admin-panel-build]
+    needs: [backend-tests, frontend-build, admin-panel-build, mobile-build]
     permissions:
       contents: read
       id-token: write
@@ -281,4 +296,17 @@ jobs:
         run: |
           for path in /seo /seo/ /seo/api/health /seo/api/auth/login; do
             test "$(curl --connect-timeout 5 --max-time 30 -sS -o /dev/null -w '%{http_code}' "https://codinghubs.in$path")" = 404
+          done
+
+      - name: Verify student portal and private APIs
+        run: |
+          curl --connect-timeout 5 --max-time 20 -fsS https://codinghubs.in/ -o homepage.html
+          grep -q 'href="/lms/"' homepage.html
+          curl --connect-timeout 5 --max-time 20 -fsS https://codinghubs.in/lms/ -o /dev/null
+          for path in /api/lms/v1/my-learning/ /api/lms/v1/classes/ /api/certificates/mine/ /api/payments/orders/me/; do
+            status=$(curl --connect-timeout 5 --max-time 20 -sS -o /dev/null -w '%{http_code}' "https://codinghubs.in$path")
+            if [ "$status" != 401 ] && [ "$status" != 403 ]; then
+              echo "Expected authentication for $path, got $status"
+              exit 1
+            fi
           done

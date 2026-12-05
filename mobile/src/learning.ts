@@ -26,7 +26,7 @@ export type Lesson = {
 }
 export type Progress = { slug: string; version: number; parts: Part[]; best_score: number; completed: boolean }
 export type Submission = {
-  id: string; title: string; status: 'submitted' | 'reviewed'; score: number | null; feedback: string; is_current_version: boolean
+  id: string; title: string; status: 'submitted' | 'reviewed'; score: number | null; passed: boolean; feedback: string; is_current_version: boolean
 }
 export interface ScheduledClass {
   id: number; title: string; starts_at: string; ends_at: string; join_url: string | null

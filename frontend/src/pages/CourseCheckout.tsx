@@ -15,6 +15,7 @@ export function CourseCheckout() {
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [confirmationPending, setConfirmationPending] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -53,10 +54,11 @@ export function CourseCheckout() {
         theme: { color: '#4f46e5' },
         handler: async (response) => {
           try {
-            await api.post('/payments/verify/', response)
-            setSuccess(true)
+            const { status, data } = await api.post<{ status: string }>('/payments/verify/', response)
+            if (status === 200 && data.status === 'paid') setSuccess(true)
+            else setConfirmationPending(true)
           } catch {
-            setError('Payment was captured but verification failed. Contact support with your payment ID.')
+            setConfirmationPending(true)
           } finally {
             setPaying(false)
           }
@@ -107,6 +109,11 @@ export function CourseCheckout() {
               <span className="shine"></span>
               <span>Open My Learning</span>
             </Link>
+          </div>
+        ) : confirmationPending ? (
+          <div style={{ marginTop: '2rem' }}>
+            <p role="status">Payment confirmation is pending. Check your payment history before trying again.</p>
+            <Link to="/lms/payments" className="btn btn-ink">Check payment status</Link>
           </div>
         ) : (
           <div style={{ marginTop: '2rem' }}>

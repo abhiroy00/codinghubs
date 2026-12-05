@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { Linking, Text, View } from 'react-native'
 import { api, change, errorMessage } from '../../../../src/api'
 import { LessonAssessment, updateProgress } from '../../../../src/LessonAssessment'
+import { LessonMentor } from '../../../../src/LessonMentor'
 import { partLabels, progress, type Block, type Lesson, type Part, type Progress } from '../../../../src/learning'
 import { Button, ProgressBar, Screen, Status, styles } from '../../../../src/ui'
 
@@ -62,6 +63,7 @@ function LessonContent({ item, current, course }: { item: Lesson; current: Progr
     <Text accessibilityRole="header" style={styles.title}>{item.title}</Text>
     <Text style={styles.text}>{item.seo_description}</Text>
     <Button label="Course outline" secondary onPress={() => router.push({ pathname: '/course/[course]', params: { course } })} />
+    <LessonMentor slug={item.slug} version={item.version} />
     <Text style={styles.muted}>{complete.length} of {parts.length} parts complete{current?.version === item.version && current.best_score > 0
       ? ` · Best quiz score ${current.best_score}%` : ''}</Text>
     <ProgressBar completed={complete.length} total={parts.length} />

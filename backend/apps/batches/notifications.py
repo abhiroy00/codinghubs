@@ -27,6 +27,8 @@ def notify_class(session, kind, event_key, now=None):
         [ClassNotification(user_id=user_id, session=session, kind=kind, event_key=event_key) for user_id in audience],
         ignore_conflicts=True,
     )
+    if not (settings.CLASS_EMAIL_ENABLED or settings.CLASS_PUSH_ENABLED):
+        return
     notifications = ClassNotification.objects.filter(session=session, event_key=event_key, user_id__in=audience)
     deliveries = []
     if settings.CLASS_EMAIL_ENABLED:
@@ -129,6 +131,8 @@ def _send(delivery, now):
 
 
 def dispatch(limit=50):
+    if not (settings.CLASS_EMAIL_ENABLED or settings.CLASS_PUSH_ENABLED):
+        return
     for _ in range(limit):
         now = timezone.now()
         delivery = _claim(now)
@@ -167,5 +171,4 @@ def check_push_receipts(now=None):
         if receipt := receipts.get(row.ticket):
             if receipt.get('details', {}).get('error') == 'DeviceNotRegistered':
                 ExpoDevice.objects.filter(pk=row.device_id, user_id=row.notification.user_id).delete()
-            else:
-                ClassDelivery.objects.filter(pk=row.pk).update(receipt_checked_at=now)
+            ClassDelivery.objects.filter(pk=row.pk).update(receipt_checked_at=now)

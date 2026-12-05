@@ -1,0 +1,9 @@
+# Coding Hub Learn assignments, assessments and certificates
+
+Open a published lesson and select **Assessment** to take its quiz or submit an assignment. Quiz results and attempt history use the shared learning API. Assignment history shows which submissions are awaiting review, which met the acceptance checks, and which relate to an earlier lesson version. Educators review student evidence from the assigned-course queue in the staff workspace. Submitted code stays as text. Reviewers grade against the rubric saved with the submission.
+
+The web LMS Certificates page shows institute certificates, application decisions and online roadmap certificates. Use its Apply and Verify links to open the institute certificate service. The mobile Certificates screen shows institute certificates and application history. Applications are submitted on the website. Download PDF requests a ten-minute owner-authorized link. Revoked certificates are visible to the owner with downloads disabled. The public verification page displays status, course and recipient initials.
+
+Institute certificates still require staff approval or direct issuance. A quiz score or accepted assignment updates learning records and does not issue an institute certificate. Phase 11 reuses the existing authenticated learning and certificate endpoints without a database migration or another service.
+
+For staging, publish a reviewed lesson with both a quiz and assignment. Sign in with a test enrollment on web and mobile, submit the quiz and evidence, then record feedback using an educator assigned to that course. Confirm the grade and feedback in both clients. Apply for an institute certificate with the test learner, approve it as staff, download it as the learner, and check that public verification reflects revocation and that the old download link then fails.

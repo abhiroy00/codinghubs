@@ -7,7 +7,7 @@ export default defineConfig({
     'website-audit.spec.ts', 'home.spec.ts', 'header.spec.ts', 'account-menu.spec.ts',
     'enrollment.spec.ts', 'google-login.spec.ts', 'course-showcase.spec.ts', 'course-brochure.spec.ts',
     'campus-team-banners.spec.ts', 'student-placements.spec.ts', 'home-projects.spec.ts',
-    'home-reference.spec.ts', 'notes.spec.ts', 'redesign.spec.ts', 'performance.spec.ts',
+    'home-reference.spec.ts', 'notes.spec.ts', 'redesign.spec.ts', 'performance.spec.ts', 'student-payments.spec.ts',
   ],
   workers: 1,
   forbidOnly: !!process.env.CI,

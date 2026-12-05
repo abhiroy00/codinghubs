@@ -14,6 +14,8 @@ export default function Home() {
   return <Screen>
     <Text style={styles.title} accessibilityRole="header">Hi, {user?.first_name || user?.username}</Text>
     <Button label="Classes & notifications" secondary onPress={() => router.push('/notifications')} />
+    <Button label="Certificates" secondary onPress={() => router.push('/certificates')} />
+    <Button label="Payments" secondary onPress={() => router.push('/payments')} />
     <Status pending={learning.isPending} error={learning.error} retry={() => void learning.refetch()} />
     {resume ? <>
       <Text style={styles.heading} accessibilityRole="header">Continue learning</Text>

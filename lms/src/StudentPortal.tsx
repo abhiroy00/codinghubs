@@ -5,6 +5,7 @@ import { useAuth } from '../../frontend/src/lib/auth-context'
 import type { User } from '../../frontend/src/lib/types'
 import { Learning } from '../../frontend/src/learning/Learning'
 import { LiveClasses } from './LiveClasses'
+import { Payments } from './Payments'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 
@@ -35,6 +36,11 @@ interface Certificate {
   course_slug: string
   course_name: string
   completed_at: string
+}
+
+interface InstituteRecords {
+  applications: { id: number; course_name: string; status: string; staff_note: string }[]
+  certificates: { code: string; course_name: string; issued_on: string; status: 'valid' | 'revoked' }[]
 }
 
 function LessonCard({ entry }: { entry: Enrollment }) {
@@ -115,13 +121,56 @@ function CourseCatalog() {
 
 function Certificates() {
   const issued = usePortalData<Certificate[]>('/courses/certificates/')
+  const institute = usePortalData<InstituteRecords>('/certificates/mine/')
+  const [downloading, setDownloading] = useState('')
+  const [error, setError] = useState('')
+
+  async function download(code: string) {
+    setDownloading(code)
+    setError('')
+    try {
+      const { data } = await api.post<{ url: string }>(`/certificates/${encodeURIComponent(code)}/link/`)
+      window.location.assign(data.url)
+    } catch {
+      setError('The certificate could not be downloaded. Refresh your records and try again.')
+    } finally {
+      setDownloading('')
+    }
+  }
+
   return <div className="lp-page">
     <h1>Certificates</h1>
+    <div className="lp-actions">
+      <a href="/certificates/#apply">Apply for a certificate</a>
+      <a href="/certificates/#verify">Verify a certificate</a>
+    </div>
+    <h2>Institute certificates</h2>
+    <RequestStatus {...institute} />
+    {error && <p role="alert">{error}</p>}
+    {institute.data && <>
+      {institute.data.certificates.length === 0 && <p>No institute certificates issued yet.</p>}
+      <div className="lp-grid">{institute.data.certificates.map(record => <article className="lp-panel" key={record.code}>
+        <h3>{record.course_name}</h3>
+        <p>Certificate ID {record.code}</p>
+        <p>Issued on <time dateTime={record.issued_on}>{record.issued_on}</time></p>
+        {record.status === 'valid' ? <button className="lp-button lp-secondary" disabled={!!downloading}
+          onClick={() => void download(record.code)}>{downloading === record.code ? 'Preparing PDF…' : 'Download PDF'}</button> : <p>Revoked</p>}
+        <Link to={`/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Check verification status</Link>
+      </article>)}</div>
+      <h2>Applications</h2>
+      {institute.data.applications.length === 0 && <p>No applications yet.</p>}
+      <div className="lp-grid">{institute.data.applications.map(record => <article className="lp-panel" key={record.id}>
+        <h3>{record.course_name}</h3>
+        <p>{record.status === 'pending' ? 'Awaiting review' : record.status === 'approved' ? 'Approved' : 'Rejected'}</p>
+        {record.staff_note && <p>{record.staff_note}</p>}
+      </article>)}</div>
+    </>}
+    <h2>Online roadmap certificates</h2>
     <RequestStatus {...issued} />
     {issued.data && (issued.data.length ? <div className="lp-grid">{issued.data.map(record =>
       <article className="lp-panel" key={record.certificate_id}>
         <h2>{record.course_name}</h2>
-        <p>Issued {new Date(record.completed_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</p>
+        <p>Completed {new Date(record.completed_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</p>
         <p>Certificate ID {record.certificate_id}</p>
         <Link className="lp-button lp-secondary" to={`/certificates/${record.course_slug}`}>View certificate</Link>
       </article>
@@ -189,6 +238,7 @@ export function StudentPortal() {
         <NavLink to="/lms/" end>My Learning</NavLink>
         <NavLink to="/lms/catalog">Catalog</NavLink>
         <NavLink to="/lms/classes">Classes</NavLink>
+        <NavLink to="/lms/payments">Payments</NavLink>
         <NavLink to="/lms/certificates">Certificates</NavLink>
         <NavLink to="/lms/profile">Profile</NavLink>
       </nav>
@@ -199,6 +249,7 @@ export function StudentPortal() {
         <Route index element={<main><MyLearning /></main>} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
         <Route path="classes" element={<main><LiveClasses /></main>} />
+        <Route path="payments" element={<main><Payments /></main>} />
         <Route path="certificates" element={<main><Certificates /></main>} />
         <Route path="profile" element={<main><ProfileScreen /></main>} />
         <Route path="learn/:course/:slug?" element={<Learning portal />} />

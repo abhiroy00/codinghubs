@@ -27,6 +27,11 @@ Use the [Phase 7 staff workspace guide](docs/coding-hub-learn-staff-workspaces.m
 Use the [Phase 8 student web guide](docs/coding-hub-learn-student-web.md) for the `/lms/` portal, media blocks and the pilot journey.
 Use the [Phase 9 mobile guide](docs/coding-hub-learn-mobile.md) for native session handling, class reminders and platform verification.
 Use the [Phase 10 live classes guide](docs/coding-hub-learn-live-classes.md) for provider links, join authorization and notification delivery.
+Use the [Phase 11 assessments and certificates guide](docs/coding-hub-learn-assessments.md) for assessment history, educator reviews and institute certificates.
+Use the [Phase 12 AI Mentor guide](docs/coding-hub-learn-ai-mentor.md) for grounded lesson help, generation controls and staging verification.
+Use the [Phase 13 payments guide](docs/coding-hub-learn-payments.md) for checkout confirmation, learner payment history and staff reconciliation.
+Use the [Phase 14 verification guide](docs/coding-hub-learn-verification.md) for release checks and outstanding staging validation.
+Use the [Phase 15 launch guide](docs/coding-hub-learn-launch.md) for production smoke checks, pilot readiness and rollback.
 
 - Students should be able to discover and enroll in courses, learn from live and recorded lessons, access resources, submit assignments, take quizzes, practice coding, use an AI mentor, and track progress, attendance, and certificates. Both clients should use the shared API. Admins manage content, users, batches, enrollment, payments, and reports. Educators manage assigned courses and batches, sessions, assessments, and learner progress.
 - Keep the MVP backend a Django/DRF modular monolith. Reuse existing domains and data models before adding new ones. Target PostgreSQL, Redis and Celery where appropriate, JWT authentication, and OpenAPI. Use explicit object-level permissions, database constraints, transactions, and audit records for sensitive actions. Online and offline batches share course content. Track attendance per session and keep payment records traceable and certificates verifiable.

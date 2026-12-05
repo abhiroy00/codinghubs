@@ -2,6 +2,7 @@ from django.urls import path
 from .views import ConceptView, CourseCatalogView, CurriculumView, DeploymentStatusView, ProgressView, QuizView
 from .assessments import LearningSummaryView, QuizHistoryView, SubmissionsView
 from .documents import DocumentsView, DocumentDetailView, DocumentDownloadView
+from .mentor import LessonMentorView
 from rest_framework.routers import SimpleRouter
 from .research import ClaimViewSet, SourceViewSet
 
@@ -23,5 +24,6 @@ urlpatterns = [
     path('concepts/<slug:slug>/', ConceptView.as_view()),
     path('concepts/<slug:slug>/progress/', ProgressView.as_view()),
     path('concepts/<slug:slug>/quiz/', QuizView.as_view()),
+    path('concepts/<slug:slug>/mentor/', LessonMentorView.as_view()),
 ]
 urlpatterns += router.urls

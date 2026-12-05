@@ -45,10 +45,12 @@ function persist(next: Tokens | null) {
   return write
 }
 
-async function send<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
+type ApiOptions = RequestInit & { timeoutMs?: number }
+
+async function send<T>(path: string, { timeoutMs = 12000, ...options }: ApiOptions = {}, token?: string): Promise<T> {
   if (!base.startsWith('https://') && !(__DEV__ && /^http:\/\/[^/]+/.test(base))) throw new Error('An HTTPS API is required.')
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 12000)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
   const headers = new Headers(options.headers)
   headers.set('Accept', 'application/json')
   if (options.body) headers.set('Content-Type', 'application/json')
@@ -99,7 +101,7 @@ function rotate() {
     }).finally(() => { rotating = undefined })
 }
 
-export async function api<T>(path: string, options?: RequestInit): Promise<T> {
+export async function api<T>(path: string, options?: ApiOptions): Promise<T> {
   const before = tokens
   if (!before) throw new ApiError(401)
   const current = revision
@@ -117,8 +119,15 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   }
 }
 
-export function change<T>(path: string, method: 'PATCH' | 'POST', body: unknown) {
-  return api<T>(path, json(method, body))
+export function change<T>(path: string, method: 'PATCH' | 'POST', body: unknown, timeoutMs?: number) {
+  return api<T>(path, { ...json(method, body), timeoutMs })
+}
+
+export function certificateDownloadUrl(path: string) {
+  if (!/^\/api\/certificates\/download\/\?t=[\w:.-]+$/.test(path)) {
+    throw new Error('Invalid certificate download link.')
+  }
+  return new URL(base).origin + path
 }
 
 export async function restore(): Promise<User | null> {
