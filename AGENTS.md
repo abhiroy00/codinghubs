@@ -10,10 +10,10 @@ Coding Hub Learn is the learning platform of Coding Hub School of AI (`codinghub
 | `backend/` | Shared Django/DRF API, database models, authentication, courses, payments, and learning functionality. Start with `config/settings.py` and `requirements.txt`. |
 | `admin-panel/` | Existing React/Vite staff application. Audit it for reuse before expanding admin and educator workflows. |
 | `lms/` | Student LMS web portal source and design system. The frontend build serves it under `/lms/`. |
-| `mobile/` | Reserved for the Android and iOS student app. |
+| `mobile/` | Android and iOS student app built with Expo Router and the shared Django API. |
 | `infra/`, `.github/workflows/`, `DEPLOY.md` | Infrastructure, CI, and deployment. |
 
-Read [README.md](README.md) for local setup and [docs/academy-implementation.md](docs/academy-implementation.md) for the existing academy. The mobile app folder remains a placeholder.
+Read [README.md](README.md) for local setup, [docs/academy-implementation.md](docs/academy-implementation.md) for the existing academy, and [mobile/README.md](mobile/README.md) for native setup.
 
 ## Product and architecture
 
@@ -25,6 +25,7 @@ Use the [Phase 5 core LMS guide](docs/coding-hub-learn-core-lms.md) for course p
 Use the [Phase 6 hybrid batch guide](docs/coding-hub-learn-hybrid-batches.md) for allocation, timetable and attendance workflows.
 Use the [Phase 7 staff workspace guide](docs/coding-hub-learn-staff-workspaces.md) for admin operations, educator sign-in and scoped assessment reviews.
 Use the [Phase 8 student web guide](docs/coding-hub-learn-student-web.md) for the `/lms/` portal, media blocks and the pilot journey.
+Use the [Phase 9 mobile guide](docs/coding-hub-learn-mobile.md) for native session handling, class reminders and platform verification.
 
 - Students should be able to discover and enroll in courses, learn from live and recorded lessons, access resources, submit assignments, take quizzes, practice coding, use an AI mentor, and track progress, attendance, and certificates. Both clients should use the shared API. Admins manage content, users, batches, enrollment, payments, and reports. Educators manage assigned courses and batches, sessions, assessments, and learner progress.
 - Keep the MVP backend a Django/DRF modular monolith. Reuse existing domains and data models before adding new ones. Target PostgreSQL, Redis and Celery where appropriate, JWT authentication, and OpenAPI. Use explicit object-level permissions, database constraints, transactions, and audit records for sensitive actions. Online and offline batches share course content. Track attendance per session and keep payment records traceable and certificates verifiable.

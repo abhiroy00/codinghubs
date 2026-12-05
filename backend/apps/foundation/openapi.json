@@ -128,7 +128,10 @@
       "get": {
         "operationId": "getBatchTimetable",
         "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "$ref": "#/components/parameters/Page" }],
+        "parameters": [
+          { "$ref": "#/components/parameters/Page" },
+          { "name": "upcoming", "in": "query", "description": "Pass 1 to omit ended and cancelled sessions.", "schema": { "type": "integer", "enum": [1] } }
+        ],
         "responses": {
           "200": { "description": "Paginated timetable with own attendance and eligible meeting links." },
           "401": { "description": "A valid access token is required." },

@@ -1,0 +1,7 @@
+.expo/
+expo-env.d.ts
+dist/
+android/
+ios/
+.env
+.env.local

@@ -66,9 +66,11 @@ class BatchTests(TestCase):
         response = self.api.get(timetable)
         self.assertIn('no-store', response['Cache-Control'])
         self.assertEqual(response.json()['results'][0]['join_url'], self.session.join_url)
+        self.assertEqual(self.api.get(timetable + '?upcoming=1').json()['count'], 1)
         self.session.cancelled = True
         self.session.save(update_fields=['cancelled'])
         self.assertIsNone(self.api.get(timetable).json()['results'][0]['join_url'])
+        self.assertEqual(self.api.get(timetable + '?upcoming=1').json()['count'], 0)
         self.api.force_authenticate(self.trainer)
         self.assertEqual([row['id'] for row in self.api.get(batches).json()['results']], [self.online.pk])
         self.api.force_authenticate(self.staff)

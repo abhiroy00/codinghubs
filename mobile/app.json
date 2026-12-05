@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Coding Hub Learn",
+    "slug": "coding-hub-learn",
+    "scheme": "codinghubs-learn",
+    "version": "0.1.0",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "in.codinghubs.learn"
+    },
+    "ios": {
+      "bundleIdentifier": "in.codinghubs.learn",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-status-bar",
+      "expo-video"
+    ]
+  }
+}

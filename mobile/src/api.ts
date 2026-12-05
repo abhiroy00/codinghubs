@@ -1,0 +1,168 @@
+import * as SecureStore from 'expo-secure-store'
+
+const base = (process.env.EXPO_PUBLIC_API_BASE_URL ?? 'https://codinghubs.in/api').replace(/\/+$/, '')
+const storageKey = 'coding-hub-learn.session.v1'
+const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY }
+type Tokens = { access: string; refresh: string }
+export type User = { id: number; username: string; email: string; phone: string; first_name: string; last_name: string }
+type AuthResult = Tokens & { user: User }
+export type Registration = { username: string; email: string; password: string }
+
+export class ApiError extends Error {
+  constructor(readonly status: number, readonly body?: unknown) {
+    super(status === 401 ? 'Please sign in again.' : status === 403 || status === 404
+      ? 'This item is unavailable for your account.' : status === 429
+        ? 'Too many requests. Try again in a moment.' : 'The request could not be completed.')
+  }
+}
+
+export function errorMessage(error: unknown) {
+  if (error instanceof ApiError && error.status === 400 && error.body && typeof error.body === 'object') {
+    const detail = Object.values(error.body).find(value => typeof value === 'string' || Array.isArray(value))
+    if (typeof detail === 'string') return detail
+    if (Array.isArray(detail) && typeof detail[0] === 'string') return detail[0]
+  }
+  return error instanceof ApiError ? error.message : 'Check your connection and try again.'
+}
+
+let tokens: Tokens | null = null
+let revision = 0
+let writeQueue: Promise<void> = Promise.resolve()
+let rotating: Promise<void> | undefined
+const ended = new Set<() => void>()
+
+export function onSessionEnd(callback: () => void) {
+  ended.add(callback)
+  return () => { ended.delete(callback) }
+}
+
+function persist(next: Tokens | null) {
+  const write = writeQueue.then(() => next
+    ? SecureStore.setItemAsync(storageKey, JSON.stringify(next), storageOptions)
+    : SecureStore.deleteItemAsync(storageKey, storageOptions))
+  writeQueue = write.catch(() => undefined)
+  return write
+}
+
+async function send<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
+  if (!base.startsWith('https://') && !(__DEV__ && /^http:\/\/[^/]+/.test(base))) throw new Error('An HTTPS API is required.')
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 12000)
+  const headers = new Headers(options.headers)
+  headers.set('Accept', 'application/json')
+  if (options.body) headers.set('Content-Type', 'application/json')
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+  try {
+    const response = await fetch(base + path, { ...options, headers, signal: controller.signal, credentials: 'omit' })
+    const body = response.status === 204 ? null : await response.json().catch(() => undefined)
+    if (!response.ok) throw new ApiError(response.status, body)
+    if (response.status !== 204 && body === undefined) throw new Error('Expected a JSON response.')
+    return body as T
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) })
+
+function revoke(refresh: string) {
+  return send('/auth/logout/', json('POST', { refresh })).catch(() => undefined)
+}
+
+function clearSession() {
+  revision += 1
+  tokens = null
+  const cleared = persist(null)
+  ended.forEach(callback => callback())
+  return cleared
+}
+
+function rotate() {
+  const before = tokens
+  if (!before) throw new ApiError(401)
+  const current = revision
+  return rotating ??= send<Tokens>('/auth/refresh/', json('POST', { refresh: before.refresh }))
+    .then(async next => {
+      if (current !== revision) {
+        void revoke(next.refresh)
+        return
+      }
+      tokens = next
+      try { await persist(next) }
+      catch (error) { await clearSession(); throw error }
+    }).catch(async error => {
+      if (current === revision && error instanceof ApiError && (error.status === 400 || error.status === 401)) {
+        await clearSession()
+      }
+      throw error
+    }).finally(() => { rotating = undefined })
+}
+
+export async function api<T>(path: string, options?: RequestInit): Promise<T> {
+  const before = tokens
+  if (!before) throw new ApiError(401)
+  const current = revision
+  try {
+    const data = await send<T>(path, options, before.access)
+    if (current !== revision) throw new ApiError(401)
+    return data
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.status !== 401 || current !== revision || !tokens) throw error
+    if (tokens === before) await rotate()
+    if (current !== revision || !tokens) throw new ApiError(401)
+    const data = await send<T>(path, options, tokens.access)
+    if (current !== revision) throw new ApiError(401)
+    return data
+  }
+}
+
+export function change<T>(path: string, method: 'PATCH' | 'POST', body: unknown) {
+  return api<T>(path, json(method, body))
+}
+
+export async function restore(): Promise<User | null> {
+  const current = revision
+  const stored = await SecureStore.getItemAsync(storageKey, storageOptions)
+  if (!stored || current !== revision) return null
+  let parsed: unknown
+  try { parsed = JSON.parse(stored) } catch { await clearSession(); return null }
+  if (!parsed || typeof parsed !== 'object' || !('access' in parsed) || !('refresh' in parsed) ||
+      typeof parsed.access !== 'string' || typeof parsed.refresh !== 'string') {
+    await clearSession()
+    return null
+  }
+  tokens = { access: parsed.access, refresh: parsed.refresh }
+  try { return await api<User>('/auth/me/') }
+  catch (error) {
+    if (error instanceof ApiError && error.status === 401) return null
+    throw error
+  }
+}
+
+export async function signIn(path: '/auth/login/' | '/auth/register/', fields: Registration | Pick<Registration, 'username' | 'password'>) {
+  await writeQueue
+  const { user, access, refresh } = await send<AuthResult>(path, json('POST', fields))
+  if (!access || !refresh || !user) throw new Error('Expected a native login session.')
+  const pair = { access, refresh }
+  revision += 1
+  await persist(pair)
+  tokens = pair
+  return user
+}
+
+export async function signOut() {
+  const refresh = tokens?.refresh
+  try { await clearSession() }
+  finally { if (refresh) void revoke(refresh) }
+}
+
+export interface Page<T> { count: number; next: string | null; previous: string | null; results: T[] }
+
+export async function list<T>(path: string): Promise<T[]> {
+  const rows: T[] = []
+  for (let page = 1; ; page += 1) {
+    const reply = await api<Page<T>>(`${path}${path.includes('?') ? '&' : '?'}page=${page}`)
+    rows.push(...reply.results)
+    if (!reply.next) return rows
+  }
+}

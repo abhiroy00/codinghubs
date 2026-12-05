@@ -87,6 +87,8 @@ class TimetableView(BatchAPI):
         sessions = Session.objects.filter(batch_id=batch_id)
         if not managed:
             sessions = sessions.filter(Exists(memberships.filter(during_session(OuterRef('starts_at')))))
+        if request.query_params.get('upcoming') == '1':
+            sessions = sessions.filter(cancelled=False, ends_at__gt=timezone.now())
         pagination, rows = self.page(request, sessions)
         records = AttendanceRecord.objects.filter(
             session_id__in=[session.pk for session in rows], membership_id__in=memberships.values('pk'),
