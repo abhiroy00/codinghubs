@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "c4a131375da15739",
-  "date": "2026-11-30"
+  "hash": "aa7ae706e4d7a92b",
+  "date": "2026-12-05"
  },
  "/ai-tools": {
   "hash": "12299953b4f808d9",
@@ -220,40 +220,40 @@
   "date": "2026-11-26"
  },
  "/interview/agentic-ai/levels/1/articles/day-1/": {
-  "hash": "951fc4fb5d94d2e2",
-  "date": "2026-11-26"
+  "hash": "56963ab7b8c6858d",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/1/articles/day-2/": {
-  "hash": "d30da112397a77f7",
-  "date": "2026-11-26"
+  "hash": "02afcd8d14c0710a",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/1/articles/day-3/": {
-  "hash": "f4f37dab33addf82",
-  "date": "2026-11-26"
+  "hash": "4d3416796d821823",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/1/articles/day-4/": {
-  "hash": "6599835dd822021a",
-  "date": "2026-11-26"
+  "hash": "13c4bc6bdb872c7e",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/1/articles/day-5/": {
-  "hash": "afa41ba202a24b5f",
-  "date": "2026-11-26"
+  "hash": "b0bec88a31d6f39d",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/1/articles/day-6/": {
-  "hash": "fc61fb8cb7c63e02",
-  "date": "2026-11-26"
+  "hash": "ec9b195cd5ed9e78",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/1/articles/day-7/": {
-  "hash": "5a162dedfa506383",
-  "date": "2026-11-26"
+  "hash": "f0efab53d858a42c",
+  "date": "2026-12-05"
  },
  "/interview/agentic-ai/levels/2/": {
   "hash": "db1b8c23fa7dbd94",
   "date": "2026-11-26"
  },
  "/interview/agentic-ai/levels/2/articles/day-8/": {
-  "hash": "bb2ccbb152d0f706",
-  "date": "2026-11-26"
+  "hash": "1b3572a5585b370d",
+  "date": "2026-12-05"
  },
  "/interview/ai-engineering-diploma/": {
   "hash": "08e7e9cc93b15bac",
@@ -264,20 +264,20 @@
   "date": "2026-11-26"
  },
  "/interview/ai-engineering-diploma/levels/1/articles/day-1/": {
-  "hash": "b3013f65e85362fc",
-  "date": "2026-11-26"
+  "hash": "410633add30e15e5",
+  "date": "2026-12-05"
  },
  "/interview/ai-engineering-diploma/levels/1/articles/day-2/": {
-  "hash": "e945f296ffc2f09f",
-  "date": "2026-11-26"
+  "hash": "56ff590ee176f02e",
+  "date": "2026-12-05"
  },
  "/interview/ai-engineering-diploma/levels/1/articles/day-3/": {
-  "hash": "28f65f7790cc2d62",
-  "date": "2026-11-26"
+  "hash": "2a64ec0424a643b9",
+  "date": "2026-12-05"
  },
  "/interview/ai-engineering-diploma/levels/1/articles/day-4/": {
-  "hash": "f02ebc332b45fed8",
-  "date": "2026-11-26"
+  "hash": "e3165c26b6cdde05",
+  "date": "2026-12-05"
  },
  "/interview/ai-integrated-full-stack/": {
   "hash": "50642e224603430f",
@@ -288,16 +288,16 @@
   "date": "2026-11-26"
  },
  "/interview/ai-integrated-full-stack/levels/1/articles/day-1/": {
-  "hash": "3a28dcccb1bb3db9",
-  "date": "2026-11-26"
+  "hash": "1cd878d9985cbd92",
+  "date": "2026-12-05"
  },
  "/interview/ai-integrated-full-stack/levels/1/articles/day-2/": {
-  "hash": "ba4bae2f6f99797a",
-  "date": "2026-11-26"
+  "hash": "41db903767a21673",
+  "date": "2026-12-05"
  },
  "/interview/ai-integrated-full-stack/levels/1/articles/day-3/": {
-  "hash": "c15000c015b1aa36",
-  "date": "2026-11-26"
+  "hash": "fede9ec80c447252",
+  "date": "2026-12-05"
  },
  "/interview/aws-certified-solutions-architect/": {
   "hash": "5c88e8e3d9c7fff2",
@@ -308,12 +308,12 @@
   "date": "2026-11-26"
  },
  "/interview/aws-certified-solutions-architect/levels/1/articles/day-1/": {
-  "hash": "16b2cf209263b6da",
-  "date": "2026-11-26"
+  "hash": "f1cf8180921226ae",
+  "date": "2026-12-05"
  },
  "/interview/aws-certified-solutions-architect/levels/1/articles/day-2/": {
-  "hash": "7e36bdffbca02256",
-  "date": "2026-11-26"
+  "hash": "cf412f24e95f92d7",
+  "date": "2026-12-05"
  },
  "/interview/aws-developer-associate/": {
   "hash": "e879d8d77a7c0792",
@@ -324,12 +324,12 @@
   "date": "2026-11-26"
  },
  "/interview/aws-developer-associate/levels/1/articles/day-1/": {
-  "hash": "d346f96e6a1489ef",
-  "date": "2026-11-26"
+  "hash": "c267da581db076e6",
+  "date": "2026-12-05"
  },
  "/interview/aws-developer-associate/levels/1/articles/day-2/": {
-  "hash": "d12c16f9f19e2488",
-  "date": "2026-11-26"
+  "hash": "6a90babb603cda57",
+  "date": "2026-12-05"
  },
  "/interview/azure-administrator-az-104/": {
   "hash": "695244dbbe586857",
@@ -340,20 +340,20 @@
   "date": "2026-11-26"
  },
  "/interview/azure-administrator-az-104/levels/1/articles/day-1/": {
-  "hash": "48befd0d2ed33f84",
-  "date": "2026-11-26"
+  "hash": "107a8db27967409a",
+  "date": "2026-12-05"
  },
  "/interview/azure-administrator-az-104/levels/1/articles/day-2/": {
-  "hash": "187d91514ca62ac7",
-  "date": "2026-11-26"
+  "hash": "5309397f99ed35b0",
+  "date": "2026-12-05"
  },
  "/interview/azure-administrator-az-104/levels/1/articles/day-3/": {
-  "hash": "8c235810a28cdb24",
-  "date": "2026-11-26"
+  "hash": "bba83f2007f9ea51",
+  "date": "2026-12-05"
  },
  "/interview/azure-administrator-az-104/levels/1/articles/day-4/": {
-  "hash": "6bc6f3984180f074",
-  "date": "2026-11-26"
+  "hash": "5aaddbd012a390d2",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics-using-python/": {
   "hash": "8d3de2959b12256f",
@@ -364,20 +364,20 @@
   "date": "2026-11-26"
  },
  "/interview/data-analytics-using-python/levels/1/articles/day-1/": {
-  "hash": "628bc7948ce2902c",
-  "date": "2026-11-26"
+  "hash": "3d380f11a3f2bbc1",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics-using-python/levels/1/articles/day-2/": {
-  "hash": "3609038683b4f8da",
-  "date": "2026-11-26"
+  "hash": "9e1ff858cfa1f2c0",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics-using-python/levels/1/articles/day-3/": {
-  "hash": "87417c5340283bd0",
-  "date": "2026-11-26"
+  "hash": "af3e5df366c300f3",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics-using-python/levels/1/articles/day-4/": {
-  "hash": "00a52c19a96b9bc5",
-  "date": "2026-11-26"
+  "hash": "d0232f88bba98536",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics/": {
   "hash": "5d605d400d98455a",
@@ -388,16 +388,16 @@
   "date": "2026-11-26"
  },
  "/interview/data-analytics/levels/1/articles/day-1/": {
-  "hash": "006f85416d323c74",
-  "date": "2026-11-26"
+  "hash": "82a35d933c912ca3",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics/levels/1/articles/day-2/": {
-  "hash": "63044c6c12584a73",
-  "date": "2026-11-26"
+  "hash": "c74dbcf7091c5957",
+  "date": "2026-12-05"
  },
  "/interview/data-analytics/levels/1/articles/day-3/": {
-  "hash": "94dea1a0ea986968",
-  "date": "2026-11-26"
+  "hash": "b5578c021fd133cf",
+  "date": "2026-12-05"
  },
  "/interview/data-science/": {
   "hash": "8530314cb841dfa0",
@@ -408,12 +408,12 @@
   "date": "2026-11-26"
  },
  "/interview/data-science/levels/1/articles/day-1/": {
-  "hash": "14918425ffc039c5",
-  "date": "2026-11-26"
+  "hash": "412440debfcda228",
+  "date": "2026-12-05"
  },
  "/interview/data-science/levels/1/articles/day-2/": {
-  "hash": "ab1baefafe3dab4c",
-  "date": "2026-11-26"
+  "hash": "869212efbd6346d2",
+  "date": "2026-12-05"
  },
  "/interview/generative-ai/": {
   "hash": "026f005b7cc5d00d",
@@ -423,17 +423,177 @@
   "hash": "eebd9b3ef225390a",
   "date": null
  },
+ "/interview/generative-ai/levels/1/articles/activation-functions/": {
+  "hash": "080918d436e4d02d",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/ai-ml-deep-learning/": {
+  "hash": "1a8719498113606a",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/data-splits-leakage/": {
+  "hash": "4cdcd44538d572b6",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/embeddings-vectors/": {
+  "hash": "4ecbe8eeba43331e",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/generative-discriminative/": {
+  "hash": "7d36355eff243e76",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/gradients-backprop/": {
+  "hash": "c9aeaf1ee00bd791",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/hallucinations-and-limits/": {
+  "hash": "b5f9e373622d8761",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/neurons-and-mlp/": {
+  "hash": "74a8c585fffb2d9a",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/nlp-tokenization/": {
+  "hash": "b22779027f54c565",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/1/articles/probability-next-token/": {
+  "hash": "910bcfd10313b7a0",
+  "date": "2026-12-05"
+ },
  "/interview/generative-ai/levels/2/": {
   "hash": "5e3b952d3b183eae",
   "date": "2026-11-30"
+ },
+ "/interview/generative-ai/levels/2/articles/context-prefill-decode/": {
+  "hash": "ca05fe6783cc3472",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/encoder-decoder-families/": {
+  "hash": "88afc3bce09e166b",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/heads-masks-kv/": {
+  "hash": "f881b96d7f8dab97",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/model-comparison/": {
+  "hash": "519aa744e8972a10",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/positions-rope/": {
+  "hash": "d88ffdc5bea145dd",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/prompting-reasoning/": {
+  "hash": "19306c78279bf585",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/qkv-attention/": {
+  "hash": "6ec2c746e70235b7",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/sampling-temperature/": {
+  "hash": "b71ed1ba44be3258",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/structured-tools/": {
+  "hash": "fa6ace286c092436",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/2/articles/transformer-blocks/": {
+  "hash": "49c070c9eec07338",
+  "date": "2026-12-05"
  },
  "/interview/generative-ai/levels/3/": {
   "hash": "9707a08b3de9c077",
   "date": null
  },
+ "/interview/generative-ai/levels/3/articles/advanced-rag-evaluation/": {
+  "hash": "b0051f266a0da22a",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/chunking-metadata/": {
+  "hash": "c36b5f31c691f061",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/grounded-app-integration/": {
+  "hash": "d4f0f354b1ce4601",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/hybrid-reranking/": {
+  "hash": "9a8d02f352c99b5c",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/langchain-langgraph/": {
+  "hash": "eaab65c36cf0c8ba",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/lora-qlora-peft/": {
+  "hash": "e89e9af0085779b4",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/mcp-tools-multiagent/": {
+  "hash": "5804454961ce4381",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/quantization/": {
+  "hash": "e77052131b4ac1fb",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/rag-pipeline/": {
+  "hash": "34c005302f965022",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/3/articles/vector-indexes/": {
+  "hash": "d814f774186f7544",
+  "date": "2026-12-05"
+ },
  "/interview/generative-ai/levels/4/": {
   "hash": "ebda0746791397ac",
   "date": null
+ },
+ "/interview/generative-ai/levels/4/articles/docker-k8s-cloud/": {
+  "hash": "77bb0e7350012818",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/evaluation-judges/": {
+  "hash": "14630df7ca8f1675",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/gpu-inference/": {
+  "hash": "47b51a76813e6150",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/guardrails-injection/": {
+  "hash": "12ea842220542aa6",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/incident-response-projects/": {
+  "hash": "cc2de0a8e768529e",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/latency-token-cost/": {
+  "hash": "14fec0502dec501d",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/llmops-monitoring/": {
+  "hash": "a6f891d21f909a2d",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/production-api/": {
+  "hash": "e64e7f35fe56752a",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/rag-system-design/": {
+  "hash": "12f9961f20c0e1d4",
+  "date": "2026-12-05"
+ },
+ "/interview/generative-ai/levels/4/articles/responsible-ai-privacy/": {
+  "hash": "73dc81443573ee62",
+  "date": "2026-12-05"
  },
  "/interview/guides/behavioral-evidence/": {
   "hash": "13285deabcd1451f",
@@ -476,8 +636,8 @@
   "date": "2026-11-26"
  },
  "/interview/java-full-stack-developer-gen-ai/levels/1/articles/day-1/": {
-  "hash": "e83d27cd2c681cdb",
-  "date": "2026-11-26"
+  "hash": "1f3fb68f1e1f07ef",
+  "date": "2026-12-05"
  },
  "/interview/mean-stack/": {
   "hash": "aa4caf3c76c4d91a",
@@ -488,20 +648,20 @@
   "date": "2026-11-26"
  },
  "/interview/mean-stack/levels/1/articles/day-1/": {
-  "hash": "ffb64277cea043a6",
-  "date": "2026-11-26"
+  "hash": "cff96257d6c33b66",
+  "date": "2026-12-05"
  },
  "/interview/mean-stack/levels/1/articles/day-2/": {
-  "hash": "043bd7a0e61b733c",
-  "date": "2026-11-26"
+  "hash": "0b92bb0d77d2cbaf",
+  "date": "2026-12-05"
  },
  "/interview/mean-stack/levels/1/articles/day-3/": {
-  "hash": "73189e86d182dabf",
-  "date": "2026-11-26"
+  "hash": "48247de10ffe6778",
+  "date": "2026-12-05"
  },
  "/interview/mean-stack/levels/1/articles/day-4/": {
-  "hash": "6fa491a83a69bd8b",
-  "date": "2026-11-26"
+  "hash": "7572faeb88d6854a",
+  "date": "2026-12-05"
  },
  "/interview/mern-stack-gen-ai/": {
   "hash": "207615ce724efd22",
@@ -512,16 +672,16 @@
   "date": "2026-11-26"
  },
  "/interview/mern-stack-gen-ai/levels/1/articles/day-1/": {
-  "hash": "31816abaaf169e92",
-  "date": "2026-11-26"
+  "hash": "5d3a94520a31c684",
+  "date": "2026-12-05"
  },
  "/interview/mern-stack-gen-ai/levels/1/articles/day-2/": {
-  "hash": "17818f80ec0ed5e8",
-  "date": "2026-11-26"
+  "hash": "ad8c49023d71525c",
+  "date": "2026-12-05"
  },
  "/interview/mern-stack-gen-ai/levels/1/articles/day-3/": {
-  "hash": "ac5f007be6c1014f",
-  "date": "2026-11-26"
+  "hash": "fb98fef3913d8406",
+  "date": "2026-12-05"
  },
  "/interview/mern-stack/": {
   "hash": "4f4b9a27eedef562",
@@ -532,8 +692,8 @@
   "date": "2026-11-26"
  },
  "/interview/mern-stack/levels/1/articles/day-1/": {
-  "hash": "f9d1414e54f95cd3",
-  "date": "2026-11-26"
+  "hash": "0838f979f64719cf",
+  "date": "2026-12-05"
  },
  "/interview/net-full-stack/": {
   "hash": "819352b5c329d687",
@@ -544,16 +704,16 @@
   "date": "2026-11-26"
  },
  "/interview/net-full-stack/levels/1/articles/day-1/": {
-  "hash": "b1ef531299054d3c",
-  "date": "2026-11-26"
+  "hash": "a1b09b0335027801",
+  "date": "2026-12-05"
  },
  "/interview/net-full-stack/levels/1/articles/day-2/": {
-  "hash": "b29590dfc244a201",
-  "date": "2026-11-26"
+  "hash": "fe5e6bd4e195fa57",
+  "date": "2026-12-05"
  },
  "/interview/net-full-stack/levels/1/articles/day-3/": {
-  "hash": "232bf5381fa32a48",
-  "date": "2026-11-26"
+  "hash": "1a9363103adddfd5",
+  "date": "2026-12-05"
  },
  "/interview/prompt-engineering/": {
   "hash": "25d83f34d35496da",
@@ -564,16 +724,16 @@
   "date": "2026-11-26"
  },
  "/interview/prompt-engineering/levels/1/articles/day-1/": {
-  "hash": "7df641586b06672b",
-  "date": "2026-11-26"
+  "hash": "d51109c45fca42c5",
+  "date": "2026-12-05"
  },
  "/interview/prompt-engineering/levels/1/articles/day-2/": {
-  "hash": "acffc872dc1c59f9",
-  "date": "2026-11-26"
+  "hash": "36de8c7c82bbba6d",
+  "date": "2026-12-05"
  },
  "/interview/prompt-engineering/levels/1/articles/day-3/": {
-  "hash": "430e094894c779e0",
-  "date": "2026-11-26"
+  "hash": "3888f6ec88b299f9",
+  "date": "2026-12-05"
  },
  "/interview/python-full-stack/": {
   "hash": "a2161dbbd58fffbe",
@@ -584,20 +744,20 @@
   "date": "2026-11-26"
  },
  "/interview/python-full-stack/levels/1/articles/day-1/": {
-  "hash": "eb61a30051581a38",
-  "date": "2026-11-26"
+  "hash": "e95255ea513a7bc7",
+  "date": "2026-12-05"
  },
  "/interview/python-full-stack/levels/1/articles/day-2/": {
-  "hash": "c21aa72105a25920",
-  "date": "2026-11-26"
+  "hash": "d8232711a690925b",
+  "date": "2026-12-05"
  },
  "/interview/python-full-stack/levels/1/articles/day-3/": {
-  "hash": "75f4f96152e26c4f",
-  "date": "2026-11-26"
+  "hash": "4db4291a7b29184b",
+  "date": "2026-12-05"
  },
  "/interview/python-full-stack/levels/1/articles/day-4/": {
-  "hash": "e01cac53016e0bec",
-  "date": "2026-11-26"
+  "hash": "1e2850499fc1f580",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/": {
   "hash": "e398ee0c2a0584b1",
@@ -608,44 +768,44 @@
   "date": "2026-11-26"
  },
  "/interview/python-training-course/levels/1/articles/day-1/": {
-  "hash": "f403f5db5cff9c45",
-  "date": "2026-11-26"
+  "hash": "ec481d532d3ba120",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/1/articles/day-2/": {
-  "hash": "1a5457547aedc656",
-  "date": "2026-11-26"
+  "hash": "16f1515a27ef1128",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/1/articles/day-3/": {
-  "hash": "ccd6a16a2902ff44",
-  "date": "2026-11-26"
+  "hash": "a1fcbbeb53844233",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/1/articles/day-4/": {
-  "hash": "ee4084c92ceddb77",
-  "date": "2026-11-26"
+  "hash": "d2b463d006fd7d7e",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/1/articles/day-5/": {
-  "hash": "7f0910544cf71f9f",
-  "date": "2026-11-26"
+  "hash": "d5fb3802b453c4b9",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/1/articles/day-6/": {
-  "hash": "72eb9725a7ff07d9",
-  "date": "2026-11-26"
+  "hash": "61641116ca090303",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/1/articles/day-7/": {
-  "hash": "1c39e69ead185487",
-  "date": "2026-11-26"
+  "hash": "8f265a29fa67600d",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/2/": {
   "hash": "c9befcdff709fc79",
   "date": "2026-11-26"
  },
  "/interview/python-training-course/levels/2/articles/day-8/": {
-  "hash": "24bcfcc4a33f96be",
-  "date": "2026-11-26"
+  "hash": "788a1caf27421e24",
+  "date": "2026-12-05"
  },
  "/interview/python-training-course/levels/2/articles/day-9/": {
-  "hash": "f793f88a93d7bedb",
-  "date": "2026-11-26"
+  "hash": "1175e6307d1e0458",
+  "date": "2026-12-05"
  },
  "/interview/react-full-stack/": {
   "hash": "a1929ed42857a96d",
@@ -656,20 +816,20 @@
   "date": "2026-11-26"
  },
  "/interview/react-full-stack/levels/1/articles/day-1/": {
-  "hash": "bfee28c0664421a9",
-  "date": "2026-11-26"
+  "hash": "46d02fdff6ac813a",
+  "date": "2026-12-05"
  },
  "/interview/react-full-stack/levels/1/articles/day-2/": {
-  "hash": "83b7cebb9e0464bd",
-  "date": "2026-11-26"
+  "hash": "a848b723ded5f966",
+  "date": "2026-12-05"
  },
  "/interview/react-full-stack/levels/1/articles/day-3/": {
-  "hash": "2e7e38b49e6d909e",
-  "date": "2026-11-26"
+  "hash": "3d7f79f29d0ff3e0",
+  "date": "2026-12-05"
  },
  "/interview/react-full-stack/levels/1/articles/day-4/": {
-  "hash": "d36ac01dceb1cc4d",
-  "date": "2026-11-26"
+  "hash": "7b4f4cfd882bfe56",
+  "date": "2026-12-05"
  },
  "/interview/vibe-coding-with-ai/": {
   "hash": "d8edbf27946eb9ad",
@@ -680,20 +840,20 @@
   "date": "2026-11-26"
  },
  "/interview/vibe-coding-with-ai/levels/1/articles/day-1/": {
-  "hash": "3dfb05922704cc29",
-  "date": "2026-11-26"
+  "hash": "fd8d03dd063db6d6",
+  "date": "2026-12-05"
  },
  "/interview/vibe-coding-with-ai/levels/1/articles/day-2/": {
-  "hash": "79c461bba3f22793",
-  "date": "2026-11-26"
+  "hash": "249c3d098b4651b8",
+  "date": "2026-12-05"
  },
  "/interview/vibe-coding-with-ai/levels/1/articles/day-3/": {
-  "hash": "de0cddec4cd87bfb",
-  "date": "2026-11-26"
+  "hash": "fedc490937575a69",
+  "date": "2026-12-05"
  },
  "/interview/vibe-coding-with-ai/levels/1/articles/day-4/": {
-  "hash": "52c6d97bb2765b0b",
-  "date": "2026-11-26"
+  "hash": "6705bda9c0875463",
+  "date": "2026-12-05"
  },
  "/latest-jobs/": {
   "hash": "6b713c80469b9ab5",
@@ -811,10 +971,6 @@
   "hash": "1b3acc98ad72da7f",
   "date": "2026-11-26"
  },
- "/projects": {
-  "hash": "416ca80fc20fccbe",
-  "date": "2026-11-30"
- },
  "/policies": {
   "hash": "d18119374b9b6e64",
   "date": "2026-11-30"
@@ -829,6 +985,10 @@
  },
  "/program/vibe-coding-with-ai": {
   "hash": "e880bc56236bd177",
+  "date": "2026-11-30"
+ },
+ "/projects": {
+  "hash": "416ca80fc20fccbe",
   "date": "2026-11-30"
  },
  "/visual-lab/": {
