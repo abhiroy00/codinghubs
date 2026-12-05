@@ -55,6 +55,7 @@ test("photo replaces Login and account disclosure navigates and closes with keyb
   await expect(panel).toContainText(user.email);
   await expect(panel.getByRole("link")).toHaveText([
     "My account↗",
+    "Student Portal↗",
     "Courses & progress↗",
     "Support↗",
     "Locations↗",
@@ -164,7 +165,8 @@ test('desktop profile hover shows every option and stays open across the panel g
   const panel = page.locator('.sh-account-panel');
   await trigger.hover();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel.getByRole('link')).toHaveText(['My account↗', 'Courses & progress↗', 'Support↗', 'Locations↗']);
+  await expect(panel.getByRole('link')).toHaveText(['My account↗', 'Student Portal↗', 'Courses & progress↗', 'Support↗', 'Locations↗']);
+  await expect(panel.getByRole('link', { name: 'Student Portal' })).toHaveAttribute('href', '/lms/');
   await expect(panel.getByRole('button', { name: 'Logout', exact: true })).toBeVisible();
   const button = (await trigger.boundingBox())!;
   await page.mouse.move(button.x + button.width / 2, button.y + button.height + 6);
@@ -259,6 +261,7 @@ test("Store and My Orders are removed from the menu, profile and old routes", as
   await page.locator(".sh-account-trigger").click();
   await expect(page.locator(".sh-account-panel").getByRole("link")).toHaveText([
     "My account↗",
+    "Student Portal↗",
     "Courses & progress↗",
     "Support↗",
     "Locations↗",

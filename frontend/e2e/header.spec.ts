@@ -15,7 +15,8 @@ test('all shells share the requested primary order and existing destinations', a
     const h = header(page), nav = primary(page)
     await expect(h).toHaveCount(1)
     await expect(h).toBeVisible()
-    await expect(nav.locator(':scope > a:not(.sh-mobile-login), :scope > .sh-res > button')).toHaveText(['Courses', 'Demo Videos', 'Projects', 'Certificates', 'Careers', 'Resources'])
+    await expect(nav.locator(':scope > a:not(.sh-mobile-login), :scope > .sh-res > button')).toHaveText(['Courses', 'Student Portal', 'Demo Videos', 'Projects', 'Certificates', 'Careers', 'Resources'])
+    await expect(nav.getByRole('link', { name: 'Student Portal', exact: true })).toHaveAttribute('href', '/lms/')
     await expect(nav.getByRole('link', { name: 'Certificates', exact: true })).toHaveAttribute('href', '/certificates/')
     await expect(h.getByRole('button', { name: 'Book Free Demo', exact: true })).toBeVisible()
     await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', '/projects')
@@ -166,6 +167,7 @@ test('header, mobile menu and CTA fit 320px through desktop', async ({ page }) =
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (width <= 1100) {
       await header(page).getByRole('button', { name: 'Open menu', exact: true }).click()
+      await expect(primary(page).getByRole('link', { name: 'Student Portal', exact: true })).toBeVisible()
       await expect(primary(page).getByRole('link', { name: 'Demo Videos', exact: true })).toHaveAttribute('href', '/demo-videos')
       await page.keyboard.press('Escape')
       await expect(primary(page)).toBeHidden()
