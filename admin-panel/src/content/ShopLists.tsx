@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { LiveActions } from './LiveActions'
+import { PUBLIC_BASE } from './liveUrl'
 import { Link } from 'react-router-dom'
 import { adminApi, type Paged } from '../api'
 import { ConfirmDelete } from './EditorShell'
@@ -18,9 +20,8 @@ interface Cfg {
   filter?: { name: string; label: string; options: [string, string][] }
 }
 const CFG: Partial<Record<Kind, Cfg>> = {
-  projects: { title: 'Projects', noun: 'project', path: 'projects', extraHead: 'Difficulty', extra: (r) => `${r.difficulty ?? ''}${r.product ? ' · paid' : ''}`, filter: { name: 'difficulty', label: 'All difficulties', options: [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']] } },
-  'project-guides': { title: 'Project guides', noun: 'project guide', path: 'project-guides', extraHead: 'Access', extra: (r) => r.access_type, filter: { name: 'access', label: 'Any access', options: [['free', 'Free'], ['account', 'Account'], ['paid', 'Paid'], ['included', 'Included']] } },
-  products: { title: 'Products', noun: 'product', path: 'products', extraHead: 'Type · access', extra: (r) => Number(r.price) <= 0 && ['digital', 'mixed'].includes(r.product_type) ? `${r.product_type} · Free direct download` : `${r.product_type} · ₹${r.price}`, filter: { name: 'type', label: 'All types', options: [['digital', 'Digital'], ['physical', 'Physical'], ['mixed', 'Mixed']] } },
+  projects: { title: 'Projects', noun: 'project', path: 'projects', extraHead: 'Difficulty', extra: (r) => `${r.difficulty ?? ''}${r.files_restricted ? ' · restricted files' : ''}`, filter: { name: 'difficulty', label: 'All difficulties', options: [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']] } },
+  'project-guides': { title: 'Project guides', noun: 'project guide', path: 'project-guides', extraHead: 'Access', extra: (r) => r.access_type, filter: { name: 'access', label: 'Any access', options: [['free', 'Free'], ['account', 'Account'], ['restricted', 'Restricted'], ['included', 'Included']] } },
 }
 
 export function ShopList({ kind }: { kind: Kind }) {
@@ -117,14 +118,14 @@ export function ShopList({ kind }: { kind: Kind }) {
                 const live = r.status === 'published' || r.status === 'scheduled'
                 return (
                   <tr key={r.id}>
-                    <td><Link to={kind === 'products' && (r.product_type !== 'digital' || Number(r.price) > 0) ? `/products/advanced/${r.id}` : `/${kind}/edit/${r.id}`}><strong>{r.title}</strong></Link>{r.is_featured && <span className="ad-badge tone-pin"> Featured</span>}<br /><small className="ad-muted">/{r.slug}</small></td>
+                    <td><Link to={`/${kind}/edit/${r.id}`}><strong>{r.title}</strong></Link>{r.is_featured && <span className="ad-badge tone-pin"> Featured</span>}<br /><small className="ad-muted">/{r.slug}</small></td>
                     <td><span className={`ad-badge st-${r.status}`}>{r.status}</span></td>
                     <td>{cfg.extra(r) || '—'}</td>
                     <td>{fmtDate(r.published_at)}</td>
                     <td>{fmtDate(r.updated_at)}</td>
                     <td className="ad-actions">
-                      <Link className="ad-link" to={kind === 'products' && (r.product_type !== 'digital' || Number(r.price) > 0) ? `/products/advanced/${r.id}` : `/${kind}/edit/${r.id}`}>Edit</Link>
-                      <button type="button" className="ad-link" onClick={() => void preview(r)}>Preview</button>
+                      <Link className="ad-link" to={`/${kind}/edit/${r.id}`}>Edit</Link>
+                      <LiveActions base={PUBLIC_BASE[kind]} slug={r.slug} status={r.status} publishedAt={r.published_at} onPreview={() => void preview(r)} />
                       <button type="button" className="ad-link" onClick={() => void act(r, live ? 'unpublish' : 'publish')}>{live ? 'Unpublish' : 'Publish'}</button>
                       <button type="button" className="ad-link ad-danger" onClick={() => setDel(r)}>Delete</button>
                     </td>

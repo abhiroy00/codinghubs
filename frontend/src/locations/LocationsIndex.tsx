@@ -5,25 +5,36 @@ import { useScopedStylesheet } from '../hooks/useScopedStylesheet'
 import { INSTITUTE } from '../pages/free-session/data'
 import { FsIcon } from '../pages/free-session/icons'
 import { EnquiryForm } from './EnquiryForm'
-import { FsFooter, FsHeader } from './FsShell'
+import { FsHeader } from './FsShell'
+import { SiteFooter } from '../components/SiteFooter'
 import { Marquee } from './Marquee'
-import { COURSE_NAMES, GROUP_LABELS, GROUP_ORDER, HEAD_OFFICE, LOCATIONS, locationPath } from './registry'
-import { INDEX_TITLE } from './seo'
+import { CAMPUSES, COURSE_NAMES, GROUP_LABELS, GROUP_ORDER, LOCATIONS, locationPath } from './registry'
+import './locations-index.css'
+import { INDEX_TITLE, INDEX_DESCRIPTION, indexJsonLd } from './seo'
+import { LOGO_URL, pageSeo } from '../seo/site'
+import { useSeo } from '../seo/useSeo'
+
+const INDEX_SEO = pageSeo({ path: '/locations/', title: INDEX_TITLE, description: INDEX_DESCRIPTION, image: LOGO_URL, indexable: true, jsonLd: indexJsonLd() })
 import type { LocationGroup } from './types'
+import { HeroVideo } from '../components/HeroVideo'
+import { AnimatedCard } from '../components/ui'
+
+/** Card thumbnails: AVIF/WebP at 400w and 640w next to the original JPG (kept as the fallback). */
+const THUMB_SIZES = '(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw'
+const thumbSet = (slug: string, ext: 'avif' | 'webp') => `/assets/ai/loc/thumb/${slug}-w400.${ext} 400w, /assets/ai/loc/thumb/${slug}-w640.${ext} 640w`
 
 const PERKS = [
   { i: 'i-monitor', t: 'Learn online', d: 'The free demo and 15-day programs are live and online, so learners anywhere in NCR can join.' },
-  { i: 'i-pin', t: 'Honest about location', d: 'One official head office at Netaji Subhash Place. No fake local branches.' },
+  { i: 'i-pin', t: 'Honest about location', d: 'One head office and classroom at Netaji Subhash Place, Pitampura. Other area guides are for online learners; no fake local branches.' },
   { i: 'i-check', t: 'Written per locality', d: 'Each guide is written for its own area and audience, not copy-pasted.' },
 ]
 
 export function LocationsIndex() {
+  useSeo(INDEX_SEO)
   useScopedStylesheet([
     FS_CSS,
-    'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
   ])
   useEffect(() => {
-    document.title = INDEX_TITLE
     window.scrollTo(0, 0)
   }, [])
 
@@ -33,6 +44,14 @@ export function LocationsIndex() {
     const h = new URLSearchParams(window.location.search).get('region') || ''
     if ((GROUP_ORDER as string[]).includes(h)) setGroup(h as LocationGroup)
   }, [])
+  // Keep ?region= in the address bar so a filtered view can be shared and the footer's region links keep working.
+  function chooseGroup(next: LocationGroup | 'all') {
+    setGroup(next)
+    const url = new URL(window.location.href)
+    if (next === 'all') url.searchParams.delete('region')
+    else url.searchParams.set('region', next)
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+  }
 
   const filtered = useMemo(() => {
     const t = q.trim().toLowerCase()
@@ -45,7 +64,7 @@ export function LocationsIndex() {
     <div className="fs-page">
       <FsHeader />
       <main id="main">
-        <section className="lx-hero" aria-labelledby="idx-title">
+        <section className="lx-hero hv-host" aria-labelledby="idx-title"><HeroVideo clip="locations" />
           <span className="lx-blob lx-b1" aria-hidden="true"></span>
           <span className="lx-blob lx-b2" aria-hidden="true"></span>
           <span className="lx-blob lx-b3" aria-hidden="true"></span>
@@ -69,7 +88,7 @@ export function LocationsIndex() {
             <ul className="lx-chips" aria-label="Highlights">
               <li><strong>{LOCATIONS.length}</strong> area guides</li>
               <li><strong>2-hour</strong> free live online demo</li>
-              <li><strong>NSP, Delhi</strong> official head office</li>
+              <li><strong>NSP, Pitampura</strong> head office &amp; classroom</li>
             </ul>
           </div>
         </section>
@@ -87,11 +106,11 @@ export function LocationsIndex() {
 
             <div className="lx-filter">
               <div className="lx-tabs" role="group" aria-label="Filter by region">
-                <button type="button" className="lx-tab" aria-pressed={group === 'all'} onClick={() => setGroup('all')}>
+                <button type="button" className="lx-tab" aria-pressed={group === 'all'} onClick={() => chooseGroup('all')}>
                   All <span>{LOCATIONS.length}</span>
                 </button>
                 {GROUP_ORDER.map((g) => (
-                  <button key={g} type="button" className={`lx-tab g-${g}`} aria-pressed={group === g} onClick={() => setGroup(g)}>
+                  <button key={g} type="button" className={`lx-tab g-${g}`} aria-pressed={group === g} onClick={() => chooseGroup(g)}>
                     {GROUP_LABELS[g]} <span>{LOCATIONS.filter((l) => l.group === g).length}</span>
                   </button>
                 ))}
@@ -101,6 +120,10 @@ export function LocationsIndex() {
                 <input id="loc-q" type="search" placeholder="Search your area, e.g. Laxmi Nagar, Sector 62" value={q} onChange={(e) => setQ(e.target.value)} />
               </div>
             </div>
+            <div className="lx-avail" aria-label="How you can learn">
+              <p><span className="lx-dot lx-dot-online" aria-hidden="true" /><strong>Online live</strong> classes and the free demo are available from every area listed.</p>
+              <p><span className="lx-dot lx-dot-office" aria-hidden="true" /><strong>In person</strong> at our head office and classroom in Netaji Subhash Place, Pitampura, Delhi. <a href="#head-office">Contact us before visiting</a>.</p>
+            </div>
             <p className="lx-count" role="status" aria-live="polite">
               Showing {filtered.length} of {LOCATIONS.length} locations
             </p>
@@ -108,16 +131,21 @@ export function LocationsIndex() {
             <ul className="lx-grid">
               {filtered.map((l, i) => (
                 <li key={l.slug} style={{ ['--i' as string]: i }}>
-                  <Link to={locationPath(l.slug)} className={`lx-card g-${l.group}`}>
-                    <img className="lx-thumb" src={`/assets/ai/loc/thumb/${l.slug}.jpg`} alt="" width={640} height={363} loading="lazy" decoding="async" />
+                  <AnimatedCard bare as={Link} to={locationPath(l.slug)} className={`lx-card ui-zoom g-${l.group}`}>
+                    <picture>
+                      <source type="image/avif" srcSet={thumbSet(l.slug, 'avif')} sizes={THUMB_SIZES} />
+                      <source type="image/webp" srcSet={thumbSet(l.slug, 'webp')} sizes={THUMB_SIZES} />
+                      <img className="lx-thumb" src={`/assets/ai/loc/thumb/${l.slug}.jpg`} alt="" width={640} height={363} loading="lazy" decoding="async" />
+                    </picture>
                     <span className="lx-badge" aria-hidden="true">{String(LOCATIONS.indexOf(l) + 1).padStart(2, '0')}</span>
                     <span className="lx-tag">{GROUP_LABELS[l.group]}</span>
                     <strong>AI Course in {l.short}</strong>
+                    <span className="lx-mode">{l.slug === 'ai-course-in-pitampura-delhi' || l.slug === 'ai-course-in-nsp-delhi' ? 'Classroom + online live' : 'Online live · Classroom at NSP, Pitampura'}</span>
                     <span className="lx-blurb">{l.blurb}</span>
                     <span className="lx-go">
                       Read the guide <FsIcon id="i-arrow" />
                     </span>
-                  </Link>
+                  </AnimatedCard>
                 </li>
               ))}
             </ul>
@@ -143,7 +171,7 @@ export function LocationsIndex() {
           </div>
         </section>
 
-        <Marquee title="Courses at Coding Hubs" tone="navy" reverse items={COURSE_NAMES.map((c) => ({ label: c, href: '/#courses' }))} />
+        <Marquee title="Courses at Coding Hubs" tone="navy" reverse items={COURSE_NAMES.map((c) => ({ label: c, href: '/courses/' }))} />
 
         <section className="lx-cta" id="enquire" aria-labelledby="idx-cta">
           <span className="lx-blob lx-b2" aria-hidden="true"></span>
@@ -168,23 +196,25 @@ export function LocationsIndex() {
         <section className="loc-office" id="head-office" aria-labelledby="idx-ho">
           <div className="wrap loc-office-in">
             <div>
-              <p className="eyebrow">Head Office</p>
-              <h2 id="idx-ho">Where to find us</h2>
-              <address>
-                <strong>Head Office:</strong> {HEAD_OFFICE.line}.
-              </address>
+              <p className="eyebrow">Where we teach</p>
+              <h2 id="idx-ho">Our classroom in Delhi</h2>
+              <div className="lx-campuses">
+                {CAMPUSES.map((c) => (
+                  <div key={c.name}><b>{c.name}</b><small>{c.role}</small><address>{c.address}</address></div>
+                ))}
+              </div>
               <p>
-                All of our location guides refer to this single official address. Please contact us before visiting so a counsellor can confirm current
-                arrangements for your enquiry.
+                The area guides on this page are written for learners in those areas, most of whom join live online. Please contact us before visiting the
+                classroom so a counsellor can confirm the batch and timing for your enquiry.
               </p>
             </div>
             <div className="loc-office-cta">
-              <a href="/#courses" className="btn btn-yellow btn-lg">Explore AI Course</a>
+              <a href="/courses/" className="btn btn-yellow btn-lg">Explore AI Course</a>
             </div>
           </div>
         </section>
       </main>
-      <FsFooter />
+      <SiteFooter />
     </div>
   )
 }

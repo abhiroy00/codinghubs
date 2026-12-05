@@ -37,7 +37,7 @@ export async function logoutAdminSession() {
   await withSessionLock(async () => {
     const refresh = adminTokens.refresh()
     adminTokens.clear()
-    if (refresh) await axios.post(`${BASE}/auth/logout/`, { refresh }, { timeout: 5000 })
+    if (refresh) await axios.post(`${BASE}/lms/v1/workspace/logout/`, { refresh }, { timeout: 5000 })
   })
 }
 
@@ -110,6 +110,9 @@ export interface Lead {
   id: number
   name: string
   phone: string
+  email: string
+  education: string
+  whatsapp_consent: boolean
   course: string
   mode: 'demo' | 'expert'
   source_page: string

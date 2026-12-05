@@ -1,0 +1,168 @@
+/* Background video for page heroes (HeroVideo.tsx).
+   Usage: give the hero element the `hv-host` class and render <HeroVideo /> as its first child.
+   Clip sources and licenses: public/assets/hero/video/SOURCE.md */
+
+/* ---------- layers (shared by every hero) ---------- */
+.hv-host {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hv-host.hv-host.hv-host { margin-top: 0 !important; }
+/* Start page banners at the header; keep learning breadcrumbs over the banner. */
+.bl-main:has(.hv-host) {
+  position: relative;
+  padding-top: 0 !important;
+}
+.bl-main:has(.hv-host) > .breadcrumb {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline: 0;
+  z-index: 2;
+  color: #d3dcea;
+}
+.bl-main:has(.hv-host) > .breadcrumb a { color: #ffffff; }
+.bl-main:has(> .breadcrumb) .hv-host {
+  padding-top: clamp(3.5rem, 5vw, 5.5rem) !important;
+}
+/* Still/video sits below the hero's own decorations (-2/-1) and content. Nothing in it takes clicks. */
+.hv-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  /* Navy base until the still (.hv-still, AVIF/WebP <picture>) paints; no CSS image, so nothing downloads twice. */
+  background: #0b1424;
+}
+/* The still image fills the band; the clip and the overlay (::after) stack above it in DOM order. */
+.hv-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hv-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hv-bg.is-playing .hv-video { opacity: 1; }
+/* Dark brand-tinted overlay keeps headlines and buttons readable over any frame of the clip. */
+.hv-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 22%, rgba(0, 98, 250, 0.22) 0%, rgba(0, 98, 250, 0) 70%),
+    linear-gradient(180deg, rgba(6, 11, 22, 0.8) 0%, rgba(6, 11, 22, 0.72) 42%, rgba(6, 11, 22, 0.88) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-video { transition: none; }
+}
+
+/* Very tall hosts: keep the clip to the top band and fade it out instead of stretching it down the page. */
+.hv-host.hv-tall > .hv-bg {
+  bottom: auto;
+  height: min(100%, 640px);
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+}
+
+/* ---------- text and controls recoloured for the dark background ---------- */
+/* public/free-session.css loads after this file and pins these heroes' light-theme colours with
+   !important, so these overrides need !important and a tripled host class to outrank them. They only apply inside .hv-host heroes. */
+/* Colours on the dark background; the accent is for gradient headline words and stats. */
+.hv-host {
+  --hv-ink: #ffffff;
+  --hv-text: #d3dcea;
+  --hv-kicker: #dbe4f3;
+  --hv-accent: #9cc0ff;
+  --hv-accent-grad: linear-gradient(90deg, #8fb8ff 0%, #b8d2ff 50%, #e2edff 100%);
+}
+
+/* Card heroes: courses, course and interview-prep pages, FAQ, AI hub, blog, projects, guides, our work. */
+.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--hv-text) !important;
+}
+.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero) h1,
+.hv-host.hv-host.hv-host.csx-hero h1 span { color: var(--hv-ink) !important; }
+.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero) :is(.csx-kicker, .learn-kicker, .bl-eyebrow, .pj-eyebrow, .ow-eyebrow) { color: var(--hv-kicker) !important; }
+.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero) :is(p, li, small, dt, dd, span):not(h1 *, a *, button *, label *) { color: var(--hv-text) !important; }
+.hv-host.hv-host.hv-host:is(.bl-hero, .pj-hero, .ow-hero) h1 span,
+.hv-host.hv-host.hv-host.csx-hero h1 em { background-image: var(--hv-accent-grad) !important; }
+.hv-host.hv-host.hv-host:is(.bl-hero, .pj-hero, .ow-hero) strong,
+.hv-host.hv-host.hv-host.learn-hero a:not([class]) { color: var(--hv-accent) !important; }
+/* Keep form fields (search boxes) as they are: light field, dark text. */
+.hv-host.hv-host.hv-host :is(input, select, textarea) { color: #0c1220 !important; }
+
+/* Primary buttons: brand blue instead of near-black, which disappears on the dark video. */
+.hv-host.hv-host.hv-host :is(.csx-pill:not(.csx-pill-ghost), .learn-button:not(.learn-button-quiet), .btn-yellow, .academy-primary) {
+  background: var(--ch-brand, #0062fa) !important;
+  border-color: var(--ch-brand, #0062fa) !important;
+  color: #ffffff !important;
+}
+.hv-host.hv-host.hv-host :is(.csx-pill:not(.csx-pill-ghost), .learn-button:not(.learn-button-quiet), .btn-yellow, .academy-primary):hover {
+  background: var(--ch-brand-strong, #004bd6) !important;
+  border-color: var(--ch-brand-strong, #004bd6) !important;
+}
+/* Secondary buttons: outlined white. */
+.hv-host.hv-host.hv-host :is(.csx-pill-ghost, .learn-button-quiet) {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+.hv-host.hv-host.hv-host :is(.csx-pill-ghost, .learn-button-quiet):hover { border-color: #ffffff !important; background: rgba(255, 255, 255, 0.16) !important; }
+.hv-host.hv-host.hv-host :focus-visible { outline-color: #ffffff !important; }
+
+/* Full-width heroes: book a tutor, latest jobs. */
+.hv-host.hv-host.hv-host.tutors-hero { color: var(--hv-text) !important; }
+.hv-host.hv-host.hv-host.tutors-hero :is(h1, .display-lg) { color: var(--hv-ink) !important; }
+.hv-host.hv-host.hv-host.tutors-hero h1 span { background-image: var(--hv-accent-grad) !important; }
+.hv-host.hv-host.hv-host.tutors-hero .eyebrow { color: var(--hv-kicker) !important; }
+.hv-host.hv-host.hv-host.tutors-hero :is(.lede, p, nav a, nav span) { color: var(--hv-text) !important; }
+
+/* Policies. */
+.hv-host.hv-host.hv-host.page-hero h1,
+.hv-host.hv-host.hv-host.page-hero h1 span { color: var(--hv-ink) !important; }
+.hv-host.hv-host.hv-host.page-hero .eyebrow { color: var(--hv-accent) !important; }
+
+/* Learning library (/learn). The illustration panel keeps its own light card. */
+.hv-host.hv-host.hv-host.academy-hero {
+  /* Full width (out of the learning frame's column); the content stays in that column. */
+  max-width: none !important;
+  margin-inline: calc(50% - 50vw) !important;
+  padding-inline: calc(50vw - 50% + clamp(1.25rem, 3vw, 2.5rem)) !important;
+}
+.hv-host.hv-host.hv-host.academy-hero h1 { color: var(--hv-ink) !important; }
+.hv-host.hv-host.hv-host.academy-hero h1 em { color: var(--hv-accent) !important; }
+.hv-host.hv-host.hv-host.academy-hero :is(.academy-eyebrow, .academy-lead, .academy-principles, .academy-principles span) { color: var(--hv-text) !important; }
+.hv-host.hv-host.hv-host.academy-hero .academy-secondary { color: var(--hv-ink) !important; }
+
+/* Blog article: title block over the clip; the article's own cover image stays on top. */
+.hv-host.hv-host.hv-host.bl-reader-hero { background: transparent !important; }
+.hv-host.hv-host.hv-host.bl-reader-hero h1 { color: var(--hv-ink) !important; }
+.hv-host.hv-host.hv-host.bl-reader-hero :is(.bl-deck, .bl-meta, .bl-meta span, .bl-meta time) { color: var(--hv-text) !important; }
+.hv-host.hv-host.hv-host.bl-reader-hero .bl-cat a { color: var(--hv-accent) !important; }
+
+/* ---------- full-width banners ---------- */
+/* Card heroes break out of the page container to the screen edges (html/body use overflow-x: clip in
+   free-session.css, so this never adds a horizontal scrollbar). Padding keeps the content in its
+   original column: in both margin and padding, % is the container's width. */
+.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero) {
+  width: auto !important;
+  max-width: none !important;
+  margin-inline: calc(50% - 50vw) !important;
+  padding-inline: calc(50vw - 50% + clamp(1.25rem, 3vw, 2.5rem)) !important;
+  border-inline: 0 !important;
+  border-radius: 0 !important;
+}
+
+.bl-main:has(.hv-host) > .breadcrumb [aria-current="page"] { color: #d3dcea !important; }

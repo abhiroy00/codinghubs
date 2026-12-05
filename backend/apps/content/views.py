@@ -1,24 +1,25 @@
+import re
 import logging
-import os
 import uuid
 from io import BytesIO
 
 from django.conf import settings
 from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
-from django.db.models import Count, Q
-from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect
+from django.db.models import F, Count, Q
+from django.http import Http404, HttpResponsePermanentRedirect
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from PIL import Image, UnidentifiedImageError
 from rest_framework import generics, permissions, serializers, status
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
-from rest_framework.throttling import ScopedRateThrottle, UserRateThrottle
+from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 
 from . import services
 from .models import Blog, BlogCategory, BlogTag, CaseStudy, ContentRevision, Testimonial
+from .sanitize import word_count
 from .serializers import (
     BlogAdminSerializer,
     BlogCardSerializer,
@@ -26,7 +27,6 @@ from .serializers import (
     CaseStudyAdminSerializer,
     CategorySerializer,
     TagSerializer,
-    public_client,
 )
 
 logger = logging.getLogger(__name__)
@@ -42,6 +42,10 @@ class AdminPage(PageNumberPagination):
     page_size = 20
     page_size_query_param = 'page_size'
     max_page_size = 100
+
+
+class AdminBlogPage(AdminPage):
+    max_page_size = 500
 
 
 class IsStaff(permissions.BasePermission):
@@ -89,14 +93,19 @@ class PublicBlogList(generics.ListAPIView):
         qs = public_blog_qs()
         p = self.request.query_params
         if q := p.get('q', '').strip()[:100]:
-            qs = qs.filter(Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(tags__name__icontains=q)).distinct()
+            qs = qs.filter(
+                Q(title__icontains=q)
+                | Q(excerpt__icontains=q)
+                | Q(category__name__icontains=q)
+                | Q(tags__name__icontains=q)
+            ).distinct()
         if c := p.get('category'):
             qs = qs.filter(category__slug=c)
         if t := p.get('tag'):
             qs = qs.filter(tags__slug=t)
         if p.get('featured') in ('1', 'true'):
             qs = qs.filter(is_featured=True)
-        return qs.order_by('-published_at')
+        return qs.order_by('-published_at', '-created_at', '-id')
 
     def list(self, request, *args, **kwargs):
         return public_cache(super().list(request, *args, **kwargs))
@@ -112,8 +121,8 @@ class PublicBlogDetail(APIView):
 
     def get(self, request, slug):
         obj, preview = load_public_or_preview(Blog, request, slug, public_blog_qs())
-        if isinstance(obj, str):  # renamed slug
-            return HttpResponsePermanentRedirect(f'/api/blogs/{obj}/')
+        if isinstance(obj, str):  # renamed/merged/deleted slug
+            return HttpResponsePermanentRedirect(f'/api/blogs/{obj}/' if obj else '/api/blogs/')
         return Response(blog_detail_payload(obj, preview)) if preview else public_cache(Response(blog_detail_payload(obj, False)))
 
 
@@ -122,6 +131,8 @@ def load_public_or_preview(model, request, slug, qs):
     token = (getattr(request, 'query_params', None) or request.GET).get('preview')
     if token:
         obj = model.objects.filter(slug=slug).first()
+        if obj and qs.filter(pk=obj.pk).exists():
+            return obj, False  # already live: its preview is the public page (callers drop the token from the URL)
         if obj and services.check_preview_token(token, model.KIND, obj.pk):
             return obj, True
         raise Http404
@@ -129,8 +140,10 @@ def load_public_or_preview(model, request, slug, qs):
     if obj:
         return obj, False
     new = services.resolve_redirect(model.KIND, slug)
-    if new and qs.filter(slug=new).exists():
-        return new, False
+    if new is None:
+        raise Http404
+    if new == '' or qs.filter(slug=new).exists():
+        return new, False  # '' is the sentinel for "redirect to the listing page"
     raise Http404
 
 
@@ -141,10 +154,13 @@ def blog_detail_payload(obj, preview=False):
     if not related and obj.category_id:
         related = list(public_blog_qs().filter(category_id=obj.category_id).exclude(pk=obj.pk)[:3])
     data = BlogCardSerializer(obj).data | {
+        'featured_image_caption': obj.featured_image_caption,
         'content_html': body,
         'toc': toc if len(toc) >= 3 else [],
         'author_title': obj.author_title,
         'updated_at': obj.updated_at,
+        'gallery': obj.gallery or [],
+        'word_count': word_count(obj.content),
         'faq': [{'q': f['q'], 'a': services.sanitize_html(f['a'])} for f in obj.faq if f.get('q') and f.get('a')],
         'related': BlogCardSerializer(related, many=True).data,
         'seo': services.seo_for(obj, 'blog', preview),
@@ -188,7 +204,7 @@ class PublicCaseList(generics.ListAPIView):
             qs = qs.filter(industry__iexact=i)
         if t := p.get('technology'):
             qs = qs.filter(technologies__icontains=t)
-        return qs.order_by('-published_at')
+        return qs.order_by('-published_at', '-created_at', '-id')
 
     def list(self, request, *args, **kwargs):
         response = super().list(request, *args, **kwargs)
@@ -233,6 +249,7 @@ def case_detail_payload(obj, preview=False):
         'author_name': obj.author_name,
         'author_title': obj.author_title,
         'reading_time': obj.reading_time,
+        'word_count': sum(word_count(getattr(obj, field) or '') for field in ('overview', 'background', 'challenge', 'objectives', 'solution', 'implementation', 'results', 'lessons')),
         'updated_at': obj.updated_at,
         'related': CaseCardSerializer(related, many=True).data,
         'seo': services.seo_for(obj, 'case', preview),
@@ -246,7 +263,7 @@ class PublicCaseDetail(APIView):
     def get(self, request, slug):
         obj, preview = load_public_or_preview(CaseStudy, request, slug, public_case_qs())
         if isinstance(obj, str):
-            return HttpResponsePermanentRedirect(f'/api/case-studies/{obj}/')
+            return HttpResponsePermanentRedirect(f'/api/case-studies/{obj}/' if obj else '/api/case-studies/')
         return Response(case_detail_payload(obj, True)) if preview else public_cache(Response(case_detail_payload(obj, False)))
 
 
@@ -255,7 +272,7 @@ class AdminListMixin:
     pagination_class = AdminPage
     permission_classes = [ContentPermission]
 
-    ORDERING = {'date': 'published_at', 'updated': 'updated_at', 'title': 'title', 'status': 'status', 'created': 'created_at'}
+    ORDERING = {'date': 'published_at', 'updated': 'updated_at', 'title': 'title', 'status': 'status', 'created': 'created_at', 'views': 'view_count', 'clicks': 'gsc_clicks', 'impressions': 'gsc_impressions'}
 
     def filter_common(self, qs):
         p = self.request.query_params
@@ -263,7 +280,7 @@ class AdminListMixin:
             qs = qs.filter(Q(title__icontains=q) | Q(slug__icontains=q))
         if s := p.get('status'):
             qs = qs.filter(status=s)
-        order = p.get('ordering', '-updated')
+        order = p.get('ordering', '-created')
         field = self.ORDERING.get(order.lstrip('-'), 'updated_at')
         return qs.order_by(('-' if order.startswith('-') else '') + field, '-id')
 
@@ -271,6 +288,7 @@ class AdminListMixin:
 class AdminBlogList(AdminListMixin, generics.ListCreateAPIView):
     model_class = Blog
     serializer_class = BlogAdminSerializer
+    pagination_class = AdminBlogPage
 
     def get_queryset(self):
         qs = Blog.objects.select_related('category').prefetch_related('tags', 'related')
@@ -279,7 +297,20 @@ class AdminBlogList(AdminListMixin, generics.ListCreateAPIView):
         return self.filter_common(qs)
 
 
-class AdminBlogDetail(generics.RetrieveUpdateDestroyAPIView):
+class DeleteWithRedirectMixin:
+    """DELETE accepts {"redirect_to": "<slug>"} (another live post of this kind) or omits it to send the old
+    URL to the listing page instead of 404ing."""
+
+    def destroy(self, request, *args, **kwargs):
+        obj = self.get_object()
+        target = (request.data.get('redirect_to') or '').strip()
+        if target and not self.model_class.objects.public().filter(slug=target).exists():
+            return Response({'redirect_to': ['No live post with this slug.']}, status=400)
+        services.delete_with_redirect(obj, target)
+        return Response(status=204)
+
+
+class AdminBlogDetail(DeleteWithRedirectMixin, generics.RetrieveUpdateDestroyAPIView):
     model_class = Blog
     permission_classes = [ContentPermission]
     serializer_class = BlogAdminSerializer
@@ -297,7 +328,7 @@ class AdminCaseList(AdminListMixin, generics.ListCreateAPIView):
         return self.filter_common(qs)
 
 
-class AdminCaseDetail(generics.RetrieveUpdateDestroyAPIView):
+class AdminCaseDetail(DeleteWithRedirectMixin, generics.RetrieveUpdateDestroyAPIView):
     model_class = CaseStudy
     permission_classes = [ContentPermission]
     serializer_class = CaseStudyAdminSerializer
@@ -317,6 +348,9 @@ class ActionView(APIView):
         obj = get_object_or_404(self.model_class, pk=pk)
         kind = self.model_class.KIND
         if self.action == 'preview':
+            if self.model_class.objects.public().filter(pk=obj.pk).exists():
+                # A live item has nothing to preview; opening the public URL keeps a noindex preview link from being shared.
+                return Response({'url': f'{settings.SITE_URL}{services.BASE_PATH[kind]}/{obj.slug}', 'live': True})
             token = services.make_preview_token(kind, obj.pk)
             return Response({'url': f'{services.BASE_PATH[kind]}/{obj.slug}?preview={token}', 'expires_in': services.PREVIEW_MAX_AGE})
         if self.action == 'publish':
@@ -466,4 +500,94 @@ class PublicTestimonials(generics.ListAPIView):
 
     def list(self, request, *args, **kwargs):
         rows = Testimonial.objects.filter(is_published=True, permission_confirmed=True)[:12]
-        return Response([{'name': t.name, 'course': t.course, 'text': t.text, 'photo': t.photo_url} for t in rows])
+        return Response([{'name': t.name, 'course': t.course, 'text': t.text, 'photo': t.photo_url, 'rating': t.rating} for t in rows])
+
+
+class ReviewThrottle(AnonRateThrottle):
+    rate = '5/hour'
+
+
+class ReviewSubmissionSerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=80, trim_whitespace=True)
+    course = serializers.CharField(max_length=120, required=False, allow_blank=True, trim_whitespace=True)
+    text = serializers.CharField(min_length=20, max_length=1200, trim_whitespace=True)
+    rating = serializers.IntegerField(min_value=1, max_value=5)
+    permission = serializers.BooleanField()
+    website = serializers.CharField(required=False, allow_blank=True)  # honeypot: humans leave it empty
+
+    def validate_permission(self, value):
+        if not value:
+            raise serializers.ValidationError('Please allow us to show your review on the website.')
+        return value
+
+
+class SubmitReview(generics.GenericAPIView):
+    """Public review form. Reviews are stored unpublished; the team reads and publishes them in the admin."""
+
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ReviewThrottle]
+    serializer_class = ReviewSubmissionSerializer
+
+    def post(self, request):
+        data = self.get_serializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        v = data.validated_data
+        if not v.get('website'):
+            Testimonial.objects.create(
+                name=v['name'], course=v.get('course', ''), text=v['text'], rating=v['rating'],
+                permission_confirmed=True, is_published=False, submitted_by_user=True,
+            )
+        return Response({'detail': 'Thank you! Your review will appear on the website after our team checks it.'}, status=201)
+
+
+class ViewThrottle(AnonRateThrottle):
+    scope = 'content_view'
+    rate = '60/min'
+
+
+BOT_UA = re.compile(r'bot|crawl|spider|slurp|preview|lighthouse|headless|python-requests|curl|wget', re.I)
+
+
+class RecordView(APIView):
+    """POST by the public article page, at most once per browser per post every 30 minutes: counts a view of a live
+    post or case study. Bots and unknown slugs are ignored; the count uses update() so updated_at and sitemap dates do
+    not change, and full saves never write view_count back (models.without_counters)."""
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = [ViewThrottle]
+    model_class = None
+
+    def post(self, request, slug):
+        if not BOT_UA.search(request.META.get('HTTP_USER_AGENT', '')):
+            self.model_class.objects.public().filter(slug=slug).update(view_count=F('view_count') + 1)
+        return Response(status=204)
+
+
+class SearchConsoleSync(APIView):
+    """GET: whether Search Console is connected. POST: refresh clicks/impressions and check the index status of a batch of posts."""
+
+    permission_classes = [ContentPermission]
+    perm_action = 'change'
+    model_class = Blog
+    sync_fn_name = 'sync_blogs'
+
+    def get(self, request):
+        from . import search_console
+        return Response({'configured': search_console.is_configured(), 'property': search_console.property_url()})
+
+    def post(self, request):
+        from . import search_console
+        if not search_console.is_configured():
+            return Response({'detail': 'Search Console is not connected. Add GSC_SERVICE_ACCOUNT_B64 on the server.'}, status=400)
+        try:
+            result = getattr(search_console, self.sync_fn_name)()
+        except Exception as exc:  # noqa: BLE001 - surface Google API errors to the admin instead of a 500
+            logger.warning('Search Console sync failed: %s', exc)
+            return Response({'detail': 'Google Search Console did not respond. Check that the service account is a user of the property.'}, status=502)
+        return Response(result)
+
+
+class CaseSearchConsoleSync(SearchConsoleSync):
+    model_class = CaseStudy
+    sync_fn_name = 'sync_case_studies'

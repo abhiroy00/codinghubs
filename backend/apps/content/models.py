@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
@@ -31,6 +32,19 @@ def unique_slug(model, wanted: str, exclude_pk=None, max_length=180) -> str:
     ):
         slug, n = f'{base}-{n}', n + 1
     return slug
+
+
+# Counters written only by targeted UPDATEs: page views (RecordView) and the Search Console sync. A full save() from
+# the editor, publishing or a revision restore must never write back the value it loaded earlier, or every view
+# recorded in the meantime is lost. Saves of existing rows therefore list their fields without these.
+COUNTER_FIELDS = frozenset({'view_count', 'gsc_status', 'gsc_coverage', 'gsc_clicks', 'gsc_impressions', 'gsc_checked_at'})
+
+
+def without_counters(instance, kwargs):
+    if instance._state.adding or kwargs.get('force_insert') or kwargs.get('update_fields') is not None:
+        return kwargs
+    fields = [f.name for f in instance._meta.concrete_fields if not f.primary_key and f.name not in COUNTER_FIELDS]
+    return {**kwargs, 'update_fields': fields}
 
 
 class PublicQuerySet(models.QuerySet):
@@ -137,6 +151,9 @@ class Blog(SeoMixin, PublishMixin):
     content = models.TextField(blank=True)
     featured_image = models.CharField(max_length=300, blank=True, validators=[validate_media_or_https_url])
     featured_image_alt = models.CharField(max_length=200, blank=True)
+    featured_image_caption = models.CharField(max_length=300, blank=True)  # shown under the cover on the article
+    featured_image_prompt = models.TextField(blank=True)  # admin note: the prompt used to create the cover; never public
+    gallery = models.JSONField(default=list, blank=True)  # [{"src": "...", "alt": "..."}] up to five images for article visuals
     author_name = models.CharField(max_length=100, blank=True)
     author_title = models.CharField(max_length=120, blank=True)
     category = models.ForeignKey(BlogCategory, null=True, blank=True, on_delete=models.SET_NULL, related_name='blogs')
@@ -144,6 +161,13 @@ class Blog(SeoMixin, PublishMixin):
     related = models.ManyToManyField('self', blank=True, symmetrical=False, related_name='+')
     is_featured = models.BooleanField(default=False)
     reading_time = models.PositiveSmallIntegerField(default=1)
+    view_count = models.PositiveIntegerField(default=0, editable=False)  # public page views counted by the article page (bots excluded)
+    # Google Search Console snapshot, refreshed from the admin panel (search_console.sync_blogs); never edited by hand
+    gsc_status = models.CharField(max_length=12, blank=True, editable=False)  # '', 'indexed' or 'not_indexed'
+    gsc_coverage = models.CharField(max_length=200, blank=True, editable=False)
+    gsc_clicks = models.PositiveIntegerField(default=0, editable=False)
+    gsc_impressions = models.PositiveIntegerField(default=0, editable=False)
+    gsc_checked_at = models.DateTimeField(null=True, blank=True, editable=False)
     # authoring aids (not shown publicly)
     search_intent = models.CharField(max_length=200, blank=True)
     faq = models.JSONField(default=list, blank=True)  # [{"q": "...", "a": "..."}], shown + FAQPage JSON-LD when present
@@ -166,7 +190,7 @@ class Blog(SeoMixin, PublishMixin):
     def save(self, *args, **kwargs):
         self.content = sanitize_html(self.content)
         self.reading_time = reading_minutes(self.content)
-        super().save(*args, **kwargs)
+        super().save(*args, **without_counters(self, kwargs))
 
 
 class CaseStudy(SeoMixin, PublishMixin):
@@ -205,7 +229,14 @@ class CaseStudy(SeoMixin, PublishMixin):
     author_name = models.CharField(max_length=100, blank=True)
     author_title = models.CharField(max_length=120, blank=True)
     is_featured = models.BooleanField(default=False)
+    view_count = models.PositiveIntegerField(default=0, editable=False)  # public page views counted by the article page (bots excluded)
     reading_time = models.PositiveSmallIntegerField(default=1)
+    # Google Search Console snapshot, refreshed from the admin panel (search_console.sync_case_studies); never edited by hand
+    gsc_status = models.CharField(max_length=12, blank=True, editable=False)  # '', 'indexed' or 'not_indexed'
+    gsc_coverage = models.CharField(max_length=200, blank=True, editable=False)
+    gsc_clicks = models.PositiveIntegerField(default=0, editable=False)
+    gsc_impressions = models.PositiveIntegerField(default=0, editable=False)
+    gsc_checked_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     objects = PublicQuerySet.as_manager()
 
@@ -226,7 +257,7 @@ class CaseStudy(SeoMixin, PublishMixin):
         for f in self.SECTIONS + ('objectives',):
             setattr(self, f, sanitize_html(getattr(self, f)))
         self.reading_time = reading_minutes(*(getattr(self, f) for f in self.SECTIONS + ('objectives',)))
-        super().save(*args, **kwargs)
+        super().save(*args, **without_counters(self, kwargs))
 
 
 def _clean_publish(obj):
@@ -257,6 +288,8 @@ class Testimonial(models.Model):
     course = models.CharField(max_length=120, blank=True)
     text = models.TextField(max_length=1200)
     photo_url = models.CharField(max_length=500, blank=True, validators=[validate_media_or_https_url])
+    rating = models.PositiveSmallIntegerField(null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(5)])
+    submitted_by_user = models.BooleanField(default=False, editable=False, help_text='Sent from the website review form. Read it before publishing.')
     permission_confirmed = models.BooleanField(default=False, help_text='Tick only when the student has agreed to show this review (and photo) publicly.')
     is_published = models.BooleanField(default=False)
     position = models.PositiveSmallIntegerField(default=0, help_text='Lower numbers appear first.')

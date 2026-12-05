@@ -1,5 +1,6 @@
-export type Kind = 'blogs' | 'case-studies' | 'projects' | 'project-guides' | 'products'
+export type Kind = 'blogs' | 'case-studies' | 'projects' | 'project-guides'
 export type Status = 'draft' | 'scheduled' | 'published' | 'archived'
+export const MAX_BLOG_WORDS = 10_000
 
 export interface Row {
   id: number
@@ -12,6 +13,13 @@ export interface Row {
   industry?: string
   is_featured: boolean
   reading_time: number
+  featured_image?: string
+  view_count?: number
+  gsc_status?: '' | 'indexed' | 'not_indexed'
+  gsc_coverage?: string
+  gsc_clicks?: number
+  gsc_impressions?: number
+  gsc_checked_at?: string | null
 }
 
 export interface Taxon {
@@ -69,9 +77,12 @@ export interface Common extends SeoFields {
 
 export interface BlogForm extends Common {
   excerpt: string
+  featured_image_caption: string
+  featured_image_prompt: string
   content: string
   category: number | ''
   tag_names: string[]
+  gallery: { src: string; alt: string }[]
   search_intent: string
   faq: { q: string; a: string }[]
 }
@@ -105,7 +116,7 @@ const commonBlank: Common = {
   title: '', slug: '', featured_image: '', featured_image_alt: '', author_name: '', author_title: '', is_featured: false, status: 'draft',
   published_at: '', related_ids: [], related_titles: [], ...seoBlank,
 }
-export const blankBlog: BlogForm = { ...commonBlank, excerpt: '', content: '', category: '', tag_names: [], search_intent: '', faq: [] }
+export const blankBlog: BlogForm = { ...commonBlank, excerpt: '', featured_image_caption: '', featured_image_prompt: '', content: '', category: '', tag_names: [], gallery: [], search_intent: '', faq: [] }
 export const blankCase: CaseForm = {
   ...commonBlank, summary: '', client_name: '', client_permission: false, client_descriptor: '', industry: '', duration: '', overview: '', background: '',
   challenge: '', objectives: '', solution: '', implementation: '', results: '', lessons: '', hidden_sections: [], technologies: [], metrics: [],
@@ -126,7 +137,8 @@ export function fromApi<T extends Common>(blank: T, data: any): T {
   const out: any = { ...blank }
   for (const k of Object.keys(blank)) if (data[k] !== undefined && data[k] !== null) out[k] = data[k]
   out.id = data.id
-  out.published_at = toLocalInput(data.published_at)
+  // An item without a stored publish date keeps the form's default (today) instead of going blank.
+  if (data.published_at) out.published_at = toLocalInput(data.published_at)
   if (Array.isArray(data.tags)) out.tag_names = data.tags
   out.related_ids = (data.related ?? []).map((r: { id: number }) => r.id)
   out.related_titles = data.related ?? []
@@ -134,7 +146,7 @@ export function fromApi<T extends Common>(blank: T, data: any): T {
   return out as T
 }
 
-const NULLABLE = ['category', 'product', 'project', 'original_price', 'tax_rate', 'publication_year', 'pages', 'weight_grams', 'download_limit']
+const NULLABLE = ['category', 'project']
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function toApi(form: Common): Record<string, any> {

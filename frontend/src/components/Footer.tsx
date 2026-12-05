@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { PHONE, WA, Logo } from '../lib/icons'
 import { INSTITUTE } from '../pages/free-session/data'
+import { useOptionalAuth } from '../lib/auth-context'
 
 export function Footer() {
+  const auth = useOptionalAuth()
   return (
-    <footer>
+    <footer id="site-footer">
       <div className="container-x f-in">
         <div className="f-grid">
           <div>
@@ -63,16 +65,16 @@ export function Footer() {
               <h2>Learn</h2>
               <ul>
                 <li>
-                  <Link to="/#demo-classes">Free Demo Class</Link>
+                  <Link to="/demo-videos">Free Demo Classes</Link>
                 </li>
                 <li>
-                  <Link to="/#courses">AI &amp; Data</Link>
+                  <Link to="/courses/">AI &amp; Data</Link>
                 </li>
                 <li>
-                  <Link to="/#courses">Full Stack</Link>
+                  <Link to="/courses/">Full Stack</Link>
                 </li>
                 <li>
-                  <Link to="/#courses">Cloud &amp; Cyber</Link>
+                  <Link to="/courses/">Cloud &amp; Cyber</Link>
                 </li>
                 <li>
                   <Link to="/#program">Compare Programs</Link>
@@ -105,6 +107,9 @@ export function Footer() {
             <nav aria-label="Support">
               <h2>Support</h2>
               <ul>
+                <li><Link to="/#contact">Support</Link></li>
+                <li><Link to="/locations/">Locations</Link></li>
+                {!auth?.user && <li><Link to="/login" className="sh-login">Log in</Link></li>}
                 <li>
                   <Link to="/policies">Terms</Link>
                 </li>

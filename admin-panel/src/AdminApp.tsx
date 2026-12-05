@@ -1,15 +1,16 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { adminApi, adminTokens, educatorLogin, logoutAdminSession, workspaceApi } from './api'
+import { CampaignsPage } from './CampaignsPage'
+import { CertificatesPage } from './CertificatesPage'
 import { BlogEditor } from './content/BlogEditor'
 import { CaseEditor } from './content/CaseEditor'
 import { ContentList } from './content/ContentList'
 import { ContentDashboard } from './content/Dashboard'
+import { SITE_URL } from './content/liveUrl'
 import { ChangePassword } from './content/ChangePassword'
-import { GuideEditor, ProductEditor, ProjectEditor, SimpleProductEditor } from './content/ShopEditors'
+import { GuideEditor, ProjectEditor } from './content/ShopEditors'
 import { ShopList } from './content/ShopLists'
-import { FreeDownloadLeads } from './content/FreeDownloadLeads'
-import { Customers, StoreOrderDetail, StoreOrders, StoreOverview } from './content/StorePages'
 import { CoursesPage, DataPage, LeadsPage, Overview } from './pages'
 import { QuestionManager } from './content/QuestionManager'
 import { TutorBookingsPage } from './TutorBookingsPage'
@@ -24,31 +25,30 @@ import { BatchDirectory, BatchTimetable, EducatorDirectory, SessionRoster } from
 import { EducatorWorkspace } from './batches/EducatorWorkspace'
 import './admin.css'
 
+const NewsletterAdmin = lazy(() => import('./CommunityAdmin').then(m=>({default:m.NewsletterAdmin})))
+const CourseEditor = lazy(() => import('./CourseEditor').then(m=>({default:m.CourseEditor})))
+const BrochureAdmin = lazy(() => import('./CommunityAdmin').then(m=>({default:m.BrochureAdmin})))
+
 const NAV: { heading: string; items: { to: string; label: string; icon: string; end?: boolean; count?: 'blogs' | 'cases' }[] }[] = [
-  {
-    heading: 'Learning platform',
-    items: [
-      { to: '/learning-research', label: 'Research & PDF registry', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Z' },
-      { to: '/learning', label: 'Generative AI curriculum', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
-      { to: '/learning-reviews', label: 'Assignment reviews', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
-    ],
-  },
   {
     heading: 'Main',
     items: [
-      { to: '/interview-studio', label: 'Interview Studio', icon: 'M4 5h16v14H4V5Zm3 4 3 3-3 3m6 0h4' },
       { to: '/', label: 'Dashboard', icon: 'M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z', end: true },
+      { to: '/interview-studio', label: 'Interview Studio', icon: 'M4 5h16v14H4V5Zm3 4 3 3-3 3m6 0h4' },
     ],
   },
   {
     heading: 'Leads & courses',
     items: [
       { to: '/leads', label: 'Manage Leads', icon: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-12 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Z' },
+      { to: '/offers', label: 'Course Offers', icon: 'M3 12 12 3h9v9l-9 9-9-9Zm14-5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z' },
+      { to: '/certificates', label: 'Certificates', icon: 'M4 4h16v12H4V4Zm4 16 4-2 4 2v-4H8v4Zm0-12h8M8 11h5' },
       { to: '/enrollments', label: 'Enrollments', icon: 'M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-6 9.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3-6-3Z' },
       { to: '/batches', label: 'Batches & attendance', icon: 'M3 5h18v16H3V5Zm3 4v2h12V9H6Zm0 5v2h4v-2H6Z' },
       { to: '/educators', label: 'Educators', icon: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-12 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Z' },
       { to: '/orders', label: 'Course Orders', icon: 'M7 4h10l1 4H6l1-4ZM5 10h14l-1 10H6L5 10Z' },
       { to: '/users', label: 'Users', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z' },
+      { to: '/newsletter', label: 'Newsletter', icon: 'M3 5h18v14H3V5Zm0 0 9 7 9-7' },
       { to: '/courses', label: 'Courses', icon: 'M4 5h16v3H4V5Zm0 5h16v3H4v-3Zm0 5h10v3H4v-3Z' },
       { to: '/jobs', label: 'Latest Jobs', icon: 'M9 4h6a2 2 0 0 1 2 2v1h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3V6a2 2 0 0 1 2-2Zm0 3h6V6H9v1Zm-4 5v6h14v-6H5Z' },
       { to: '/questions', label: 'Interview Questions', icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm10 15H7v-6h10v6Z' },
@@ -76,19 +76,18 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
     ],
   },
   {
-    heading: 'Store',
-    items: [
-      { to: '/products', label: 'Products', icon: 'M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 5.9 2.9L12 10 6.1 7.1 12 4.2Z' },
-      { to: '/free-download-leads', label: 'Free download requests', icon: 'M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3' },
-      { to: '/store-orders', label: 'Store Orders', icon: 'M7 4h10l1 4H6l1-4ZM5 10h14l-1 10H6L5 10Z' },
-      { to: '/customers', label: 'Customers', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z' },
-    ],
-  },
-  {
     heading: 'Tutors',
     items: [
       { to: '/tutor-bookings', label: 'Tutor Bookings', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Zm14-11h4m-2-2v4' },
       { to: '/tutors', label: 'Tutors', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Z' },
+    ],
+  },
+  {
+    heading: 'Learning platform',
+    items: [
+      { to: '/learning-research', label: 'Research & PDF registry', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Z' },
+      { to: '/learning', label: 'Generative AI curriculum', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
+      { to: '/learning-reviews', label: 'Assignment reviews', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
     ],
   },
   {
@@ -105,6 +104,11 @@ interface WorkspaceIdentity {
   staff: boolean
   educator: boolean
   can_view_educators: boolean
+}
+
+/** A fresh, empty editor every time the create page is opened, including right after Publish Now. */
+function NewBlog() {
+  return <BlogEditor key={useLocation().key} />
 }
 
 export function AdminApp() {
@@ -222,6 +226,13 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
   const [counts, setCounts] = useState<{ blogs?: number; cases?: number }>({})
   const [open, setOpen] = useState(false)
   const { name, email } = identity
+  const activeItem = NAV.flatMap((group) => group.items)
+    .filter((item) => location.pathname === item.to || (item.to !== '/' && location.pathname.startsWith(`${item.to}/`)))
+    .sort((a, b) => b.to.length - a.to.length)[0]
+  const pageTitle = activeItem?.to === '/blogs' ? 'Blog Posts'
+    : activeItem?.to === '/case-studies' ? 'Case Studies'
+    : activeItem?.label ?? (location.pathname === '/content' ? 'Content Overview' : 'Admin Panel')
+  const signOut = () => { onLogout(); navigate('/') }
   useEffect(() => {
     adminApi.get('/content/stats/').then((r) => setCounts({ blogs: r.data.blogs.total, cases: r.data.case_studies.total })).catch(() => undefined)
     setOpen(false)
@@ -231,8 +242,8 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
     <div className="ad-shell">
       <aside className={`ad-side${open ? ' open' : ''}`}>
         <div className="ad-brand">
-          <img src="/assets/coding-hubs-school-of-ai-logo-wide.png" alt="Coding Hubs School of AI" width={720} height={208} />
-          <span>Admin</span>
+          <img src="/assets/coding-hubs-school-of-ai-logo.jpeg" alt="" width={42} height={42} />
+          <div className="ad-brand-copy"><strong>Coding<span>Hub</span></strong><small>School of AI · Admin</small></div>
           <button type="button" className="ad-menu-btn" aria-expanded={open} aria-controls="ad-nav" onClick={() => setOpen((o) => !o)}>{open ? 'Close' : 'Menu'}</button>
         </div>
         <nav aria-label="Admin sections" id="ad-nav">
@@ -255,14 +266,26 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
             <span className="ad-avatar" aria-hidden="true">{initial}</span>
             <span className="ad-user-text"><strong>{name || 'Admin'}</strong>{email && <small>{email}</small>}</span>
           </div>
-          <button type="button" className="ad-signout" onClick={() => { onLogout(); navigate('/') }}>⎋ Sign Out</button>
+          <button type="button" className="ad-signout" onClick={signOut}>⎋ Sign Out</button>
           <div className="ad-side-foot">
-            <a href="/" target="_blank" rel="noopener noreferrer">View website ↗</a>
+            <a href={SITE_URL} target="_blank" rel="noopener noreferrer">View website ↗</a>
             <a href="/admin/" target="_blank" rel="noopener noreferrer">Django admin ↗</a>
           </div>
         </div>
       </aside>
       <div className="ad-main">
+        <header className="ad-top">
+          <p className="ad-page-title">{pageTitle}</p>
+          <div className="ad-top-actions">
+            <a className="ad-view-site" href={SITE_URL} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6" /></svg>
+              View Site
+            </a>
+            <button type="button" className="ad-top-signout" onClick={signOut} aria-label="Sign out" title="Sign out">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m4-12 4 4-4 4m-6-4h12" /></svg>
+            </button>
+          </div>
+        </header>
         <main className="ad-content">
           <Suspense fallback={<p role="status">Loading admin workspace…</p>}><Routes>
             <Route path="batches" element={<BatchDirectory root="/batches" staff />} />
@@ -274,8 +297,10 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
             <Route path="learning-reviews" element={<AssignmentReviewQueue />} />
             <Route path="learning-reviews/:id" element={<AssignmentReviewEditor key={location.pathname} />} />
             <Route path="learning/:id" element={<LearningEditor key={location.pathname} />} />
-            <Route index element={<><Overview /><StoreOverview /></>} />
+            <Route index element={<Overview />} />
             <Route path="leads" element={<LeadsPage />} />
+            <Route path="offers" element={<CampaignsPage />} />
+            <Route path="certificates" element={<CertificatesPage />} />
             <Route
               path="enrollments"
               element={
@@ -327,30 +352,26 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
               }
             />
             <Route path="courses" element={<CoursesPage />} />
+            <Route path="courses/new" element={<CourseEditor key="new" />} />
+            <Route path="courses/:id/edit" element={<CourseEditor key={location.pathname} />} />
+            <Route path="courses/:id/brochure" element={<BrochureAdmin key={location.pathname} />} />
+            <Route path="newsletter" element={<NewsletterAdmin />} />
             <Route path="questions" element={<QuestionManager />} />
             <Route path="jobs" element={<JobsPage />} />
             <Route path="interview-studio" element={<StudioAdmin />} />
             <Route path="content" element={<ContentDashboard />} />
             <Route path="blogs" element={<ContentList kind="blogs" />} />
-            <Route path="blogs/create" element={<BlogEditor key="new-blog" />} />
+            <Route path="blogs/create" element={<NewBlog />} />
             <Route path="blogs/edit/:id" element={<BlogEditor />} />
             <Route path="case-studies" element={<ContentList kind="case-studies" />} />
             <Route path="case-studies/create" element={<CaseEditor key="new-case" />} />
             <Route path="case-studies/edit/:id" element={<CaseEditor />} />
-            <Route path="products" element={<ShopList kind="products" />} />
-            <Route path="products/create" element={<SimpleProductEditor key="new-product" />} />
-            <Route path="products/edit/:id" element={<SimpleProductEditor />} />
-            <Route path="products/advanced/:id" element={<ProductEditor />} />
-            <Route path="free-download-leads" element={<FreeDownloadLeads />} />
             <Route path="projects" element={<ShopList kind="projects" />} />
             <Route path="projects/create" element={<ProjectEditor key="new-project" />} />
             <Route path="projects/edit/:id" element={<ProjectEditor />} />
             <Route path="project-guides" element={<ShopList kind="project-guides" />} />
             <Route path="project-guides/create" element={<GuideEditor key="new-guide" />} />
             <Route path="project-guides/edit/:id" element={<GuideEditor />} />
-            <Route path="store-orders" element={<StoreOrders />} />
-            <Route path="store-orders/:number" element={<StoreOrderDetail />} />
-            <Route path="customers" element={<Customers />} />
             <Route path="tutor-bookings" element={<TutorBookingsPage />} />
             <Route path="tutors" element={<TutorsPage />} />
             <Route path="change-password" element={<ChangePassword onDone={onLogout} />} />

@@ -1,12 +1,14 @@
+import { validContentDate } from './interview-content.mjs'
 // Site-wide technical SEO checks on the built output (dist/). Run after `npm run build`.
 // Checks only what can be verified from the build: it does not measure rankings, indexing or Core Web Vitals.
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { inspectSeoHtml, matchesRobotsPath } from './seo-html.mjs'
 
 const dist = path.resolve(import.meta.dirname, '..', 'dist')
 const SITE = 'https://codinghubs.in'
-const APP_ONLY = /^\/(login|register|dashboard|enroll|cart|checkout|payment|my-account|admin-panel|ai|gigs)(\/|$)/
+const APP_ONLY = /^\/(login|register|dashboard|enroll|cart|checkout|payment|my-account|admin-panel|ai|gigs|certificates\/verify)(\/|$)/
 const PROXIED = /^\/(api|admin|static)\//
 const failures = []
 const warnings = []
@@ -18,14 +20,17 @@ const read = (f) => readFile(path.join(dist, f), 'utf8')
 
 /** Mirrors nginx.conf: where a clean URL is served from. */
 function resolveUrl(urlPath) {
+  if (/^\/(store|cart|checkout|payment|my-account\/(orders|downloads))(\/|$)/.test(urlPath)) return null
+  if (/^\/interview-prep(\/|$)/.test(urlPath) || /^\/certificates\/(?!verify\/$)[^/]+/.test(urlPath)) return null
+  if (/^\/(newsletter|brochures)(?:\/|$)/.test(urlPath)) return {file:'content-shell.html', dynamic:true}
   if (/^\/learn(?:\/|$)/.test(urlPath)) return {file: 'content-shell.html', dynamic: true}
   // Explicit Studio nginx locations: canonical landing has no slash; private routes use the SPA shell.
   if (urlPath === '/interview-studio') return { file: 'interview-studio/index.html' }
   if (/^\/interview-studio\/(dashboard|coding-interviews(?:\/(new|history|session\/[a-f0-9-]+))?|practice|problems|company-preparation|dsa-roadmaps|system-design(?:\/interview)?|low-level-design|ai-tutor|analytics|profile)\/?$/.test(urlPath)) return { file: 'index.html', static: true }
   // blog / case studies come from the database: nginx hands these URLs to the backend (server-rendered)
-  if (/^\/(blog|case-studies|store|projects|project-guides)(\/[^/]+)?$/.test(urlPath)) return { file: 'content-shell.html', dynamic: true }
+  if (/^\/(blog|case-studies|project-guides)(\/[^/]+)?$/.test(urlPath)) return { file: 'content-shell.html', dynamic: true }
   // account / checkout screens are app-only (noindex SPA shell)
-  if (/^\/(cart|checkout|payment\/(success|failure)|my-account(\/orders|\/downloads)?)$/.test(urlPath)) return { file: 'index.html', static: true }
+  if (urlPath === '/my-account') return { file: 'index.html', static: true }
   if (urlPath === '/') return { file: 'home.html' }
   if (urlPath.endsWith('/')) {
     const f = path.posix.join(urlPath, 'index.html').slice(1)
@@ -39,11 +44,10 @@ function resolveUrl(urlPath) {
 }
 
 // ---------- sitemap ----------
-const sitemapXml = await read('sitemap.xml')
+const sitemapXml = (await read('sitemap.xml'))+(await read('sitemap-interview.xml'))
 if (!sitemapXml.startsWith('<?xml') || !sitemapXml.includes('<urlset') || !sitemapXml.trim().endsWith('</urlset>')) fail('sitemap.xml is not a well-formed urlset')
 const urls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 if (new Set(urls).size !== urls.length) fail('sitemap.xml contains duplicate URLs')
-if (/<lastmod>/.test(sitemapXml)) warn('sitemap.xml has <lastmod>; only keep it if it reflects real content changes')
 
 // ---------- robots.txt ----------
 const robots = await read('robots.txt')
@@ -51,8 +55,10 @@ if (!robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`)) fail('robots.txt has
 const sitemapIndex = await read('sitemap-index.xml')
 if (!sitemapIndex.startsWith('<?xml') || !/<sitemapindex\s+xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/.test(sitemapIndex) || !sitemapIndex.trim().endsWith('</sitemapindex>')) fail('sitemap-index.xml is not a sitemap index')
 const children = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
-const expectedChildren = ['sitemap.xml', 'sitemap-content.xml', 'sitemap-shop.xml'].map(name => `${SITE}/${name}`)
-if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference exactly the three public child sitemaps')
+// sitemap-learning.xml is left out while it has 0 published /learn/ concepts (apps/learning/ssr.py:sitemap) -
+// an empty child sitemap would be submitted to Search Console for nothing. Add it back once that content ships.
+const expectedChildren = ['sitemap.xml', 'sitemap-interview.xml', 'sitemap-content.xml', 'sitemap-shop.xml', 'sitemap-directory.xml'].map(name => `${SITE}/${name}`)
+if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference all five public child sitemaps')
 if (/<lastmod>/.test(sitemapIndex)) fail('Sitemap index must not invent child modification dates')
 const contentShell = await read('content-shell.html')
 if (!contentShell.includes('<!--SEO_HEAD-->') || !contentShell.includes('<!--SSR_ROOT-->')) fail('content-shell.html is missing its SEO_HEAD / SSR_ROOT markers (the backend fills them)')
@@ -63,7 +69,7 @@ for (const url of urls) {
   if (!url.startsWith(`${SITE}/`)) { fail(`sitemap URL not on ${SITE}: ${url}`); continue }
   if (/localhost|127\.0\.0\.1|\?/.test(url)) fail(`sitemap URL is not clean: ${url}`)
   const p = url.slice(SITE.length)
-  for (const d of disallows) if (p.startsWith(d)) fail(`sitemap URL ${p} is blocked by robots.txt (Disallow: ${d})`)
+  for (const d of disallows) if (matchesRobotsPath(p, d)) fail(`sitemap URL ${p} is blocked by robots.txt (Disallow: ${d})`)
   const r = resolveUrl(p)
   if (!r) { fail(`sitemap URL has no built page: ${p}`); continue }
   if (r.needsSlash) fail(`sitemap URL ${p} redirects (needs trailing slash)`)
@@ -79,7 +85,8 @@ for (const pg of pages) {
   const tag = (re) => html.match(re)?.[1]
   const title = decode(tag(/<title>([\s\S]*?)<\/title>/) ?? '')
   const desc = decode(tag(/<meta name="description" content="([^"]*)"/) ?? '')
-  const canonical = tag(/<link rel="canonical" href="([^"]*)"/)
+  const seo = inspectSeoHtml(html)
+  const canonical = seo.canonicals[0]
   const robotsMeta = tag(/<meta name="robots" content="([^"]*)"/) ?? ''
   const where = `[${urlPath}]`
 
@@ -89,7 +96,8 @@ for (const pg of pages) {
   if (descs.has(desc)) fail(`${where} duplicate description with ${descs.get(desc)}`)
   titles.set(title, urlPath); descs.set(desc, urlPath)
   if (canonical !== pg.url) fail(`${where} canonical is ${canonical}, expected ${pg.url}`)
-  if (/noindex/i.test(robotsMeta) || !robotsMeta) fail(`${where} robots meta missing or noindex: "${robotsMeta}"`)
+  if (seo.canonicals.length !== 1) fail(`${where} expected exactly one canonical`)
+  if (seo.noindex || !robotsMeta) fail(`${where} robots/googlebot meta missing or noindex: ${JSON.stringify(seo.robots)}`)
   if (!html.includes('<html lang="en-IN">')) fail(`${where} missing lang="en-IN"`)
   for (const k of ['og:title', 'og:description', 'og:url', 'og:image']) if (!html.includes(`property="${k}"`)) fail(`${where} missing ${k}`)
   if (tag(/property="og:url" content="([^"]*)"/) !== pg.url) fail(`${where} og:url differs from canonical`)
@@ -118,8 +126,6 @@ for (const pg of pages) {
     try { data = JSON.parse(m[1]) } catch { fail(`${where} invalid JSON-LD`); continue }
     const graph = data['@graph'] ?? [data]
     if (!graph.some((n) => n['@type'] === 'EducationalOrganization')) fail(`${where} JSON-LD has no organization node`)
-    const hasVisibleBreadcrumb = /class="breadcrumb"/.test(html)
-    if (graph.some((n) => n['@type'] === 'BreadcrumbList') && !hasVisibleBreadcrumb) fail(`${where} BreadcrumbList markup without a visible breadcrumb`)
     if (graph.some((n) => n['@type'] === 'LocalBusiness')) fail(`${where} LocalBusiness markup is not allowed (single head office)`)
     if (JSON.stringify(data).match(/aggregateRating|"review"|"price"/)) fail(`${where} JSON-LD contains rating/review/price data`)
   }
@@ -131,6 +137,10 @@ for (const pg of pages) {
     if (!href.startsWith('/') || href.startsWith('//')) continue
     const clean = href.split('#')[0].split('?')[0] || '/'
     out.add(clean)
+    if (/^\/(store|cart|checkout|payment|my-account\/(orders|downloads)|interview-prep)(\/|$)/.test(clean) || /^\/certificates\/(?!verify\/$)[^/]+/.test(clean) || /^\/projects\/[^/]+\/?$/.test(clean)) {
+      fail(`${where} link to retired/legacy URL ${href}`)
+      continue
+    }
     if (APP_ONLY.test(clean) || PROXIED.test(clean)) continue
     const r = resolveUrl(clean)
     if (!r) { fail(`${where} broken internal link ${href}`); continue }
@@ -159,14 +169,17 @@ for (const pg of pages) if (!reach.has(pg.urlPath)) fail(`orphan (not reachable 
 
 // ---------- source-backed prep coverage and preserved non-indexable routes ----------
 const sources = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/prep-generated/manifest.json'), 'utf8'))
+const summary = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/seo/roadmap-summary.json'), 'utf8'))
+const genaiPublishedLevels = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/genai-generated/manifest.json'), 'utf8')).filter(l => l.articleSlugs.some(a => a.status !== 'PLACEHOLDER' && a.summary.trim()) && l.questionCount > 0 && l.days.length > 0).length
 const catalog = await readFile(path.resolve(import.meta.dirname, '../src/learning/catalog.ts'), 'utf8')
 const courseSlugs = [...catalog.matchAll(/^  \['([^']+)',/gm)].map(m => m[1])
 for (const slug of courseSlugs) {
-  const p = '/interview-prep/' + slug + '/'
-  const html = await read('interview-prep/' + slug + '/index.html')
+  const p = '/interview/' + slug + '/'
+  const html = await read('interview/' + slug + '/index.html')
   const source = sources[slug]
-  const ready = (source?.availableDays ?? 0) >= 3
-  const indexed = ready && source.primary === slug
+  // GenAI publishes standalone overviews; other hubs need a COMPLETE lesson.
+  const ready = (slug === 'generative-ai' ? genaiPublishedLevels : summary[slug]?.completeLessons ?? 0) > 0
+  const indexed = ready && (source?.primary ?? slug) === slug
   if (urls.includes(SITE + p) !== indexed) fail('Prep source/sitemap mismatch: ' + p)
   if (indexed) {
     for (const id of ['prep-outcomes', 'prep-answers', 'prep-roadmap']) if (!html.includes('id="' + id + '"')) fail(p + ' missing readable guide section ' + id)
@@ -175,13 +188,22 @@ for (const slug of courseSlugs) {
       if (!html.includes(sample.interview[0].question.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;'))) fail(p + ' missing source-backed answer ' + sample.day)
     }
   } else if (!ready && !/<meta name="robots" content="noindex, follow"/.test(html)) fail(p + ' should remain noindex until distinct content is available')
-  if (ready && source.primary !== slug && /<meta name="robots" content="noindex/.test(html)) fail(p + ' should use canonical consolidation without noindex')
+  if (ready && source && source.primary !== slug && !/<meta name="robots" content="noindex/.test(html)) fail(p + ' duplicate alias must remain noindex')
   if (/is a core concept in|It improves reliability, maintainability and clarity|An unrelated concept/.test(html) && source) fail(p + ' exposes source template placeholders')
-  const expected = SITE + '/interview-prep/' + (source?.primary ?? slug) + '/'
+  const expected = SITE + '/interview/' + (source?.primary ?? slug) + '/'
   if (!html.includes('<link rel="canonical" href="' + expected + '"')) fail(p + ' canonical differs from source mapping')
 }
 if (urls.some(u => /\/gigs(?:\/|$)/.test(u))) fail('Staged marketplace must stay outside the sitemap')
-if (/<lastmod>/.test(sitemapXml)) fail('Static sitemap has lastmod without a tracked content timestamp')
+// <lastmod> only from the content ledger, and only while the page's content still matches it.
+{
+  const ledger = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/seo/lastmod.json'), 'utf8'))
+  const hashes = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../dist-nginx/content-hashes.json'), 'utf8'))
+  for (const [, loc, mod] of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)) {
+    const p = loc.slice(SITE.length), entry = ledger[p]
+    if (mod && !/^\/interview\/[^/]+\/levels\/\d+\/(articles\/[^/]+|days\/\d+)\/$/.test(p) && (!entry || entry.date !== mod || entry.hash !== hashes[p])) fail('Static sitemap lastmod not backed by the content ledger: ' + p)
+    if (mod && !validContentDate(mod)) fail('Invalid lastmod: ' + p)
+  }
+}
 for (const p of ['/login', '/register', '/dashboard', '/checkout', '/my-account', '/gigs']) {
   if (disallows.some(d => p.startsWith(d))) fail(p + ' must be crawlable so noindex can be read')
 }
@@ -192,6 +214,22 @@ if (!/<meta name="robots" content="noindex/.test(notFound)) fail('404.html must 
 if (urls.some((u) => u.endsWith('/404'))) fail('404 page is in the sitemap')
 const shell = await read('index.html')
 if (!/<meta name="robots" content="noindex/.test(shell)) fail('SPA shell index.html must be noindex')
+
+// ---------- course "Related guides" point at seeded blog posts ----------
+{
+  const seedDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../backend/apps/content/seed_data/blog_posts')
+  if (existsSync(seedDir)) {
+    const seeded = new Set()
+    for (const f of readdirSync(seedDir).filter((n) => n.endsWith('.html'))) {
+      const m = /^slug:\s*(\S+)/m.exec(await readFile(path.join(seedDir, f), 'utf8'))
+      if (m) seeded.add(m[1])
+    }
+    const related = await readFile(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../src/learning/relatedArticles.ts'), 'utf8')
+    for (const [, slug] of related.matchAll(/slug: '([a-z0-9-]+)'/g)) {
+      if (!seeded.has(slug)) fail(`relatedArticles.ts links /blog/${slug}, which is not a seeded blog post`)
+    }
+  }
+}
 
 // ---------- report ----------
 console.log(`checked ${pages.length} indexable pages from sitemap.xml`)

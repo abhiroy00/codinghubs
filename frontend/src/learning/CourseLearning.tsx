@@ -1,11 +1,16 @@
+import { CourseBrochureSection } from './CourseBrochureSection'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { relatedArticlesFor } from './relatedArticles'
+import { getCustomCourse, initialCustomCourse, type CustomCourse } from './customCourses'
+import { useSeo } from '../seo/useSeo'
+import { NotFound } from '../pages/NotFound'
 import { useAuth } from '../lib/auth-context'
 import { useLenisRef } from '../lib/lenis-context'
 import { api } from '../lib/api'
-import type { Course } from '../lib/types'
-import { COURSE_CATALOG, COURSE_CATEGORIES, COURSE_BY_SLUG, type CourseDefinition } from './catalog'
-import { CoursesGrid } from '../pages/free-session/CoursesGrid'
+import { useRegisterPopup } from '../lib/register-popup'
+import { COURSE_CATALOG, COURSE_BY_SLUG, type CourseDefinition } from './catalog'
+import { CoursesHero, CoursesShowcase } from './CourseShowcase'
 import { CertificateSection, CourseTiles } from './certificates'
 import { CodeEditor } from './CodeEditor'
 import { FsIcon } from '../pages/free-session/icons'
@@ -16,6 +21,9 @@ import { CourseRoadmap,CourseLevelLinks } from './CourseRoadmap'
 import { getPrepGuide, loadPrepGuide, PREP_SOURCES, type PrepGuide } from './prep-content'
 import './learning.css'
 import './learning-extra.css'
+import { HeroVideo } from '../components/HeroVideo'
+import { AnimatedCard, Reveal, Section } from '../components/ui'
+import './course-detail.css'
 
 type Saved = { done: number[]; scores: Record<number, number>; challenge: number[]; questions: number[]; projects: string[]; theory: number[]; currentDay?: number; lastLearningDate?: string | null; updated: string }
 const empty: Saved = { done: [], scores: {}, challenge: [], questions: [], projects: [], theory: [], currentDay: 1, lastLearningDate: null, updated: '' }
@@ -43,14 +51,11 @@ function sequentialDays(base: number[], extra: number[]) {
 /** While days are open, any day can be completed; otherwise keep the sequential rule. */
 const completeDays = (base: number[], extra: number[], openAll = true) => openAll ? [...new Set([...base, ...extra])].sort((a, b) => a - b) : sequentialDays(base, extra)
 
-function CourseCard({ course }: { course: CourseDefinition }) {
-  return <article className="learn-course-card"><span>{course.category}</span><h2>{course.name}</h2><p>{course.summary}</p><div className="learn-card-actions"><Link className="learn-button" to={`/courses/${course.slug}/`}>Course details</Link><Link className="learn-button learn-button-quiet" to={`/interview-prep/${course.slug}/`}>30-day prep</Link></div></article>
-}
 
-function EnrollmentLink({ slug }: { slug: string }) {
-  const [available, setAvailable] = useState(false)
-  useEffect(() => { let active = true; api.get<Course>(`/courses/${slug}/`).then(() => active && setAvailable(true)).catch(() => active && setAvailable(false)); return () => { active = false } }, [slug])
-  return available ? <Link className="learn-button learn-button-quiet" to={`/enroll/${slug}/`}>Enrollment options</Link> : null
+function EnrollmentButton({ slug }: { slug: string }) {
+  const { openEnrollment } = useRegisterPopup()
+  const course = COURSE_BY_SLUG.get(slug)
+  return course ? <button type="button" className="ui-btn ui-btn-primary" aria-haspopup="dialog" onClick={() => openEnrollment(course.name)}>Enroll Now <span aria-hidden="true">→</span></button> : null
 }
 
 function ProjectCompletion({ slug, project }: { slug: string; project: string }) {
@@ -75,7 +80,7 @@ function ProjectCompletion({ slug, project }: { slug: string; project: string })
 }
 
 export function CourseDirectory() {
-  return <div className="learn-shell"><header className="learn-hero"><p className="learn-kicker">LEARN WITH A PLAN</p><h1>Courses & interview preparation</h1><p>Explore the existing course catalog, review the learning path and practise one day at a time.</p></header><div className="learn-directory"><nav className="learn-directory-nav"><a href="#catalogue">Courses</a><a href="#courses">All learning paths</a><a href="#prep">Interview prep</a></nav><section id="catalogue" className="learn-catalogue"><h2>Explore courses</h2><CoursesGrid /></section><section id="courses"><h2>All courses and learning paths</h2>{COURSE_CATEGORIES.map((category) => <div className="learn-category" key={category.name}><h3>{category.name}</h3><div className="learn-course-grid">{category.courses.map((course) => <CourseCard key={course.slug} course={course}/>)}</div></div>)}</section><section id="prep" className="learn-prep-intro"><h2>30-day interview prep</h2><p>Choose a course to open its roadmap. Daily lessons include focused theory, interview practice, a five-question knowledge check and a practical challenge.</p><div className="learn-course-grid">{COURSE_CATALOG.slice(0, 6).map((course) => <CourseCard key={course.slug} course={course}/>)}</div></section></div></div>
+  return <div className="learn-shell csx-page"><CoursesHero /><CoursesShowcase /></div>
 }
 
 function LearningDashboard() {
@@ -100,22 +105,107 @@ function LearningDashboard() {
     }).catch(() => undefined)
   }, [user])
   const active = COURSE_CATALOG.filter((course) => saved[course.slug])
-  return <div className="learn-shell"><header className="learn-hero"><p className="learn-kicker">YOUR LEARNING SPACE</p><h1>Interview preparation guides</h1><p>Choose a course roadmap or continue your saved preparation.</p></header><div className="learn-directory"><section className="learn-section"><h2>Available subject-specific guides</h2><p>Read questions, examples and study roadmaps without an account. Shared curricula are listed once below.</p><ul>{COURSE_CATALOG.filter(c => PREP_SOURCES[c.slug]?.primary === c.slug && PREP_SOURCES[c.slug].availableDays >= 3).map(c => <li key={c.slug}><Link to={`/interview-prep/${c.slug}/`}>{c.name} interview preparation</Link></li>)}</ul></section><CourseTiles /><section className="learn-prep-intro"><h2>My progress</h2>{active.length ? <div className="learn-course-grid">{active.map((course) => { const data = saved[course.slug]; const average = Object.values(data.scores).length ? Math.round(Object.values(data.scores).reduce((a, b) => a + b, 0) / Object.values(data.scores).length) : 0; return <article className="learn-course-card" key={course.slug}><span>{course.category}</span><h2>{course.name}</h2><p>Current day {data.currentDay || 1} · {data.done.length}/30 complete · {Math.round(data.done.length / 30 * 100)}%</p><p>Quiz average {average}/5 · {data.questions.length} questions · {data.challenge.length} challenges · {data.projects.length} projects</p><p>Last learning date: {data.lastLearningDate || 'Not started'}</p><div className="learn-card-actions"><Link className="learn-button" to={`/interview-prep/${course.slug}/`}>Continue roadmap</Link><Link className="learn-button learn-button-quiet" to={`/interview-prep/${course.slug}/#certificate`}>{data.done.length === 30 ? 'View certificate' : `Certificate locked · ${data.done.length}/30 days`}</Link></div></article>})}</div> : <p className="learn-muted">No saved course progress yet. Start a roadmap above to track your learning.</p>}</section></div></div>
+  return <div className="learn-shell"><header className="learn-hero hv-host"><HeroVideo clip="interview-prep" /><p className="learn-kicker">YOUR LEARNING SPACE</p><h1>Interview guides</h1><p>Choose a course roadmap or continue your saved preparation.</p></header><div className="learn-directory"><CourseTiles /><section className="learn-prep-intro"><h2>My progress</h2>{active.length ? <div className="learn-course-grid">{active.map((course) => { const data = saved[course.slug]; const average = Object.values(data.scores).length ? Math.round(Object.values(data.scores).reduce((a, b) => a + b, 0) / Object.values(data.scores).length) : 0; return <article className="learn-course-card" key={course.slug}><span>{course.category}</span><h2>{course.name}</h2><p>Current day {data.currentDay || 1} · {data.done.length}/30 complete · {Math.round(data.done.length / 30 * 100)}%</p><p>Quiz average {average}/5 · {data.questions.length} questions · {data.challenge.length} challenges · {data.projects.length} projects</p><p>Last learning date: {data.lastLearningDate || 'Not started'}</p><div className="learn-card-actions"><Link className="learn-button" to={`/interview/${course.slug}/`}>Continue roadmap</Link><Link className="learn-button learn-button-quiet" to={`/interview/${course.slug}/#certificate`}>{data.done.length === 30 ? 'View certificate' : `Certificate locked · ${data.done.length}/30 days`}</Link></div></article>})}</div> : <p className="learn-muted">No saved course progress yet. Start a roadmap above to track your learning.</p>}</section></div></div>
+}
+
+/** A course created in the admin panel: same layout as catalogue courses, without the 30-day roadmap and interview guide. */
+function CustomCourseDetails({ slug }: { slug: string }) {
+  const [course, setCourse] = useState<CustomCourse | null>(() => initialCustomCourse(slug))
+  const [missing, setMissing] = useState(false)
+  const { openEnrollment } = useRegisterPopup()
+  useEffect(() => {
+    if (course) return
+    getCustomCourse(slug).then(setCourse).catch(() => setMissing(true))
+  }, [slug]) // eslint-disable-line react-hooks/exhaustive-deps
+  useSeo(course?.seo ?? null)
+  if (missing) return <NotFound />
+  if (!course) return <div className="learn-shell"><p role="status" className="learn-muted">Loading course…</p></div>
+  const lists = ([['What you will learn', 'i-spark', course.skills], ['Tools and technologies', 'i-code', course.tools], ['Career directions', 'i-brief', course.careers]] as const).filter(([, , items]) => items.length)
+  return <div className="learn-shell learn-detail"><header className="learn-hero course-programme-hero hv-host"><HeroVideo clip="course-detail" /><p className="learn-kicker">Coding Hub School of AI · {course.category}</p><h1>Build practical skills in <em>{course.name}</em></h1><p>{course.summary}</p>
+    <dl className="course-facts" aria-label={`${course.name} at a glance`}>
+      {course.level && <div><dt>Level</dt><dd>{course.level}</dd></div>}
+      {course.duration && <div><dt>Duration</dt><dd>{course.duration}</dd></div>}
+      <div><dt>Curriculum modules</dt><dd>{course.modules.length}</dd></div>
+      <div><dt>Practical projects</dt><dd>{course.projects.length}</dd></div>
+    </dl>
+    <div className="learn-hero-actions"><button type="button" className="ui-btn ui-btn-primary" aria-haspopup="dialog" onClick={() => openEnrollment(course.name)}>Enroll Now <span aria-hidden="true">→</span></button><Link className="ui-btn ui-btn-ghost" to="/#register">Book a free demo</Link></div><p className="course-hero-note">Ask our team about live batch schedules and fees.</p></header>
+    <nav className="course-section-nav" aria-label="Course sections">{course.modules.length > 0 && <a href="#curriculum">Curriculum</a>}{course.projects.length > 0 && <a href="#course-projects">Projects</a>}{course.faqs.length > 0 && <a href="#cd-faq">FAQ</a>}<Link to="/courses/">All courses</Link></nav>
+    <div className="learn-content cd-content">
+      {(course.introduction || lists.length > 0) && <Section id="cd-overview" className="cd-overview" align="left" badge="Course overview" title={<>About {course.name} at Coding Hub</>}
+        subtitle={<>{course.introduction.split('\n').filter(Boolean).map((p) => <span key={p} className="cd-para">{p} </span>)}</>}>
+        <Reveal stagger className="cd-trio">
+          {lists.map(([title, icon, items]) => (
+            <AnimatedCard key={title} as="div" className="cd-trio-card">
+              <span className="cd-icon" aria-hidden="true"><FsIcon id={icon} /></span>
+              <h3>{title}</h3>
+              <div className="learn-pills">{items.map((item) => <span key={item}>{item}</span>)}</div>
+            </AnimatedCard>
+          ))}
+        </Reveal>
+      </Section>}
+      {course.modules.length > 0 && <Section id="curriculum" titleId="cd-curriculum-title" className="cd-curriculum" tone="soft" align="left" badge={`${course.modules.length} modules`} title="Curriculum"
+        subtitle="Open a module to see what it covers.">
+        <Reveal stagger className="learn-modules">{course.modules.map((module, i) => <details key={module.title + i} open={i === 0}><summary><span>Module {i + 1}</span>{module.title}</summary>{module.description && <p>{module.description}</p>}{module.topics.length > 0 && <ul>{module.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>}</details>)}</Reveal>
+      </Section>}
+      {course.projects.length > 0 && <Section id="course-projects" titleId="cd-projects-title" className="cd-projects" align="left" badge={`${course.projects.length} portfolio projects`} title="Practical projects"
+        subtitle="Build real, reviewable work you can show in interviews.">
+        <Reveal stagger className="learn-project-grid">{course.projects.map((project, i) => <AnimatedCard key={project.name + i} className="cd-project"><p className="cd-project-num">Project {String(i + 1).padStart(2, '0')}</p><h3>{project.name}</h3><p>{project.description}</p>{project.skills.length > 0 && <div className="cd-chips">{project.skills.map((skill) => <span key={skill} className="ui-chip">{skill}</span>)}</div>}</AnimatedCard>)}</Reveal>
+      </Section>}
+      {course.faqs.length > 0 && <Section id="cd-faq" className="cd-faq" align="left" badge="FAQ" title="Frequently asked questions">
+        <Reveal stagger>{course.faqs.map((faq) => <details className="learn-faq" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</Reveal>
+      </Section>}
+    </div>
+  </div>
 }
 
 export function CourseDetails() {
   const { slug = '' } = useParams()
   const course = COURSE_BY_SLUG.get(slug)
-  if (!course) return <div className="learn-shell"><h1>Course not found</h1><Link to="/courses/">Browse all courses</Link></div>
-  return <div className="learn-shell learn-detail"><header className="learn-hero"><p className="learn-kicker">{course.category.toUpperCase()} · 30 DAY LEARNING PATH</p><h1>{course.name}</h1><p>{course.introduction}</p><div className="learn-hero-actions"><Link className="learn-button" to={`/interview-prep/${course.slug}/`}>Start interview prep</Link><EnrollmentLink slug={course.slug}/><Link className="learn-button learn-button-quiet" to="/#register">Book a demo</Link><Link className="learn-button learn-button-quiet" to="/courses/">Browse courses</Link></div></header>
-    <div className="learn-content"><section className="learn-section"><h2>Course overview</h2><p>{course.summary}</p><p>This self-guided roadmap provides a practical structure for building and reviewing skills. Confirm schedule, fees and prerequisites with the school before enrolling.</p></section>
-      <section className="learn-section"><h2>What you will learn</h2><div className="learn-pills">{course.skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section>
-      <section className="learn-section"><h2>Tools and concepts</h2><div className="learn-pills">{course.tools.map((tool) => <span key={tool}>{tool}</span>)}</div></section>
-      <section className="learn-section"><h2>Curriculum</h2><div className="learn-modules">{course.modules.map((module, i) => <details key={module.title} open={i === 0}><summary><span>Module {i + 1}</span>{module.title}</summary><p>{module.description}</p><ul>{module.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul></details>)}</div></section>
-      <section className="learn-section"><h2>Practical projects</h2><div className="learn-project-grid">{course.projects.map((project) => <article key={project.name}><h3>{project.name}</h3><p>{project.description}</p><h4>Objectives</h4><ul>{project.objectives.map((item) => <li key={item}>{item}</li>)}</ul><h4>Suggested steps</h4><ol>{project.steps.map((item) => <li key={item}>{item}</li>)}</ol><p><b>Outcome:</b> {project.outcome}</p><ProjectCompletion slug={course.slug} project={project.name}/></article>)}</div></section>
-      <section className="learn-section"><h2>Career directions</h2><div className="learn-pills">{course.careers.map((career) => <span key={career}>{career}</span>)}</div></section>
-      <section className="learn-section"><h2>Frequently asked questions</h2>{course.faqs.map((faq) => <details className="learn-faq" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
-      <aside className="learn-cta"><div><h2>Prepare for your next interview</h2><p>Follow the course-specific 30-day roadmap and track your progress in this browser.</p></div><Link className="learn-button" to={`/interview-prep/${course.slug}/`}>Open 30-day plan</Link><CourseLevelLinks slug={course.slug} /></aside>
+  if (!course) return <CustomCourseDetails key={slug} slug={slug} />
+  return <div className="learn-shell learn-detail"><header className="learn-hero course-programme-hero hv-host"><HeroVideo clip="course-detail" /><p className="learn-kicker">Coding Hub School of AI · {course.category}</p><h1>Build practical skills in <em>{course.name}</em></h1><p>{course.introduction}</p>
+    <dl className="course-facts" aria-label={`${course.name} at a glance`}>
+      <div><dt>Learning roadmap</dt><dd>30 days</dd></div>
+      <div><dt>Curriculum modules</dt><dd>{course.modules.length}</dd></div>
+      <div><dt>Practical projects</dt><dd>{course.projects.length}</dd></div>
+      <div><dt>Tools &amp; concepts</dt><dd>{course.tools.length}</dd></div>
+    </dl>
+    <div className="learn-hero-actions"><EnrollmentButton slug={course.slug}/><a className="ui-btn ui-btn-ghost" href="#brochure">Explore course brochure <span aria-hidden="true">↓</span></a><Link className="ui-btn ui-btn-ghost" to="/#register">Book a free demo</Link></div><p className="course-hero-note">Self-guided 30-day roadmap · Ask our team about live batch schedules and fees.</p></header>
+    <nav className="course-section-nav" aria-label="Course sections"><a href="#brochure">Brochure</a><a href="#curriculum">Curriculum</a><a href="#course-projects">Projects</a><Link to={`/interview/${course.slug}/`}>Start interview prep →</Link><Link to="/courses/">All courses</Link></nav>
+    <CourseBrochureSection key={course.slug} course={course}/>
+    <div className="learn-content cd-content">
+      <Section id="cd-overview" className="cd-overview" align="left" badge="Course overview" title={<>About {course.name} at Coding Hub</>}
+        subtitle={<>{course.summary} This self-guided roadmap provides a practical structure for building and reviewing skills. Confirm schedule, fees and prerequisites with the school before enrolling.</>}>
+        <Reveal stagger className="cd-trio">
+          {([['What you will learn', 'i-spark', course.skills], ['Tools and concepts', 'i-code', course.tools], ['Career directions', 'i-brief', course.careers]] as const).map(([title, icon, items]) => (
+            <AnimatedCard key={title} as="div" className="cd-trio-card">
+              <span className="cd-icon" aria-hidden="true"><FsIcon id={icon} /></span>
+              <h3>{title}</h3>
+              <div className="learn-pills">{items.map((item) => <span key={item}>{item}</span>)}</div>
+            </AnimatedCard>
+          ))}
+        </Reveal>
+      </Section>
+
+      <Section id="curriculum" titleId="cd-curriculum-title" className="cd-curriculum" tone="soft" align="left" badge={`${course.modules.length} modules · 30 days`} title="Curriculum"
+        subtitle="Open a module to see what each week covers.">
+        <Reveal stagger className="learn-modules">{course.modules.map((module, i) => <details key={module.title} open={i === 0}><summary><span>Module {i + 1}</span>{module.title}</summary><p>{module.description}</p><ul>{module.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul></details>)}</Reveal>
+        <div className="cd-levels"><CourseLevelLinks slug={course.slug} /></div>
+      </Section>
+
+      <Section id="course-projects" titleId="cd-projects-title" className="cd-projects" align="left" badge={`${course.projects.length} portfolio projects`} title="Practical projects"
+        subtitle="Build real, reviewable work you can show in interviews.">
+        <Reveal stagger className="learn-project-grid">{course.projects.map((project, i) => <AnimatedCard key={project.name} className="cd-project"><p className="cd-project-num">Project {String(i + 1).padStart(2, '0')}</p><h3>{project.name}</h3><p>{project.description}</p><div className="cd-chips">{project.skills.map((skill) => <span key={skill} className="ui-chip">{skill}</span>)}</div><h4>Objectives</h4><ul>{project.objectives.map((item) => <li key={item}>{item}</li>)}</ul><h4>Suggested steps</h4><ol>{project.steps.map((item) => <li key={item}>{item}</li>)}</ol><p className="cd-outcome"><b>Outcome:</b> {project.outcome}</p><ProjectCompletion slug={course.slug} project={project.name}/></AnimatedCard>)}</Reveal>
+      </Section>
+
+      {relatedArticlesFor(course.slug).length > 0 && <Section id="cd-guides" className="cd-guides" align="left" badge="Free guides" title="Related guides"
+        subtitle={<>Answers to common questions about {course.name}, from roadmaps to interview preparation.</>}>
+        <ul className="cd-guide-list">{relatedArticlesFor(course.slug).map((article) => <li key={article.slug}><Link to={`/blog/${article.slug}`}>{article.title}</Link></li>)}</ul>
+      </Section>}
+
+      <Section id="cd-faq" className="cd-faq" align="left" badge="FAQ" title="Frequently asked questions">
+        <Reveal stagger>{course.faqs.map((faq) => <details className="learn-faq" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</Reveal>
+      </Section>
+
     </div>
   </div>
 }
@@ -156,6 +246,8 @@ export function InterviewPrep({ initialGuide }: { initialGuide?: PrepGuide } = {
 }
 
 function InterviewPrepSession({ initialGuide }: { initialGuide?: PrepGuide }) {
+  const [resourceParams] = useSearchParams()
+  const requestedQuestion = Number(resourceParams.get('question')) || null
   const { slug } = useParams()
   const [loadedGuide, setLoadedGuide] = useState<{ slug: string; guide: PrepGuide } | null>(null)
   const guide = initialGuide ?? getPrepGuide(slug ?? '') ?? (loadedGuide?.slug === slug ? loadedGuide?.guide : undefined)
@@ -173,7 +265,8 @@ function InterviewPrepSession({ initialGuide }: { initialGuide?: PrepGuide }) {
   const [draft, setDraft] = useState('')
   const [bank, setBank] = useState<BankQuestion[]>([])
   const [bankLoading, setBankLoading] = useState(false)
-  const [tab, setTab] = useState<'roadmap' | 'practice' | 'editor'>(() => (typeof window !== 'undefined' && window.location.hash === '#practice' ? 'practice' : typeof window !== 'undefined' && window.location.hash === '#editor' ? 'editor' : 'roadmap'))
+  const [tab, setTab] = useState<'roadmap' | 'practice' | 'editor'>(() => (typeof window !== 'undefined' && (window.location.hash === '#practice' || requestedQuestion) ? 'practice' : typeof window !== 'undefined' && window.location.hash === '#editor' ? 'editor' : 'roadmap'))
+  useEffect(()=>{if(requestedQuestion)setTab('practice')},[requestedQuestion])
   const [challengeChecks, setChallengeChecks] = useState<boolean[]>([])
   const [outline, setOutline] = useState<PrepOutline | null>(null)
   const [remoteLesson, setPrepLesson] = useState<{ slug: string; day: number; lesson: Lesson } | null>(null)
@@ -255,7 +348,8 @@ function InterviewPrepSession({ initialGuide }: { initialGuide?: PrepGuide }) {
   const finishLessonDay = () => { if (lessonDayReady && !progress.done.includes(day)) persist({ ...progress, done: completeDays(progress.done, [day], openAll) }) }
   const markChallenge = () => { if (challengeChecks.length === challenge.tests.length && challengeChecks.every(Boolean) && (!course.hasCoding || draft.trim().length >= 80)) persist({ ...progress, challenge: [...new Set([...progress.challenge, day])] }) }
   const markQuestion = (questionId: number) => persist({ ...progress, questions: progress.questions.includes(questionId) ? progress.questions.filter((id) => id !== questionId) : [...progress.questions, questionId] })
-  return <div className="learn-shell learn-prep"><CourseRoadmap slug={course.slug} /><header className="learn-hero"><p className="learn-kicker">{guide?.complete ? '30-DAY INTERVIEW PREPARATION' : 'INTERVIEW PREPARATION'}</p><h1>{course.name}</h1><p>Interview questions, examples and available practical lessons for {course.focus}.</p><div className="learn-progress"><span>{progress.done.length} of 30 days completed</span><div><i style={{ width: `${(progress.done.length / 30) * 100}%` }}/></div></div><p className="prep-cert-hint">{progress.done.length >= 30 ? 'All 30 days done.' : 'Finish all 30 days to receive your certificate.'} <a href="#certificate">See certificate</a></p></header>
+  return <div className="learn-shell learn-prep"><header className="learn-hero hv-host"><HeroVideo clip="interview-prep-detail" /><p className="learn-kicker">{guide?.complete ? '30-DAY INTERVIEW PREPARATION' : 'INTERVIEW PREPARATION'}</p><h1>{course.name}</h1><p>Interview questions, examples and available practical lessons for {course.focus}.</p><div className="learn-progress"><span>{progress.done.length} of 30 days completed</span><div><i style={{ width: `${(progress.done.length / 30) * 100}%` }}/></div></div><p className="prep-cert-hint">{progress.done.length >= 30 ? 'All 30 days done.' : 'Finish all 30 days to receive your certificate.'} <a href="#certificate">See certificate</a></p></header>
+      <CourseRoadmap slug={course.slug} />
       <PrepOverview course={course} guide={guide} />
       <div className="prep-tabs" role="tablist" aria-label="Course sections"><button type="button" role="tab" aria-selected={tab === 'roadmap'} className={tab === 'roadmap' ? 'on' : ''} onClick={() => setTab('roadmap')}>30-day roadmap</button><button type="button" role="tab" aria-selected={tab === 'practice'} className={tab === 'practice' ? 'on' : ''} onClick={() => setTab('practice')}>Practice challenges{bank.length > 0 ? ` (${bank.length})` : ''}</button><button type="button" role="tab" aria-selected={tab === 'editor'} className={tab === 'editor' ? 'on' : ''} onClick={() => setTab('editor')}>Code editor</button></div>
       {tab === 'editor' ? <section className="learn-section"><h2>Code editor</h2><p className="learn-muted">Write and run code in the language you prefer: Python, JavaScript, Java, C, C++, Go, Rust, SQL and about 30 more. Your code is saved in this browser.</p><CodeEditor storageKey={`${course.slug}_playground`} /></section> : tab === 'practice' ? <PracticeBoard slug={course.slug} bank={bank} loading={bankLoading} solved={progress.questions} onToggle={markQuestion} /> : (<>

@@ -13,7 +13,6 @@ from .models import (
     CaseStudy,
     ContentRevision,
     SlugRedirect,
-    unique_slug,
 )
 from .sanitize import add_heading_ids, plain_text, sanitize_html
 
@@ -33,7 +32,8 @@ def canonical_sitemap_rows(queryset, base):
         if not canonical or canonical == url:
             yield url, modified
 
-SNAPSHOT_SKIP = {'id', 'created_at', 'updated_at', 'created_by', 'tags', 'related'}
+# Counters (views, Search Console) are analytics, not content: revisions neither store nor restore them.
+SNAPSHOT_SKIP = {'id', 'created_at', 'updated_at', 'created_by', 'tags', 'related', 'view_count', 'gsc_status', 'gsc_coverage', 'gsc_clicks', 'gsc_impressions', 'gsc_checked_at'}
 
 
 # ---------- slugs & revisions ----------
@@ -72,18 +72,52 @@ def resolve_redirect(kind: str, slug: str):
     return SlugRedirect.objects.filter(kind=kind, old_slug=slug).values_list('new_slug', flat=True).first()
 
 
+def point_redirect(kind: str, old_slug: str, target_slug: str = ''):
+    """Make old_slug redirect to target_slug (another live slug of this kind), or to the listing page when ''.
+    Collapses any existing chain that pointed at old_slug, so A->B->C becomes A->C."""
+    SlugRedirect.objects.filter(kind=kind, new_slug=old_slug).update(new_slug=target_slug)
+    SlugRedirect.objects.update_or_create(kind=kind, old_slug=old_slug, defaults={'new_slug': target_slug})
+
+
+@transaction.atomic
+def delete_with_redirect(obj, target_slug: str = ''):
+    """Hard-deletes obj. If it was ever public, its old URL 301s instead of 404ing: to target_slug (another
+    live slug of the same kind) or, when target_slug is '', to the listing page."""
+    kind, slug, was_public = obj.KIND, obj.slug, obj.is_public
+    obj.delete()
+    if was_public:
+        point_redirect(kind, slug, target_slug)
+    else:
+        SlugRedirect.objects.filter(kind=kind, old_slug=slug).delete()
+
+
+@transaction.atomic
+def merge_into(obj, keep_slug: str):
+    """Fold obj into the post at keep_slug: unpublish obj (its content now lives in the keep post) and 301 its
+    old URL there. Used for cannibalizing-cluster merges, not for a plain slug rename."""
+    unpublish(obj)
+    point_redirect(obj.KIND, obj.slug, keep_slug)
+
+
 # ---------- workflow ----------
 @transaction.atomic
 def publish(obj, published_at=None):
-    """Publish now, or schedule when the chosen time is in the future."""
+    """Publish now, or schedule when the chosen time is in the future.
+
+    The publish date is the day the item actually goes live: a first publication is dated now (a date saved with an
+    older draft is replaced), so the newest post is always first in date-ordered lists. An item that is already live
+    keeps its date when it is updated, so editing an old post does not move it to the top.
+    """
     now = timezone.now()
-    if published_at:
+    already_live = obj.status == STATUS_PUBLISHED or (obj.status == STATUS_SCHEDULED and obj.published_at and obj.published_at <= now)
+    if published_at and published_at > now:
         obj.published_at = published_at
-    if obj.published_at and obj.published_at > now:
         obj.status = STATUS_SCHEDULED
+    elif already_live and obj.published_at:
+        obj.status = STATUS_PUBLISHED
     else:
         obj.status = STATUS_PUBLISHED
-        obj.published_at = obj.published_at or now
+        obj.published_at = now
     obj.full_clean(exclude=['slug'])
     obj.save()
     return obj
@@ -148,11 +182,43 @@ def seo_for(obj, kind: str, preview: bool = False) -> dict:
             'url': canonical,
         },
         'json_ld': article_json_ld(obj, kind, canonical, description, image),
+        **({'og_article': article_meta(obj), 'alternate': [BLOG_FEED]} if kind == 'blog' else {}),
     }
+
+
+BLOG_ID = f'{settings.SITE_URL}/blog#blog'
+BLOG_FEED = {'type': 'application/rss+xml', 'title': 'Coding Hubs School of AI Blog', 'href': f'{settings.SITE_URL}/blog/feed.xml'}
+
+
+def article_meta(obj) -> dict:
+    """Open Graph article:* values (publish/update dates, section, tags) that social and AI crawlers read."""
+    meta = {'section': obj.category.name if getattr(obj, 'category_id', None) else '', 'tags': [t.name for t in obj.tags.all()][:6]}
+    if obj.published_at:
+        meta['published_time'] = obj.published_at.isoformat()
+    if obj.updated_at:
+        meta['modified_time'] = obj.updated_at.isoformat()
+    return meta
+
+
+def keywords_for(obj) -> list:
+    """Focus keyword first, then secondary keywords and tags, without duplicates (case-insensitive)."""
+    seen, out = set(), []
+    for word in [obj.focus_keyword, *(obj.secondary_keywords or []), *(t.name for t in obj.tags.all())]:
+        word = str(word or '').strip()
+        if word and word.lower() not in seen:
+            seen.add(word.lower())
+            out.append(word)
+    return out[:12]
 
 
 def organization_ref() -> dict:
     return {'@type': 'EducationalOrganization', '@id': ORG_ID, 'name': 'Coding Hubs School of AI', 'url': f'{settings.SITE_URL}/', 'logo': LOGO_URL}
+
+
+def is_organization_author(name: str) -> bool:
+    """A byline such as "Coding Hubs Team" names the institute, not a person, so it must not become a schema.org Person."""
+    lowered = name.strip().lower()
+    return 'coding hubs' in lowered or lowered == 'team' or lowered.endswith(' team')
 
 
 def article_json_ld(obj, kind, canonical, description, image) -> dict:
@@ -165,17 +231,40 @@ def article_json_ld(obj, kind, canonical, description, image) -> dict:
         'image': [image],
         'inLanguage': 'en-IN',
         'publisher': organization_ref(),
+        'url': canonical,
     }
+    if kind == 'blog':
+        # Answer engines (Google Assistant, AI overviews) read the headline and the opening answer paragraph aloud.
+        words = len(plain_text(obj.content).split())
+        node.update({
+            'isPartOf': {'@type': 'Blog', '@id': BLOG_ID, 'name': 'Coding Hubs School of AI Blog', 'url': f'{settings.SITE_URL}/blog'},
+            'wordCount': words,
+            'timeRequired': f'PT{max(1, obj.reading_time or round(words / 200))}M',
+            'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['.ins-art-hero h1', '.ins-prose > p:first-of-type']},
+        })
+        if obj.category_id:
+            node['articleSection'] = obj.category.name
+        keywords = keywords_for(obj)
+        if keywords:
+            node['keywords'] = ', '.join(keywords)
     if obj.published_at:
         node['datePublished'] = obj.published_at.isoformat()
     node['dateModified'] = (obj.updated_at or obj.published_at).isoformat() if (obj.updated_at or obj.published_at) else None
     if not node['dateModified']:
         del node['dateModified']
-    if obj.author_name:
+    if obj.author_name and not is_organization_author(obj.author_name):
         node['author'] = {'@type': 'Person', 'name': obj.author_name, **({'jobTitle': obj.author_title} if obj.author_title else {})}
     else:
         node['author'] = {'@id': ORG_ID, '@type': 'EducationalOrganization', 'name': 'Coding Hubs School of AI'}
     graph = [node]
+    if kind == 'blog':
+        # Mirrors the visible breadcrumb on the article (Home / Blog / Category).
+        trail = [('Home', f'{settings.SITE_URL}/'), ('Blog', f'{settings.SITE_URL}/blog')]
+        if obj.category_id:
+            trail.append((obj.category.name, f'{settings.SITE_URL}/blog?category={obj.category.slug}'))
+        trail.append((_trim(obj.title, 110), canonical))
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': name, 'item': url} for i, (name, url) in enumerate(trail, start=1)]})
     if kind == 'blog' and obj.faq:
         faq = [f for f in obj.faq if f.get('q') and f.get('a')]
         if faq:

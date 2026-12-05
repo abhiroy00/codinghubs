@@ -34,6 +34,23 @@ class Course(models.Model):
     is_active = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
 
+    # Courses created in the admin panel carry their own public page content (rendered by apps/courses/pages.py).
+    # The original catalogue courses keep their content in the frontend and leave these fields empty.
+    is_custom = models.BooleanField(default=False)
+    level = models.CharField(max_length=20, blank=True, help_text='Beginner, Intermediate or Advanced')
+    summary = models.CharField(max_length=300, blank=True)
+    introduction = models.TextField(blank=True)
+    tools = models.JSONField(default=list, blank=True)
+    skills = models.JSONField(default=list, blank=True)
+    careers = models.JSONField(default=list, blank=True)
+    modules = models.JSONField(default=list, blank=True)  # [{"title", "description", "topics": [..]}]
+    projects = models.JSONField(default=list, blank=True)  # [{"name", "description", "skills": [..]}]
+    faqs = models.JSONField(default=list, blank=True)  # [{"question", "answer"}]
+    seo_title = models.CharField(max_length=70, blank=True)
+    meta_description = models.CharField(max_length=170, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, null=True)
+    updated_at = models.DateTimeField(auto_now=True, null=True)
+
     class Meta:
         ordering = ['order']
 
@@ -192,3 +209,19 @@ class PrepLesson(models.Model):
 
     def as_lesson(self):
         return {'day': self.day, 'title': self.title, 'module': self.module, 'level': self.level, **self.content}
+
+
+class CourseBrochure(models.Model):
+    """One current brochure per stable database course ID. Files live in the persistent private volume."""
+    course = models.OneToOneField(Course, on_delete=models.CASCADE, related_name='brochure')
+    storage_key = models.CharField(max_length=255, blank=True)
+    title = models.CharField(max_length=180)
+    description = models.CharField(max_length=500, blank=True)
+    download_name = models.CharField(max_length=120)
+    original_name = models.CharField(max_length=120)
+    size = models.PositiveIntegerField(default=0)
+    is_published = models.BooleanField(default=False, db_index=True)
+    # Optional public cover for the website card: WebP files below MEDIA_ROOT (480 and 960 px wide), made by brochures.save_cover.
+    cover_key = models.CharField(max_length=200, blank=True)
+    cover_small_key = models.CharField(max_length=200, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)

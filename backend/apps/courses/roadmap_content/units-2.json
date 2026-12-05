@@ -428,7 +428,7 @@
         "answer": "Freeze inputs, record settings and seeds, collect multiple samples and compare relevant failure metrics. Report variability rather than selecting only a favorable output."
       }
     ],
-    "code": "def nucleus(items,p):\n    if not 0<p<=1 or abs(sum(v for _,v in items)-1)>1e-9:raise ValueError('distribution')\n    out=[];mass=0\n    for name,prob in sorted(items,key=lambda x:(-x[1],x[0])):\n        if prob<0:raise ValueError('negative probability')\n        out.append(name);mass+=prob\n        if mass>=p:break\n    return out\nprint(nucleus([('a',0.6),('b',0.25),('c',0.15)],0.8))\n",
+    "code": "import math\n\ndef nucleus(items, p):\n    if not math.isfinite(p) or not 0 < p <= 1:\n        raise ValueError('threshold')\n    if not items or any(not math.isfinite(v) or not 0 <= v <= 1 for _, v in items):\n        raise ValueError('probability')\n    if abs(sum(v for _, v in items) - 1) > 1e-9:\n        raise ValueError('distribution')\n    out, mass = [], 0.0\n    for name, prob in sorted(items, key=lambda item: (-item[1], item[0])):\n        out.append(name)\n        mass += prob\n        if mass >= p:\n            break\n    return out\n\nfor invalid in ([('a', 1.1), ('b', -0.1)], [('a', float('nan'))]):\n    try:\n        nucleus(invalid, 0.8)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('invalid tail accepted')\nprint(nucleus([('a', 0.6), ('b', 0.25), ('c', 0.15)], 0.8))\n",
     "expected": "['a', 'b']",
     "sources": [
       "generation"

@@ -1,36 +1,38 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FS_CSS } from '../lib/fs-css'
 import { useScopedStylesheet } from '../hooks/useScopedStylesheet'
 import { FsFooter, FsHeader } from '../locations/FsShell'
+import { GONE_META, NOT_FOUND_META, pageSeo } from '../seo/site'
+import { useSeo } from '../seo/useSeo'
 
-/** Shown for unknown routes. The server also answers 404 for these URLs (see nginx.conf); this covers client-side navigation. */
-export function NotFound() {
-  useScopedStylesheet([FS_CSS, 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap'])
-  useEffect(() => {
-    document.title = 'Page not found | Coding Hubs School of AI'
-    const meta = document.createElement('meta')
-    meta.name = 'robots'
-    meta.content = 'noindex'
-    document.head.appendChild(meta)
-    return () => {
-      document.head.removeChild(meta)
-    }
-  }, [])
+const NOT_FOUND_SEO = pageSeo(NOT_FOUND_META)
+const GONE_SEO = pageSeo(GONE_META)
+
+/**
+ * Shown for unknown routes. The server also answers 404 for these URLs (see nginx.conf); this covers client-side
+ * navigation. With `gone`, it is the 410 page for permanently removed URLs (the retired store).
+ */
+export function NotFound({ gone = false }: { gone?: boolean }) {
+  useSeo(gone ? GONE_SEO : NOT_FOUND_SEO)
+  useScopedStylesheet([FS_CSS])
   return (
     <div className="fs-page">
       <FsHeader />
       <main id="main" className="nf">
         <div className="wrap">
-          <p className="eyebrow">Error 404</p>
-          <h1>We could not find that page</h1>
-          <p>The link may be old or mistyped. Try one of these instead:</p>
+          <p className="eyebrow">{gone ? 'Error 410' : 'Error 404'}</p>
+          <h1>{gone ? 'This page has been removed' : 'We could not find that page'}</h1>
+          <p>
+            {gone
+              ? 'Our online store has closed, so this page is gone for good. Our courses are still open:'
+              : 'The link may be old or mistyped. Try one of these instead:'}
+          </p>
           <div className="cta-row">
-            <Link to="/" className="btn btn-yellow btn-lg">
-              Go to the home page
+            <Link to={gone ? '/courses/' : '/'} className="btn btn-yellow btn-lg">
+              {gone ? 'Explore courses' : 'Go to the home page'}
             </Link>
-            <Link to="/locations/" className="btn btn-navy btn-lg">
-              Browse AI course locations
+            <Link to={gone ? '/' : '/locations/'} className="btn btn-navy btn-lg">
+              {gone ? 'Go to the home page' : 'Browse AI course locations'}
             </Link>
           </div>
         </div>

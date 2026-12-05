@@ -1,0 +1,73 @@
+import type { CSSProperties, MouseEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { Reveal } from '../../components/ui'
+import { useLenisRef } from '../../lib/lenis-context'
+import './career-launch.css'
+import { RobotAnimation } from '../../components/RobotAnimation'
+
+const BENEFITS = ['Industry-aligned AI curriculum', 'Hands-on GenAI projects', 'Delhi classrooms + live online', 'Placement support & job alerts', '1:1 mentor guidance', 'Certificate on completion'] as const
+const EXPLORE = [
+  { to: '/courses/', label: 'Courses' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/case-studies', label: 'Case studies' },
+  { to: '/brochures/', label: 'Brochures' },
+  { to: '/locations/', label: 'Locations' },
+] as const
+
+function Pill({ text, i }: { text: string; i: number }) {
+  return (
+    <li className="cl-pill" style={{ '--cl-i': i } as CSSProperties}>
+      <span className="cl-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5 9-10" /></svg>
+      </span>
+      {text}
+    </li>
+  )
+}
+
+/** Career CTA with copy, benefits and quick links beside the supplied AI courses animation. */
+export function CareerLaunch() {
+  const lenisRef = useLenisRef()
+  // Scroll to the contact section through Lenis (the page's smooth scroller); a native hash jump gets cut short by it.
+  const toContact = (e: MouseEvent<HTMLAnchorElement>) => {
+    const el = document.getElementById('contact')
+    if (!el) return
+    e.preventDefault()
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Absolute target from the real scroll position, so it is right even if something scrolled the page natively.
+    const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88)
+    const lenis = lenisRef.current
+    if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: reduce, force: true }) }
+    else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' })
+    history.replaceState(null, '', '#contact')
+  }
+  return (
+    <section className="cl" id="start-career" aria-labelledby="cl-title">
+      <span className="cl-glow cl-glow-a" aria-hidden="true" />
+      <span className="cl-glow cl-glow-b" aria-hidden="true" />
+      <div className="wrap cl-wrap">
+        <Reveal className="cl-copy">
+          <h2 id="cl-title" className="cl-title">
+            Join <span className="cl-brand">Coding Hub</span>
+            <br />Start Your AI Career Today
+          </h2>
+          <p className="cl-sub">AI, Data Science and Generative AI courses at our Delhi classroom in Netaji Subhash Place, Pitampura, or live online. Get a free career consultation.</p>
+          <div className="cl-actions">
+            <Link className="ui-btn ui-btn-ghost cl-btn" to="/courses/#catalogue">View Courses</Link>
+            <a className="ui-btn ui-btn-primary cl-btn" href="#contact" onClick={toContact}>Enquire Now</a>
+          </div>
+          <ul className="cl-pills" aria-label="What you get">
+            {BENEFITS.map((t, i) => <Pill key={t} text={t} i={i} />)}
+          </ul>
+          <nav className="cl-explore" aria-label="Explore Coding Hub">
+            <span>Explore:</span>
+            {EXPLORE.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}
+          </nav>
+        </Reveal>
+        <div className="cl-stage">
+          <RobotAnimation className="cl-animation" />
+        </div>
+      </div>
+    </section>
+  )
+}

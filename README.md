@@ -59,6 +59,12 @@ The public **Book a Tutor** page saves requests in Django and the custom admin p
 
 Apply the schema with `python manage.py migrate` in `backend/`. Email notifications are not configured; bookings are persisted and visible to staff without email setup.
 
+## Course enrollment enquiries
+
+“Enrollment options” on course detail pages opens a contact form with the current course preselected. Learners can provide their name, mobile, email and preferred course, plus optional education and WhatsApp consent. The form saves an expert lead through `/api/leads/` for the admissions team; it works without login and after a previous demo registration. Confirmation means the enquiry was saved. Existing paid checkout at `/enroll/:slug` is separate and remains unchanged.
+
+The welcome offer uses a two-column popup with name, email and WhatsApp fields, saving the selected campaign with the enquiry. Manage it under **Course Offers** in the admin panel; a countdown appears only when an end date and **Show countdown** are configured. Apply `python manage.py migrate` to switch the existing default 20% offer from a bar to this popup. Coupon delivery by WhatsApp or email still requires admissions follow-up; the form confirms that the request was saved.
+
 ## Razorpay setup (required for payments to work)
 
 1. Create a [Razorpay](https://dashboard.razorpay.com/) account, switch to **Test Mode**.
@@ -124,6 +130,23 @@ Managed from the admin panel; published content appears at `/blog` and `/case-st
 See "Blog and case studies (CMS)" in [DEPLOY.md](DEPLOY.md) for setup (TinyMCE key, images, scheduling, deployment).
 
 
-## Projects, project guides and store
+## Projects and project guides
 
-Projects, step-by-step guides (free, account-only, paid or included with a course) and a store for notes, books, project files and printed material, with cart, coupons, Razorpay checkout, private downloads, orders and inventory. All managed from `/admin-panel/`. Setup, payment testing and the launch checklist are in [DEPLOY.md](DEPLOY.md).
+Projects and step-by-step guides are managed from `/admin-panel/` and published at `/projects` and `/project-guides` with server-rendered HTML. Private files use authorized, expiring resource links. Store, cart, checkout and store order history are retired; course enrollment payments remain available. See [Store retirement](docs/store-retirement.md) and [DEPLOY.md](DEPLOY.md).
+
+
+## Accounts, sessions and personal data
+
+- **Sessions.** Login returns a 30-minute access token and a 7-day refresh token. Refresh tokens rotate on every refresh
+  and the old one is blacklisted (`token_blacklist` app), so a stolen token cannot be replayed. `POST /api/auth/logout/`
+  blacklists the refresh token; changing a password as staff does the same for every session. Frontend logout calls this
+  endpoint before clearing local tokens.
+- **Password reset.** `POST /api/auth/password-reset/` (5 requests/hour per IP) emails a one-time link;
+  `POST /api/auth/password-reset/confirm/` sets the new password. The UI is at `/forgot-password` and `/reset-password`.
+  Links use `SITE_URL`; without SMTP configured the email is printed to the backend log.
+- **Data export and deletion.** `GET /api/auth/me/export/` returns the signed-in customer's profile, enrolments, learning
+  progress, certificates and AI history as JSON (the "Download my data" button on `/my-account`).
+  `POST /api/auth/me/delete/` with `{password}` permanently deletes the account, learning data, AI history and resumes.
+  Orders are retained without personal identifiers for accounting, as the UI and privacy policy explain.
+- **Throttling.** DRF throttles use the `CACHES` backend. Production uses a file cache (default `backend/.cache`) so all
+  Gunicorn workers share counters; tests use `LocMemCache`. On a multi-host deployment point `CACHE_BACKEND` at Redis.

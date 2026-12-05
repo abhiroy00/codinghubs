@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { adminApi, STATUSES, type Lead, type Paged, type Stats } from './api'
 
@@ -294,12 +295,15 @@ export function LeadsPage() {
                 <td>
                   <strong>{l.name}</strong>
                   <small className="ad-muted">{l.mode === 'demo' ? 'Free demo' : 'Talk to expert'}</small>
+                  {l.education && <small className="ad-muted">{l.education}</small>}
                 </td>
                 <td className="nowrap">
                   <a href={`tel:${l.phone}`}>{l.phone}</a>
+                  {l.email && <small><a href={`mailto:${l.email}`}>{l.email}</a></small>}
                   <a className="ad-wa" href={`https://wa.me/${cleanPhone(l.phone)}`} target="_blank" rel="noopener noreferrer">
                     WhatsApp
                   </a>
+                  <small className="ad-muted">WhatsApp updates: {l.whatsapp_consent ? 'Opted in' : 'Not opted in'}</small>
                 </td>
                 <td className="wrap">{l.course || '—'}</td>
                 <td className="wrap">{shortSource(l.source_page)}</td>
@@ -500,9 +504,13 @@ export function DataPage({
 interface CourseRow {
   id: number
   name: string
+  slug: string
+  is_custom: boolean
   category: string
   duration_display: string
   is_active: boolean
+  brochure_status: 'published' | 'draft' | 'none'
+  brochure_cover_url: string
 }
 
 export function CoursesPage() {
@@ -525,19 +533,34 @@ export function CoursesPage() {
     }
   }
 
+  // A draft brochure is uploaded but not on the website; publish it from here in one click.
+  async function publishBrochure(c: CourseRow) {
+    setRows((rs) => rs && rs.map((x) => (x.id === c.id ? { ...x, brochure_status: 'published' } : x)))
+    try {
+      await adminApi.patch(`/courses/${c.id}/brochure/`, { is_published: true })
+    } catch {
+      setRows((rs) => rs && rs.map((x) => (x.id === c.id ? { ...x, brochure_status: 'draft' } : x)))
+      setError(`Could not publish the ${c.name} brochure.`)
+    }
+  }
+
   return (
     <>
-      <h1 className="ad-h1">Courses</h1>
-      <p className="ad-muted">Switch a course off to hide it from the website catalogue and checkout.</p>
+      <div className="ad-head">
+        <h1 className="ad-h1">Courses</h1>
+        <Link className="ad-btn ad-btn-primary" to="/courses/new">+ Add course</Link>
+      </div>
+      <p className="ad-muted">Switch a course off to hide it from the website catalogue and checkout. Courses you add here get their own page; catalogue courses keep their content in the website code.</p>
       {error && <p className="ad-error">{error}</p>}
       <div className="ad-tablewrap">
         <table className="ad-table">
           <thead>
             <tr>
               <th>Course</th>
+              <th>Card image</th>
               <th>Category</th>
               <th>Duration</th>
-              <th>Visible</th>
+              <th>Visible</th><th>Brochure</th>
             </tr>
           </thead>
           <tbody>
@@ -545,6 +568,16 @@ export function CoursesPage() {
               <tr key={c.id}>
                 <td>
                   <strong>{c.name}</strong>
+                  {c.is_custom && <span className="ad-badge st-scheduled"> Added in admin</span>}
+                  <br />
+                  {c.is_custom && <><Link to={`/courses/${c.id}/edit`}>Edit content</Link> · </>}
+                  {c.slug && <a href={`https://codinghubs.in/courses/${c.slug}/`} target="_blank" rel="noopener noreferrer">View page</a>}
+                </td>
+                <td>
+                  <Link className="ad-course-cover-link" to={`/courses/${c.id}/brochure#brochure-cover-h`} aria-label={`${c.brochure_cover_url ? 'Change' : 'Add'} card image for ${c.name}`}>
+                    {c.brochure_cover_url && <img className="ad-course-cover-thumb" src={c.brochure_cover_url} alt="" width={96} height={54} loading="lazy" />}
+                    <span>{c.brochure_cover_url ? 'Change image' : 'Add image'}</span>
+                  </Link>
                 </td>
                 <td>{c.category}</td>
                 <td>{c.duration_display || '—'}</td>
@@ -552,6 +585,16 @@ export function CoursesPage() {
                   <button type="button" className={`ad-switch${c.is_active ? ' on' : ''}`} role="switch" aria-checked={c.is_active} aria-label={`${c.name} visible`} onClick={() => toggle(c)}>
                     <i />
                   </button>
+                </td>
+                <td>
+                  {c.brochure_status === 'published' && <span className="ad-badge st-paid" title={c.is_active ? 'Shown on the Course Brochures page' : 'Hidden while the course is switched off'}>Published</span>}
+                  {c.brochure_status === 'draft' && (
+                    <>
+                      <span className="ad-badge st-pending" title="Uploaded, but not shown on the website">Draft</span>{' '}
+                      <button type="button" className="ad-btn ad-btn-sm" onClick={() => publishBrochure(c)}>Publish</button>
+                    </>
+                  )}{' '}
+                  <Link to={`/courses/${c.id}/brochure`}>Manage PDF brochure</Link>
                 </td>
               </tr>
             ))}

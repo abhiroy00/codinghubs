@@ -1,6 +1,15 @@
+import { Internship } from './internship/Internship'
+import { INTERNSHIP_META } from './internship/seo'
+import { InterviewHub } from './interview/InterviewHub'
+import { InterviewGuide } from './interview/InterviewGuide'
+import interviewGuides from './interview/guides.json'
 import { renderToString } from 'react-dom/server'
+import { PageFrame } from './content-pages/shared'
 import { VisualLab } from './learning/VisualLab'
-import { FAQS, Faq } from './pages/Faq'
+import { FAQ_META, Faq } from './pages/Faq'
+import { OUR_WORK_META, OurWork } from './pages/our-work/OurWork'
+import { AI_TOOLS_META, AiTools } from './pages/ai-tools/AiTools'
+import { DEMO_VIDEOS_META, DemoVideosPage } from './pages/demo-videos/DemoVideosPage'
 import type { ReactNode } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
@@ -12,7 +21,8 @@ import { StaticRouter } from 'react-router-dom'
 import { Curriculum } from './pages/Curriculum'
 import { BookTutor } from './pages/BookTutor'
 import { LatestJobs } from './pages/LatestJobs'
-import { FreeSession } from './pages/FreeSession'
+import { AppContent } from './App'
+import { FIRST_SLIDE_PRELOAD } from './pages/free-session/hero-slides'
 import { StudioLanding } from './studio/Landing'
 import { NotFound } from './pages/NotFound'
 import { LocationsIndex } from './locations/LocationsIndex'
@@ -20,6 +30,7 @@ import { LocationView } from './locations/LocationView'
 import { INDEX_DESCRIPTION, INDEX_TITLE, indexJsonLd, locationJsonLd } from './locations/seo'
 import { LOCATIONS, SITE_URL, locationPath } from './locations/registry'
 import { learningMeta } from './seo/learning'
+import { interviewGuideMeta } from './seo/interview-guide'
 import { PREP_SOURCES } from './learning/prep-content'
 import type { PrepGuide } from './learning/prep-content'
 import { COURSE_CATALOG } from './learning/catalog'
@@ -30,17 +41,21 @@ import { CourseRoadmapLearning } from './learning/CourseRoadmapLearning'
 import { COURSE_ROADMAPS,courseLevelPath,type CourseRoadmapData } from './learning/course-roadmap-content'
 import { courseRoadmapMeta } from './learning/course-roadmap-seo'
 import { genaiMeta } from './learning/genai-seo'
+import { isIndexable } from './seo/robots'
+import { Certificates } from './pages/Certificates'
+import { NotesPage } from './notes/NotesPage'
+import { NOTE_SUBJECTS, notesMeta } from './notes/catalog'
 import { GENAI_LEVELS,genaiPath,type GenAILevel } from './learning/genai-content'
 import type { LocationContent } from './locations/types'
-import { HOME_META, LOGO_URL, NOT_FOUND_META, ORG_ID, POLICIES_META, PROGRAM_METAS, TUTOR_META, JOBS_META, organizationNode } from './seo/site'
+import { CERTIFICATES_META, GONE_META, HOME_META, LOGO_URL, NOT_FOUND_META, STUDIO_META, POLICIES_META, PROGRAM_METAS, TUTOR_META, JOBS_META, organizationNode } from './seo/site'
 
 const contentModules = import.meta.glob<{ default: LocationContent }>('./locations/content/*.ts', { eager: true })
 
-function renderLearningPage(path: string, element: ReactNode, trail?: { label: string; to?: string }[]) {
-  // /courses/<slug>/ and /interview-prep/<slug>/ need a :slug param for useParams()
+function renderLearningPage(path: string, element: ReactNode) {
+  // /courses/<slug>/ and /interview/<slug>/ need a :slug param for useParams()
   const pattern = path.replace(/^(\/[^/]+)\/[^/]+\/?$/, '$1/:slug')
   return renderToString(
-    <AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes><Route path={pattern} element={<LearnFrame trail={trail}>{element}</LearnFrame>} /></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>,
+    <AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes><Route path={pattern} element={<LearnFrame>{element}</LearnFrame>} /></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>,
   )
 }
 
@@ -57,56 +72,95 @@ export interface PrerenderedPage {
   image: string
   indexable: boolean
   canonical?: string
+  contentUpdatedAt?: string
   robots?: string
   /** true when the page uses the free-session design, so its stylesheet is linked statically in <head> */
   fsDesign: boolean
   html: string
   jsonLd?: unknown
+  /** Images in the initial viewport to preload from <head> (srcset/sizes must equal the <img>'s). */
+  preloadImages?: { imagesrcset: string; imagesizes: string }[]
 }
+
+/**
+ * Day URLs whose lesson is published as an article: one 301 per URL variant (with/without the trailing
+ * slash, and the legacy /interview-prep/ prefix) straight to the article, so every redirect is a single hop.
+ */
+export function lessonDayRedirects(): [string, string][] {
+  const pairs: [string, string][] = []
+  const add = (day: string, article: string) => {
+    for (const prefix of ['/interview/', '/interview-prep/']) {
+      const from = prefix + day.slice('/interview/'.length)
+      pairs.push([from, article], [from.replace(/\/$/, ''), article])
+    }
+  }
+  for (const course of Object.values(COURSE_ROADMAPS)) for (const level of course.levels) for (const d of level.days)
+    if (d.article) add(courseLevelPath(course.slug, level.level) + `days/${d.day}/`, courseLevelPath(course.slug, level.level) + `articles/${d.article}/`)
+  for (const level of GENAI_LEVELS) for (const d of level.days)
+    if (d.article) add(genaiPath(level.level) + `days/${d.day}/`, genaiPath(level.level) + `articles/${d.article}/`)
+  return pairs
+}
+
+/** A sitemap lists a page only when the shared rule indexes it and its canonical is itself. */
+const sitemapEligible = (seo: { robots: string; canonical: string }, path: string) => isIndexable(seo.robots) && seo.canonical === SITE_URL + path
 
 export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedPage[] {
   const pages: PrerenderedPage[] = []
-  pages.push({file:'faq.html',path:'/faq',title:'Frequently asked questions | Coding Hubs',description:'Answers about Coding Hubs programs, learning options, enrollment and support.',image:LOGO_URL,indexable:true,fsDesign:false,html:renderLearningPage('/faq', <Faq/>, [{label:'FAQ'}]),jsonLd:{'@context':'https://schema.org','@graph':[organizationNode(),{'@type':'FAQPage',name:'Coding Hubs frequently asked questions',url:`${SITE_URL}/faq`,mainEntity:FAQS.map((f)=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}]}})
-  pages.push({file:'visual-lab/index.html',path:'/visual-lab/',title:'Interactive engineering visual lab | Coding Hubs',description:'Explore attention, vector similarity, gradient descent and engineering workflows with step-by-step controls.',image:LOGO_URL,indexable:true,fsDesign:false,html:renderLearningPage('/visual-lab/', <VisualLab />, [{label:'Visual lab'}]),jsonLd:{'@context':'https://schema.org','@graph':[organizationNode(),{'@type':'LearningResource',name:'Coding Hubs engineering visual lab',url:`${SITE_URL}/visual-lab/`,learningResourceType:'Interactive simulation'}]}})
+  for (const [meta, element] of [[INTERNSHIP_META,<Internship/>]] as const) {
+    pages.push({...meta, file:meta.path.slice(1)+'index.html',fsDesign:true,robots:meta.indexable?'index, follow':'noindex, nofollow',
+      html:renderToString(<AuthProvider><StaticRouter location={meta.path}><LenisProvider><ModalProvider>{element}</ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
+  }
+  for (const subject of [undefined, ...NOTE_SUBJECTS]) {
+    const meta = notesMeta(subject)
+    pages.push({ ...meta, file: meta.path.slice(1) + 'index.html', fsDesign: true,
+      html: renderToString(<AuthProvider><StaticRouter location={meta.path}><LenisProvider><ModalProvider><Routes><Route path="/notes/:subject?" element={<NotesPage />} /></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
+    })
+  }
+  pages.push({
+    ...OUR_WORK_META, file: 'projects.html', fsDesign: true,
+    html: renderToString(<AuthProvider><StaticRouter location="/projects"><LenisProvider><ModalProvider><OurWork /></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
+  })
+  pages.push({
+    ...AI_TOOLS_META, file: 'ai-tools.html', fsDesign: true,
+    html: renderToString(<AuthProvider><StaticRouter location="/ai-tools"><LenisProvider><ModalProvider><AiTools /></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
+  })
+  pages.push({
+    ...DEMO_VIDEOS_META, file: 'demo-videos.html', fsDesign: true,
+    html: renderToString(<AuthProvider><StaticRouter location="/demo-videos"><LenisProvider><ModalProvider><DemoVideosPage /></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
+  })
+  pages.push({ ...FAQ_META, file: 'faq.html', fsDesign: false, html: renderLearningPage('/faq', <Faq />) })
+  pages.push({file:'visual-lab/index.html',path:'/visual-lab/',title:'Interactive engineering visual lab | Coding Hubs',description:'Explore attention, vector similarity, gradient descent and engineering workflows with step-by-step controls.',image:LOGO_URL,indexable:true,fsDesign:false,html:renderLearningPage('/visual-lab/', <VisualLab />),jsonLd:{'@context':'https://schema.org','@graph':[organizationNode(),{'@type':'LearningResource',name:'Coding Hubs engineering visual lab',url:`${SITE_URL}/visual-lab/`,learningResourceType:'Interactive simulation'}]}})
   for(const course of Object.values(COURSE_ROADMAPS)) {
     const data=courseRoadmapModules[`./learning/course-roadmaps/${course.slug}.json`].default
     for(const level of course.levels) {
-      const routes=[{suffix:'',article:undefined as string|undefined,day:undefined as number|undefined},...level.articles.map(a=>({suffix:`articles/${a.slug}/`,article:a.slug,day:undefined})),...level.days.map(d=>({suffix:`days/${d.day}/`,article:undefined,day:d.day}))]
+      const routes=[{suffix:'',article:undefined as string|undefined,day:undefined as number|undefined},...level.articles.map(a=>({suffix:`articles/${a.slug}/`,article:a.slug,day:undefined})),...level.days.filter(d=>!d.article).map(d=>({suffix:`days/${d.day}/`,article:undefined,day:d.day}))]
       for(const route of routes) {
         const path=courseLevelPath(course.slug,level.level)+route.suffix
         const seo=courseRoadmapMeta(course.slug,level.level,route.article,route.day)
-        const pattern='/interview-prep/:slug/levels/:level/'+(route.article?'articles/:article/':route.day?'days/:day/':'')
-        pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:seo.robots.startsWith('index'),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,
+        const pattern='/interview/:slug/levels/:level/'+(route.article?'articles/:article/':route.day?'days/:day/':'')
+        pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:sitemapEligible(seo,path),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,contentUpdatedAt:level.articles.find(a=>a.slug===route.article)?.content_updated_at,
           html:renderToString(<AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes><Route path={pattern} element={<CourseRoadmapLearning initialData={data}/>}/></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
       }
     }
   }
   for(const level of GENAI_LEVELS) {
     const data=genaiModules[`./learning/genai-generated/level-${level.level}.json`].default
-    const routes=[{suffix:'',article:undefined as string|undefined,day:undefined as number|undefined},...level.articleSlugs.map(a=>({suffix:`articles/${a.slug}/`,article:a.slug,day:undefined})),...level.days.map(d=>({suffix:`days/${d.day}/`,article:undefined,day:d.day}))]
+    const routes=[{suffix:'',article:undefined as string|undefined,day:undefined as number|undefined},...level.articleSlugs.map(a=>({suffix:`articles/${a.slug}/`,article:a.slug,day:undefined})),...level.days.filter(d=>!d.article).map(d=>({suffix:`days/${d.day}/`,article:undefined,day:d.day}))]
     for(const route of routes) {
       const path=genaiPath(level.level)+route.suffix
       const seo=genaiMeta(level.level,route.article,route.day)
-      const pattern='/interview-prep/generative-ai/levels/:level/'+(route.article?'articles/:article/':route.day?'days/:day/':'')
-      pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:true,canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,
+      const pattern='/interview/generative-ai/levels/:level/'+(route.article?'articles/:article/':route.day?'days/:day/':'')
+      pages.push({file:path.slice(1)+'index.html',path,title:seo.title,description:seo.description,image:LOGO_URL,indexable:sitemapEligible(seo,path),canonical:seo.canonical,robots:seo.robots,fsDesign:true,jsonLd:seo.json_ld,contentUpdatedAt:route.article ? level.articleSlugs.find(a=>a.slug===route.article)?.content_updated_at??undefined : undefined,
         html:renderToString(<AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes><Route path={pattern} element={<GenAILearning initialData={data}/>}/></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
     }
   }
 
-  pages.push({
-    file: 'interview-studio/index.html', path: '/interview-studio',
-    title: 'Interview Studio | Coding Hubs',
-    description: 'Think clearly. Code confidently. Interview better. Original coding practice, AI mock interviews and design workspaces from Coding Hubs.',
-    image: LOGO_URL, indexable: true, fsDesign: false,
-    html: renderLearningPage('/interview-studio', <StudioLanding />, [{label: 'Interview Studio'}]),
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        organizationNode(),
-        { '@type': 'WebPage', '@id': `${SITE_URL}/interview-studio#webpage`, url: `${SITE_URL}/interview-studio`, name: 'Interview Studio | Coding Hubs', description: 'Original coding practice, AI mock interviews and design workspaces.', inLanguage: 'en-IN', about: { '@id': ORG_ID } },
-        { '@type': 'LearningResource', name: 'Coding Hubs Interview Studio', url: `${SITE_URL}/interview-studio`, description: 'Original coding practice, AI mock interviews and design workspaces.', inLanguage: 'en-IN', provider: { '@id': ORG_ID } },
-      ],
-    },
+  pages.push({ ...CERTIFICATES_META, file: 'certificates/index.html', fsDesign: true,
+    html: renderToString(<AuthProvider><StaticRouter location="/certificates/"><LenisProvider><ModalProvider><Routes><Route path="/certificates/" element={<Certificates />} /></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
+  })
+
+  pages.push({ ...STUDIO_META, file: 'interview-studio/index.html', fsDesign: false,
+    html: renderLearningPage('/interview-studio', <StudioLanding />),
   })
 
   pages.push({
@@ -120,11 +174,12 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
     html: renderToString(
       <AuthProvider>
         <StaticRouter location="/">
-          <FreeSession />
+          <AppContent />
         </StaticRouter>
       </AuthProvider>,
     ),
     jsonLd: HOME_META.jsonLd,
+    preloadImages: [FIRST_SLIDE_PRELOAD],
   })
 
   const learningPages = [
@@ -134,18 +189,27 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
       const guide = source ? prepModules['./learning/prep-generated/' + source.curriculum + '.json']?.default : undefined
       return [
         { kind:'courses' as const, slug:course.slug, element:<CourseDetails /> },
-        { kind:'interview-prep' as const, slug:course.slug, element:<InterviewPrep initialGuide={guide} /> },
+        { kind:'interview' as const, slug:course.slug, element:<InterviewPrep initialGuide={guide} /> },
       ]
     }),
-    { kind:'interview-prep' as const, slug:undefined, element:<InterviewPrep /> },
+    { kind:'interview' as const, slug:undefined, element:<InterviewHub /> },
   ]
   for (const item of learningPages) {
     const seo = learningMeta(item.kind, item.slug)
     const pagePath = '/' + item.kind + '/' + (item.slug ? item.slug + '/' : '')
     pages.push({
       file:pagePath.slice(1) + 'index.html', path:pagePath, title:seo.title, description:seo.description,
-      image:seo.og.image, canonical:seo.canonical, robots:seo.robots, indexable:seo.robots.startsWith('index') && seo.canonical === SITE_URL + pagePath, fsDesign:true,
+      image:seo.og.image, canonical:seo.canonical, robots:seo.robots, indexable:sitemapEligible(seo,pagePath), fsDesign:true,
       html:renderLearningPage(pagePath, item.element), jsonLd:seo.json_ld,
+    })
+  }
+
+  for (const guide of interviewGuides) {
+    const path = `/interview/guides/${guide.slug}/`
+    const seo = interviewGuideMeta(guide)
+    pages.push({ file:path.slice(1)+'index.html', path, title:seo.title, description:seo.description, image:LOGO_URL, canonical:seo.canonical, robots:seo.robots, indexable:sitemapEligible(seo,path), fsDesign:true,
+      html:renderToString(<AuthProvider><StaticRouter location={path}><Routes><Route path="/interview/guides/:slug/" element={<InterviewGuide/>}/></Routes></StaticRouter></AuthProvider>),
+      jsonLd:seo.json_ld,
     })
   }
 
@@ -180,6 +244,7 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
     image: POLICIES_META.image,
     indexable: POLICIES_META.indexable,
     fsDesign: false,
+    jsonLd: POLICIES_META.jsonLd,
     html: renderToString(
       <AuthProvider>
         <StaticRouter location="/policies">
@@ -278,6 +343,23 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
   }
 
   pages.push({
+    file: '410.html',
+    path: GONE_META.path,
+    title: GONE_META.title,
+    description: GONE_META.description,
+    image: GONE_META.image,
+    indexable: false,
+    fsDesign: true,
+    html: renderToString(
+      <AuthProvider>
+        <StaticRouter location="/410">
+          <NotFound gone />
+        </StaticRouter>
+      </AuthProvider>,
+    ),
+  })
+
+  pages.push({
     file: '404.html',
     path: NOT_FOUND_META.path,
     title: NOT_FOUND_META.title,
@@ -295,4 +377,24 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
   })
 
   return pages
+}
+
+const CHROME_SPLIT = '@@CONTENT_CHROME_SPLIT@@'
+/**
+ * The site header and footer of the backend-rendered pages (blog, case studies, newsletter, brochures, directory),
+ * rendered by the same React components the client uses. The backend templates used to carry their own hand-written
+ * copy, which had drifted (different header, a PNG logo, a placeholder phone number), so the page changed size and
+ * look when React took over. Returned as the parts before <main> and after </main> inside <div class="fs-page">.
+ */
+export function renderContentChrome(): { top: string; bottom: string } {
+  const html = renderToString(
+    <AuthProvider><StaticRouter location="/__content"><LenisProvider><ModalProvider><PageFrame>{CHROME_SPLIT}</PageFrame></ModalProvider></LenisProvider></StaticRouter></AuthProvider>,
+  )
+  const open = html.indexOf('>') + 1
+  const mainStart = html.indexOf('<main')
+  const split = html.indexOf(CHROME_SPLIT)
+  const mainEnd = html.indexOf('</main>', split) + '</main>'.length
+  const close = html.lastIndexOf('</div>')
+  if (!html.startsWith('<div class="fs-page') || mainStart < 0 || split < 0 || close < mainEnd) throw new Error('Unexpected PageFrame markup')
+  return { top: html.slice(open, mainStart), bottom: html.slice(mainEnd, close) }
 }

@@ -1,68 +1,85 @@
-from urllib.parse import parse_qs, urlsplit
+from datetime import timedelta
+from unittest import mock
 
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Group
-from django.core import mail
 from django.core.cache import cache
-from django.test import override_settings
-from django.urls import reverse
-from rest_framework.test import APITestCase
-from rest_framework_simplejwt.tokens import RefreshToken
+from django.test import TestCase, override_settings
+from django.utils import timezone
+from rest_framework.test import APIClient
+
+from .tokens import revoke_all_tokens
 
 
-class SessionTests(APITestCase):
+@override_settings(GOOGLE_CLIENT_IDS='test-client', DEBUG=False)
+class PersistentSessionTests(TestCase):
     def setUp(self):
         cache.clear()
         self.addCleanup(cache.clear)
-        self.user = get_user_model().objects.create_user(
-            username='learner', email='learner@example.com', password='Existing-password-714!',
-        )
+        self.user = get_user_model().objects.create_user('learner', email='learner@gmail.com', password='Strong-password-123')
+        self.client = APIClient()
+        self.client.credentials(HTTP_X_REQUESTED_WITH='XMLHttpRequest')
 
-    def post(self, name, payload):
-        return self.client.post(reverse(name), payload, format='json')
+    def login(self):
+        return self.client.post('/api/auth/login/', {'username': 'learner', 'password': 'Strong-password-123', 'persistent': True}, format='json')
 
-    def test_rotation_and_idempotent_logout(self):
-        original = str(RefreshToken.for_user(self.user))
-        rotated = self.post('auth-refresh', {'refresh': original})
-        self.assertEqual(rotated.status_code, 200)
-        self.assertEqual(self.post('auth-refresh', {'refresh': original}).status_code, 401)
-        refresh = rotated.data['refresh']
-        for _ in range(2):
-            self.assertEqual(self.post('auth-logout', {'refresh': refresh}).status_code, 204)
-        self.assertEqual(self.post('auth-refresh', {'refresh': refresh}).status_code, 401)
+    def test_cookie_restores_without_refresh_token(self):
+        response = self.login()
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('refresh', response.data)
+        cookie = response.cookies['ch_session']
+        self.assertTrue(cookie['httponly'])
+        self.assertTrue(cookie['secure'])
+        self.assertEqual(cookie['samesite'], 'Lax')
+        self.assertGreater(int(cookie['max-age']), 0)
+        restored = self.client.post('/api/auth/session/', {}, format='json')
+        self.assertEqual(restored.status_code, 200)
+        self.assertEqual(restored.data['user']['id'], self.user.pk)
 
-    @override_settings(
-        SITE_URL='https://learn.example.com',
-        EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
-    )
-    def test_password_reset_link_is_single_use_and_invalidates_old_tokens(self):
-        old = RefreshToken.for_user(self.user)
-        anonymous = self.post('auth-password-reset', {'email': 'missing@example.com'})
-        requested = self.post('auth-password-reset', {'email': self.user.email})
-        self.assertEqual(requested.status_code, 202)
-        self.assertEqual(anonymous.data, requested.data)
-        self.assertEqual(len(mail.outbox), 1)
-        link = next(line for line in mail.outbox[0].body.splitlines() if line.startswith('https://'))
-        self.assertEqual(urlsplit(link).netloc, 'learn.example.com')
-        parts = parse_qs(urlsplit(link).fragment)
-        payload = {'uid': parts['uid'][0], 'token': parts['token'][0], 'password': 'New-password-648!'}
-        self.assertEqual(self.post('auth-password-reset-confirm', payload).status_code, 204)
-        self.assertEqual(self.post('auth-password-reset-confirm', payload).status_code, 400)
-        self.assertEqual(self.post('auth-refresh', {'refresh': str(old)}).status_code, 401)
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {old.access_token}')
-        self.assertEqual(self.client.get(reverse('auth-profile')).status_code, 401)
-        self.user.refresh_from_db()
-        self.assertTrue(self.user.check_password(payload['password']))
+    def test_session_has_no_idle_expiry_and_stores_only_hash(self):
+        from .models import LoginSession
+        self.login()
+        session = LoginSession.objects.get(user=self.user)
+        self.assertNotEqual(session.token_hash, self.client.cookies['ch_session'].value)
+        LoginSession.objects.filter(pk=session.pk).update(created_at=timezone.now() - timedelta(days=800))
+        self.assertEqual(self.client.post('/api/auth/session/', {}, format='json').status_code, 200)
 
-    def test_profile_reports_live_roles_without_granting_staff_access(self):
-        self.assertEqual(self.client.get(reverse('auth-profile')).status_code, 401)
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {RefreshToken.for_user(self.user).access_token}')
-        path = reverse('auth-profile')
-        self.assertEqual(self.client.get(path).data['roles'], ['student'])
-        self.user.groups.add(Group.objects.create(name='Educators'))
-        self.assertEqual(self.client.get(path).data['roles'], ['student', 'educator'])
-        self.assertEqual(self.client.get('/api/admin/stats/').status_code, 403)
-        self.user.is_staff = True
-        self.user.save(update_fields=['is_staff'])
-        self.assertEqual(self.client.get(path).data['roles'], ['student', 'educator', 'staff'])
-        self.assertEqual(self.client.get('/api/admin/stats/').status_code, 200)
+    def test_logout_revokes_cookie_and_prevents_replay(self):
+        self.login()
+        previous = self.client.cookies['ch_session'].value
+        self.assertEqual(self.client.post('/api/auth/logout/', {}, format='json').status_code, 204)
+        self.client.cookies['ch_session'] = previous
+        self.assertEqual(self.client.post('/api/auth/session/', {}, format='json').status_code, 401)
+
+    def test_reset_and_disabled_accounts_end_sessions(self):
+        self.login()
+        revoke_all_tokens(self.user)
+        self.assertEqual(self.client.post('/api/auth/session/', {}, format='json').status_code, 401)
+        self.login()
+        self.user.is_active = False
+        self.user.save()
+        self.assertEqual(self.client.post('/api/auth/session/', {}, format='json').status_code, 401)
+
+    def test_cookie_endpoints_reject_cross_site_and_form_requests(self):
+        self.login()
+        self.assertEqual(self.client.post('/api/auth/session/', {}, format='json', HTTP_ORIGIN='https://evil.example').status_code, 403)
+        self.client.credentials()
+        self.assertEqual(self.client.post('/api/auth/session/', {}).status_code, 403)
+        self.assertEqual(self.client.post('/api/auth/logout/', {}).status_code, 403)
+
+    def test_legacy_clients_keep_jwt_pairs(self):
+        self.client.credentials()
+        response = self.client.post('/api/auth/login/', {'username': 'learner', 'password': 'Strong-password-123'}, format='json')
+        self.assertIn('refresh', response.data)
+        self.assertNotIn('ch_session', response.cookies)
+        self.assertEqual(self.client.post('/api/auth/refresh/', {'refresh': response.data['refresh']}, format='json').status_code, 200)
+
+    def test_google_photo_is_saved_and_restored_only_from_google_hosts(self):
+        claims = {'aud': 'test-client', 'sub': 'subject', 'email': self.user.email, 'email_verified': True, 'picture': 'https://lh3.googleusercontent.com/a/test-photo'}
+        with mock.patch('apps.accounts.views._google_token_info', return_value=claims):
+            response = self.client.post('/api/auth/google/', {'credential': 'verified', 'persistent': True}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['user']['avatar_url'], claims['picture'])
+        self.assertEqual(self.client.post('/api/auth/session/', {}, format='json').data['user']['avatar_url'], claims['picture'])
+        with mock.patch('apps.accounts.views._google_token_info', return_value={**claims, 'picture': 'https://evil.example/a'}):
+            response = self.client.post('/api/auth/google/', {'credential': 'verified'}, format='json')
+        self.assertEqual(response.data['user']['avatar_url'], '')

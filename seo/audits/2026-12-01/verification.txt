@@ -1,0 +1,67 @@
+Verification date: 1 December 2026 (Asia/Kolkata).
+
+PASS — npm run build (frontend), exit 0.
+  TypeScript, client bundle, SSR bundle, prerender and precompression complete.
+  1,612 pages; 248 static sitemap candidates; 456 preserved redirect-map entries.
+  Build reports existing dynamic/static import chunk warnings.
+
+PASS — PYTHON=python3 npm run validate (frontend), exit 0.
+  Interview/prep/GenAI/roadmap synchronization; notes, code, roadmap, SEO and location checks.
+  40 Python programs; 400 source questions; 30 GenAI study days.
+  Both static sitemap children contain 248 distinct URLs in total.
+  Dedicated interview validator checks all 108 source-eligible lessons, timestamps, canonicals and visible FAQs.
+
+PASS — node --test scripts/interview-content.test.mjs scripts/seo-html.test.mjs, exit 0.
+  7 tests: publication/private/draft exclusion, progress-ID stability, repeated-answer counts,
+  strict nonfuture source dates, robots conflicts, canonical parsing and restrictive headers.
+
+PASS — npm test -- src/seo/robots.test.ts src/seo/day-redirects.test.tsx
+  src/seo/lesson-day-links.test.tsx src/seo/interview-indexing.test.tsx
+  src/seo/routes.test.tsx src/seo/relatedArticles.test.tsx --pool=threads --maxWorkers=1
+  Exit 0; 6 files, 38 tests. Includes FAQ load visibility, alias noindex, private navigation,
+  canonicals, direct day-to-article navigation and existing related-article behavior.
+  Initial default fork-worker run timed out before tests started. One-worker execution passed.
+
+PASS — DEBUG=True .venv/bin/python manage.py test apps.content.test_robots_rule
+  apps.content.tests.SeoTests apps.shop.tests.SeoTests --noinput (backend).
+  Final fresh run: exit 0; all 25 tests pass, 1.803 seconds of test execution.
+  Initial run exposed the old category-filter canonical expectation after filters became noindex.
+  Updated the expectation to match existing noindex canonical suppression, while asserting noindex explicitly.
+  A focused five-test rerun and then the entire affected 25-test suite passed.
+
+PASS — npm run lint (frontend), exit 0, with existing repository warnings.
+
+PASS — independent content review.
+  40 matching source/enrichment records; 37 supplements and 3 complete replacements.
+  891–1,365 deduplicated source teaching words; maximum eight-word containment 0.22%.
+  No repeated intros, paragraphs, titles, descriptions, FAQ questions or answers across the batch.
+  All 40 original programs and 3 replacement programs execute with matching output.
+  Nucleus sampling rejects invalid negative-tail, nonfinite probability and nonfinite threshold inputs.
+
+PASS — before/after rendered audits.
+  1,414 day/article URLs accounted for, including 114 existing redirects.
+  After: A=108, B=0, C=1,306; no A primary remains noindex and no C response carries index.
+  1,192 C responses remain noindex; 114 C routes remain redirects.
+  40 GenAI pages have four visible FAQ records each; all rendered day/article pages have breadcrumbs.
+
+PASS — local nginx -t using production routing/header rules with loopback/TLS substitutions.
+  Syntax valid. This does not establish deployed TLS/CDN behavior.
+
+PARTIAL — HTTP verification.
+  Production spot checks before implementation confirmed CISSP noindex and single-hop current/legacy Python day redirects.
+  Production static sitemap matched the pre-change local metadata inventory.
+  New local global checker stopped at HTTP 502 while its Django upstream was still starting.
+  Interview-only local HTTP checker timed out on its first request; retry was declined and not circumvented.
+  A diagnostic local HEAD request returned 200.
+  All 108 HTML/canonical/source-date checks passed offline; full HTTP 200/header/redirect/Googlebot-parity crawl is unverified.
+  Temporary nginx and Django servers were stopped.
+
+PASS — user-work preservation and commit scope.
+  Existing dirty files excluded from staging, except this task's specific ledger fields.
+  All pre-existing ledger entries and fields preserved outside 25 declared hash edits and one changed-code level date.
+  User's other ledger changes remain uncommitted.
+  No deployment, push, production database writes, content deletion or URL-structure changes performed.
+
+PENDING — actual five 404 URLs and 32 discovered/crawled-not-indexed URLs were not supplied.
+PENDING — human technical/editorial review of all 40 needs_review records.
+PENDING — full HTTP checks in an approved environment before deployment; Search Console resubmission/indexing verification after deployment.

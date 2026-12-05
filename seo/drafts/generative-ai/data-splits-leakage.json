@@ -1,0 +1,220 @@
+{
+  "_status": "DRAFT – needs review",
+  "content_review_status": "needs_review",
+  "course": "generative-ai",
+  "level": 1,
+  "day": 2,
+  "slug": "data-splits-leakage",
+  "title": "Data splits and leakage",
+  "url": "https://codinghubs.in/interview/generative-ai/levels/1/articles/data-splits-leakage/",
+  "target_source": "backend/apps/courses/roadmap_content/units-1.json",
+  "original_unit_sha256": "08fabbfb256c9399f5189144ef7c0809476bb50935c0f7190000eca6dae99c5b",
+  "seo_title": "Train, Validation and Test Splits: Avoid Data Leakage",
+  "seo_description": "Learn train, validation and test roles, spot customer and time leakage, and run a Python example that fits preprocessing on training data only.",
+  "intro": "You will learn to design a data split around the prediction you actually need to make. By the end, you can spot information leaking across customers or time and show why preprocessing must learn its parameters from training data only.",
+  "sections": [
+    {
+      "heading": "Decide what an unseen example means",
+      "paragraphs": [
+        "A training set supplies examples used to fit model parameters. A validation set helps compare choices such as feature recipes or hyperparameters. A final test set estimates behavior after those choices are fixed. The names describe responsibilities: calling a file test.csv does not protect it if you repeatedly inspect its scores and adjust the model.",
+        "Start an interview answer by naming the future decision. For a support classifier, will the service handle new messages from known customers, or messages from entirely new customers? Those are different evaluation questions. A row-level random split can put messages from one customer into both partitions. That may be inappropriate when the claim concerns customers the model has never seen."
+      ]
+    },
+    {
+      "heading": "Trace the moment a feature becomes available",
+      "paragraphs": [
+        "Suppose a team predicts whether a newly opened support ticket will be escalated. The initial message and opening channel are available when the prediction is made. The final escalation label and eventual resolution time are not. Including the resolution time as an input gives the model information from the future, even if every row appears in exactly one split.",
+        "Build a small feature audit table with four columns: feature name, source system, time available, and whether it exists at the prediction boundary. Read it with a teammate before training. A technically correct split cannot repair features that already encode the answer. The table is also a useful interview artifact because it makes the reasoning inspectable."
+      ]
+    },
+    {
+      "heading": "Why preprocessing is part of fitting",
+      "paragraphs": [
+        "Many transformations estimate values from examples: a mean for centering, a missing-value replacement, or the vocabulary selected from documents. Those estimates belong to the training procedure. If you compute them on the complete dataset before splitting, evaluation data has influenced the representation used by the model.",
+        "This principle applies even when a transformation ignores labels. Test inputs can still reveal information about the distribution the model is being judged on. Fit the transformation using training rows, then apply the resulting fixed parameters to validation and test rows. In scikit-learn, a Pipeline helps keep these fitting steps together during model selection; its usefulness does not remove the need for a suitable split.",
+        "The program below deliberately uses tiny numbers so you can check them by hand. Training values 10 and 14 have mean 12. A held-out value of 100 becomes 88 when centered using that training mean. The alternative mean of all three values is 41.333, showing that the held-out value changed the preprocessing rule. These arithmetic results illustrate influence, not a measured improvement in prediction accuracy."
+      ]
+    },
+    {
+      "heading": "Choose a boundary that matches deployment",
+      "paragraphs": [
+        "For a future-demand forecast, training on later dates while testing on earlier dates does not reproduce the intended prediction task. Use a chronological boundary or an appropriate time-aware validation design. Where feature windows or delayed outcomes overlap, inspect those windows too; a date sort alone is not a complete leakage audit.",
+        "For a new-customer evaluation, keep each customer in one partition. Group-based splitters can help enforce that boundary. They do not guarantee perfect class balance or ensure that every fold represents deployment. Inspect group counts and label distributions after splitting. If one customer contributes many messages, a report that counts only rows can hide how few independent customers were evaluated.",
+        "There is no single percentage split that fixes all these cases. The amount of available data, rare outcomes and the deployment boundary matter. Describe those constraints before defending a ratio. Record the selected row identifiers and split rule so a later comparison uses the same evaluation examples."
+      ]
+    },
+    {
+      "heading": "A training-only centering experiment",
+      "paragraphs": [
+        "Save this as split_check.py and run python3 split_check.py. No external packages or downloaded data are needed. It creates an intentionally extreme held-out observation, verifies disjoint customer identifiers, and compares two centering calculations without fitting a predictive model."
+      ]
+    }
+  ],
+  "code": "from statistics import mean\n\ntrain = [{\"customer\": \"A\", \"value\": 10.0},\n         {\"customer\": \"B\", \"value\": 14.0}]\ntest = [{\"customer\": \"C\", \"value\": 100.0}]\n\ndef assert_disjoint(left, right):\n    overlap = {r[\"customer\"] for r in left} & {r[\"customer\"] for r in right}\n    if overlap:\n        raise ValueError(\"customer occurs in both partitions\")\n\nassert_disjoint(train, test)\ntrain_mean = mean(r[\"value\"] for r in train)\ncentered_test = [r[\"value\"] - train_mean for r in test]\nleaked_mean = mean(r[\"value\"] for r in train + test)\nassert train_mean == 12.0\nassert centered_test == [88.0]\ntry:\n    assert_disjoint(train, [{\"customer\": \"A\", \"value\": 99.0}])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"overlap was not rejected\")\nprint(f\"training mean: {train_mean:.1f}\")\nprint(f\"held-out value after centering: {centered_test[0]:.1f}\")\nprint(f\"incorrect all-data mean: {leaked_mean:.3f}\")\n",
+  "expected": "training mean: 12.0\nheld-out value after centering: 88.0\nincorrect all-data mean: 41.333",
+  "walkthrough": [
+    "The set intersection checks customer identity before any centering. The failing-overlap case confirms that the check rejects a realistic grouping mistake.",
+    "train_mean reads only train. That value is reused for the held-out transformation, so the test observation cannot change the fitted centering rule.",
+    "leaked_mean intentionally reads both partitions. It demonstrates the forbidden information flow; it must not be the parameter used for a clean evaluation.",
+    "This example does not create a validation set or score a classifier. Extend it with an explicit validation partition and document which decisions may use that partition."
+  ],
+  "common_mistakes": [
+    "Do not report the best of many repeatedly inspected test results as an untouched final estimate. Keep model selection separate and document when test results informed a later decision.",
+    "Do not assume a random seed prevents leakage. A seed can reproduce an incorrect split just as reliably as a correct one. Check identities, timestamps, duplicates and feature availability."
+  ],
+  "interview": [
+    {
+      "question": "How is validation different from testing?",
+      "answer": "Validation informs model and preprocessing choices. Testing estimates the selected procedure after those choices are fixed. Reusing test feedback for selection changes its role."
+    },
+    {
+      "question": "Can label-free scaling leak information?",
+      "answer": "Yes. A mean or scale learned from held-out inputs changes the fitted representation using evaluation data. Fit those parameters on training examples."
+    },
+    {
+      "question": "When should customer identity control the split?",
+      "answer": "When evaluation is meant to represent new customers, or shared customer information would give an unrealistic advantage. Explain the intended deployment population first."
+    },
+    {
+      "question": "Does a time-based split prevent every form of leakage?",
+      "answer": "No. Future-derived features, overlapping windows and delayed outcome handling still need inspection. Trace each feature to the moment of prediction."
+    },
+    {
+      "question": "What evidence would you include in a project review?",
+      "answer": "Show the split rule, retained identifiers, group and time checks, feature availability, and a record of which evaluations informed each model choice."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should I normalize data before or after splitting?",
+      "answer": "Split first, learn normalization parameters using training examples, and apply the same learned transformation to later partitions."
+    },
+    {
+      "question": "Is an 80/20 split always correct?",
+      "answer": "No. Choose partitions that answer the deployment question and contain enough representative examples. A familiar percentage cannot justify mixing groups or future information."
+    },
+    {
+      "question": "What if the same document appears in train and test?",
+      "answer": "For an evaluation that claims unseen documents, identify duplicates and keep the document family on one side. Review whether near copies need the same treatment."
+    },
+    {
+      "question": "Can I improve a model after seeing its final test score?",
+      "answer": "You can continue development, but disclose that the test informed it. A new independent evaluation may be needed for a fresh final estimate."
+    }
+  ],
+  "takeaways": [
+    "Define the prediction boundary before selecting a splitter.",
+    "Fit transformations and models without held-out information.",
+    "Keep selection feedback, group checks and time checks explicit in the evaluation record."
+  ],
+  "related_topics": [
+    {
+      "label": "Previous day: AI, ML and deep learning",
+      "href": "/interview/generative-ai/levels/1/articles/ai-ml-deep-learning/"
+    },
+    {
+      "label": "Next day: activation functions",
+      "href": "/interview/generative-ai/levels/1/articles/activation-functions/"
+    },
+    {
+      "label": "Parent level: GenAI foundations",
+      "href": "/interview/generative-ai/levels/1/"
+    },
+    {
+      "label": "Parent course: Generative AI",
+      "href": "/interview/generative-ai/"
+    },
+    {
+      "label": "Generative and discriminative models",
+      "href": "/interview/generative-ai/levels/1/articles/generative-discriminative/"
+    },
+    {
+      "label": "Gradients and backpropagation",
+      "href": "/interview/generative-ai/levels/1/articles/gradients-backprop/"
+    },
+    {
+      "label": "Hallucinations and model limitations",
+      "href": "/interview/generative-ai/levels/1/articles/hallucinations-and-limits/"
+    }
+  ],
+  "references": [
+    {
+      "title": "scikit-learn: common pitfalls and leakage",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+      "title": "scikit-learn: cross-validation",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    },
+    {
+      "title": "scikit-learn: GroupShuffleSplit",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html"
+    },
+    {
+      "title": "scikit-learn: TimeSeriesSplit",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    }
+  ],
+  "existing_unit": {
+    "slug": "data-splits-leakage",
+    "title": "Data splits and leakage",
+    "concept": "Leakage lets information unavailable at prediction time influence training or evaluation. Duplicate document revisions, future labels and transformations fitted on all data can produce optimistic results. The evaluation partition must represent the deployment boundary rather than an arbitrary set of rows.",
+    "mechanism": "Choose the independence unit before splitting: users, document families or time periods may matter more than rows. Fit learned preprocessing only on training data, freeze final evaluation data and audit both exact duplicates and related examples across partitions.",
+    "boundary": "A clean split reduces optimistic bias but does not remove annotation errors, domain shift or a poorly defined target.",
+    "example": "A synthetic handbook dataset groups all revisions of the same document before splitting its question rows.",
+    "application": "Use entity-aware or chronological validation for assistants operating on related support histories or evolving document collections.",
+    "angles": [
+      {
+        "question": "Why can a random row split leak a document benchmark?",
+        "answer": "Rows can share paragraphs, document revisions or answer text. Split the underlying document family so copied evidence cannot make evaluation trivial."
+      },
+      {
+        "question": "When should a chronological split replace shuffling?",
+        "answer": "Use chronology when deployment predicts future cases from past evidence. Verify feature timestamps reflect what existed at the decision boundary."
+      },
+      {
+        "question": "Can fitting a vocabulary on all data contaminate evaluation?",
+        "answer": "Yes: learned preprocessing can incorporate held-out distribution information. Fit transformations on training data and freeze them before final evaluation."
+      },
+      {
+        "question": "How would you audit benchmark duplicates?",
+        "answer": "Normalize exact copies with documented rules, inspect shared IDs and assess near-duplicate families. Preserve a reproducible mapping of exclusions."
+      },
+      {
+        "question": "Write a document-ID overlap detector across three partitions.",
+        "answer": "Compare sets of meaningful group identifiers and return intersections. Include empty partitions and repeated IDs within a partition."
+      },
+      {
+        "question": "How would you isolate a final evaluation partition in an experiment service?",
+        "answer": "Version datasets and restrict adaptive tuning against final scores. Record configurations and avoid letting repeated test feedback become training information."
+      },
+      {
+        "question": "A system fails on documents uploaded after the benchmark period. Why?",
+        "answer": "Investigate temporal leakage and domain shift. Compare source versions, labels and preprocessing before dismissing newer examples as invalid."
+      },
+      {
+        "question": "A duplicate detector misses whitespace variants. What changes?",
+        "answer": "Add documented normalization and, where appropriate, near-duplicate checks. Avoid destroying distinctions that the actual task needs to retain."
+      },
+      {
+        "question": "How would you discuss unusually high benchmark scores responsibly?",
+        "answer": "State split units, leakage checks and baseline results first. Treat suspiciously high scores as a reason to investigate shortcuts."
+      },
+      {
+        "question": "What should accompany a portfolio evaluation dataset?",
+        "answer": "Document provenance, permitted use, grouping rules and contamination risks. Publish only authorized or synthetic examples and a reproducible evaluator."
+      }
+    ],
+    "code": "def overlap(train,validation,test):\n    a,b,c=map(set,(train,validation,test))\n    return sorted((a&b)|(a&c)|(b&c))\nassert overlap([],[],[])==[]\nprint(overlap(['a','b'],['c'],['b','d']))\n",
+    "expected": "['b']",
+    "sources": [
+      "autograd",
+      "rag"
+    ],
+    "tags": [
+      "datasets",
+      "evaluation",
+      "leakage"
+    ]
+  }
+}

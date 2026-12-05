@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
@@ -11,8 +12,8 @@ from .models import (
     CaseStudy,
     unique_slug,
 )
-from .sanitize import sanitize_html
-from .validators import validate_https_or_site_url
+from .sanitize import MAX_BLOG_WORDS, sanitize_html, word_count
+from .validators import validate_https_or_site_url, validate_media_or_https_url
 
 
 def _strings(value, label, max_items, max_len):
@@ -120,15 +121,33 @@ class BlogAdminSerializer(ContentWriteMixin, serializers.ModelSerializer):
     class Meta:
         model = Blog
         fields = (
-            'id', 'title', 'slug', 'excerpt', 'content', 'featured_image', 'featured_image_alt', 'author_name', 'author_title',
+            'featured_image_caption', 'featured_image_prompt',
+            'gsc_status', 'gsc_coverage', 'gsc_clicks', 'gsc_impressions', 'gsc_checked_at',
+            'view_count',
+            'id', 'title', 'slug', 'excerpt', 'content', 'featured_image', 'featured_image_alt', 'gallery', 'author_name', 'author_title',
             'category', 'category_name', 'tags', 'tag_names', 'related', 'related_ids', 'is_featured', 'status', 'published_at',
             'reading_time', 'seo_title', 'meta_description', 'focus_keyword', 'secondary_keywords', 'canonical_url', 'og_title',
             'og_description', 'og_image', 'search_intent', 'faq', 'created_at', 'updated_at',
         )
-        read_only_fields = ('reading_time', 'created_at', 'updated_at')
+        read_only_fields = ('reading_time', 'view_count', 'gsc_status', 'gsc_coverage', 'gsc_clicks', 'gsc_impressions', 'gsc_checked_at', 'created_at', 'updated_at')
 
     def get_related(self, obj):
         return [{'id': r.id, 'title': r.title} for r in obj.related.all()]
+
+    def validate_gallery(self, v):
+        if not isinstance(v, list):
+            raise serializers.ValidationError('Gallery must be a list.')
+        if len(v) > 5:
+            raise serializers.ValidationError('Gallery supports up to 5 images.')
+        items = _validate_list_of_dicts(v, ('src', 'alt'), 5, 'Gallery')
+        for i in items:
+            if not i['src']:
+                raise serializers.ValidationError('Every gallery image needs an uploaded file or URL.')
+            try:
+                validate_media_or_https_url(i['src'])
+            except DjangoValidationError:
+                raise serializers.ValidationError('Gallery images must be uploaded images or https:// URLs.')
+        return items
 
     def validate_title(self, v):
         if not v.strip():
@@ -136,7 +155,13 @@ class BlogAdminSerializer(ContentWriteMixin, serializers.ModelSerializer):
         return v.strip()
 
     def validate_content(self, v):
-        return sanitize_html(v)
+        cleaned = sanitize_html(v)
+        count = word_count(cleaned)
+        if count > MAX_BLOG_WORDS:
+            raise serializers.ValidationError(
+                f'Article content must be {MAX_BLOG_WORDS:,} words or fewer (currently {count:,}).'
+            )
+        return cleaned
 
     def validate_faq(self, v):
         if not isinstance(v, list):
@@ -174,14 +199,19 @@ class CaseStudyAdminSerializer(ContentWriteMixin, serializers.ModelSerializer):
     class Meta:
         model = CaseStudy
         fields = (
+            'view_count',
             'id', 'title', 'slug', 'summary', 'client_name', 'client_permission', 'client_descriptor', 'industry', 'duration',
             'overview', 'background', 'challenge', 'objectives', 'solution', 'implementation', 'results', 'lessons',
             'hidden_sections', 'technologies', 'metrics', 'related_services', 'related', 'related_ids', 'featured_image',
             'featured_image_alt', 'gallery', 'author_name', 'author_title', 'is_featured', 'status', 'published_at',
             'reading_time', 'seo_title', 'meta_description', 'focus_keyword', 'secondary_keywords', 'canonical_url', 'og_title',
             'og_description', 'og_image', 'created_at', 'updated_at',
+            'gsc_status', 'gsc_coverage', 'gsc_clicks', 'gsc_impressions', 'gsc_checked_at',
         )
-        read_only_fields = ('reading_time', 'created_at', 'updated_at')
+        read_only_fields = (
+            'reading_time', 'view_count', 'created_at', 'updated_at',
+            'gsc_status', 'gsc_coverage', 'gsc_clicks', 'gsc_impressions', 'gsc_checked_at',
+        )
 
     def get_related(self, obj):
         return [{'id': r.id, 'title': r.title} for r in obj.related.all()]
@@ -241,7 +271,7 @@ class BlogCardSerializer(serializers.ModelSerializer):
     class Meta:
         model = Blog
         fields = ('title', 'slug', 'excerpt', 'featured_image', 'featured_image_alt', 'author_name', 'category', 'tags',
-                  'published_at', 'reading_time', 'is_featured')
+                  'published_at', 'reading_time', 'is_featured', 'view_count')
 
     def get_category(self, obj):
         return {'name': obj.category.name, 'slug': obj.category.slug} if obj.category else None

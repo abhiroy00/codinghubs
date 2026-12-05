@@ -100,8 +100,9 @@ A custom staff dashboard: overview chart, leads (search, filters, status, notes,
 call/WhatsApp links), enrollments, orders, users and a course on/off switch. It talks to
 `/api/admin/*`, which only accepts logged-in **staff** users (login throttled to 5/min).
 
-The login is created on every deploy by `manage.py ensure_admin` (called from
-`infra/deploy-remote.sh`) from two SSM SecureString parameters — **never put the
+The login is bootstrapped by `manage.py ensure_admin` (called from
+`infra/deploy-remote.sh`) from two SSM SecureString parameters. Existing passwords
+are preserved on deployment, including passwords changed or recovered by the owner — **never put the
 password in the repo**:
 
 ```bash
@@ -109,8 +110,21 @@ aws ssm put-parameter --region ap-southeast-2 --name /codinghubs/prod/ADMIN_EMAI
 aws ssm put-parameter --region ap-southeast-2 --name /codinghubs/prod/ADMIN_PASSWORD --type SecureString --value '<password>' --overwrite
 ```
 
-Then push/re-run the deploy. To change the password later, overwrite `ADMIN_PASSWORD` and
-redeploy. With the parameters unset the command does nothing.
+Then push/re-run the deploy. With the parameters unset the command does nothing.
+An explicit `--password` argument or `--reset-password` intentionally updates an
+existing password; ordinary deployments do not. Prefer the admin panel's password
+change screen when the current password is available.
+
+For owner-authorized recovery without the current password, the existing Deployment
+diagnostics workflow accepts `admin_reset_public_key`: a base64-encoded, one-time
+RSA public key. Its `release_sha` must match the running backend. The reset helper
+refuses missing, ambiguous, inactive or non-superuser configured accounts. It seals
+the new credentials with RSA-OAEP/SHA-256 before changing the database, changes only
+that account's password, revokes refresh tokens/browser login sessions and verifies
+authentication inside the transaction. Issued JWT access tokens retain their normal
+expiry. The workflow returns only encrypted credentials and non-secret success flags.
+Keep the matching private key outside the repository and decrypt the response locally.
+Never supply a password as a workflow input or print it in Actions/SSM logs.
 
 ### Admin subdomain (`admin.codinghubs.in`)
 
@@ -186,25 +200,42 @@ Admin: `cd admin-panel && npm run dev` (port 5174, `/admin-panel/`). To see the 
 frontend and point `FRONTEND_SHELL_URL` at a server that returns `dist/content-shell.html`.
 
 
-## Projects, project guides and the online store
+## Projects and project guides
 
-**Where things live.** Admin: `/admin-panel/` → *Store overview*, *Products*, *Projects*, *Project guides*, *Store orders*, *Inventory*, *Customers*, *Coupons*, *Store settings* (product categories are in *Categories & tags*). Public: `/store`, `/projects`, `/project-guides` (server-rendered like the blog), `/cart`, `/checkout`, `/payment/success`, `/payment/failure`, `/my-account`, `/my-account/orders`, `/my-account/downloads`. Backend app: `backend/apps/shop/`. Staff accounts need the Django model permissions `shop.*` (superusers have them all); order refunds/cancellations need `shop.change_order`.
+Admin content lives under Projects and Project guides; public pages are `/projects` and `/project-guides`. The historical `apps.shop` namespace remains because these active resources, private storage, and existing migrations use it. Store products, carts, coupons, orders, payments and inventory are retired. Course payments in `apps.payments` are separate and stay active.
 
-**Payments (Razorpay).** The store reuses the existing Razorpay keys (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` in SSM).
-1. Test first: put `rzp_test_…` keys in SSM, redeploy, place a test order (Razorpay test cards), check it turns *Paid* and the files appear.
-2. In the Razorpay dashboard add a **second webhook** `https://codinghubs.in/api/store/payments/webhook/` with the same secret and the events `payment.captured`, `payment.failed`, `order.paid`, `refund.processed`. (The existing `/api/payments/webhook/` keeps serving course payments; it ignores store orders and vice-versa.)
-3. Only after the checklist below, swap in `rzp_live_…` keys. The overview page shows *test mode* until you do.
-An order becomes *Paid* only when the gateway confirms it: browser callback → signature check **and** a server-side fetch of the payment (status, amount, order id must match), or the signed webhook. Visiting `/payment/success` never marks anything paid. Webhooks are idempotent (unique event id) and fulfilment (files, e-mail) runs once.
-Without keys the store still works for **free** items; paid checkouts answer "payment is not set up" and cancel the held stock.
+Project/guide uploads use `PRIVATE_MEDIA_ROOT`, content validation, signed resource links and server-side access checks. `RESOURCE_DOWNLOAD_LINK_TTL` controls link expiry (default 600 seconds; the former environment variable remains a compatibility fallback). Do not expose this storage through nginx. Back up private media alongside the database.
 
-**Private files.** Uploaded in the admin (products, guides, projects) to `PRIVATE_MEDIA_ROOT` (`/app/private_media`, docker volume `private_media`, mounted **only** into the backend, never into nginx). Files are checked by content (PDF/ZIP/image signatures, zip path traversal, size ≤ 100 MB) and stored under random names. Buyers get a signed link valid `STORE_DOWNLOAD_LINK_TTL` seconds (default 600) from `POST /api/store/downloads/<id>/link/`; entitlement is checked again when the link is used, downloads are counted/limited and logged. A full refund revokes access. Back up the `private_media` volume with the database (it holds the files customers paid for). For S3 later, swap `apps/shop/storage.py` for a private S3 storage backend and presigned URLs; nothing else depends on the disk.
+`shop.0009` drops only the 16 empty retired Store models and their three join tables after `shop.0008`. It stops if unexpected Store rows remain. Legacy paid guides become restricted; project file restrictions and course-based access remain in force. No resource files are deleted from disk. See [the cleanup report](docs/seo/2026-11-23-store-schema-cleanup.md).
 
-**Stock.** Stock is reserved (deducted) when a customer starts paying and given back if the order is cancelled, the payment fails and the order expires (`STORE_PENDING_ORDER_MINUTES`, default 30, released lazily at the next checkout of that product) or an admin cancels. Every change is in the inventory history. Row locking (`select_for_update`) prevents overselling on PostgreSQL (production); SQLite (local dev) does not enforce row locks.
+Every deployment of an existing database creates a private PostgreSQL custom-format archive under `/opt/codinghubs/backups/` before migrations. Deployment stops if dumping or `pg_restore --list` validation fails, and logs the archive path and SHA-256 checksum. Record counts of retained domains are captured before migration and checked afterward by `manage.py verify_store_retirement --baseline-json ...`. This backup is host-local; the off-host backup job below remains necessary for host-loss recovery.
 
-**Tax and shipping are not pre-filled.** *Store settings* starts with "no tax", no shipping charge and empty policies. Confirm the correct GST treatment with the business owner's accountant before enabling tax, and have the refund / return / shipping / privacy policies reviewed (and the Indian consumer-protection / data-protection requirements checked) before launch. These technical features are not a statement of legal compliance.
+## Backups and restore
 
-**E-mail.** Order confirmations, shipping and refund mails use Django e-mail settings (`EMAIL_*`, `DEFAULT_FROM_EMAIL`); the default prints to the log. Set SMTP credentials in SSM for real delivery.
+`infra/backup.sh` dumps Postgres (`pg_dump --format=custom`) and archives the `media` and `private_media` volumes to
+`s3://$BACKUP_BUCKET/backups/<UTC timestamp>/`. Install it on the host and run it nightly as root (the EC2 instance role
+needs `s3:PutObject` on the bucket):
 
-**Guest orders.** A guest order has a private token (in the confirmation e-mail link and this browser). It opens the order and its downloads; a logged-in customer can attach it with *My account → Bought as a guest?*.
+```
+install -m 755 backup.sh /opt/codinghubs/backup.sh
+echo '15 2 * * * BACKUP_BUCKET=my-codinghubs-backups /opt/codinghubs/backup.sh >> /var/log/codinghubs-backup.log 2>&1' | crontab -
+```
 
-**Production checklist.** (1) Test-mode order → paid → download → refund works end to end. (2) Webhook secret and second webhook URL set. (3) SMTP works (a real e-mail arrives). (4) Policies, tax mode/rate, shipping and contact details filled and reviewed. (5) `private_media` and `media` volumes and the database are backed up. (6) TinyMCE key set (see above). (7) `ALLOWED_HOSTS` / HTTPS as before. (8) Live Razorpay keys only after 1–7.
+Keep 30 days by adding a lifecycle rule on the bucket (expire current versions under `backups/` after 30 days) and enable
+versioning so a bad backup cannot overwrite a good one. Check the log occasionally: the script fails loudly instead of
+uploading a partial archive.
+
+**Restore.** On a fresh host, deploy the same commit first so containers and volumes exist, stop the backend, then:
+
+```
+cd /opt/codinghubs
+aws s3 cp s3://$BACKUP_BUCKET/backups/<timestamp>/db.dump /tmp/db.dump
+docker compose -f docker-compose.prod.yml --env-file .env exec -T db \
+  sh -ec 'pg_restore --clean --if-exists -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < /tmp/db.dump
+docker run --rm -v codinghubs_media:/dst -v /tmp:/backup alpine:3.20 tar xzf /backup/media.tar.gz -C /dst
+docker run --rm -v codinghubs_private_media:/dst -v /tmp:/backup alpine:3.20 tar xzf /backup/private-media.tar.gz -C /dst
+docker compose -f docker-compose.prod.yml --env-file .env start backend
+```
+
+Then spot-check an authorized resource download, course enrollment payment status, and a blog post. Test a restore into a scratch host at least once before launch;
+an untested backup is not a backup.

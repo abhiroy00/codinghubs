@@ -20,6 +20,11 @@ export const HEAD_OFFICE = {
   country: 'IN',
 }
 
+/** Where classes happen: one head office and classroom at Netaji Subhash Place, Pitampura (Delhi 110034). */
+export const CAMPUSES = [
+  { name: 'Netaji Subhash Place, Pitampura', role: 'Head office and classroom', address: HEAD_OFFICE.line },
+] as const
+
 export const LOCATIONS: LocationMeta[] = [
   { slug: 'ai-course-in-south-extension-delhi', label: 'South Extension, Delhi', short: 'South Extension', group: 'delhi', blurb: 'For students and professionals in South Delhi comparing AI learning options.', related: ['ai-course-in-lajpat-nagar-delhi', 'ai-course-in-connaught-place-delhi', 'ai-course-in-nsp-delhi'] },
   { slug: 'ai-course-in-pitampura-delhi', label: 'Pitampura, Delhi', short: 'Pitampura', group: 'delhi', blurb: 'For North-West Delhi learners, close to the Netaji Subhash Place head office.', related: ['ai-course-in-nsp-delhi', 'ai-course-in-tagore-garden-delhi', 'ai-course-in-patel-nagar-delhi'] },

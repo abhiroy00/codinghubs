@@ -1,0 +1,838 @@
+{
+ "/": {
+  "hash": "c4a131375da15739",
+  "date": "2026-11-30"
+ },
+ "/ai-tools": {
+  "hash": "12299953b4f808d9",
+  "date": "2026-11-30"
+ },
+ "/book-a-tutor/": {
+  "hash": "7a251dad8e2f9ae5",
+  "date": "2026-11-30"
+ },
+ "/certificates/": {
+  "hash": "d718a6a296684218",
+  "date": "2026-11-30"
+ },
+ "/courses/": {
+  "hash": "7e50a254cc649467",
+  "date": "2026-11-30"
+ },
+ "/courses/advanced-digital-marketing/": {
+  "hash": "eee988f59e50540a",
+  "date": "2026-11-30"
+ },
+ "/courses/agentic-ai/": {
+  "hash": "bdfa61c44f2bc75e",
+  "date": "2026-11-30"
+ },
+ "/courses/ai-engineering-diploma/": {
+  "hash": "8783e565056fb808",
+  "date": "2026-11-30"
+ },
+ "/courses/ai-engineering/": {
+  "hash": "934d8b7949f25968",
+  "date": "2026-11-30"
+ },
+ "/courses/ai-genai-for-cybersecurity/": {
+  "hash": "f343c2f2e3a6f345",
+  "date": "2026-11-30"
+ },
+ "/courses/ai-integrated-full-stack/": {
+  "hash": "011f0eb67b52653f",
+  "date": "2026-11-30"
+ },
+ "/courses/ai-ml-cloud-engineering/": {
+  "hash": "1c1cae2a16ec7b34",
+  "date": "2026-11-30"
+ },
+ "/courses/aws-certified-solutions-architect/": {
+  "hash": "b9e726400beba797",
+  "date": "2026-11-30"
+ },
+ "/courses/aws-developer-associate/": {
+  "hash": "c023741c5287fa40",
+  "date": "2026-11-30"
+ },
+ "/courses/aws-solutions-architect/": {
+  "hash": "a060ddb1f9806d5f",
+  "date": "2026-11-30"
+ },
+ "/courses/azure-administrator-az-104/": {
+  "hash": "deebc4082713c5a9",
+  "date": "2026-11-30"
+ },
+ "/courses/azure-az-104/": {
+  "hash": "0c0751be64a4f70a",
+  "date": "2026-11-30"
+ },
+ "/courses/azure-az-305/": {
+  "hash": "1b8c50cd04f8356c",
+  "date": "2026-11-30"
+ },
+ "/courses/azure-solutions-architect-expert-az-305/": {
+  "hash": "3028f3191998e05c",
+  "date": "2026-11-30"
+ },
+ "/courses/cissp/": {
+  "hash": "8cd2665fb33220d3",
+  "date": "2026-11-30"
+ },
+ "/courses/cloud-devops-automation/": {
+  "hash": "fbbe6708322d9e7c",
+  "date": "2026-11-30"
+ },
+ "/courses/cloud-devops/": {
+  "hash": "7dd21f283bd36daf",
+  "date": "2026-11-30"
+ },
+ "/courses/cloud-security-compliance/": {
+  "hash": "4443e7bff8594686",
+  "date": "2026-11-30"
+ },
+ "/courses/cloud-security/": {
+  "hash": "58e8bc44403aea42",
+  "date": "2026-11-30"
+ },
+ "/courses/cyber-law-grc/": {
+  "hash": "aae5e36a27800e68",
+  "date": "2026-11-30"
+ },
+ "/courses/cyber-security-gen-ai/": {
+  "hash": "73c259dab688dd68",
+  "date": "2026-11-30"
+ },
+ "/courses/data-analytics-using-python/": {
+  "hash": "fde3693bb4a1c5e2",
+  "date": "2026-11-30"
+ },
+ "/courses/data-analytics/": {
+  "hash": "111bc8a4c96c5570",
+  "date": "2026-11-30"
+ },
+ "/courses/data-science-pro/": {
+  "hash": "4abb139b44699972",
+  "date": "2026-11-30"
+ },
+ "/courses/data-science/": {
+  "hash": "b387126b66f2b8f1",
+  "date": "2026-11-30"
+ },
+ "/courses/ethical-hacker-ceh-v13/": {
+  "hash": "3289421402835726",
+  "date": "2026-11-30"
+ },
+ "/courses/ethical-hacker-ceh/": {
+  "hash": "1717a8802387ab25",
+  "date": "2026-11-30"
+ },
+ "/courses/generative-ai/": {
+  "hash": "0040d65a112986c4",
+  "date": "2026-11-30"
+ },
+ "/courses/google-cloud/": {
+  "hash": "0c96b1d9c1f046fc",
+  "date": "2026-11-30"
+ },
+ "/courses/internship/": {
+  "hash": "1416dd24aa527bb8",
+  "date": "2026-11-30"
+ },
+ "/courses/java-full-stack-developer-gen-ai/": {
+  "hash": "47108c149ad47f31",
+  "date": "2026-11-30"
+ },
+ "/courses/mean-stack/": {
+  "hash": "458748e966f81b16",
+  "date": "2026-11-30"
+ },
+ "/courses/mern-stack-gen-ai/": {
+  "hash": "52c62eaceedbdbff",
+  "date": "2026-11-30"
+ },
+ "/courses/mern-stack/": {
+  "hash": "a8fa7b8357718b61",
+  "date": "2026-11-30"
+ },
+ "/courses/net-full-stack/": {
+  "hash": "649e994fde05e92c",
+  "date": "2026-11-30"
+ },
+ "/courses/projects/": {
+  "hash": "feb04b7d190b7531",
+  "date": "2026-11-30"
+ },
+ "/courses/prompt-engineering/": {
+  "hash": "2ffa61ed48eabf5f",
+  "date": "2026-11-30"
+ },
+ "/courses/python-full-stack/": {
+  "hash": "845ae259184eaff2",
+  "date": "2026-11-30"
+ },
+ "/courses/python-training-course/": {
+  "hash": "5ebabd8641b89bd0",
+  "date": "2026-11-30"
+ },
+ "/courses/react-full-stack/": {
+  "hash": "e1adb9be4169cd06",
+  "date": "2026-11-30"
+ },
+ "/courses/ui-ux-designing/": {
+  "hash": "adc8009b1bd52259",
+  "date": "2026-11-30"
+ },
+ "/courses/vibe-coding-with-ai/": {
+  "hash": "7bc6c319acacdd94",
+  "date": "2026-11-30"
+ },
+ "/courses/vibe-coding/": {
+  "hash": "2fcff47310b156d4",
+  "date": "2026-11-30"
+ },
+ "/demo-videos": {
+  "hash": "ce58a242d77ac010",
+  "date": "2026-11-30"
+ },
+ "/faq": {
+  "hash": "2b425c8892b26579",
+  "date": "2026-11-30"
+ },
+ "/internship/": {
+  "hash": "f81dfc1144ceb2f5",
+  "date": "2026-12-01"
+ },
+ "/interview-studio": {
+  "hash": "86dc52a78d5fdf5d",
+  "date": "2026-11-30"
+ },
+ "/interview/": {
+  "hash": "a45f1ee2c733f478",
+  "date": "2026-11-30"
+ },
+ "/interview/agentic-ai/": {
+  "hash": "3502581550250756",
+  "date": "2026-11-30"
+ },
+ "/interview/agentic-ai/levels/1/": {
+  "hash": "e830a98e62f5c6be",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-1/": {
+  "hash": "951fc4fb5d94d2e2",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-2/": {
+  "hash": "d30da112397a77f7",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-3/": {
+  "hash": "f4f37dab33addf82",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-4/": {
+  "hash": "6599835dd822021a",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-5/": {
+  "hash": "afa41ba202a24b5f",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-6/": {
+  "hash": "fc61fb8cb7c63e02",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/1/articles/day-7/": {
+  "hash": "5a162dedfa506383",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/2/": {
+  "hash": "db1b8c23fa7dbd94",
+  "date": "2026-11-26"
+ },
+ "/interview/agentic-ai/levels/2/articles/day-8/": {
+  "hash": "bb2ccbb152d0f706",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-engineering-diploma/": {
+  "hash": "08e7e9cc93b15bac",
+  "date": "2026-11-30"
+ },
+ "/interview/ai-engineering-diploma/levels/1/": {
+  "hash": "bab4d2e58e0e0f2f",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-engineering-diploma/levels/1/articles/day-1/": {
+  "hash": "b3013f65e85362fc",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-engineering-diploma/levels/1/articles/day-2/": {
+  "hash": "e945f296ffc2f09f",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-engineering-diploma/levels/1/articles/day-3/": {
+  "hash": "28f65f7790cc2d62",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-engineering-diploma/levels/1/articles/day-4/": {
+  "hash": "f02ebc332b45fed8",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-integrated-full-stack/": {
+  "hash": "50642e224603430f",
+  "date": "2026-11-30"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/": {
+  "hash": "884777b6f04063e9",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/articles/day-1/": {
+  "hash": "3a28dcccb1bb3db9",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/articles/day-2/": {
+  "hash": "ba4bae2f6f99797a",
+  "date": "2026-11-26"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/articles/day-3/": {
+  "hash": "c15000c015b1aa36",
+  "date": "2026-11-26"
+ },
+ "/interview/aws-certified-solutions-architect/": {
+  "hash": "5c88e8e3d9c7fff2",
+  "date": "2026-11-30"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/": {
+  "hash": "c029fee97cb4e453",
+  "date": "2026-11-26"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/articles/day-1/": {
+  "hash": "16b2cf209263b6da",
+  "date": "2026-11-26"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/articles/day-2/": {
+  "hash": "7e36bdffbca02256",
+  "date": "2026-11-26"
+ },
+ "/interview/aws-developer-associate/": {
+  "hash": "e879d8d77a7c0792",
+  "date": "2026-11-30"
+ },
+ "/interview/aws-developer-associate/levels/1/": {
+  "hash": "ca0809d981da0653",
+  "date": "2026-11-26"
+ },
+ "/interview/aws-developer-associate/levels/1/articles/day-1/": {
+  "hash": "d346f96e6a1489ef",
+  "date": "2026-11-26"
+ },
+ "/interview/aws-developer-associate/levels/1/articles/day-2/": {
+  "hash": "d12c16f9f19e2488",
+  "date": "2026-11-26"
+ },
+ "/interview/azure-administrator-az-104/": {
+  "hash": "695244dbbe586857",
+  "date": "2026-11-30"
+ },
+ "/interview/azure-administrator-az-104/levels/1/": {
+  "hash": "0255f822b3bd3d27",
+  "date": "2026-11-26"
+ },
+ "/interview/azure-administrator-az-104/levels/1/articles/day-1/": {
+  "hash": "48befd0d2ed33f84",
+  "date": "2026-11-26"
+ },
+ "/interview/azure-administrator-az-104/levels/1/articles/day-2/": {
+  "hash": "187d91514ca62ac7",
+  "date": "2026-11-26"
+ },
+ "/interview/azure-administrator-az-104/levels/1/articles/day-3/": {
+  "hash": "8c235810a28cdb24",
+  "date": "2026-11-26"
+ },
+ "/interview/azure-administrator-az-104/levels/1/articles/day-4/": {
+  "hash": "6bc6f3984180f074",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics-using-python/": {
+  "hash": "8d3de2959b12256f",
+  "date": "2026-11-30"
+ },
+ "/interview/data-analytics-using-python/levels/1/": {
+  "hash": "cf77360d818d123b",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics-using-python/levels/1/articles/day-1/": {
+  "hash": "628bc7948ce2902c",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics-using-python/levels/1/articles/day-2/": {
+  "hash": "3609038683b4f8da",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics-using-python/levels/1/articles/day-3/": {
+  "hash": "87417c5340283bd0",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics-using-python/levels/1/articles/day-4/": {
+  "hash": "00a52c19a96b9bc5",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics/": {
+  "hash": "5d605d400d98455a",
+  "date": "2026-11-30"
+ },
+ "/interview/data-analytics/levels/1/": {
+  "hash": "dc0e16d3a93c075b",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics/levels/1/articles/day-1/": {
+  "hash": "006f85416d323c74",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics/levels/1/articles/day-2/": {
+  "hash": "63044c6c12584a73",
+  "date": "2026-11-26"
+ },
+ "/interview/data-analytics/levels/1/articles/day-3/": {
+  "hash": "94dea1a0ea986968",
+  "date": "2026-11-26"
+ },
+ "/interview/data-science/": {
+  "hash": "8530314cb841dfa0",
+  "date": "2026-11-30"
+ },
+ "/interview/data-science/levels/1/": {
+  "hash": "bda6c4b7609dcd73",
+  "date": "2026-11-26"
+ },
+ "/interview/data-science/levels/1/articles/day-1/": {
+  "hash": "14918425ffc039c5",
+  "date": "2026-11-26"
+ },
+ "/interview/data-science/levels/1/articles/day-2/": {
+  "hash": "ab1baefafe3dab4c",
+  "date": "2026-11-26"
+ },
+ "/interview/generative-ai/": {
+  "hash": "026f005b7cc5d00d",
+  "date": "2026-11-30"
+ },
+ "/interview/generative-ai/levels/1/": {
+  "hash": "eebd9b3ef225390a",
+  "date": null
+ },
+ "/interview/generative-ai/levels/2/": {
+  "hash": "5e3b952d3b183eae",
+  "date": "2026-11-30"
+ },
+ "/interview/generative-ai/levels/3/": {
+  "hash": "9707a08b3de9c077",
+  "date": null
+ },
+ "/interview/generative-ai/levels/4/": {
+  "hash": "ebda0746791397ac",
+  "date": null
+ },
+ "/interview/guides/behavioral-evidence/": {
+  "hash": "13285deabcd1451f",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/cache-aside/": {
+  "hash": "b464c2f24cf22e65",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/database-indexes/": {
+  "hash": "0c11a4148f66aa1b",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/http-retries/": {
+  "hash": "bd38d1c07802c967",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/javascript-event-loop/": {
+  "hash": "8f219380e2639c24",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/oop-composition/": {
+  "hash": "1747b587730571ed",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/processes-threads/": {
+  "hash": "f2c4893012fbdc91",
+  "date": "2026-11-26"
+ },
+ "/interview/guides/sliding-window/": {
+  "hash": "a143caa86486ca2a",
+  "date": "2026-11-26"
+ },
+ "/interview/java-full-stack-developer-gen-ai/": {
+  "hash": "e6915f5b52915d3a",
+  "date": "2026-11-30"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/": {
+  "hash": "3e7f4fdeff9af816",
+  "date": "2026-11-26"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/articles/day-1/": {
+  "hash": "e83d27cd2c681cdb",
+  "date": "2026-11-26"
+ },
+ "/interview/mean-stack/": {
+  "hash": "aa4caf3c76c4d91a",
+  "date": "2026-11-30"
+ },
+ "/interview/mean-stack/levels/1/": {
+  "hash": "798f8858593f2c2b",
+  "date": "2026-11-26"
+ },
+ "/interview/mean-stack/levels/1/articles/day-1/": {
+  "hash": "ffb64277cea043a6",
+  "date": "2026-11-26"
+ },
+ "/interview/mean-stack/levels/1/articles/day-2/": {
+  "hash": "043bd7a0e61b733c",
+  "date": "2026-11-26"
+ },
+ "/interview/mean-stack/levels/1/articles/day-3/": {
+  "hash": "73189e86d182dabf",
+  "date": "2026-11-26"
+ },
+ "/interview/mean-stack/levels/1/articles/day-4/": {
+  "hash": "6fa491a83a69bd8b",
+  "date": "2026-11-26"
+ },
+ "/interview/mern-stack-gen-ai/": {
+  "hash": "207615ce724efd22",
+  "date": "2026-11-30"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/": {
+  "hash": "539c25b1f68b8570",
+  "date": "2026-11-26"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/articles/day-1/": {
+  "hash": "31816abaaf169e92",
+  "date": "2026-11-26"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/articles/day-2/": {
+  "hash": "17818f80ec0ed5e8",
+  "date": "2026-11-26"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/articles/day-3/": {
+  "hash": "ac5f007be6c1014f",
+  "date": "2026-11-26"
+ },
+ "/interview/mern-stack/": {
+  "hash": "4f4b9a27eedef562",
+  "date": "2026-11-30"
+ },
+ "/interview/mern-stack/levels/1/": {
+  "hash": "e0ed6a32ea1ba5ba",
+  "date": "2026-11-26"
+ },
+ "/interview/mern-stack/levels/1/articles/day-1/": {
+  "hash": "f9d1414e54f95cd3",
+  "date": "2026-11-26"
+ },
+ "/interview/net-full-stack/": {
+  "hash": "819352b5c329d687",
+  "date": "2026-11-30"
+ },
+ "/interview/net-full-stack/levels/1/": {
+  "hash": "3de313e92c16dbd0",
+  "date": "2026-11-26"
+ },
+ "/interview/net-full-stack/levels/1/articles/day-1/": {
+  "hash": "b1ef531299054d3c",
+  "date": "2026-11-26"
+ },
+ "/interview/net-full-stack/levels/1/articles/day-2/": {
+  "hash": "b29590dfc244a201",
+  "date": "2026-11-26"
+ },
+ "/interview/net-full-stack/levels/1/articles/day-3/": {
+  "hash": "232bf5381fa32a48",
+  "date": "2026-11-26"
+ },
+ "/interview/prompt-engineering/": {
+  "hash": "25d83f34d35496da",
+  "date": "2026-11-30"
+ },
+ "/interview/prompt-engineering/levels/1/": {
+  "hash": "403cff3b7f72e4d5",
+  "date": "2026-11-26"
+ },
+ "/interview/prompt-engineering/levels/1/articles/day-1/": {
+  "hash": "7df641586b06672b",
+  "date": "2026-11-26"
+ },
+ "/interview/prompt-engineering/levels/1/articles/day-2/": {
+  "hash": "acffc872dc1c59f9",
+  "date": "2026-11-26"
+ },
+ "/interview/prompt-engineering/levels/1/articles/day-3/": {
+  "hash": "430e094894c779e0",
+  "date": "2026-11-26"
+ },
+ "/interview/python-full-stack/": {
+  "hash": "a2161dbbd58fffbe",
+  "date": "2026-11-30"
+ },
+ "/interview/python-full-stack/levels/1/": {
+  "hash": "36279b54e35c134d",
+  "date": "2026-11-26"
+ },
+ "/interview/python-full-stack/levels/1/articles/day-1/": {
+  "hash": "eb61a30051581a38",
+  "date": "2026-11-26"
+ },
+ "/interview/python-full-stack/levels/1/articles/day-2/": {
+  "hash": "c21aa72105a25920",
+  "date": "2026-11-26"
+ },
+ "/interview/python-full-stack/levels/1/articles/day-3/": {
+  "hash": "75f4f96152e26c4f",
+  "date": "2026-11-26"
+ },
+ "/interview/python-full-stack/levels/1/articles/day-4/": {
+  "hash": "e01cac53016e0bec",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/": {
+  "hash": "e398ee0c2a0584b1",
+  "date": "2026-11-30"
+ },
+ "/interview/python-training-course/levels/1/": {
+  "hash": "1bed979f4624c7a3",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-1/": {
+  "hash": "f403f5db5cff9c45",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-2/": {
+  "hash": "1a5457547aedc656",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-3/": {
+  "hash": "ccd6a16a2902ff44",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-4/": {
+  "hash": "ee4084c92ceddb77",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-5/": {
+  "hash": "7f0910544cf71f9f",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-6/": {
+  "hash": "72eb9725a7ff07d9",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/1/articles/day-7/": {
+  "hash": "1c39e69ead185487",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/2/": {
+  "hash": "c9befcdff709fc79",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/2/articles/day-8/": {
+  "hash": "24bcfcc4a33f96be",
+  "date": "2026-11-26"
+ },
+ "/interview/python-training-course/levels/2/articles/day-9/": {
+  "hash": "f793f88a93d7bedb",
+  "date": "2026-11-26"
+ },
+ "/interview/react-full-stack/": {
+  "hash": "a1929ed42857a96d",
+  "date": "2026-11-30"
+ },
+ "/interview/react-full-stack/levels/1/": {
+  "hash": "37db69ec996bb7d3",
+  "date": "2026-11-26"
+ },
+ "/interview/react-full-stack/levels/1/articles/day-1/": {
+  "hash": "bfee28c0664421a9",
+  "date": "2026-11-26"
+ },
+ "/interview/react-full-stack/levels/1/articles/day-2/": {
+  "hash": "83b7cebb9e0464bd",
+  "date": "2026-11-26"
+ },
+ "/interview/react-full-stack/levels/1/articles/day-3/": {
+  "hash": "2e7e38b49e6d909e",
+  "date": "2026-11-26"
+ },
+ "/interview/react-full-stack/levels/1/articles/day-4/": {
+  "hash": "d36ac01dceb1cc4d",
+  "date": "2026-11-26"
+ },
+ "/interview/vibe-coding-with-ai/": {
+  "hash": "d8edbf27946eb9ad",
+  "date": "2026-11-30"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/": {
+  "hash": "034fd890d5817b2c",
+  "date": "2026-11-26"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/articles/day-1/": {
+  "hash": "3dfb05922704cc29",
+  "date": "2026-11-26"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/articles/day-2/": {
+  "hash": "79c461bba3f22793",
+  "date": "2026-11-26"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/articles/day-3/": {
+  "hash": "de0cddec4cd87bfb",
+  "date": "2026-11-26"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/articles/day-4/": {
+  "hash": "52c6d97bb2765b0b",
+  "date": "2026-11-26"
+ },
+ "/latest-jobs/": {
+  "hash": "6b713c80469b9ab5",
+  "date": "2026-11-30"
+ },
+ "/locations/": {
+  "hash": "89c593c1308e6369",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-aya-nagar-delhi/": {
+  "hash": "be554d5a9e0704db",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-connaught-place-delhi/": {
+  "hash": "7f0466339cb32ad8",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-faridabad/": {
+  "hash": "884a7174f3371676",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-greater-noida/": {
+  "hash": "93453d90ee5a6a8b",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-gurugram-cyber-hub/": {
+  "hash": "b0f579fd14a0189a",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-gurugram/": {
+  "hash": "1cb789f99a15c067",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-lajpat-nagar-delhi/": {
+  "hash": "a85105918975a399",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-laxmi-nagar-delhi/": {
+  "hash": "c50894ac55234fdc",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-noida-sector-2/": {
+  "hash": "6f9037b25de70280",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-noida-sector-3/": {
+  "hash": "e40e46c8de378be1",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-noida-sector-62/": {
+  "hash": "cae2657ff486b5d6",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-nsp-delhi/": {
+  "hash": "f20d8a3500b4d5c4",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-panipat/": {
+  "hash": "c93a662d31e620da",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-patel-nagar-delhi/": {
+  "hash": "8b9a4f5707162349",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-pitampura-delhi/": {
+  "hash": "9364ff8825f61968",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-rohini-delhi/": {
+  "hash": "51c886ccf9c3dc81",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-south-extension-delhi/": {
+  "hash": "813538a8d9643966",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-tagore-garden-delhi/": {
+  "hash": "6711a9588f269796",
+  "date": "2026-11-30"
+ },
+ "/locations/ai-course-in-uttam-nagar-delhi/": {
+  "hash": "432bd6f9fe5279ad",
+  "date": "2026-11-30"
+ },
+ "/notes/": {
+  "hash": "d0036e6285062487",
+  "date": "2026-11-26"
+ },
+ "/notes/agentic-ai/": {
+  "hash": "7da70372e79ff69e",
+  "date": "2026-11-26"
+ },
+ "/notes/dl/": {
+  "hash": "3412c06cc11590f4",
+  "date": "2026-11-26"
+ },
+ "/notes/generative-ai/": {
+  "hash": "89161ebc74707267",
+  "date": "2026-11-26"
+ },
+ "/notes/html/": {
+  "hash": "e9d11fc75e853ebc",
+  "date": "2026-11-26"
+ },
+ "/notes/machine-learning/": {
+  "hash": "81f6295fbeae0bc8",
+  "date": "2026-11-26"
+ },
+ "/notes/python/": {
+  "hash": "09e235d5bea6616a",
+  "date": "2026-11-26"
+ },
+ "/notes/sql/": {
+  "hash": "1b3acc98ad72da7f",
+  "date": "2026-11-26"
+ },
+ "/projects": {
+  "hash": "416ca80fc20fccbe",
+  "date": "2026-11-30"
+ },
+ "/policies": {
+  "hash": "d18119374b9b6e64",
+  "date": "2026-11-30"
+ },
+ "/program/ai-for-all": {
+  "hash": "dd983b65b293af9e",
+  "date": "2026-11-30"
+ },
+ "/program/data-analytics-with-ai": {
+  "hash": "13890950ccf1723a",
+  "date": "2026-11-30"
+ },
+ "/program/vibe-coding-with-ai": {
+  "hash": "e880bc56236bd177",
+  "date": "2026-11-30"
+ },
+ "/visual-lab/": {
+  "hash": "8cf726cc9fab3e6f",
+  "date": "2026-11-30"
+ }
+}

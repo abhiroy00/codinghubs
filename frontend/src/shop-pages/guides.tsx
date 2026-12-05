@@ -2,30 +2,32 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { NotFound } from '../pages/NotFound'
 import { BackLink } from '../components/BackLink'
-import { PageFrame, Pager, SearchIcon } from '../content-pages/shared'
+import { PageFrame, Pager, SearchIcon, useSeo } from '../content-pages/shared'
+import { LOGO_URL, pageSeo } from '../seo/site'
 import { CodeEnhancedHtml, FileList, Html, useDetail } from './catalog'
-import { Arrow, Clock, Cover, cap } from './projects'
-import { get, initial, rupees, type Card, type Paged } from './api'
+import { Arrow, Clock, Cover, cap } from './project-ui'
+import { get, initial, type Card, type Paged } from './api'
 import './projects.css'
 import './shopui.css'
+import { HeroVideo } from '../components/HeroVideo'
+import { AnimatedCard, Reveal } from '../components/ui'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const PAGE = 9
-const ACCESS: Record<string, string> = { free: 'Free', account: 'Free with account', paid: 'Paid', included: 'Included' }
+const ACCESS: Record<string, string> = { free: 'Free', account: 'Free with account', restricted: 'Restricted', included: 'Included' }
 
 function accessLabel(c: Card) {
-  if (c.access_type === 'paid') return c.price ? rupees(c.price) : 'Paid'
   return ACCESS[c.access_type ?? 'free'] ?? 'Free'
 }
 
 export function GuideCard({ c, i = 0, featured = false }: { c: Card; i?: number; featured?: boolean }) {
   const project = (c as any).project as { title: string; slug: string } | null
   return (
-    <article className={`pj-card${featured ? ' pj-card-feat' : ''}`} style={{ ['--i' as string]: i }}>
-      <Link to={`/project-guides/${c.slug}`} className="pj-card-media" tabIndex={-1} aria-hidden="true">
+    <AnimatedCard bare className={`pj-card${featured ? ' pj-card-feat' : ''}`} data-index={i}>
+      <Link to={`/project-guides/${c.slug}`} className="pj-card-media ui-zoom" tabIndex={-1} aria-hidden="true">
         <Cover c={c} />
         <span className={`pj-lvl pj-${c.difficulty}`}>{cap(c.difficulty)}</span>
-        <span className={`pj-price${c.access_type === 'paid' ? ' paid' : ''}`}>{accessLabel(c)}</span>
+        <span className={`pj-price${c.access_type === 'restricted' ? ' paid' : ''}`}>{accessLabel(c)}</span>
       </Link>
       <div className="pj-card-body">
         {c.category && typeof c.category === 'string' && <p className="pj-cat">{c.category}</p>}
@@ -40,7 +42,7 @@ export function GuideCard({ c, i = 0, featured = false }: { c: Card; i?: number;
           <Link to={`/project-guides/${c.slug}`} className="pj-go" aria-label={`Read ${c.title}`}>Read guide <Arrow /></Link>
         </div>
       </div>
-    </article>
+    </AnimatedCard>
   )
 }
 
@@ -58,7 +60,7 @@ export function GuidesPage() {
     seedRef.current = i && i.kind === 'guide-list' ? i : {}
   }
   const seed = seedRef.current
-  const [data, setData] = useState<Paged<Card> | null>(seed.results ? { count: seed.count, results: seed.results } : null)
+  const [data, setData] = useState<Paged<Card> | null>(seed.results ? { count: seed.count, results: seed.results, indexable: seed.indexable } : null)
   const [cats, setCats] = useState<string[]>(seed.categories ?? [])
   const [text, setText] = useState(q)
   const [error, setError] = useState(false)
@@ -105,11 +107,17 @@ export function GuidesPage() {
     setParams(next)
   }
   const active = [category, difficulty, access, q].filter(Boolean).length
+  useSeo(pageSeo({
+    path: '/project-guides' + (page > 1 ? `?page=${page}` : ''),
+    title: `Project Guides: Step-by-Step Tutorials${page > 1 ? `, page ${page}` : ''} | Coding Hubs`,
+    description: 'Step-by-step project guides with setup, code, testing and deployment, from Coding Hubs School of AI.',
+    image: LOGO_URL, indexable: data?.indexable === true && !active && !error,
+  }))
   const reset = () => { setText(''); setParams(new URLSearchParams()) }
 
   return (
     <PageFrame wide>
-      <section className="pj-hero gd-hero">
+      <section className="pj-hero gd-hero hv-host"><HeroVideo clip="project-guides" />
         <span className="pj-blob b1" aria-hidden="true" /><span className="pj-blob b2" aria-hidden="true" /><span className="pj-grid-bg" aria-hidden="true" />
         <div className="pj-hero-in">
           <p className="pj-eyebrow">Step by step</p>
@@ -134,7 +142,7 @@ export function GuidesPage() {
             <option value="">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option>
           </select>
           <select aria-label="Access" value={access} onChange={(e) => go({ access: e.target.value || null })}>
-            <option value="">Any access</option><option value="free">Free</option><option value="account">Free with account</option><option value="paid">Paid</option><option value="included">Included</option>
+            <option value="">Any access</option><option value="free">Free</option><option value="account">Free with account</option><option value="restricted">Restricted</option><option value="included">Included</option>
           </select>
           {active > 0 && <button type="button" className="pj-clear" onClick={reset}>Clear filters ({active})</button>}
         </div>
@@ -144,11 +152,10 @@ export function GuidesPage() {
       {data && data.count === 0 && (
         <div className="pj-empty"><strong>{active ? 'No guide matches these filters.' : 'Guides are coming soon.'}</strong><p>{active ? 'Try removing a filter.' : 'Check back soon.'}</p>{active > 0 && <button type="button" className="btn btn-yellow" onClick={reset}>Clear filters</button>}</div>
       )}
-      <div className="pj-grid" key={`${page}-${category}-${difficulty}-${access}-${q}`}>
+      <Reveal stagger className="pj-grid" key={`${page}-${category}-${difficulty}-${access}-${q}`}>
         {data?.results.map((c, i) => (<GuideCard key={c.slug} c={c} i={i} />))}
-      </div>
+      </Reveal>
       {data && <Pager page={page} count={data.count} size={PAGE} onPage={(p) => go({ page: p > 1 ? String(p) : null })} />}
-      <section className="pj-cta"><div><h2>Want a project to follow?</h2><p>Browse real projects with features, tech stack and learning outcomes.</p></div><Link className="btn btn-yellow btn-lg" to="/projects">Explore projects</Link></section>
     </PageFrame>
   )
 }
@@ -173,21 +180,21 @@ export function GuidePage() {
     <PageFrame wide>
       <article className="pj-detail">
         {g.preview && <p className="bl-preview" role="status">Preview. This page is not public.</p>}
-        <header className="pj-dhero gd-dhero">
-          <div className="pj-dhero-bg" aria-hidden="true">{g.featured_image && <img src={g.featured_image} alt="" />}</div>
+        <header className="pj-dhero gd-dhero hv-host">
+          <HeroVideo clip="project-guides" />
           <div className="pj-dhero-in">
             <BackLink to="/project-guides" className="pj-back"><span aria-hidden="true">←</span> All guides</BackLink>
             <div className="pj-badges">
               <span className={`pj-lvl pj-${g.difficulty}`}>{cap(g.difficulty)}</span>
               {g.category && <span className="pj-pill">{g.category}</span>}
-              <span className={`pj-pill ${g.access_type === 'paid' ? 'paid' : 'free'}`}>{accessLabel(g)}</span>
+              <span className={`pj-pill ${g.access_type === 'restricted' ? 'paid' : 'free'}`}>{accessLabel(g)}</span>
             </div>
             <h1>{g.title}</h1>
             {g.summary && <p className="pj-dlead">{g.summary}</p>}
             <ul className="pj-meta">
               <li><Clock /> {g.estimated_time || `${g.reading_time} min read`}</li>
               {g.author_name && <li>By {g.author_name}{g.author_title ? `, ${g.author_title}` : ''}</li>}
-              {project && <li>For <Link to={`/projects/${project.slug}`} className="gd-link">{project.title}</Link></li>}
+              {project && <li>For {project.title}</li>}
             </ul>
           </div>
         </header>
@@ -199,7 +206,7 @@ export function GuidePage() {
                 <div><strong>{u.type === 'account' ? 'Log in to read the full guide' : 'Unlock the full guide'}</strong><p>{u.message}</p>{u.courses?.length > 0 && <p>Included with: {u.courses.map((c: any) => c.name).join(', ')}.</p>}</div>
                 <div className="gd-lock-actions">
                   {u.type === 'account' && <Link className="btn btn-yellow" to="/login">Log in or sign up</Link>}
-                  {u.product && <Link className="btn btn-yellow" to={`/store/${u.product.slug}`}>Get it · {rupees(u.product.price)}</Link>}
+                  {u.type !== 'account' && <Link className="btn btn-yellow" to="/#contact">Contact us for access</Link>}
                 </div>
               </aside>
             )}
@@ -247,18 +254,11 @@ export function GuidePage() {
                 <dt>Access</dt><dd>{accessLabel(g)}</dd>
               </dl>
               {(g.technologies ?? []).length > 0 && <ul className="pj-tags">{g.technologies.slice(0, 8).map((t: string) => (<li key={t}>{t}</li>))}</ul>}
-              {project && <Link className="btn btn-yellow btn-block" to={`/projects/${project.slug}`}>View the project</Link>}
               <a className="pj-ask" href="/#contact">Stuck? Ask a mentor</a>
             </div>
             {toc.length > 1 && <nav className="pj-toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map((s) => (<li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>))}</ol></nav>}
           </aside>
         </div>
-        {g.related_projects?.length > 0 && (
-          <section className="pj-more"><h2>Related projects</h2>
-            <div className="pj-grid">{g.related_projects.map((r: Card) => (<article key={r.slug} className="pj-card"><Link to={`/projects/${r.slug}`} className="pj-card-media" tabIndex={-1} aria-hidden="true"><Cover c={r} /></Link><div className="pj-card-body"><h2><Link to={`/projects/${r.slug}`}>{r.title}</Link></h2><p className="pj-sum">{r.summary}</p></div></article>))}</div>
-          </section>
-        )}
-        <section className="pj-cta"><div><h2>Need help while you build?</h2><p>Join the free 2-hour live session and ask your questions live.</p></div><a className="btn btn-yellow btn-lg" href="/#register">Join free demo</a></section>
       </article>
     </PageFrame>
   )

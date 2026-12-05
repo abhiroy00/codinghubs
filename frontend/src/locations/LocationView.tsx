@@ -2,16 +2,24 @@ import { Link } from 'react-router-dom'
 import { FsIcon } from '../pages/free-session/icons'
 import { INSTITUTE, WHATSAPP } from '../pages/free-session/data'
 import { EnquiryForm } from './EnquiryForm'
-import { FsFooter, FsHeader } from './FsShell'
+import { FsHeader } from './FsShell'
+import { SiteFooter } from '../components/SiteFooter'
 import { LocationFx } from './LocationFx'
 import { Marquee } from './Marquee'
 import { COURSE_NAMES, GROUP_LABELS, HEAD_OFFICE, LOCATIONS, getLocation, locationPath } from './registry'
 import type { LocationContent, LocationMeta } from './types'
+import { HeroVideo } from '../components/HeroVideo'
 
 const FIGURES: Record<string, { src: string; alt: string }> = {
   curriculum: { src: '/assets/ai/path.jpg', alt: 'AI-generated illustration of a staircase of learning steps from code to data, neural networks and an AI assistant' },
   projects: { src: '/assets/ai/team.jpg', alt: 'AI-generated illustration of learners and professionals building an AI chatbot and data dashboard together' },
 }
+
+/** WebP widths generated next to each /assets/ai/loc/<slug>.jpg (the JPG stays as fallback and og:image). */
+const LOCATION_HERO_WIDTHS = [640, 960, 1280]
+/** Rendered width of .lv-hero-img: nearly full width on phones/tablets, a 522px column on desktop. */
+const LOCATION_HERO_SIZES = '(max-width: 960px) 94vw, 522px'
+const locationHeroSrcSet = (slug: string, ext: 'avif' | 'webp' = 'webp') => LOCATION_HERO_WIDTHS.map((w) => `/assets/ai/loc/${slug}-w${w}.${ext} ${w}w`).join(', ')
 
 const KICKERS: Record<string, { label: string; icon: string }> = {
   'understanding-ai': { label: 'AI basics', icon: 'i-monitor' },
@@ -62,7 +70,7 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
       <LocationFx />
       <FsHeader />
       <main id="main">
-        <section className="loc-hero" aria-labelledby="loc-title">
+        <section className="loc-hero hv-host" aria-labelledby="loc-title"><HeroVideo clip="location-detail" />
           <div className="wrap loc-hero-in">
             <p className="eyebrow eyebrow-light">AI training · Delhi NCR</p>
             <h1 id="loc-title">
@@ -72,10 +80,7 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
               Learn <span className="lv-rot"><b>Python</b><b>Machine Learning</b><b>Generative AI</b><b>RAG &amp; Chatbots</b><b>Real Projects</b></span>
             </p>
             <div className="loc-hero-grid">
-              <div className="loc-lead" data-editorial="hero">
-                {content.hero.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              <div className="loc-lead">
                 <div className="cta-row">
                   <a href="#enquire" className="btn btn-yellow btn-lg">
                     Request Course Details <FsIcon id="i-arrow" />
@@ -87,7 +92,11 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
               </div>
               <div className="lv-visual">
                 <figure className="lv-hero-img">
-                  <img src={`/assets/ai/loc/${meta.slug}.jpg`} alt={`AI-generated illustration of learners studying artificial intelligence, with a ${meta.short} backdrop`} width={1280} height={725} fetchPriority="high" />
+                  <picture>
+                    <source type="image/avif" srcSet={locationHeroSrcSet(meta.slug, 'avif')} sizes={LOCATION_HERO_SIZES} />
+                    <source type="image/webp" srcSet={locationHeroSrcSet(meta.slug)} sizes={LOCATION_HERO_SIZES} />
+                    <img src={`/assets/ai/loc/${meta.slug}.jpg`} alt={`AI-generated illustration of learners studying artificial intelligence, with a ${meta.short} backdrop`} width={1280} height={725} />
+                  </picture>
                   <span className="lv-chip lv-chip-1">Free 2-hour live online demo</span>
                   <span className="lv-chip lv-chip-2">Learn from {meta.short}</span>
                 </figure>
@@ -100,6 +109,12 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
             </div>
           </div>
         </section>
+
+        <div className="wrap lv-intro" data-editorial="hero">
+          {content.hero.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
 
         <section className="lv-glance" aria-label="This guide at a glance">
           <div className="wrap">
@@ -119,7 +134,7 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
           </div>
         </section>
 
-        <Marquee title="Courses at Coding Hubs" items={COURSE_NAMES.map((c) => ({ label: c, href: '/#courses' }))} />
+        <Marquee title="Courses at Coding Hubs" items={COURSE_NAMES.map((c) => ({ label: c, href: '/courses/' }))} />
 
         <div className="wrap loc-body">
           <div className="loc-layout">
@@ -159,12 +174,29 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
                   ))}
                   {FIGURES[s.id] && (
                     <figure className="loc-fig">
-                      <img src={FIGURES[s.id].src} alt={FIGURES[s.id].alt} width={1024} height={768} loading="lazy" decoding="async" />
+                      <picture>
+                        <source type="image/webp" srcSet={FIGURES[s.id].src.replace(/\.jpg$/, '.webp')} />
+                        <img src={FIGURES[s.id].src} alt={FIGURES[s.id].alt} width={1024} height={768} loading="lazy" decoding="async" />
+                      </picture>
                       <figcaption>AI-generated illustration</figcaption>
                     </figure>
                   )}
                 </section>
               ))}
+
+              {content.courseLinks && content.courseLinks.length > 0 && (
+                <section id="courses" className="loc-sec" aria-labelledby="courses-h">
+                  <h2 id="courses-h">
+                    <span className="lv-h2t">Coding, data and AI courses to ask about</span>
+                  </h2>
+                  <p>Each course page lists the curriculum, practical projects and frequently asked questions. Ask the head office team about the current batch format, schedule and fees.</p>
+                  <ul className="loc-course-links">
+                    {content.courseLinks.map((c) => (
+                      <li key={c.href}><a href={c.href}>{c.label}</a></li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               <section id="faqs" className="loc-sec" aria-labelledby="faqs-h">
                 <p className="lv-kicker">
@@ -224,9 +256,11 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
                 <strong>Head Office:</strong> {HEAD_OFFICE.line}.
               </address>
               <p>
-                This is the official address of Coding Hubs School of AI. This page does not describe a separate branch or classroom in {meta.short}; it is
-                written for learners in and around {meta.short} who want to understand AI training and enquire about the options available to them.
-                Please contact us before travelling so that a counsellor can confirm the current arrangements.
+                {meta.slug === 'ai-course-in-pitampura-delhi' || meta.slug === 'ai-course-in-nsp-delhi'
+                  ? <>This is the official address of Coding Hubs School of AI, at Netaji Subhash Place in Pitampura. Classroom batches run here, and every course is also available live online.</>
+                  : <>This is the official address of Coding Hubs School of AI, at Netaji Subhash Place in Pitampura, where classroom batches run; every course is also available live online. This page does not describe a separate branch in {meta.short}; it is
+                written for learners in and around {meta.short} who want to understand AI training and enquire about the options available to them.</>}
+                {' '}Please contact us before travelling so that a counsellor can confirm the current arrangements.
               </p>
               <ul className="loc-office-links">
                 <li><a href={INSTITUTE.phoneHref}>Call {INSTITUTE.phone}</a></li>
@@ -238,7 +272,7 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
               <Link to="/locations/" className="btn btn-navy btn-lg">
                 View All Locations
               </Link>
-              <a href="/#courses" className="btn btn-ghost btn-lg">
+              <a href="/courses/" className="btn btn-ghost btn-lg">
                 Explore AI Course
               </a>
             </div>
@@ -272,7 +306,7 @@ export function LocationView({ meta, content }: { meta: LocationMeta; content: L
         <a href="#enquire" className="btn btn-yellow btn-sm">Request Course Details</a>
         <a href={waHref} className="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
-      <FsFooter />
+      <SiteFooter />
     </div>
   )
 }

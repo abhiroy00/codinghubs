@@ -50,6 +50,28 @@ AWS_REGION="$REGION" ./fetch-env.sh
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 
 $COMPOSE pull
+# A verified, private database archive must exist before startup can run schema migrations.
+# Keep it on the host independently of container replacement or image pruning.
+DB_ID=$($COMPOSE ps -q db)
+RETAINED_BASELINE=''
+if [ -n "$DB_ID" ]; then
+  umask 077
+  BACKUP_DIR=/opt/codinghubs/backups
+  mkdir -p "$BACKUP_DIR"
+  BACKUP_FILE="$BACKUP_DIR/before-$SHA-$(date -u +%Y%m%dT%H%M%SZ).dump"
+  $COMPOSE exec -T db sh -ec 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom' > "$BACKUP_FILE.partial"
+  test -s "$BACKUP_FILE.partial"
+  $COMPOSE exec -T db pg_restore --list < "$BACKUP_FILE.partial" > /dev/null
+  mv "$BACKUP_FILE.partial" "$BACKUP_FILE"
+  echo "Verified pre-migration database backup: $BACKUP_FILE"
+  sha256sum "$BACKUP_FILE"
+  if [ -n "$($COMPOSE ps -q backend)" ]; then
+    RETAINED_BASELINE=$($COMPOSE exec -T backend python manage.py shell -v 0 -c 'import json; from django.apps import apps; names = [("accounts", "User"), ("courses", "Course"), ("enrollments", "Enrollment"), ("payments", "Order"), ("shop", "Project"), ("shop", "ProjectGuide"), ("shop", "DigitalAsset")]; print(json.dumps({a + "." + m: apps.get_model(a, m).objects.count() for a, m in names}))')
+    echo "Retained record baseline: $RETAINED_BASELINE"
+  fi
+else
+  echo 'Initial database setup: no existing database container to back up.'
+fi
 $COMPOSE up -d --remove-orphans
 # The entrypoint migrates before starting Gunicorn. A Django `check` can finish
 # while those migrations are still running, so wait for the HTTP health check.
@@ -66,14 +88,40 @@ if [ "$BACKEND_READY" != true ]; then
   echo 'Backend did not become healthy after startup migrations.'
   exit 1
 fi
+if [ -n "$RETAINED_BASELINE" ]; then
+  $COMPOSE exec -T backend python manage.py verify_store_retirement --baseline-json "$RETAINED_BASELINE"
+else
+  $COMPOSE exec -T backend python manage.py verify_store_retirement
+fi
 # Creates/updates the admin-panel login from ADMIN_EMAIL / ADMIN_PASSWORD (SSM params); no-op when they are unset.
 $COMPOSE exec -T backend python manage.py ensure_admin
+# Stage the owner's reviewed blog pack in the admin list; never publish or replace live articles.
+$COMPOSE exec -T backend python manage.py import_editorial_drafts --apply --include-revisions
+$COMPOSE exec -T backend python manage.py verify_editorial_drafts
 $COMPOSE exec -T backend python manage.py seed_interview_questions
 $COMPOSE exec -T backend python manage.py seed_prep_content
 $COMPOSE exec -T backend python manage.py seed_academy
 $COMPOSE exec -T backend python manage.py seed_genai_lessons
 $COMPOSE exec -T backend python manage.py seed_genai_pilot
 $COMPOSE --profile learning up -d learning-worker
+$COMPOSE --profile jobs up -d jobs-worker
+$COMPOSE --profile gsc up -d gsc-worker
+
+# Remove the obsolete one-time maintenance file from archived deployment bundles.
+python3 - <<'CLEANUP'
+import re
+from pathlib import Path
+root = Path('/opt/codinghubs/releases')
+if root.is_symlink():
+    raise ValueError('Unexpected release directory symlink')
+for release in root.iterdir():
+    if re.fullmatch('[a-f0-9]{40}', release.name):
+        path = release / 'infra' / 'retire-seo-workspace.py'
+        if release.is_symlink() or path.parent.is_symlink() or path.is_symlink():
+            raise ValueError('Unexpected archived maintenance path')
+        path.unlink(missing_ok=True)
+print('Obsolete maintenance files removed')
+CLEANUP
 
 
 echo "deployed $SHA"

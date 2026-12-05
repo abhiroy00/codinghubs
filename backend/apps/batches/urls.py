@@ -1,4 +1,5 @@
 from django.urls import path
+from rest_framework_simplejwt.views import TokenBlacklistView
 
 from .views import AttendanceView, BatchListView, RosterView, TimetableView
 from .workspace import (
@@ -13,6 +14,7 @@ urlpatterns = [
     path('sessions/<int:session_id>/roster/', RosterView.as_view(), name='batch-session-roster'),
     path('sessions/<int:session_id>/attendance/<int:membership_id>/', AttendanceView.as_view(), name='batch-attendance'),
     path('workspace/', WorkspaceView.as_view(), name='lms-workspace'),
+    path('workspace/logout/', TokenBlacklistView.as_view(), name='lms-workspace-logout'),
     path('educators/', EducatorDirectoryView.as_view(), name='educator-directory'),
     path('educator/login/', EducatorLoginView.as_view(), name='educator-login'),
     path('educator/submissions/', EducatorReviewQueueView.as_view(), name='educator-submissions'),

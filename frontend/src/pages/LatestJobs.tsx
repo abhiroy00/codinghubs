@@ -6,8 +6,14 @@ import { useScopedStylesheet } from '../hooks/useScopedStylesheet'
 import { FsFooter, FsHeader } from '../locations/FsShell'
 import './book-tutor.css'
 import './jobs.css'
+import '../pages/free-session/home-theme.css'
+import type { Seo } from '../content-pages/api'
+import { useSeo } from '../seo/useSeo'
+import { JOBS_SEO, MISSING_SEO, directoryInitial, recordSeo } from '../seo/directory'
+import { HeroVideo } from '../components/HeroVideo'
 
 interface Job {
+  seo?: Seo
   id: number
   slug: string
   title: string
@@ -34,19 +40,67 @@ interface Job {
   application_deadline: string | null
   published_at: string | null
   is_open: boolean
+  /** "manual" for jobs posted by Coding Hub; otherwise the API or careers page it was imported from. */
+  source?: string
+  source_label?: string
+  is_imported?: boolean
 }
 
-type Filters = { q: string; company: string; location: string; mode: string; type: string; level: string; sort: 'latest' | 'oldest' }
-const NO_FILTERS: Filters = { q: '', company: '', location: '', mode: '', type: '', level: '', sort: 'latest' }
+const enc = encodeURIComponent
+/** Live searches on job sites that do not offer a public jobs API: always their newest listings, opened on their site. */
+const EXTERNAL_SEARCHES = [
+  {
+    site: 'Naukri', note: 'Latest jobs in Delhi NCR',
+    links: [
+      ['Python developer', 'https://www.naukri.com/python-developer-jobs-in-delhi-ncr'],
+      ['Data analyst', 'https://www.naukri.com/data-analyst-jobs-in-delhi-ncr'],
+      ['AI / ML engineer', 'https://www.naukri.com/machine-learning-engineer-jobs-in-delhi-ncr'],
+      ['Internships', 'https://www.naukri.com/internship-jobs-in-delhi-ncr'],
+    ],
+  },
+  {
+    site: 'LinkedIn', note: 'Posted in the last 24 hours, newest first',
+    links: [
+      ['Python developer', `https://www.linkedin.com/jobs/search/?keywords=${enc('Python Developer')}&location=${enc('Delhi, India')}&f_TPR=r86400&sortBy=DD`],
+      ['Data analyst', `https://www.linkedin.com/jobs/search/?keywords=${enc('Data Analyst')}&location=${enc('Delhi, India')}&f_TPR=r86400&sortBy=DD`],
+      ['AI / ML engineer', `https://www.linkedin.com/jobs/search/?keywords=${enc('Machine Learning Engineer')}&location=India&f_TPR=r86400&sortBy=DD`],
+      ['Internships', `https://www.linkedin.com/jobs/search/?keywords=${enc('Software Intern')}&location=India&f_E=1&f_TPR=r86400&sortBy=DD`],
+    ],
+  },
+  {
+    site: 'Internshala', note: 'Internships in Delhi',
+    links: [
+      ['Python', 'https://internshala.com/internships/python-django-internship-in-delhi/'],
+      ['Data science', 'https://internshala.com/internships/data-science-internship-in-delhi/'],
+      ['Machine learning', 'https://internshala.com/internships/machine-learning-internship-in-delhi/'],
+      ['Web development', 'https://internshala.com/internships/web-development-internship-in-delhi/'],
+    ],
+  },
+] as const
+
+function ExternalJobSearch() {
+  return (
+    <section className="jobs-external" aria-labelledby="jobs-external-title">
+      <h2 id="jobs-external-title">More jobs &amp; internships, updated live</h2>
+      <p>Open the newest listings on India’s biggest job sites. Each link opens a live search on that site.</p>
+      <div className="jobs-external-grid">
+        {EXTERNAL_SEARCHES.map((group) => (
+          <div className="jobs-external-card" key={group.site}>
+            <h3>{group.site}</h3>
+            <p>{group.note}</p>
+            <ul>
+              {group.links.map(([label, href]) => (
+                <li key={label}><a href={href} target="_blank" rel="noopener noreferrer">{label}<span className="sr-only"> on {group.site} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 const formatDate = (value: string) => new Date(value.length === 10 ? `${value}T00:00:00` : value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-
-/** Unique [value, label] pairs for a select, in first-seen order. */
-function options(jobs: Job[], value: (job: Job) => string, label: (job: Job) => string = value) {
-  const seen = new Map<string, string>()
-  for (const job of jobs) if (!seen.has(value(job))) seen.set(value(job), label(job))
-  return [...seen].sort((a, b) => a[1].localeCompare(b[1]))
-}
 
 /** Where Apply Now goes: the external link if there is one, otherwise an email to the employer. */
 function applyTarget(job: Job) {
@@ -74,12 +128,11 @@ function CompanyLogo({ job, large = false }: { job: Job; large?: boolean }) {
 export function LatestJobs() {
   useScopedStylesheet([
     FS_CSS,
-    'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
   ])
   const { slug } = useParams()
 
   return (
-    <div className="fs-page tutors-page jobs-page">
+    <div className="fs-page tutors-page jobs-page ch-home">
       <FsHeader />
       <main id="main">{slug ? <JobDetail slug={slug} /> : <JobListing />}</main>
       <FsFooter />
@@ -88,54 +141,10 @@ export function LatestJobs() {
 }
 
 function JobListing() {
-  const [jobs, setJobs] = useState<Job[]>([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
-  const [filters, setFilters] = useState<Filters>(NO_FILTERS)
-  const [filtersOpen, setFiltersOpen] = useState(false)
-
-  useEffect(() => {
-    document.title = 'Latest Jobs | Coding Hubs School of AI'
-    api.get<Job[]>('/jobs/')
-      .then(({ data }) => setJobs(data))
-      .catch(() => setLoadError('Job openings could not be loaded. Please try again later.'))
-      .finally(() => setLoading(false))
-  }, [])
-
-  const companies = useMemo(() => options(jobs, (job) => job.company_name), [jobs])
-  const locations = useMemo(() => options(jobs, (job) => job.location), [jobs])
-  const modes = useMemo(() => options(jobs, (job) => job.work_mode, (job) => job.work_mode_label), [jobs])
-  const types = useMemo(() => options(jobs, (job) => job.job_type, (job) => job.job_type_label), [jobs])
-  const levels = useMemo(() => options(jobs, (job) => job.experience_level, (job) => job.experience_level_label), [jobs])
-
-  const visible = useMemo(() => {
-    const q = filters.q.trim().toLowerCase()
-    const matches = jobs.filter((job) =>
-      (!q || [job.title, job.company_name, job.description, ...job.skills].some((text) => text.toLowerCase().includes(q))) &&
-      (!filters.company || job.company_name === filters.company) &&
-      (!filters.location || job.location === filters.location) &&
-      (!filters.mode || job.work_mode === filters.mode) &&
-      (!filters.type || job.job_type === filters.type) &&
-      (!filters.level || job.experience_level === filters.level))
-    // The API returns newest first.
-    return filters.sort === 'oldest' ? [...matches].reverse() : matches
-  }, [jobs, filters])
-
-  const activeCount = [filters.company, filters.location, filters.mode, filters.type, filters.level].filter(Boolean).length
-  const set = (field: keyof Filters) => (event: { target: { value: string } }) => setFilters((current) => ({ ...current, [field]: event.target.value }))
-  const select = (field: keyof Filters, label: string, items: [string, string][]) => (
-    <label className="jobs-control">
-      <span>{label}</span>
-      <select value={filters[field]} onChange={set(field)}>
-        <option value="">All</option>
-        {items.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
-      </select>
-    </label>
-  )
-
+  useSeo(JOBS_SEO)
   return (
     <>
-      <section className="tutors-hero">
+      <section className="tutors-hero hv-host"><HeroVideo clip="latest-jobs" />
         <div className="container-x tutors-hero-inner">
           <p className="eyebrow">CAREER OPPORTUNITIES</p>
           <h1 className="display-lg">Latest <span>Jobs</span></h1>
@@ -147,88 +156,9 @@ function JobListing() {
         </div>
       </section>
 
-      <section className="section tutors-section" id="job-list" aria-labelledby="jobs-heading">
+      <section className="section tutors-section" id="job-list" aria-labelledby="jobs-external-title">
         <div className="container-x">
-          <div className="tutors-section-heading">
-            <div>
-              <p className="eyebrow">OPEN POSITIONS</p>
-              <h2 className="display-md" id="jobs-heading">Find a role that fits your skills</h2>
-            </div>
-            <p className="muted">New openings are added regularly. Apply directly with the employer.</p>
-          </div>
-
-          <form className="jobs-filters" role="search" aria-label="Filter jobs" onSubmit={(event) => event.preventDefault()}>
-            <label className="jobs-control jobs-search">
-              <span>Search</span>
-              <input type="search" value={filters.q} onChange={set('q')} placeholder="Job title, company or skill" />
-            </label>
-            <button type="button" className="btn btn-ghost jobs-filter-toggle" aria-expanded={filtersOpen} aria-controls="jobs-filter-more" onClick={() => setFiltersOpen((open) => !open)}>
-              Filters{activeCount > 0 ? ` (${activeCount})` : ''}
-            </button>
-            <div id="jobs-filter-more" className={`jobs-filter-more${filtersOpen ? ' open' : ''}`}>
-              {select('company', 'Company', companies)}
-              {select('location', 'Location', locations)}
-              {select('mode', 'Work mode', modes)}
-              {select('type', 'Job type', types)}
-              {select('level', 'Experience', levels)}
-              <label className="jobs-control">
-                <span>Sort by</span>
-                <select value={filters.sort} onChange={set('sort')}>
-                  <option value="latest">Latest</option>
-                  <option value="oldest">Oldest</option>
-                </select>
-              </label>
-            </div>
-          </form>
-          {!loading && !loadError && jobs.length > 0 && (
-            <div className="jobs-result-bar">
-              <p role="status">{visible.length} {visible.length === 1 ? 'job' : 'jobs'} found</p>
-              <button type="button" className="jobs-clear" onClick={() => setFilters(NO_FILTERS)} disabled={JSON.stringify(filters) === JSON.stringify(NO_FILTERS)}>Clear filters</button>
-            </div>
-          )}
-
-          {loading && <p className="tutors-state" role="status">Loading job openings…</p>}
-          {loadError && <p className="tutors-state tutors-error" role="alert">{loadError}</p>}
-          {!loading && !loadError && jobs.length === 0 && (
-            <div className="tutors-empty">
-              <h3>No openings right now</h3>
-              <p>New jobs are posted regularly. Please check back soon.</p>
-            </div>
-          )}
-          {jobs.length > 0 && visible.length === 0 && (
-            <div className="tutors-empty">
-              <h3>No jobs match your filters</h3>
-              <p>Try a different keyword or clear the filters to see all openings.</p>
-              <button type="button" className="btn btn-yellow" onClick={() => setFilters(NO_FILTERS)}>Clear filters</button>
-            </div>
-          )}
-          {visible.length > 0 && (
-            <div className="job-grid">
-              {visible.map((job) => (
-                <article className="job-card" key={job.id}>
-                  <div className="job-card-head">
-                    <CompanyLogo job={job} />
-                    <div>
-                      <p className="tutor-designation">{job.company_name}</p>
-                      <h3><Link to={`/latest-jobs/${job.slug}/`}>{job.title}</Link></h3>
-                    </div>
-                  </div>
-                  <ul className="job-meta">
-                    <li>{job.location}</li>
-                    <li>{job.work_mode_label}</li>
-                    <li>{job.job_type_label}</li>
-                    <li>{job.experience || job.experience_level_label}</li>
-                  </ul>
-                  {job.salary && <p className="job-salary">{job.salary}</p>}
-                  {job.published_at && <p className="job-posted">Posted {formatDate(job.published_at)}</p>}
-                  <div className="tutor-actions">
-                    <Link className="btn btn-ghost" to={`/latest-jobs/${job.slug}/`}>View Details</Link>
-                    <ApplyButton job={job} />
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+          <ExternalJobSearch />
         </div>
       </section>
     </>
@@ -236,18 +166,21 @@ function JobListing() {
 }
 
 function JobDetail({ slug }: { slug: string }) {
-  const [job, setJob] = useState<Job | null>(null)
-  const [state, setState] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading')
+  const initial = useMemo(() => { const data = directoryInitial<{ item: Job }>('job'); return data?.item.slug === slug ? data.item : null }, [slug])
+  const [job, setJob] = useState<Job | null>(initial)
+  const [state, setState] = useState<'loading' | 'ready' | 'missing' | 'error'>(initial ? 'ready' : 'loading')
+  const seo = useMemo(() => state === 'ready' && job ? job.seo ?? recordSeo(`/latest-jobs/${job.slug}/`, `${job.title} at ${job.company_name} | Coding Hubs School of AI`, job.description, job.is_open) : MISSING_SEO, [job, state])
+  useSeo(seo)
 
   useEffect(() => {
     let active = true
-    setState('loading')
+    setState(initial ? 'ready' : 'loading')
     window.scrollTo(0, 0)
     api.get<Job>(`/jobs/${slug}/`)
-      .then(({ data }) => { if (active) { setJob(data); setState('ready'); document.title = `${data.title} at ${data.company_name} | Latest Jobs | Coding Hubs School of AI` } })
+      .then(({ data }) => { if (active) { setJob(data); setState('ready') } })
       .catch((error) => active && setState((error as { response?: { status?: number } }).response?.status === 404 ? 'missing' : 'error'))
-    return () => { active = false; document.title = 'Coding Hubs School of AI' }
-  }, [slug])
+    return () => { active = false }
+  }, [slug, initial])
 
   const list = (title: string, items: string[]) => items.length > 0 && <section><h2>{title}</h2><ul className="job-list">{items.map((item) => <li key={item}>{item}</li>)}</ul></section>
 
@@ -294,6 +227,7 @@ function JobDetail({ slug }: { slug: string }) {
               <section className="tutor-detail-about">
                 <h2>How to apply</h2>
                 {job.how_to_apply && <p className="job-text">{job.how_to_apply}</p>}
+                {job.is_imported && job.source_label && <p className="job-source-note">This listing comes from {job.source_label === 'Company careers page' ? `${job.company_name}’s careers page` : job.source_label}. Details can change, so check the original listing before you apply.</p>}
                 <p>
                   {job.application_url && <>Apply on the employer’s website using the Apply Now button.</>}
                   {job.application_url && job.application_email && ' '}

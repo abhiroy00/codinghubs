@@ -1,0 +1,281 @@
+/* Inner-page AI banners. Home has neither .page-banner-art nor --editorial. */
+.page-banner-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #071225; }
+.pb-media { position: absolute; inset: 0; display: block; }
+.pb-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.pb-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #071225 0%, #071225f5 24%, #071225bd 46%, #07122510 76%), linear-gradient(0deg, #071225b3, transparent 35%); }
+.pb-caption { position: absolute; right: max(1.5rem, calc((100vw - 1180px) / 2)); bottom: 1.75rem; display: flex; align-items: center; gap: .75rem; color: #d2e7ff; font: 600 .625rem/1.4 'Poppins', sans-serif; letter-spacing: .18em; }
+.pb-caption-line { width: 3rem; height: 1px; background: #65cfff; }
+.pb-signal { display: flex; align-items: flex-end; gap: 3px; height: 12px; }
+.pb-signal i { width: 3px; height: 6px; background: #65cfff; }
+.pb-signal i:nth-child(2) { height: 12px; }
+.pb-signal i:nth-child(3) { height: 9px; }
+.pb-bottom-rule { position: absolute; inset: auto 0 0; height: 2px; background: linear-gradient(90deg, #3676f5, #79ddff 62%, #977dff); }
+
+/* Override legacy page themes only when the new AI artwork is present. */
+.hv-host.hv-host.hv-host:has(> .page-banner-art) {
+  --hv-ink: #f7faff;
+  --hv-text: #c2d2e8;
+  --hv-kicker: #90dfff;
+  --hv-accent: #90dfff;
+  --hv-accent-grad: linear-gradient(#90dfff, #90dfff);
+  min-height: 460px;
+  padding-block: clamp(3.5rem, 5vw, 5rem) !important;
+  background: #071225 !important;
+  color: #c2d2e8 !important;
+  text-align: left;
+  border: 0 !important;
+  border-bottom: 1px solid #375c8c !important;
+  border-radius: 0 !important;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art)::before,
+.hv-host.hv-host.hv-host:has(> .page-banner-art)::after,
+.hv-host:has(> .page-banner-art) > :is(.csx-aurora, .bl-hero-orb, .pj-hero-orb, .at-stars, .lx-blob, .loc-blob) { display: none; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) h1 {
+  max-width: min(58%, 690px);
+  margin-inline: 0;
+  color: #f7faff !important;
+  font: 700 clamp(2rem, 3.4vw, 3.25rem)/1.14 'Poppins', 'Poppins Fallback', sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art) h1 span { color: inherit !important; -webkit-text-fill-color: currentColor; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) h1 :is(em, .at-accent) {
+  color: #90dfff !important;
+  -webkit-text-fill-color: #90dfff !important;
+  background: none !important;
+  font-style: normal;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-kicker, .learn-kicker, .bl-eyebrow, .pj-eyebrow, .ow-eyebrow, .eyebrow, .academy-eyebrow, .st-eyebrow, .gig-kicker) {
+  margin: 0 0 1.25rem;
+  color: #90dfff !important;
+  font: 700 .75rem/1.5 'Poppins', sans-serif;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-lead, .bl-hero-in > p:not(.bl-eyebrow), .pj-hero-in > p:not(.pj-eyebrow), .ow-lead, .lede, .sub, .st-hero-lead),
+.hv-host.hv-host.hv-host:has(> .page-banner-art) > p:not(.learn-kicker, .csx-kicker, .ow-eyebrow, .academy-eyebrow, .gig-kicker) {
+  max-width: min(56%, 630px);
+  margin: 1.25rem 0 0;
+  color: #c2d2e8 !important;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.hv-host:has(> .page-banner-art) :is(.bl-hero-in, .pj-hero-in, .tutors-hero-inner, .curriculum-banner-in) {
+  position: relative;
+  z-index: 1;
+  max-width: 1144px;
+  margin-inline: auto;
+  text-align: left;
+}
+.hv-host:has(> .page-banner-art) :is(.csx-hero-actions, .csx-strip, .learn-hero-actions, .pj-hero-actions, .form-meta) { justify-content: flex-start; }
+.hv-host:has(> .page-banner-art) :is(.csx-hero-actions, .learn-hero-actions) { max-width: 60%; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-strip, .pj-hero-stats, .ow-stats) {
+  position: relative;
+  z-index: 1;
+  max-width: 60%;
+  border-color: #56739266;
+  color: #c2d2e8;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-pill:not(.csx-pill-ghost), .learn-button:not(.learn-button-quiet), .btn-yellow, .academy-primary) {
+  border-color: #90dfff !important;
+  background: #2864e8 !important;
+  color: #fff !important;
+  border-radius: 7px;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-pill-ghost, .learn-button-quiet) {
+  border-color: #8caed180 !important;
+  background: transparent !important;
+  color: #f7faff !important;
+  border-radius: 7px;
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-pill, .learn-button, .btn-yellow, .academy-primary):hover { background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #fff !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :focus-visible { outline: 3px solid #90dfff !important; outline-offset: 4px; }
+.bl-main:has(.page-banner-art) > .breadcrumb,
+.bl-main:has(.page-banner-art) > .breadcrumb :is(a, span, [aria-current="page"]) { color: #c2d2e8 !important; }
+.hv-host:has(> .page-banner-art) .course-facts { max-width: 60%; margin-inline: 0; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) .course-facts > div { background: #132b49d9; border-color: #56739266; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) .course-facts dd { color: #f7faff !important; }
+.hv-host:has(> .page-banner-art) .learn-progress { max-width: 56%; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) .learn-progress > div { background: #29415f; }
+
+/* Preserve existing learning previews and location photographs. */
+.hv-host:has(> .page-banner-art):is(.academy-hero, .loc-hero, .st-hero) .pb-media { opacity: .24; }
+.hv-host:has(> .page-banner-art):is(.academy-hero, .loc-hero, .st-hero) .pb-caption { display: none; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art):is(.academy-hero, .loc-hero, .st-hero) h1 { max-width: 100%; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).st-hero .st-hero-lead { max-width: 100%; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).academy-hero :is(.academy-eyebrow, .academy-lead, .academy-principles span) { color: #c2d2e8 !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).academy-hero .academy-secondary { color: #90dfff !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).loc-hero :is(.sub, .loc-lead p, .loc-breadcrumb, .loc-breadcrumb a) { color: #c2d2e8 !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.lv-rotor, .lx-sub, .lx-chips, .lx-chips li) { color: #c2d2e8 !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.lv-rot b, .lx-chips strong) { color: #90dfff !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art) .btn-ghost-light { background: transparent !important; color: #f7faff !important; border-color: #8caed180 !important; }
+.hv-host:has(> .page-banner-art).lx-hero :is(.lx-sub, .cta-row, .lx-chips) { max-width: 58%; }
+.hv-host:has(> .page-banner-art).lx-hero .lx-hero-in { text-align: left; }
+.hv-host:has(> .page-banner-art).lx-hero :is(.lx-sub, .cta-row, .lx-chips) { margin-inline: 0; justify-content: flex-start; }
+.hv-host:has(> .page-banner-art).loc-hero .lv-rot { max-width: 100%; }
+.hv-host:has(> .page-banner-art).bl-reader-hero .pb-media { bottom: auto; height: 520px; }
+.hv-host:has(> .page-banner-art).bl-reader-hero .pb-caption { display: none; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).bl-reader-hero :is(.bl-deck, .bl-meta, .bl-meta span, .bl-meta time) { color: #c2d2e8 !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).bl-reader-hero :is(.bl-deck, .bl-meta) { max-width: 58%; margin-inline: 0; text-align: left; justify-content: flex-start; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).bl-head { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50% + 1.25rem); }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).bl-head :is(.bl-cat, .bl-meta) { color: #c2d2e8 !important; }
+
+/* A separate hero above the AI tool directory keeps the search and cards usable. */
+.at-page .at-band { padding-top: 0; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art):is(.at-head, .curriculum-banner, .vl-page-title, .gig-hero) {
+  width: auto;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50% + clamp(1.25rem, 3vw, 2.5rem));
+}
+.hv-host.hv-host.hv-host:has(> .page-banner-art).at-head h1 { margin-inline: 0; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).at-head > p { margin-inline: 0; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).curriculum-banner { margin-inline: 0; padding-inline: 0; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).curriculum-banner :is(.form-meta, .form-meta li) { color: #c2d2e8 !important; }
+.hv-host:has(> .page-banner-art).curriculum-banner .curriculum-banner-in { padding-block: 0; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art):is(.st-hero, .pj-dhero) {
+  width: auto;
+  max-width: none;
+  margin-inline: calc(50% - 50vw) !important;
+  padding-inline: calc(50vw - 50% + clamp(1.25rem, 3vw, 2.5rem)) !important;
+}
+.hv-host:has(> .page-banner-art).pj-dhero .pj-dhero-in { padding: 0; max-width: none; }
+.hv-host:has(> .page-banner-art).pj-dhero :is(.pj-dlead, .pj-meta, .pj-actions, .pj-badges) { max-width: 57%; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).pj-dhero :is(.pj-dlead, .pj-meta, .pj-back, .pj-back span, .gd-link) { color: #c2d2e8 !important; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).pj-dhero .pj-pill { background: #132b49; border-color: #567392; color: #e0eeff; }
+.hv-host.hv-host.hv-host:has(> .page-banner-art).pj-dhero .pj-btn-ghost { color: #f7faff; border-color: #8caed180; }
+
+/* Matching AI backgrounds for inner-page closing banners. */
+:is(.csx-cta, .pj-cta, .ow-cta, .learn-cta, .academy-lab-banner, .bl-cta) {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #375c8c !important;
+  border-left: 1px solid #375c8c !important;
+  border-radius: 10px !important;
+  background: linear-gradient(90deg, #08152a 0%, #08152aee 48%, #08152a66), image-set(url('/assets/banners/ai-network-1440.avif') type('image/avif'), url('/assets/banners/ai-network-1440.webp') type('image/webp')) right center / cover !important;
+  color: #f7faff !important;
+  box-shadow: none;
+}
+:is(.csx-cta, .pj-cta, .ow-cta, .learn-cta, .academy-lab-banner, .bl-cta) :is(h2, h3) { color: #f7faff !important; }
+:is(.csx-cta, .pj-cta, .ow-cta, .learn-cta, .academy-lab-banner, .bl-cta) p { color: #c2d2e8 !important; }
+:is(.csx-cta, .pj-cta, .ow-cta, .learn-cta, .bl-cta) :is(.btn-yellow, .learn-button, .csx-pill:not(.csx-pill-ghost)) { background: #2864e8 !important; color: #fff !important; border-color: #90dfff !important; }
+:is(.csx-cta, .pj-cta, .ow-cta, .learn-cta, .bl-cta) :is(.csx-pill-ghost, .learn-button-quiet) { background: transparent !important; color: #f7faff !important; border-color: #8caed180 !important; }
+
+.ch-band--editorial { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.ch-band--editorial .ch-band-card {
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem 4rem;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border: 1px solid #263e59;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #08152af7 0%, #08152aee 48%, #08152a77), image-set(url('/assets/banners/ai-neural-1440.avif') type('image/avif'), url('/assets/banners/ai-neural-1440.webp') type('image/webp')) right center / cover;
+}
+.ch-band--editorial .ch-band-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 430px;
+  height: 430px;
+  border: 1px solid #45607a;
+  border-radius: 50%;
+  right: -185px;
+  top: -265px;
+  box-shadow: 0 0 0 38px #ffffff05, 0 0 0 76px #ffffff04;
+}
+.ch-band--editorial .ch-band-kicker { color: #90dfff; font-size: .6875rem; letter-spacing: .17em; }
+.ch-band--editorial .ch-band-kicker span { background: #90dfff; box-shadow: none; border-radius: 0; transform: rotate(45deg); }
+.ch-band--editorial h2 { max-width: 650px; font-size: clamp(1.75rem, 2.7vw, 2.5rem); letter-spacing: -.04em; }
+.ch-band--editorial .ch-band-copy > p:last-child { max-width: 580px; font-size: 1rem; }
+.ch-band--editorial .ch-band-btn { min-height: 56px; border-radius: 7px; background: #90dfff; color: #071225; border: 1px solid #b5eaff; box-shadow: none; }
+.ch-band--editorial .ch-band-btn:hover { background: #c3efff; }
+.ch-band--editorial .ch-band-alt { font-size: .8125rem; }
+.ch-band-stamp { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.5rem; color: #d5e3ee; font: 500 .6875rem/1.4 'Poppins', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.ch-band-stamp svg { width: 26px; height: 26px; color: #90dfff; }
+
+:is(.lx-cta, .st-closing, .expert-banner) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-block: 1px solid #375c8c;
+  background: linear-gradient(90deg, #08152af7 0%, #08152aee 48%, #08152a66), image-set(url('/assets/banners/ai-network-1440.avif') type('image/avif'), url('/assets/banners/ai-network-1440.webp') type('image/webp')) right center / cover !important;
+  color: #f7faff;
+}
+:is(.lx-cta, .st-closing, .expert-banner)::before { content: ''; position: absolute; z-index: -1; width: 250px; height: 250px; right: -120px; top: -120px; border: 36px solid #90dfff; border-radius: 50%; }
+:is(.lx-cta, .st-closing, .expert-banner) :is(h2, .display-md) { color: #f7faff !important; }
+:is(.lx-cta, .st-closing, .expert-banner) :is(p, .lede, .sub) { color: #c2d2e8 !important; }
+.lx-cta .lx-blob { display: none; }
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) h1 { font-size: 2.35rem; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-strip, .pj-hero-stats, .ow-stats) { max-width: 58%; }
+}
+@media (max-width: 767px) {
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) { min-height: 0; padding-top: 3rem !important; padding-bottom: 300px !important; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art):is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero, .academy-hero, .vl-page-title, .gig-hero, .st-hero, .at-head, .pj-dhero, .bl-head) { padding-inline: 1.25rem !important; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) h1 { max-width: 100%; font-size: clamp(1.9rem, 6.8vw, 2.75rem); }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) p { max-width: 100% !important; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-lead, .bl-hero-in > p, .pj-hero-in > p, .ow-lead, .lede, .sub, .csx-strip, .pj-hero-stats, .ow-stats),
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) > p { max-width: 100%; }
+  .hv-host:has(> .page-banner-art) :is(.csx-hero-actions, .learn-hero-actions, .course-facts, .learn-progress) { max-width: 100% !important; }
+  .hv-host:has(> .page-banner-art).pj-dhero :is(.pj-dlead, .pj-meta, .pj-actions, .pj-badges) { max-width: 100%; }
+  .hv-host:has(> .page-banner-art).lx-hero :is(.cta-row, .lx-chips) { max-width: 100%; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art) :is(.csx-strip, .pj-hero-stats, .ow-stats) { font-size: .8125rem; gap: .75rem 1.25rem; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art):is(.academy-hero, .loc-hero, .st-hero) { padding-bottom: 2.5rem !important; }
+  .hv-host:has(> .page-banner-art).bl-reader-hero .pb-media { display: none; }
+  .hv-host.hv-host.hv-host:has(> .page-banner-art).bl-reader-hero { padding-bottom: 2rem !important; }
+  .ch-band--editorial .ch-band-card { grid-template-columns: 1fr; gap: 1.75rem; }
+  .ch-band--editorial .ch-band-actions { justify-items: stretch; text-align: center; }
+  .ch-band--editorial .ch-band-btn { width: 100%; }
+  .ch-band-stamp { margin-bottom: 1rem; }
+  .pb-media { inset: auto 0 0; height: 330px; mask-image: linear-gradient(transparent, #000 30%); }
+  .pb-media img { object-position: 78% center; }
+  .pb-shade { background: linear-gradient(0deg, #07122560, transparent 45%); }
+  .pb-caption { right: 1.25rem; left: 1.25rem; bottom: 1.25rem; font-size: .5rem; letter-spacing: .12em; }
+  .pb-caption-line { flex: 1; }
+  .hv-host:has(> .page-banner-art):is(.academy-hero, .loc-hero, .st-hero) .pb-media { inset: 0; height: 100%; }
+  /* Phones get the 768px network art for the dark CTA bands (was always the 1440px file). */
+  :is(.csx-cta, .pj-cta, .ow-cta, .learn-cta, .academy-lab-banner, .bl-cta, .lx-cta, .st-closing, .expert-banner) { background-image: linear-gradient(90deg, #08152a 0%, #08152aee 48%, #08152a66), image-set(url('/assets/banners/ai-network-768.avif') type('image/avif'), url('/assets/banners/ai-network-768.webp') type('image/webp')) !important; }
+  .ch-band--editorial .ch-band-card { background-image: linear-gradient(#08152ae6, #08152aee), image-set(url('/assets/banners/ai-neural-768.avif') type('image/avif'), url('/assets/banners/ai-neural-768.webp') type('image/webp')); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-host:has(> .page-banner-art).loc-hero .lv-rot { display: inline; min-width: 0; white-space: normal; }
+  .hv-host:has(> .page-banner-art).loc-hero .lv-rot b { white-space: normal; }
+  .hv-host:has(> .page-banner-art).loc-hero .lv-rot b + b::before { color: #c2d2e8; }
+}
+
+
+.hv-host.hv-host.hv-host:has(> .page-banner-art).st-hero :is(.st-text-link, .st-hero-foot span),
+.hv-host.hv-host.hv-host:has(> .page-banner-art).gig-hero .gig-actions a { color: #90dfff !important; }
+.expert-banner .btn-ink { background: #2864e8; border-color: #3779ff; color: #fff; }
+
+/* ===== Light inner-page heroes (same look as the blog); home keeps its own video hero ===== */
+.hv-light { display: none; }
+.hv-host.hv-host.hv-host:has(> .hv-light) {
+  --hv-ink: #0b1f3a;
+  --hv-text: #475569;
+  --hv-kicker: #2563eb;
+  --hv-accent: #2563eb;
+  --hv-accent-grad: linear-gradient(90deg, #2563eb, #3b82f6);
+  background: radial-gradient(60% 80% at 85% 10%, rgba(37, 99, 235, 0.1), transparent 60%), linear-gradient(180deg, #eef3ff 0%, #f7f9ff 100%) !important;
+  color: #475569 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #dbe4f5 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(h1, .display-lg, .display-xl) { color: #0b1f3a !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) h2:not(a *) { color: #0b1f3a !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(.csx-kicker, .learn-kicker, .bl-eyebrow, .pj-eyebrow, .ow-eyebrow, .eyebrow, .academy-eyebrow, .gig-kicker, .st-eyebrow) { color: #2563eb !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(.csx-pill-ghost, .learn-button-quiet) { border-color: #b9cdf5 !important; background: #ffffff !important; color: #0b1f3a !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(.csx-pill-ghost, .learn-button-quiet):hover { border-color: #2563eb !important; background: #f2f6ff !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) :focus-visible { outline-color: #2563eb !important; }
+.hv-host:has(> .hv-light) > :is(.bl-blob, .bl-grid-bg) { display: none; }
+.bl-main:has(.hv-light) > .breadcrumb { color: #64748b; }
+.bl-main:has(.hv-light) > .breadcrumb a { color: #2563eb; }
+/* Text inside light heroes whose page CSS assumed a dark background (locations, tutors, academy, studio…). */
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(h1, h2, h3):not(a *) { color: #0b1f3a !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) h1 :is(span, em, b, i, strong) { color: #2563eb !important; -webkit-text-fill-color: #2563eb !important; background: none !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(p, li, small, dt, dd, span, figcaption, .sub, .lede):not(h1 *, h2 *, h3 *, a *, button *, label *, [class*="card"] *, [class*="badge"], [class*="pill"]) { color: #475569 !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) :is(.breadcrumb, .loc-breadcrumb) :is(a, span) { color: #2563eb !important; }
+.hv-host.hv-host.hv-host:has(> .hv-light) a:not([class]) { color: #2563eb !important; }

@@ -155,6 +155,7 @@ function Certificates() {
 }
 
 function Profile({ user }: { user: User }) {
+  const { updateUser } = useAuth()
   const [first, setFirst] = useState(user.first_name)
   const [last, setLast] = useState(user.last_name)
   const [message, setMessage] = useState('')
@@ -169,6 +170,7 @@ function Profile({ user }: { user: User }) {
       const { data } = await api.patch<{ user: User }>('/auth/profile/', { first_name: first, last_name: last })
       setFirst(data.user.first_name)
       setLast(data.user.last_name)
+      updateUser(data.user)
       setFailed(false)
       setMessage('Profile saved.')
     } catch {
@@ -190,7 +192,7 @@ function Profile({ user }: { user: User }) {
         {message && <p role={failed ? 'alert' : 'status'}>{message}</p>}
         <button className="lp-button" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
       </form>
-      <Link to="/password-reset">Reset password</Link>
+      <Link to="/forgot-password">Reset password</Link>
     </section>
   </div>
 }

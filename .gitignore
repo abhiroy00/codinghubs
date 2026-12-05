@@ -7,7 +7,11 @@
 **/node_modules/
 **/dist/
 **/dist-ssr/
+**/dist-nginx/
 **/*.tsbuildinfo
 .studio-runner/
 /artifacts/
 **/test-results/
+
+# Never publish remnants of the permanently retired private workspace.
+/seo-growth-ai/

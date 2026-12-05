@@ -1,12 +1,14 @@
 import csv
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 from django.db.models import Count, Q
 from django.db.models.functions import TruncDate
 from django.http import HttpResponse
 from django.utils.dateparse import parse_date
 from django.utils import timezone
+from django.utils.text import slugify
 from rest_framework import generics, permissions, serializers, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -15,9 +17,11 @@ from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from apps.courses.models import Course, CourseQuestion
+from apps.accounts.tokens import revoke_all_tokens
+from apps.courses.models import Course, CourseCategory, CourseQuestion
 from apps.enrollments.models import Enrollment
 from apps.leads.models import Lead
+from apps.leads.serializers import LeadSerializer as PublicLeadSerializer
 from apps.payments.models import Order
 from apps.tutors.models import TutorBooking
 from apps.tutors.serializers import TutorBookingAdminSerializer
@@ -26,6 +30,7 @@ User = get_user_model()
 
 
 class LoginThrottle(AnonRateThrottle):
+    scope = 'admin_login'
     rate = '5/min'
 
 
@@ -36,8 +41,23 @@ class Page(PageNumberPagination):
 
 
 class IsStaff(permissions.BasePermission):
+    """Staff only; views that declare `permission_model` also need the matching model permission.
+
+    Superusers pass every check. Views without a permission model keep the staff-only rule
+    (leads, users, bookings, course rows), which matches how the panel already worked.
+    """
+
+    ACTION_FOR = {'GET': 'view', 'HEAD': 'view', 'OPTIONS': 'view', 'POST': 'add', 'PUT': 'change', 'PATCH': 'change', 'DELETE': 'delete'}
+
     def has_permission(self, request, view):
-        return bool(request.user and request.user.is_authenticated and request.user.is_staff)
+        user = request.user
+        if not (user and user.is_authenticated and user.is_staff):
+            return False
+        model = getattr(view, 'permission_model', None)
+        if model is None:
+            return True
+        action = self.ACTION_FOR.get(request.method, 'change')
+        return user.has_perm(f'{model._meta.app_label}.{action}_{model._meta.model_name}')
 
 
 class AdminLoginView(APIView):
@@ -87,6 +107,7 @@ class ChangePasswordView(APIView):
             return Response({'new_password': ['Choose a password you have not used just now.']}, status=status.HTTP_400_BAD_REQUEST)
         request.user.set_password(new)
         request.user.save(update_fields=['password'])
+        revoke_all_tokens(request.user)  # any other browser/device must sign in again
         return Response({'detail': 'Password changed. Please sign in again with the new password.'})
 
 
@@ -142,19 +163,36 @@ class LeadSerializer(serializers.ModelSerializer):
         fields = (
             'id', 'name', 'phone', 'course', 'mode', 'source_page', 'utm_source', 'utm_medium',
             'utm_campaign', 'status', 'notes', 'created_at',
+            'email', 'education', 'whatsapp_consent', 'campaign', 'campaign_title',
         )
-        read_only_fields = ('id', 'name', 'phone', 'course', 'mode', 'source_page', 'utm_source', 'utm_medium', 'utm_campaign', 'created_at')
+        read_only_fields = ('id', 'name', 'phone', 'course', 'mode', 'source_page', 'utm_source', 'utm_medium', 'utm_campaign', 'created_at', 'email', 'education', 'whatsapp_consent', 'campaign')
+
+    campaign_title = serializers.CharField(source='campaign.title', read_only=True, default='')
+
+    def validate_notes(self, value):
+        existing = self.instance.notes if self.instance else ''
+        prefix = PublicLeadSerializer.DEMO_PREFERENCE_PREFIX
+        if not existing.startswith(prefix):
+            return value
+        # The public form's first line is scheduling metadata. Staff may replace or
+        # clear their own notes without changing that preference or retry identity.
+        preference = existing.partition('\n')[0]
+        if value.startswith(prefix):
+            value = value.partition('\n')[2]
+        return preference + '\n' + value
 
 
 def filtered_leads(request):
     qs = Lead.objects.all()
     p = request.query_params
     if q := p.get('q', '').strip():
-        qs = qs.filter(Q(name__icontains=q) | Q(phone__icontains=q) | Q(course__icontains=q) | Q(source_page__icontains=q))
+        qs = qs.filter(Q(name__icontains=q) | Q(phone__icontains=q) | Q(email__icontains=q) | Q(course__icontains=q) | Q(source_page__icontains=q))
     if s := p.get('status'):
         qs = qs.filter(status=s)
     if m := p.get('mode'):
         qs = qs.filter(mode=m)
+    if campaign := p.get('campaign'):
+        qs = qs.filter(campaign_id=campaign)
     if src := p.get('source'):
         qs = qs.filter(source_page__icontains=src)
     if d := p.get('from'):
@@ -197,11 +235,12 @@ class LeadExportView(APIView):
         response = HttpResponse(content_type='text/csv')
         response['Content-Disposition'] = 'attachment; filename="coding-hubs-leads.csv"'
         writer = csv.writer(response)
-        writer.writerow(['ID', 'Created', 'Name', 'Phone', 'Course / note', 'Type', 'Source page', 'Status', 'Notes'])
+        writer.writerow(['ID', 'Created', 'Name', 'Phone', 'Course / note', 'Type', 'Source page', 'Status', 'Notes', 'Email', 'Education', 'WhatsApp consent'])
         for lead in filtered_leads(request).iterator():
             writer.writerow([
                 lead.id, timezone.localtime(lead.created_at).strftime('%Y-%m-%d %H:%M'), csv_safe(lead.name),
                 csv_safe(lead.phone), csv_safe(lead.course), lead.mode, csv_safe(lead.source_page), lead.status, csv_safe(lead.notes),
+                csv_safe(lead.email), csv_safe(lead.education), 'Yes' if lead.whatsapp_consent else 'No',
             ])
         return response
 
@@ -267,24 +306,119 @@ class OrderListView(generics.ListAPIView):
 
 class CourseRowSerializer(serializers.ModelSerializer):
     category = serializers.CharField(source='category.name', read_only=True)
+    brochure_status = serializers.SerializerMethodField()
+    brochure_cover_url = serializers.SerializerMethodField()
 
     class Meta:
         model = Course
-        fields = ('id', 'name', 'category', 'duration_display', 'is_active')
-        read_only_fields = ('id', 'name', 'category', 'duration_display')
+        fields = ('id', 'name', 'slug', 'category', 'duration_display', 'is_active', 'is_custom', 'brochure_status', 'brochure_cover_url')
+        read_only_fields = ('id', 'name', 'slug', 'category', 'duration_display', 'is_custom', 'brochure_status', 'brochure_cover_url')
+
+    def get_brochure_cover_url(self, obj):
+        brochure = getattr(obj, 'brochure', None)
+        return f'{settings.MEDIA_URL}{brochure.cover_small_key}' if brochure and brochure.cover_small_key else ''
+
+    def get_brochure_status(self, obj):
+        """'published' (on the website), 'draft' (uploaded but hidden) or 'none', for the admin course list."""
+        brochure = getattr(obj, 'brochure', None)
+        if not brochure or not brochure.storage_key:
+            return 'none'
+        return 'published' if brochure.is_published else 'draft'
 
 
-class CourseListView(generics.ListAPIView):
+class AdminCourseSerializer(serializers.ModelSerializer):
+    """Full editor for admin-created courses. Catalogue courses only accept is_active here (their content is in the frontend)."""
+
+    category_name = serializers.CharField(write_only=True, required=False, allow_blank=True, max_length=80)
+    category = serializers.PrimaryKeyRelatedField(queryset=CourseCategory.objects.all(), required=False)
+
+    class Meta:
+        model = Course
+        fields = ('id', 'name', 'slug', 'category', 'category_name', 'duration_display', 'level', 'is_active', 'summary',
+                  'introduction', 'tools', 'skills', 'careers', 'modules', 'projects', 'faqs', 'seo_title', 'meta_description',
+                  'is_custom', 'order')
+        read_only_fields = ('id', 'is_custom')
+
+    def validate_slug(self, value):
+        from apps.courses.pages import CATALOGUE_SLUGS
+        if value in CATALOGUE_SLUGS:
+            raise serializers.ValidationError('This URL belongs to an existing catalogue course. Choose another.')
+        return value
+
+    def validate_level(self, value):
+        if value and value not in ('Beginner', 'Intermediate', 'Advanced'):
+            raise serializers.ValidationError('Use Beginner, Intermediate or Advanced.')
+        return value
+
+    def _list(self, value, field, keys=None, max_items=30):
+        if not isinstance(value, list) or len(value) > max_items:
+            raise serializers.ValidationError({field: f'Up to {max_items} items.'})
+        if keys is None:
+            return [str(v).strip()[:120] for v in value if str(v).strip()]
+        clean = []
+        for item in value:
+            if not isinstance(item, dict):
+                raise serializers.ValidationError({field: 'Each item must be an object.'})
+            row = {k: (item.get(k) or ([] if k in ('topics', 'skills') else '')) for k in keys}
+            for k in keys:
+                row[k] = [str(t).strip()[:120] for t in row[k] if str(t).strip()][:12] if isinstance(row[k], list) else str(row[k]).strip()[:1200]
+            if any(row.values()):
+                clean.append(row)
+        return clean
+
+    def validate(self, attrs):
+        for field in ('tools', 'skills', 'careers'):
+            if field in attrs:
+                attrs[field] = self._list(attrs[field], field)
+        if 'modules' in attrs:
+            attrs['modules'] = self._list(attrs['modules'], 'modules', ('title', 'description', 'topics'), 20)
+        if 'projects' in attrs:
+            attrs['projects'] = self._list(attrs['projects'], 'projects', ('name', 'description', 'skills'), 12)
+        if 'faqs' in attrs:
+            attrs['faqs'] = self._list(attrs['faqs'], 'faqs', ('question', 'answer'), 20)
+        name = (attrs.pop('category_name', '') or '').strip()
+        if name and not attrs.get('category'):
+            attrs['category'] = CourseCategory.objects.filter(name__iexact=name).first() or CourseCategory.objects.create(
+                name=name, slug=slugify(name)[:50] or 'courses')
+        if not self.instance and not attrs.get('category'):
+            raise serializers.ValidationError({'category': 'Choose a category or type a new one.'})
+        return attrs
+
+    def create(self, validated):
+        # Fees and outcomes are never invented: price/placement stay neutral until set elsewhere by the team.
+        return Course.objects.create(is_custom=True, placement_rate=0, **validated)
+
+    def update(self, instance, validated):
+        if not instance.is_custom:
+            validated = {k: v for k, v in validated.items() if k == 'is_active'}
+        return super().update(instance, validated)
+
+
+class CourseListView(generics.ListCreateAPIView):
     permission_classes = [IsStaff]
-    serializer_class = CourseRowSerializer
-    queryset = Course.objects.select_related('category').order_by('category__order', 'order')
+    queryset = Course.objects.select_related('category', 'brochure').order_by('category__order', 'order')
+
+    def get_serializer_class(self):
+        return AdminCourseSerializer if self.request.method == 'POST' else CourseRowSerializer
 
 
-class CourseDetailView(generics.UpdateAPIView):
+class CourseDetailView(generics.RetrieveUpdateAPIView):
     permission_classes = [IsStaff]
-    serializer_class = CourseRowSerializer
-    queryset = Course.objects.all()
-    http_method_names = ['patch', 'options']
+    queryset = Course.objects.select_related('category')
+    http_method_names = ['get', 'patch', 'options']
+
+    def get_serializer_class(self):
+        if self.request.method == 'PATCH' and set(self.request.data) <= {'is_active'}:
+            return CourseRowSerializer
+        return AdminCourseSerializer
+
+
+class CourseCategoryListView(generics.ListAPIView):
+    permission_classes = [IsStaff]
+    queryset = CourseCategory.objects.order_by('order', 'name')
+
+    def list(self, request, *args, **kwargs):
+        return Response([{'id': c.id, 'name': c.name} for c in self.get_queryset()])
 
 
 class TutorBookingListView(generics.ListAPIView):

@@ -12,9 +12,9 @@ from django.utils import timezone
 from PIL import Image
 from rest_framework.test import APIClient
 
-from . import ssr
-from .models import Blog, BlogCategory, CaseStudy, SlugRedirect
-from .sanitize import add_heading_ids, sanitize_html
+from . import services, ssr
+from .models import Blog, BlogCategory, CaseStudy, SlugRedirect, Testimonial
+from .sanitize import add_heading_ids, sanitize_html, word_count
 
 User = get_user_model()
 NO_THROTTLE = {
@@ -179,6 +179,54 @@ class BlogWorkflowTests(ContentBase):
         self.assertEqual(pub.get('/api/blogs/?category=nope').json()['count'], 0)
         self.assertEqual(pub.get('/api/blog-categories/').json()[0]['blog_count'], 11)
 
+    def test_search_matches_category_names(self):
+        cat = BlogCategory.objects.create(name='Python')
+        b = self.make_blog('Category search', category=cat.id, excerpt='A short tutorial.')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        data = self.as_user(None).get('/api/blogs/?q=python').json()
+        self.assertEqual(data['count'], 1)
+        self.assertEqual(data['results'][0]['slug'], b['slug'])
+
+    def test_blog_detail_includes_word_count(self):
+        b = self.make_blog('Roadmap', content='<h2>Overview</h2><p>Learn Python and build full stack apps.</p>')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        data = self.as_user(None).get(f'/api/blogs/{b["slug"]}/').json()
+        self.assertEqual(data['word_count'], word_count(Blog.objects.get(pk=b['id']).content))
+
+    def test_blog_gallery_is_saved_and_public(self):
+        gallery = [
+            {'src': '/media/uploads/one.png', 'alt': 'Python roadmap'},
+            {'src': 'https://example.com/two.png', 'alt': 'Workflow'},
+            {'src': 'https://example.com/three.png', 'alt': 'AI system architecture'},
+            {'src': 'https://example.com/four.png', 'alt': 'Model evaluation'},
+            {'src': 'https://example.com/five.png', 'alt': 'Production monitoring'},
+        ]
+        b = self.make_blog('Gallery post', gallery=gallery)
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        data = self.as_user(None).get(f'/api/blogs/{b["slug"]}/').json()
+        self.assertEqual(len(data['gallery']), 5)
+        self.assertEqual([item['alt'] for item in data['gallery']], [
+            'Python roadmap', 'Workflow', 'AI system architecture', 'Model evaluation', 'Production monitoring'
+        ])
+
+    def test_blog_gallery_rejects_more_than_five_images(self):
+        gallery = [{'src': f'https://example.com/{i}.png', 'alt': f'Image {i}'} for i in range(6)]
+        response = self.api.post('/api/admin/blogs/', {'title': 'Too many images', 'gallery': gallery}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('up to 5 images', response.json()['gallery'][0])
+
+    def test_blog_content_accepts_10000_words_and_rejects_more(self):
+        at_limit = self.make_blog('Maximum length', content=f'<p>{"word " * 10_000}</p>')
+        self.assertEqual(word_count(at_limit['content']), 10_000)
+
+        response = self.api.post(
+            '/api/admin/blogs/',
+            {'title': 'Over maximum', 'content': f'<p>{"word " * 10_001}</p>'},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('10,000 words or fewer', response.json()['content'][0])
+
     def test_admin_list_filters_and_stats(self):
         a = self.make_blog('A')
         self.make_blog('B')
@@ -189,6 +237,28 @@ class BlogWorkflowTests(ContentBase):
         self.assertEqual((s['blogs']['total'], s['blogs']['published'], s['blogs']['draft']), (2, 1, 1))
         self.assertEqual(len(s['recent']), 2)
 
+    def test_admin_blog_list_supports_500_posts_per_page_and_caps_larger_requests(self):
+        posts = Blog.objects.bulk_create([
+            Blog(title=f'Scroll post {i:03}', slug=f'scroll-post-{i:03}')
+            for i in range(501)
+        ])
+        params = {'q': 'Scroll post', 'ordering': 'title', 'page_size': 500}
+        first = self.api.get('/api/admin/blogs/', params)
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(first.data['count'], 501)
+        self.assertEqual([row['id'] for row in first.data['results']], [post.id for post in posts[:500]])
+        self.assertIsNotNone(first.data['next'])
+
+        second = self.api.get('/api/admin/blogs/', {**params, 'page': 2})
+        self.assertEqual([row['id'] for row in second.data['results']], [posts[500].id])
+        self.assertIsNone(second.data['next'])
+
+        capped = self.api.get('/api/admin/blogs/', {**params, 'page_size': 1000})
+        self.assertEqual(len(capped.data['results']), 500)
+
+        default = self.api.get('/api/admin/blogs/', {'q': 'Scroll post'})
+        self.assertEqual(len(default.data['results']), 20)
+
     def test_slug_change_keeps_old_url_working(self):
         b = self.make_blog('Original')
         self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
@@ -198,6 +268,68 @@ class BlogWorkflowTests(ContentBase):
         old = self.as_user(None).get('/blog/original')
         self.assertEqual(old.status_code, 301)
         self.assertEqual(old['Location'], '/blog/renamed')
+
+    def test_delete_with_redirect_target_keeps_old_url_working(self):
+        keep = self.make_blog('Keep')
+        gone = self.make_blog('Gone')
+        self.api.post(f'/api/admin/blogs/{keep["id"]}/publish/')
+        self.api.post(f'/api/admin/blogs/{gone["id"]}/publish/')
+        r = self.api.delete(f'/api/admin/blogs/{gone["id"]}/', {'redirect_to': 'keep'}, format='json')
+        self.assertEqual(r.status_code, 204)
+        self.assertFalse(Blog.objects.filter(pk=gone['id']).exists())
+        old = self.as_user(None).get('/blog/gone')
+        self.assertEqual(old.status_code, 301)
+        self.assertEqual(old['Location'], '/blog/keep')
+
+    def test_delete_without_redirect_target_sends_old_url_to_listing(self):
+        gone = self.make_blog('Gone Again')
+        self.api.post(f'/api/admin/blogs/{gone["id"]}/publish/')
+        r = self.api.delete(f'/api/admin/blogs/{gone["id"]}/')
+        self.assertEqual(r.status_code, 204)
+        old = self.as_user(None).get('/blog/gone-again')
+        self.assertEqual(old.status_code, 301)
+        self.assertEqual(old['Location'], '/blog')
+
+    def test_delete_rejects_a_redirect_target_that_is_not_a_live_post(self):
+        gone = self.make_blog('Gone Once More')
+        self.api.post(f'/api/admin/blogs/{gone["id"]}/publish/')
+        r = self.api.delete(f'/api/admin/blogs/{gone["id"]}/', {'redirect_to': 'no-such-post'}, format='json')
+        self.assertEqual(r.status_code, 400)
+        self.assertTrue(Blog.objects.filter(pk=gone['id']).exists())
+
+    def test_delete_of_a_draft_never_redirected_needs_no_target(self):
+        draft = self.make_blog('Never Published')
+        r = self.api.delete(f'/api/admin/blogs/{draft["id"]}/')
+        self.assertEqual(r.status_code, 204)
+        self.assertFalse(SlugRedirect.objects.filter(old_slug='never-published').exists())
+
+    def test_merge_into_unpublishes_source_and_redirects_to_keep(self):
+        keep = self.make_blog('Merged Keep')
+        loser = self.make_blog('Merged Loser')
+        self.api.post(f'/api/admin/blogs/{keep["id"]}/publish/')
+        self.api.post(f'/api/admin/blogs/{loser["id"]}/publish/')
+        loser_obj = Blog.objects.get(pk=loser['id'])
+        services.merge_into(loser_obj, 'merged-keep')
+        loser_obj.refresh_from_db()
+        self.assertEqual(loser_obj.status, 'draft')
+        old = self.as_user(None).get('/blog/merged-loser')
+        self.assertEqual(old.status_code, 301)
+        self.assertEqual(old['Location'], '/blog/merged-keep')
+        self.assertNotIn('merged-loser', self.as_user(None).get('/sitemap-content.xml').content.decode())
+
+    def test_deleting_a_renamed_posts_new_slug_collapses_the_chain(self):
+        keep = self.make_blog('Collapse Keep')
+        self.api.post(f'/api/admin/blogs/{keep["id"]}/publish/')
+        b = self.make_blog('Collapse Original')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        self.api.patch(f'/api/admin/blogs/{b["id"]}/', {'slug': 'collapse-renamed'}, format='json')
+        self.assertTrue(SlugRedirect.objects.filter(old_slug='collapse-original', new_slug='collapse-renamed').exists())
+        r = self.api.delete(f'/api/admin/blogs/{b["id"]}/', {'redirect_to': 'collapse-keep'}, format='json')
+        self.assertEqual(r.status_code, 204)
+        redirect = SlugRedirect.objects.get(old_slug='collapse-original')
+        self.assertEqual(redirect.new_slug, 'collapse-keep')  # A->B->C collapsed to A->C
+        old = self.as_user(None).get('/blog/collapse-original')
+        self.assertEqual(old['Location'], '/blog/collapse-keep')
 
     def test_revisions_and_restore(self):
         b = self.make_blog('Rev')
@@ -272,6 +404,22 @@ class SecurityTests(ContentBase):
         self.assertEqual(html.status_code, 200)
         self.assertIn('noindex', html['X-Robots-Tag'])
 
+    def test_preview_of_a_live_post_is_the_public_url(self):
+        b = self.make_blog('Live preview')
+        draft_url = self.api.post(f'/api/admin/blogs/{b["id"]}/preview/').json()['url']
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        r = self.api.post(f'/api/admin/blogs/{b["id"]}/preview/').json()
+        self.assertEqual(r['url'], f'https://codinghubs.in/blog/{b["slug"]}')  # no noindex preview link for a published post
+        self.assertTrue(r['live'])
+        pub = self.as_user(None)
+        old = pub.get(draft_url)  # a preview link copied before publishing now leads to the indexable page
+        self.assertEqual(old.status_code, 301)
+        self.assertEqual(old['Location'], f'/blog/{b["slug"]}')
+        self.assertEqual(pub.get(f'/blog/{b["slug"]}?preview=anything').status_code, 301)
+        api = pub.get(f'/api/blogs/{b["slug"]}/?preview=anything')
+        self.assertEqual(api.status_code, 200)
+        self.assertFalse(api.json()['preview'])
+
 
 class CaseStudyTests(ContentBase):
     def make_case(self, title='Logistics rollout', **kw):
@@ -332,10 +480,202 @@ class SeoTests(ContentBase):
         self.assertIn('id="one"', html)  # heading anchors for the table of contents
         ld = json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
         types = [n['@type'] for n in ld['@graph']]
-        self.assertEqual(types, ['BlogPosting', 'FAQPage'])
+        self.assertEqual(types, ['BlogPosting', 'BreadcrumbList', 'FAQPage'])
         self.assertEqual(ld['@graph'][0]['author']['name'], 'Asha Rao')
         self.assertNotIn('aggregateRating', html)
         self.assertNotIn('review', json.dumps(ld).lower())
+
+    def test_blog_reader_has_summary_and_linked_contents_before_javascript(self):
+        b = self.published_blog(content='<p>Start reading here.</p><h2>Build a model</h2><p>Check its results.</p><h2>Evaluate</h2><p>Measure quality.</p><h2>Deploy</h2><p>Monitor results.</p>')
+        html = self.as_user(None).get(f'/blog/{b["slug"]}').content.decode()
+        self.assertIn('<meta name="description" content="A short intro to Python for AI work.">', html)
+        self.assertIn('Table of contents', html)
+        self.assertIn('href="#build-a-model"', html)
+        self.assertIn('id="build-a-model"', html)
+        self.assertIn('1 min read</span>', html)
+
+    def test_view_counter_counts_live_posts_only_and_keeps_updated_at(self):
+        b = self.make_blog('Counted post')
+        draft = self.make_blog('Uncounted draft')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        before = Blog.objects.get(pk=b['id']).updated_at
+        anon = self.as_user(None)
+        browser = {'HTTP_USER_AGENT': 'Mozilla/5.0 (iPhone) Safari/604.1'}
+        self.assertEqual(anon.post(f'/api/blogs/{b["slug"]}/view/', **browser).status_code, 204)
+        anon.post(f'/api/blogs/{b["slug"]}/view/', **browser)
+        anon.post(f'/api/blogs/{b["slug"]}/view/', HTTP_USER_AGENT='Mozilla/5.0 (compatible; Googlebot/2.1)')
+        anon.post(f'/api/blogs/{draft["slug"]}/view/', **browser)
+        anon.post('/api/blogs/missing-post/view/', **browser)
+        live = Blog.objects.get(pk=b['id'])
+        self.assertEqual(live.view_count, 2)
+        self.assertEqual(live.updated_at, before)
+        self.assertEqual(Blog.objects.get(pk=draft['id']).view_count, 0)
+        rows = self.api.get('/api/admin/blogs/?ordering=-views').json()['results']
+        self.assertEqual((rows[0]['slug'], rows[0]['view_count']), (b['slug'], 2))
+
+    def test_editing_publishing_and_restoring_never_reset_view_counts(self):
+        b = self.make_blog('Busy post')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        anon = self.as_user(None)
+        browser = {'HTTP_USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0) Chrome/131.0 Safari/537.36'}
+        for _ in range(3):
+            anon.post(f'/api/blogs/{b["slug"]}/view/', **browser)
+        # An editor loaded the post before these views arrived and saves it afterwards.
+        stale = Blog.objects.get(pk=b['id'])
+        stale.view_count = 0
+        anon.post(f'/api/blogs/{b["slug"]}/view/', **browser)
+        stale.title = 'Busy post, updated'
+        stale.save()
+        self.assertEqual(Blog.objects.get(pk=b['id']).view_count, 4)
+        self.assertEqual(Blog.objects.get(pk=b['id']).title, 'Busy post, updated')
+        # Admin edit, republish and revision restore through the API keep the count too.
+        self.api.patch(f'/api/admin/blogs/{b["id"]}/', {'excerpt': 'A new summary.'}, format='json')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        revisions = self.api.get(f'/api/admin/blogs/{b["id"]}/revisions/').json()
+        rows = revisions['results'] if isinstance(revisions, dict) else revisions
+        self.assertTrue(rows)
+        self.assertEqual(self.api.post(f'/api/admin/blogs/{b["id"]}/revisions/{rows[-1]["id"]}/restore/').status_code, 200)
+        self.assertEqual(Blog.objects.get(pk=b['id']).view_count, 4)
+
+    def test_empty_listing_is_noindex_and_left_out_of_the_sitemap(self):
+        anon = self.as_user(None)
+        self.assertIn('noindex', anon.get('/case-studies').content.decode())
+        self.assertNotIn('/case-studies</loc>', anon.get('/sitemap-content.xml').content.decode())
+        c = self.api.post('/api/admin/case-studies/', {'title': 'First case', 'overview': '<p>x</p>'}, format='json').json()
+        self.api.post(f'/api/admin/case-studies/{c["id"]}/publish/')
+        self.assertIn('/case-studies</loc>', anon.get('/sitemap-content.xml').content.decode())
+        self.assertIn('index, follow', anon.get('/case-studies').content.decode())
+
+    def test_search_console_sync_stores_index_status_and_clicks(self):
+        from unittest import mock
+
+        from . import search_console
+        a = self.make_blog('Indexed post')
+        b = self.make_blog('Waiting post')
+        for x in (a, b):
+            self.api.post(f'/api/admin/blogs/{x["id"]}/publish/')
+
+        class Resp:
+            def __init__(self, data):
+                self.data = data
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return self.data
+
+        class FakeSession:
+            def post(self, url, json, timeout):
+                if 'urlInspection' in url:
+                    ok = json['inspectionUrl'].endswith(a['slug'])
+                    return Resp({'inspectionResult': {'indexStatusResult': {'verdict': 'PASS' if ok else 'NEUTRAL',
+                                 'coverageState': 'Submitted and indexed' if ok else 'Discovered - currently not indexed'}}})
+                return Resp({'rows': [{'keys': [f'https://codinghubs.in/blog/{a["slug"]}'], 'clicks': 3, 'impressions': 40}]})
+
+        result = search_console.sync_blogs(session=FakeSession())
+        self.assertEqual(result['inspected'], 2)
+        rows = {r['slug']: r for r in self.api.get('/api/admin/blogs/').json()['results']}
+        self.assertEqual((rows[a['slug']]['gsc_status'], rows[a['slug']]['gsc_clicks'], rows[a['slug']]['gsc_impressions']), ('indexed', 3, 40))
+        self.assertEqual(rows[b['slug']]['gsc_status'], 'not_indexed')
+        self.assertIn('not indexed', rows[b['slug']]['gsc_coverage'])
+        with mock.patch.object(search_console, 'is_configured', return_value=False):
+            self.assertFalse(self.api.get('/api/admin/blogs/search-console/').json()['configured'])
+            self.assertEqual(self.api.post('/api/admin/blogs/search-console/').status_code, 400)
+
+    def test_search_console_sync_covers_case_studies_too(self):
+        from unittest import mock
+
+        from . import search_console
+        c = self.api.post('/api/admin/case-studies/', {'title': 'Logistics rollout', 'overview': '<p>x</p>'}, format='json').json()
+        self.api.post(f'/api/admin/case-studies/{c["id"]}/publish/')
+
+        class Resp:
+            def __init__(self, data):
+                self.data = data
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return self.data
+
+        class FakeSession:
+            def post(self, url, json, timeout):
+                if 'urlInspection' in url:
+                    return Resp({'inspectionResult': {'indexStatusResult': {'verdict': 'PASS', 'coverageState': 'Submitted and indexed'}}})
+                return Resp({'rows': [{'keys': [f'https://codinghubs.in/case-studies/{c["slug"]}'], 'clicks': 2, 'impressions': 25}]})
+
+        # Direct call (exercises the shared sync_content path with CaseStudy + '/case-studies').
+        result = search_console.sync_case_studies(session=FakeSession())
+        self.assertEqual(result['inspected'], 1)
+        row = self.api.get(f'/api/admin/case-studies/{c["id"]}/').json()
+        self.assertEqual((row['gsc_status'], row['gsc_clicks'], row['gsc_impressions']), ('indexed', 2, 25))
+
+        # The admin endpoint (CaseSearchConsoleSync) routes to sync_case_studies, not sync_blogs.
+        with mock.patch.object(search_console, 'is_configured', return_value=False):
+            self.assertFalse(self.api.get('/api/admin/case-studies/search-console/').json()['configured'])
+            self.assertEqual(self.api.post('/api/admin/case-studies/search-console/').status_code, 400)
+        with mock.patch.object(search_console, 'is_configured', return_value=True), \
+             mock.patch.object(search_console, 'sync_case_studies', return_value={'posts': 1, 'inspected': 1, 'never_checked': 0}) as mocked:
+            resp = self.api.post('/api/admin/case-studies/search-console/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json(), {'posts': 1, 'inspected': 1, 'never_checked': 0})
+        mocked.assert_called_once_with()
+
+    def test_newest_post_is_listed_first_in_admin_and_on_the_blog(self):
+        older = self.make_blog('Older post')
+        self.api.post(f'/api/admin/blogs/{older["id"]}/publish/')
+        newer = self.make_blog('Newer post')
+        self.api.post(f'/api/admin/blogs/{newer["id"]}/publish/')
+        self.api.patch(f'/api/admin/blogs/{older["id"]}/', {'excerpt': 'Edited later.'}, format='json')  # editing must not reorder
+        self.assertEqual(self.api.get('/api/admin/blogs/').json()['results'][0]['slug'], newer['slug'])
+        self.assertEqual(self.as_user(None).get('/api/blogs/').json()['results'][0]['slug'], newer['slug'])
+        html = self.as_user(None).get('/blog').content.decode()
+        self.assertLess(html.index(f'/blog/{newer["slug"]}'), html.index(f'/blog/{older["slug"]}'))
+
+    def test_publish_dates_the_post_today_and_updates_keep_the_date(self):
+        from apps.content.models import Blog as BlogModel
+        old_draft = self.make_blog('Written last week')
+        BlogModel.objects.filter(pk=old_draft['id']).update(published_at=timezone.now() - timedelta(days=7))
+        week_ago = (timezone.now() - timedelta(days=7)).isoformat()
+        self.api.post(f'/api/admin/blogs/{old_draft["id"]}/publish/', {'published_at': week_ago}, format='json')
+        first = BlogModel.objects.get(pk=old_draft['id'])
+        self.assertEqual(first.status, 'published')
+        self.assertLess(timezone.now() - first.published_at, timedelta(minutes=1))  # dated the day it went live
+        self.api.post(f'/api/admin/blogs/{old_draft["id"]}/publish/', {'published_at': week_ago}, format='json')  # "Update post"
+        self.assertEqual(BlogModel.objects.get(pk=old_draft['id']).published_at, first.published_at)
+
+    def test_team_byline_is_the_organization_not_a_person(self):
+        b = self.make_blog('Team article', author_name='Coding Hubs Team')
+        self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        html = self.as_user(None).get(f'/blog/{b["slug"]}').content.decode()
+        ld = json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        author = ld['@graph'][0]['author']
+        self.assertEqual(author['@type'], 'EducationalOrganization')
+        self.assertEqual(author['@id'], 'https://codinghubs.in/#organization')
+
+    def test_blog_listing_canonicals_categories_and_out_of_range_pages(self):
+        cat = BlogCategory.objects.create(name='Python', slug='python')
+        for i in range(10):
+            b = self.make_blog(f'Python post {i}')
+            Blog.objects.filter(pk=b['id']).update(category=cat)
+            self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
+        anon = self.as_user(None)
+        html = anon.get('/blog?category=python').content.decode()
+        self.assertIn('<meta name="robots" content="noindex, follow">', html)
+        self.assertNotIn('<link rel="canonical"', html)  # noindex filter results use no public canonical
+        self.assertIn('<title>Python Articles | Coding Hubs Blog</title>', html)
+        self.assertIn('<h1>Python <span>Articles</span></h1>', html)
+        self.assertIn('href="/blog?category=python"', html)  # crawlable category link
+        self.assertIn('href="/blog?category=python&amp;page=2"', html)
+        page2 = anon.get('/blog?category=python&page=2').content.decode()
+        self.assertNotIn('<link rel="canonical"', page2)
+        self.assertIn('rel="prev" href="/blog?category=python"', page2)  # page 1 has no page parameter
+        self.assertEqual(anon.get('/blog?page=2').status_code, 200)
+        self.assertIn('rel="prev" href="/blog"', anon.get('/blog?page=2').content.decode())
+        self.assertEqual(anon.get('/blog?page=99').status_code, 404)
+        self.assertEqual(anon.get('/blog?category=no-such-topic').status_code, 404)
 
     def test_canonical_override_and_unique_titles(self):
         b = self.make_blog('Override', canonical_url='https://example.org/original', seo_title='Custom title', meta_description='Custom description.')
@@ -427,6 +767,41 @@ class TestimonialTests(TestCase):
         self.assertEqual([r['name'] for r in rows], ['A'])
 
 
+class ReviewSubmissionTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.client = APIClient()
+        self.ok = {'name': 'Riya', 'course': 'Generative AI', 'text': 'The live demo class was clear and the trainer answered every question.', 'rating': 5, 'permission': True}
+
+    def test_submission_is_saved_unpublished_and_not_shown(self):
+        response = self.client.post('/api/testimonials/submit/', self.ok, format='json')
+        self.assertEqual(response.status_code, 201)
+        review = Testimonial.objects.get()
+        self.assertEqual((review.rating, review.is_published, review.permission_confirmed, review.submitted_by_user), (5, False, True, True))
+        self.assertEqual(self.client.get('/api/testimonials/').json(), [])
+
+    def test_published_review_lists_its_rating(self):
+        self.client.post('/api/testimonials/submit/', self.ok, format='json')
+        Testimonial.objects.update(is_published=True)
+        self.assertEqual(self.client.get('/api/testimonials/').json()[0]['rating'], 5)
+
+    def test_invalid_reviews_are_rejected(self):
+        for bad in ({'rating': 6}, {'rating': 0}, {'text': 'too short'}, {'permission': False}, {'name': ''}):
+            response = self.client.post('/api/testimonials/submit/', {**self.ok, **bad}, format='json')
+            self.assertEqual(response.status_code, 400, bad)
+        self.assertFalse(Testimonial.objects.exists())
+
+    def test_honeypot_submission_is_accepted_but_not_stored(self):
+        response = self.client.post('/api/testimonials/submit/', {**self.ok, 'website': 'spam.example'}, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertFalse(Testimonial.objects.exists())
+
+    def test_submissions_are_rate_limited(self):
+        codes = [self.client.post('/api/testimonials/submit/', self.ok, format='json').status_code for _ in range(6)]
+        self.assertEqual(codes[-1], 429)
+
+
 class OptimizeMediaTests(TestCase):
     def test_big_png_is_converted_and_references_are_updated(self):
         import os
@@ -455,3 +830,19 @@ class OptimizeMediaTests(TestCase):
                 self.assertIn('/media/uploads/2026/10/big.webp', blog.content)
                 self.assertTrue(os.path.exists(png))  # original kept
                 self.assertLess(os.path.getsize(os.path.join(tmp, 'uploads', '2026', '10', 'big.webp')), os.path.getsize(png))
+
+
+class ShellChromeTests(TestCase):
+    def test_shell_header_and_footer_replace_template_chrome(self):
+        from .ssr import apply_chrome
+        shell = '<body><div id="root"><!--SSR_ROOT--></div><!--CHROME_TOP--><header>react</header><!--/CHROME_TOP--><!--CHROME_BOTTOM--><footer>react</footer><!--/CHROME_BOTTOM--></body>'
+        body = '<div class="fs-page"><!--chrome:top--><header>old</header><!--/chrome:top--><main>x</main><!--chrome:bottom--><footer>old</footer><!--/chrome:bottom--></div>'
+        new_shell, new_body = apply_chrome(shell, body)
+        self.assertEqual(new_body, '<div class="fs-page"><header>react</header><main>x</main><footer>react</footer></div>')
+        self.assertNotIn('CHROME', new_shell)
+        self.assertNotIn('react', new_shell)
+
+    def test_template_chrome_is_the_fallback_without_shell_blocks(self):
+        from .ssr import apply_chrome
+        body = '<!--chrome:top--><header>old</header><!--/chrome:top--><main>x</main>'
+        self.assertEqual(apply_chrome('<body><!--SSR_ROOT--></body>', body)[1], '<header>old</header><main>x</main>')

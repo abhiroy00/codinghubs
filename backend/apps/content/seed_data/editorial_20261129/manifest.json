@@ -1,0 +1,1240 @@
+{
+  "name": "Coding Hubs SEO/GEO/AEO editorial pack",
+  "prepared_on": "2026-11-29",
+  "language": "en-IN",
+  "publication_status": "local editorial drafts; not published",
+  "internal_link_aliases": {
+    "ai-engineer-roadmap-for-beginners-your-complete-guide-to-starting-in-2026": "how-to-become-an-ai-engineer",
+    "what-is-an-ai-engineer": "what-is-ai-engineering",
+    "coding-classes-near-pitampura": "python-course-in-pitampura-beginner-to-job-ready-roadmap",
+    "computer-and-coding-classes-near-netaji-subhash-place": "computer-and-coding-classes-near-netaji-subhash-place-nsp"
+  },
+  "entries": [
+    {
+      "topic_number": 1,
+      "title": "What Is a Vector Database? RAG, Indexes and Examples",
+      "slug": "what-is-a-vector-database",
+      "seo_title": "What Is a Vector Database? RAG, Indexes and Examples",
+      "focus_keyword": "vector database",
+      "secondary_keywords": [
+        "vector index",
+        "vector database for RAG",
+        "pinecone vs chroma"
+      ],
+      "meta_description": "Learn how a vector database stores embeddings, powers RAG and differs from a vector index. Compare Pinecone and Chroma by practical requirements.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "what-is-rag",
+        "ai-agents-explained",
+        "what-is-generative-ai"
+      ],
+      "internal_links": [
+        "what-is-rag",
+        "ai-agents-explained",
+        "what-is-generative-ai"
+      ],
+      "faq": [
+        {
+          "q": "Is a vector database required for RAG?",
+          "a": "<p>No. Small RAG systems can retrieve from files, ordinary databases or an in-memory index. Choose a dedicated vector database when its retrieval and operational features solve a real requirement.</p>"
+        },
+        {
+          "q": "Does a vector database replace SQL?",
+          "a": "<p>Usually not. Applications often keep transactions and user records in a relational database and use vector search for retrieval. Some relational systems also provide vector-search extensions.</p>"
+        },
+        {
+          "q": "Does vector similarity guarantee a correct answer?",
+          "a": "<p>No. Similarity estimates relevance. The source can be outdated, unauthorized or insufficient, and the generator can still produce unsupported claims.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pinecone database overview",
+          "url": "https://docs.pinecone.io/guides/get-started/overview"
+        },
+        {
+          "title": "Chroma introduction",
+          "url": "https://docs.trychroma.com/docs/overview/introduction"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "01-what-is-a-vector-database.html",
+      "content_sha256": "8751553fdd7c9a3642980e05cb80b2026876125bc211fbe82bc98e0f11bd8da6",
+      "canonical_url": "https://codinghubs.in/blog/what-is-a-vector-database",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 671,
+      "excerpt": "A  vector database  stores numerical representations of information, called embeddings, and retrieves items with similar representations. It helps an application find passages, images or products by similarity rather than exact wording. In a RAG application, the database retrieves candidate evidence; a separate language model uses that evidence to compose an answer.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 2,
+      "title": "RAG vs Fine-Tuning: Which Should You Use?",
+      "slug": "rag-vs-fine-tuning",
+      "seo_title": "RAG vs Fine-Tuning: Which Should You Use?",
+      "focus_keyword": "rag vs fine tuning",
+      "secondary_keywords": [
+        "what is rag in ai",
+        "when to use fine tuning",
+        "LLM customization"
+      ],
+      "meta_description": "Compare RAG vs fine-tuning for knowledge, behaviour, cost and evaluation. Use a decision checklist to choose the right LLM customization approach.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "what-is-rag",
+        "how-to-become-an-ai-engineer",
+        "ai-engineer-roadmap-for-beginners-your-complete-guide-to-starting-in-2026"
+      ],
+      "internal_links": [
+        "what-is-rag",
+        "how-to-become-an-ai-engineer"
+      ],
+      "faq": [
+        {
+          "q": "Is RAG cheaper than fine-tuning?",
+          "a": "<p>There is no universal answer. Compare ingestion, search and token usage with dataset preparation, training, hosting and maintenance for your actual workload.</p>"
+        },
+        {
+          "q": "Will fine-tuning remove hallucinations?",
+          "a": "<p>No. A tuned model can still produce unsupported answers. Use task evaluation, evidence checks and appropriate abstention behaviour.</p>"
+        },
+        {
+          "q": "Should a beginner learn RAG or fine-tuning first?",
+          "a": "<p>Start with prompting, retrieval and evaluation on a small project. Add fine-tuning once you can identify a measurable behaviour that representative examples could improve.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Original RAG research",
+          "url": "https://arxiv.org/abs/2005.11401"
+        },
+        {
+          "title": "PEFT LoRA documentation",
+          "url": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "02-rag-vs-fine-tuning.html",
+      "content_sha256": "45ca4f7f9297a5c37d6fb7731b2881eabb196d77cff34b96a5f507f25f05cbad",
+      "canonical_url": "https://codinghubs.in/blog/rag-vs-fine-tuning",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 655,
+      "excerpt": "RAG vs fine tuning  is a choice about where an application needs improvement. Retrieval-augmented generation supplies external evidence when answering a question. Fine-tuning updates trainable model parameters using examples to influence behaviour. Start with RAG for changing, source-backed knowledge; consider fine-tuning for a repeatedly demonstrated task or formatting problem after testing a str",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 3,
+      "title": "Build a RAG Chatbot in Python: Step-by-Step Guide",
+      "slug": "rag-chatbot-python",
+      "seo_title": "Build a RAG Chatbot in Python: Step-by-Step Guide",
+      "focus_keyword": "rag chatbot python",
+      "secondary_keywords": [
+        "build rag application",
+        "langchain rag tutorial"
+      ],
+      "meta_description": "Build a RAG chatbot in Python with a small evidence store, LangChain and source labels. Learn setup, retrieval, generation and practical evaluation.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "what-is-rag",
+        "build-ai-chatbot",
+        "python-projects-for-beginners"
+      ],
+      "internal_links": [
+        "what-is-rag",
+        "build-ai-chatbot",
+        "python-projects-for-beginners"
+      ],
+      "faq": [
+        {
+          "q": "Is this a complete production chatbot?",
+          "a": "<p>No. It is a small single-turn teaching pipeline. Production needs authorization, persistent storage, monitoring, failure handling and evaluation on representative questions.</p>"
+        },
+        {
+          "q": "Can I run this without paid APIs?",
+          "a": "<p>You can replace the embedding and chat integrations with compatible local models. This code uses hosted APIs and does not include a local-model installation.</p>"
+        },
+        {
+          "q": "Why does a RAG chatbot still answer incorrectly?",
+          "a": "<p>Retrieval can miss the right passage, return stale evidence or include distractions. The model can also ignore evidence. Test retrieval and generation separately.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LangChain knowledge-base tutorial",
+          "url": "https://docs.langchain.com/oss/python/langchain/knowledge-base"
+        },
+        {
+          "title": "LangChain model interfaces",
+          "url": "https://docs.langchain.com/oss/python/langchain/models"
+        }
+      ],
+      "review_note": "API-dependent example: syntax checked; full model execution requires provider credentials and billing. Do not claim a live integration test.",
+      "action": "new_draft",
+      "content_file": "03-rag-chatbot-python.html",
+      "content_sha256": "e0fc22de5272dd956618c6dd6a6f7feb39b8b6c13148e044fb2c7f2549132086",
+      "canonical_url": "https://codinghubs.in/blog/rag-chatbot-python",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 659,
+      "excerpt": "To build a  RAG chatbot in Python , load documents, turn them into searchable embeddings, retrieve relevant passages and ask a language model to answer using those passages. This tutorial uses a small in-memory store so you can inspect every step. It demonstrates a single-turn retrieval pipeline before adding a web interface or conversation history.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 4,
+      "title": "Build an AI Agent in Python with LangGraph",
+      "slug": "build-ai-agent-python-langgraph",
+      "seo_title": "Build an AI Agent in Python with LangGraph",
+      "focus_keyword": "build ai agent python",
+      "secondary_keywords": [
+        "what are ai agents and how to build them",
+        "langgraph tutorial"
+      ],
+      "meta_description": "Build an AI agent in Python with LangGraph. Connect a read-only tool, control the agent loop and test tool selection, unknown inputs and stopping.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "ai-agents-explained",
+        "build-ai-chatbot",
+        "learn-python-for-beginners"
+      ],
+      "internal_links": [
+        "ai-agents-explained",
+        "build-ai-chatbot",
+        "learn-python-for-beginners"
+      ],
+      "faq": [
+        {
+          "q": "Do I need LangGraph for every AI agent?",
+          "a": "<p>No. A small agent can use an ordinary loop. LangGraph is useful when explicit state, branching, persistence or controlled execution makes the application easier to operate.</p>"
+        },
+        {
+          "q": "Does this agent remember previous runs?",
+          "a": "<p>No. This graph has no persistent checkpointer. Each invocation starts from the messages supplied to it.</p>"
+        },
+        {
+          "q": "Can the example run without an API key?",
+          "a": "<p>The selected hosted model requires API credentials. The graph itself is independent of that provider, but a local-model replacement needs its own compatible integration.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LangGraph quickstart",
+          "url": "https://docs.langchain.com/oss/python/langgraph/quickstart"
+        },
+        {
+          "title": "LangGraph workflows and agents",
+          "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+        },
+        {
+          "title": "LangGraph control flow",
+          "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow"
+        }
+      ],
+      "review_note": "API-dependent example: syntax checked; provider execution is not claimed.",
+      "action": "new_draft",
+      "content_file": "04-build-ai-agent-python-langgraph.html",
+      "content_sha256": "7a9d1c5f5a0d531361fa4dc180548dfd120119e674710259dc16b1c8ecb0fd49",
+      "canonical_url": "https://codinghubs.in/blog/build-ai-agent-python-langgraph",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 662,
+      "excerpt": "To  build an AI agent in Python , give a model a clear task, a limited set of tools and a controlled execution loop. LangGraph lets you represent that loop as explicit nodes and transitions. This guide builds a read-only study-topic assistant so you can inspect tool selection without giving the agent permission to modify external systems.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 5,
+      "title": "AI Agent Autonomy Levels: Agentic AI vs AI Agents",
+      "slug": "ai-agent-autonomy-levels",
+      "seo_title": "AI Agent Autonomy Levels: Agentic AI vs AI Agents",
+      "focus_keyword": "ai agent autonomy levels",
+      "secondary_keywords": [
+        "agentic ai",
+        "agents in ai",
+        "levels of ai autonomy"
+      ],
+      "meta_description": "Understand AI agent autonomy levels, agentic AI vs AI agents and how to choose approval boundaries using a practical task-based framework.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "ai-agents-explained",
+        "what-is-an-ai-engineer",
+        "what-is-generative-ai"
+      ],
+      "internal_links": [
+        "ai-agents-explained",
+        "what-is-ai-engineering",
+        "what-is-generative-ai"
+      ],
+      "faq": [
+        {
+          "q": "Are these official levels of AI autonomy?",
+          "a": "<p>No. This article introduces an editorial framework. Standards and vendors can use different terminology, so document the actual permissions and controls.</p>"
+        },
+        {
+          "q": "Does agentic AI require multiple agents?",
+          "a": "<p>No. A single component can plan and use tools. Multiple agents are one possible architecture, not a requirement for agentic behaviour.</p>"
+        },
+        {
+          "q": "Should every business aim for maximum autonomy?",
+          "a": "<p>No. Match autonomy to the task, the impact of mistakes and the available recovery controls. Human approval is often a useful product feature.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LangGraph workflows and agents",
+          "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+        },
+        {
+          "title": "MCP architecture and tool boundaries",
+          "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "05-ai-agent-autonomy-levels.html",
+      "content_sha256": "96a07374363a05bbbe3b031acccc7eb9d5f7b5fb3177a3814288c670278df0fa",
+      "canonical_url": "https://codinghubs.in/blog/ai-agent-autonomy-levels",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 678,
+      "excerpt": "AI agent autonomy levels  describe how much an application can decide and execute without a person approving each action. There is no single universal numbered scale used by every provider. The five-level framework below is an editorial teaching aid: use it to discuss permissions, supervision and recovery for a specific task, not as an industry certification.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 6,
+      "title": "What Is MCP? Model Context Protocol Explained",
+      "slug": "what-is-mcp",
+      "seo_title": "What Is MCP? Model Context Protocol Explained",
+      "focus_keyword": "what is mcp",
+      "secondary_keywords": [
+        "model context protocol",
+        "mcp server",
+        "mcp vs api"
+      ],
+      "meta_description": "Learn what MCP is, how hosts, clients and servers connect AI applications to tools, and how Model Context Protocol differs from a regular API.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "ai-agents-explained",
+        "prompt-engineering-for-beginners",
+        "build-ai-chatbot"
+      ],
+      "internal_links": [
+        "ai-agents-explained",
+        "prompt-engineering-for-beginners",
+        "build-ai-chatbot"
+      ],
+      "faq": [
+        {
+          "q": "Is MCP a language model?",
+          "a": "<p>No. MCP is a communication protocol. A host can use it alongside a language model, a deterministic workflow or both.</p>"
+        },
+        {
+          "q": "Is an MCP server automatically safe?",
+          "a": "<p>No. Evaluate the provider, requested permissions, implementation and host approval policy. A standard interface does not prove that a server handles data safely.</p>"
+        },
+        {
+          "q": "Does MCP replace REST APIs?",
+          "a": "<p>No. A server can call REST APIs behind the scenes. MCP standardizes an AI integration boundary rather than replacing every service API.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MCP architecture overview",
+          "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+        },
+        {
+          "title": "MCP security best practices",
+          "url": "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "06-what-is-mcp.html",
+      "content_sha256": "47632e78fa47e2f93e40c8fa37f344ed5feb625fae32e46963ab6feca52eda08",
+      "canonical_url": "https://codinghubs.in/blog/what-is-mcp",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 666,
+      "excerpt": "MCP, or Model Context Protocol,  is a protocol for connecting AI applications with external capabilities and context. An MCP server can expose tools and other supported resources; an application uses a client to communicate with it. MCP standardizes the connection, but the application still controls user authorization, model behaviour and when an action may run.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 7,
+      "title": "Best Prompt Engineering Courses in India: Free + Paid",
+      "slug": "best-prompt-engineering-courses-india",
+      "seo_title": "Best Prompt Engineering Courses in India: Free + Paid",
+      "focus_keyword": "prompt engineering course",
+      "secondary_keywords": [
+        "best prompt engineering course in india",
+        "prompt engineering courses in india"
+      ],
+      "meta_description": "Compare free learning resources and paid prompt engineering courses available in India. Check projects, feedback, certificate terms and total cost.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "prompt-engineering-for-beginners",
+        "ai-ml-courses-in-india",
+        "ai-engineering-course"
+      ],
+      "internal_links": [
+        "prompt-engineering-for-beginners",
+        "ai-ml-courses-in-india",
+        "ai-engineering-course"
+      ],
+      "faq": [
+        {
+          "q": "Which prompt engineering course is best in India?",
+          "a": "<p>There is no universal best course. Match the syllabus, prerequisite knowledge, feedback and project work to your goal, and check current provider terms before enrolling.</p>"
+        },
+        {
+          "q": "Can I learn prompt engineering for free?",
+          "a": "<p>Yes. Public provider guides and some introductory modules offer a starting point. API usage, graded work or certificates may carry separate charges.</p>"
+        },
+        {
+          "q": "Will a prompt engineering certificate guarantee a job?",
+          "a": "<p>No. Employers assess practical skills and role fit. A certificate is most useful when supported by projects you can demonstrate and explain.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Cloud prompting guide",
+          "url": "https://cloud.google.com/discover/what-is-prompt-engineering"
+        },
+        {
+          "title": "Microsoft Learn prompt module",
+          "url": "https://learn.microsoft.com/en-us/training/modules/create-prompts-for-generative-ai-training-tools/"
+        },
+        {
+          "title": "DeepLearning.AI course",
+          "url": "https://www.deeplearning.ai/courses/chatgpt-prompt-eng"
+        },
+        {
+          "title": "Vanderbilt course on Coursera",
+          "url": "https://www.coursera.org/learn/prompt-engineering"
+        }
+      ],
+      "review_note": "Recheck access and checkout terms immediately before publication. No unverified fees or outcome rankings are asserted.",
+      "action": "new_draft",
+      "content_file": "07-best-prompt-engineering-courses-india.html",
+      "content_sha256": "ec61025517cf4f3d83e1f4df385d7df187c360dad9f629f752d44b86625d061b",
+      "canonical_url": "https://codinghubs.in/blog/best-prompt-engineering-courses-india",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 649,
+      "excerpt": "The best  prompt engineering course  for you depends on your starting point and the work you want to do. Beginners can start with free provider learning material; developers should look for API exercises and evaluation. Pay for a structured course when its feedback, projects and teaching support justify the total cost, rather than for a certificate alone.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 8,
+      "title": "What Is Vibe Coding? Tools and a Learning Plan",
+      "slug": "what-is-vibe-coding",
+      "seo_title": "What Is Vibe Coding? Tools and a Learning Plan",
+      "focus_keyword": "vibe coding",
+      "secondary_keywords": [
+        "vibe coding course",
+        "vibe coding tools",
+        "ai coding tools"
+      ],
+      "meta_description": "Understand vibe coding, compare AI coding tool workflows and learn how to build a small app while checking generated code, tests and limitations.",
+      "category": "Web Development",
+      "requested_internal_links": [
+        "will-ai-replace-programmers",
+        "how-long-to-learn-coding",
+        "choose-coding-institute"
+      ],
+      "internal_links": [
+        "will-ai-replace-programmers",
+        "how-long-to-learn-coding",
+        "choose-coding-institute"
+      ],
+      "faq": [
+        {
+          "q": "Can I learn vibe coding without programming?",
+          "a": "<p>You can begin with simple prototypes, but learning HTML, CSS, JavaScript and debugging makes it easier to verify and maintain the result.</p>"
+        },
+        {
+          "q": "Is vibe coding the same as software engineering?",
+          "a": "<p>It is a way of interacting with coding tools. Reliable software still requires clear requirements, design decisions, testing and maintenance.</p>"
+        },
+        {
+          "q": "Which AI coding tool is best for beginners?",
+          "a": "<p>Choose a tool whose changes you can inspect and undo. Compare current documentation, costs, source export and permissions against a small project you understand.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "GitHub Copilot product documentation",
+          "url": "https://docs.github.com/en/copilot"
+        },
+        {
+          "title": "Cursor documentation",
+          "url": "https://cursor.com/docs"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "08-what-is-vibe-coding.html",
+      "content_sha256": "7d7c76971776586ee7259f3e28c8b38a3079da36a69bf601b7519050b7e63d78",
+      "canonical_url": "https://codinghubs.in/blog/what-is-vibe-coding",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 642,
+      "excerpt": "Vibe coding  is an informal term for building software by describing what you want to an AI coding tool and iterating on the result. It can make prototypes easier to start, but generated code still needs inspection and testing. For beginners, the useful goal is to build faster while learning enough programming to understand and maintain the result.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 9,
+      "title": "Java Full Stack Developer Roadmap: Skills and Projects",
+      "slug": "java-full-stack-developer-roadmap",
+      "seo_title": "Java Full Stack Developer Roadmap: Skills and Projects",
+      "focus_keyword": "java full stack developer roadmap",
+      "secondary_keywords": [
+        "java full stack developer skills",
+        "java full stack course"
+      ],
+      "meta_description": "Follow a Java full stack developer roadmap covering Java, SQL, Spring Boot, frontend skills, testing and deployment with practical project milestones.",
+      "category": "Java Development",
+      "requested_internal_links": [
+        "core-java-concepts",
+        "oops-concepts-in-java",
+        "java-collections-framework",
+        "spring-boot-rest-api-tutorial",
+        "microservices-spring-boot",
+        "java-interview-questions"
+      ],
+      "internal_links": [
+        "core-java-concepts",
+        "oops-concepts-in-java",
+        "java-collections-framework",
+        "spring-boot-rest-api-tutorial",
+        "microservices-spring-boot",
+        "java-interview-questions"
+      ],
+      "faq": [
+        {
+          "q": "How long does it take to become a Java full stack developer?",
+          "a": "<p>It depends on your starting knowledge, practice time and project depth. Use working milestones and feedback rather than treating a fixed month count as a job guarantee.</p>"
+        },
+        {
+          "q": "Do I need both React and Angular?",
+          "a": "<p>No. Learn frontend fundamentals and one framework well enough to build and debug real user flows. Add another when a project or role requires it.</p>"
+        },
+        {
+          "q": "Should a fresher put microservices on every project?",
+          "a": "<p>No. A tested, deployable application with clear modules is stronger evidence than several services whose boundaries and failure handling you cannot explain.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Official Java learning path",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "title": "Spring REST service guide",
+          "url": "https://spring.io/guides/gs/rest-service/"
+        }
+      ],
+      "review_note": "Replacement copy for the existing Java roadmap URL. Preserve live editorial changes and review the diff before applying.",
+      "action": "update_existing",
+      "content_file": "09-java-full-stack-developer-roadmap.html",
+      "content_sha256": "5e195d6eb1191bc762e5f52026984a486facfc90f52dbe5ac55bd4ac133608d0",
+      "canonical_url": "https://codinghubs.in/blog/java-full-stack-developer-roadmap",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 660,
+      "excerpt": "A  Java full stack developer roadmap  connects backend Java, relational data, frontend development and deployment through working projects. Learn the language and HTTP basics first, build a tested Spring Boot API, add a user interface and deploy the application. Progress by demonstrating skills rather than collecting framework names or following a guaranteed job timeline.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 10,
+      "title": "Python List vs Tuple vs Set vs Dictionary",
+      "slug": "python-list-tuple-set-dictionary",
+      "seo_title": "Python List vs Tuple vs Set vs Dictionary",
+      "focus_keyword": "list tuple set dictionary in python",
+      "secondary_keywords": [
+        "mutable and immutable in python",
+        "difference between list and tuple"
+      ],
+      "meta_description": "Compare list, tuple, set and dictionary in Python by order, mutability, duplicates and lookup. Practise with examples and common interview traps.",
+      "category": "Python Programming",
+      "requested_internal_links": [
+        "learn-python-for-beginners",
+        "python-interview-questions",
+        "python-developer-roadmap"
+      ],
+      "internal_links": [
+        "learn-python-for-beginners",
+        "python-interview-questions",
+        "python-developer-roadmap"
+      ],
+      "faq": [
+        {
+          "q": "Which Python collection is fastest?",
+          "a": "<p>It depends on the operation and data. Choose based on required behaviour, then measure relevant workloads rather than ranking the structures universally.</p>"
+        },
+        {
+          "q": "Can a tuple contain a list?",
+          "a": "<p>Yes. The tuple keeps the same element references, but the contained list can still change. Such a tuple is not hashable because the list is not hashable.</p>"
+        },
+        {
+          "q": "Does a Python set preserve insertion order?",
+          "a": "<p>Do not rely on set insertion order. Use a list for sequence order or a dictionary when you need insertion-ordered keys.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Python data-structure tutorial",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "title": "Python standard collection types",
+          "url": "https://docs.python.org/3/library/stdtypes.html"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "10-python-list-tuple-set-dictionary.html",
+      "content_sha256": "9e2d88b034d126dd836e0ae4cad231532bfda037cfbf57028d9c145913c9ef26",
+      "canonical_url": "https://codinghubs.in/blog/python-list-tuple-set-dictionary",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 614,
+      "excerpt": "The main difference between a  list, tuple, set and dictionary in Python  is how each collection organizes data. A list is a mutable sequence, a tuple is an immutable sequence, a set stores unique hashable elements and a dictionary maps unique hashable keys to values. Choose the structure that matches your data and operations.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 11,
+      "title": "Python Execution Model: Source, Bytecode and the PVM",
+      "slug": "python-execution-model",
+      "seo_title": "Python Execution Model: Source, Bytecode and the PVM",
+      "focus_keyword": "python execution model",
+      "secondary_keywords": [
+        "how python code is executed",
+        "python bytecode",
+        "pvm in python"
+      ],
+      "meta_description": "Understand the Python execution model: source parsing, code objects, bytecode and runtime execution, with a CPython experiment and common myths.",
+      "category": "Python Programming",
+      "requested_internal_links": [
+        "learn-python-for-beginners",
+        "python-developer-roadmap",
+        "python-interview-questions"
+      ],
+      "internal_links": [
+        "learn-python-for-beginners",
+        "python-developer-roadmap",
+        "python-interview-questions"
+      ],
+      "faq": [
+        {
+          "q": "Is PVM separate from the Python interpreter?",
+          "a": "<p>In common CPython teaching explanations, PVM names the execution machinery included in the runtime. You do not normally install a separate PVM package.</p>"
+        },
+        {
+          "q": "Does every .py file create a .pyc file?",
+          "a": "<p>No. Bytecode caching is associated with supported module-import behaviour and runtime configuration. Do not assume every script execution writes a cache file.</p>"
+        },
+        {
+          "q": "Will the dis output be identical on every computer?",
+          "a": "<p>No. CPython bytecode is an implementation detail and can change across versions. Compare program behaviour and use documentation for the installed version.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Python language execution model",
+          "url": "https://docs.python.org/3/reference/executionmodel.html"
+        },
+        {
+          "title": "CPython disassembler documentation",
+          "url": "https://docs.python.org/3/library/dis.html"
+        },
+        {
+          "title": "Python compiled-file tutorial",
+          "url": "https://docs.python.org/3/tutorial/modules.html#compiled-python-files"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "11-python-execution-model.html",
+      "content_sha256": "ad707be9b77331db6828c450f9a81510920d630bd27798d64f311c4d1bda5306",
+      "canonical_url": "https://codinghubs.in/blog/python-execution-model",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 623,
+      "excerpt": "The  Python execution model  explains how Python code becomes a running program. In CPython, source is parsed and compiled into code objects containing bytecode, which the runtime executes. “Python Virtual Machine,” or PVM, is a common teaching term for that execution machinery. Other Python implementations can use different techniques, so avoid treating CPython details as universal language rules",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 12,
+      "title": "Flexbox vs Grid: CSS Layout Examples for Beginners",
+      "slug": "css-flexbox-vs-grid",
+      "seo_title": "Flexbox vs Grid: CSS Layout Examples for Beginners",
+      "focus_keyword": "flexbox vs grid",
+      "secondary_keywords": [
+        "css flexbox tutorial",
+        "css grid layout",
+        "which css layout model arranges items in a single row"
+      ],
+      "meta_description": "Compare Flexbox vs Grid with responsive CSS examples. Learn when to use a row-based layout, a two-dimensional grid or both in the same page.",
+      "category": "Web Development",
+      "requested_internal_links": [
+        "javascript-concepts-before-react",
+        "react-js-for-beginners",
+        "full-stack-developer-roadmap"
+      ],
+      "internal_links": [
+        "javascript-concepts-before-react",
+        "react-js-for-beginners",
+        "full-stack-developer-roadmap"
+      ],
+      "faq": [
+        {
+          "q": "Is CSS Grid better than Flexbox?",
+          "a": "<p>Neither is universally better. Use Grid when rows and columns need coordination and Flexbox when a group is mainly arranged along one axis.</p>"
+        },
+        {
+          "q": "Should I use floats for a card layout?",
+          "a": "<p>Usually not. Floats still have uses such as text wrapping around media, but Flexbox and Grid are clearer tools for most application layouts.</p>"
+        },
+        {
+          "q": "Do I need media queries for every responsive grid?",
+          "a": "<p>No. Intrinsic sizing functions can handle many card layouts. Add media queries when the design needs an explicit change in relationships or behaviour.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MDN Grid and other layout methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods"
+        },
+        {
+          "title": "MDN Flexbox basics",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "12-css-flexbox-vs-grid.html",
+      "content_sha256": "a87d5912025e5a0b8e019da8cc56636fe5a40814a38f550194a80473cb18fc6d",
+      "canonical_url": "https://codinghubs.in/blog/css-flexbox-vs-grid",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 604,
+      "excerpt": "Flexbox vs Grid  is mainly a choice about layout relationships. Flexbox organizes items along one main axis at a time, which suits navigation bars and button rows. CSS Grid defines rows and columns together, which suits page sections and aligned card layouts. They work well together: a grid card can contain a flexbox toolbar.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 13,
+      "title": "DevOps Roadmap for Beginners: Skills and Projects",
+      "slug": "devops-roadmap-for-beginners",
+      "seo_title": "DevOps Roadmap for Beginners: Skills and Projects",
+      "focus_keyword": "devops roadmap",
+      "secondary_keywords": [
+        "cloud devops course",
+        "devops engineer skills",
+        "docker kubernetes for beginners"
+      ],
+      "meta_description": "Follow a DevOps roadmap from Linux and Git to CI/CD, Docker, cloud basics and monitoring. Build one project that proves each skill before adding tools.",
+      "category": "Cloud and DevOps",
+      "requested_internal_links": [
+        "deploy-full-stack-project",
+        "in-demand-tech-skills",
+        "full-stack-developer-roadmap"
+      ],
+      "internal_links": [
+        "deploy-full-stack-project",
+        "in-demand-tech-skills",
+        "full-stack-developer-roadmap"
+      ],
+      "faq": [
+        {
+          "q": "Do I need coding for DevOps?",
+          "a": "<p>Scripting and reading application code are useful. Start with a language you can use to automate builds, configuration checks and operational tasks.</p>"
+        },
+        {
+          "q": "Should beginners learn Kubernetes first?",
+          "a": "<p>Usually learn Linux, networking, application delivery and containers first. Kubernetes is easier to understand when you can identify the problems it is solving.</p>"
+        },
+        {
+          "q": "Does a DevOps roadmap guarantee a cloud job?",
+          "a": "<p>No. Use the roadmap to build and demonstrate skills. Hiring depends on role requirements, practical ability and the employer.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Docker learning resources",
+          "url": "https://docs.docker.com/learn/"
+        },
+        {
+          "title": "Kubernetes basics",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+        },
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "13-devops-roadmap-for-beginners.html",
+      "content_sha256": "f3a67de580d06893446e830066b0e366b8fd6f4a3db60298b3bd223f8d53682b",
+      "canonical_url": "https://codinghubs.in/blog/devops-roadmap-for-beginners",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 634,
+      "excerpt": "A useful  DevOps roadmap  starts with operating systems, networking and version control, then adds repeatable builds, automated testing, deployment and monitoring. Learn Docker after you can run an application normally; add Kubernetes when you understand the operational problem it solves. Build one application through the whole delivery lifecycle instead of collecting disconnected tool certificate",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 14,
+      "title": "Coding Course Fees in Delhi: Cost and Duration Guide",
+      "slug": "coding-course-fees-duration-delhi",
+      "seo_title": "Coding Course Fees in Delhi: Cost and Duration Guide",
+      "focus_keyword": "coding course fees in delhi",
+      "secondary_keywords": [
+        "coding course duration",
+        "coding fees per month",
+        "software development courses in delhi"
+      ],
+      "meta_description": "Compare coding course fees in Delhi by total cost, teaching hours and support. Learn what to ask about duration, instalments and Pitampura classes.",
+      "category": "Courses and Careers",
+      "requested_internal_links": [
+        "coding-courses-after-12th",
+        "choose-coding-institute",
+        "online-vs-offline-coding-classes",
+        "coding-classes-near-pitampura",
+        "full-stack-developer-course-delhi",
+        "job-oriented-computer-courses-delhi",
+        "computer-and-coding-classes-near-netaji-subhash-place"
+      ],
+      "internal_links": [
+        "coding-courses-after-12th",
+        "choose-coding-institute",
+        "online-vs-offline-coding-classes",
+        "python-course-in-pitampura-beginner-to-job-ready-roadmap",
+        "full-stack-developer-course-delhi",
+        "job-oriented-computer-courses-delhi",
+        "computer-and-coding-classes-near-netaji-subhash-place-nsp"
+      ],
+      "faq": [
+        {
+          "q": "What are the current Coding Hubs course fees?",
+          "a": "<p>Request a current written quotation for the specific course and batch. This article does not state an unverified fee or discount.</p>"
+        },
+        {
+          "q": "Are coding fees per month the full course price?",
+          "a": "<p>Not necessarily. A monthly amount may be an instalment or subscription. Confirm total payments, minimum commitment and mandatory additional charges.</p>"
+        },
+        {
+          "q": "How long does a coding course take?",
+          "a": "<p>Duration depends on prerequisites, class hours and practice. Compare contact hours and demonstrated project milestones rather than relying only on a calendar label.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Coding Hubs courses",
+          "url": "https://codinghubs.in/courses/"
+        },
+        {
+          "title": "Coding Hubs published business location",
+          "url": "https://codinghubs.in/llms.txt"
+        }
+      ],
+      "review_note": "Confirm the address, batch availability and quotations with the business before publication. Illustrative arithmetic is labelled and does not assert actual fees.",
+      "action": "new_draft",
+      "content_file": "14-coding-course-fees-duration-delhi.html",
+      "content_sha256": "5c94e0318e230259c6663bd49cda43d53342f5f15167c344d71f942354485c22",
+      "canonical_url": "https://codinghubs.in/blog/coding-course-fees-duration-delhi",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 685,
+      "excerpt": "Coding course fees in Delhi  depend on the subject, teaching hours, delivery format and support included. Compare written total fees and the work you will complete, not only a monthly instalment. Coding Hubs' current course-specific fees and batch duration should be confirmed directly; this guide does not present an unverified city-wide price range as a quotation.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 15,
+      "title": "AI Degree After 12th: B.Tech AI vs BCA vs Courses",
+      "slug": "ai-degree-after-12th",
+      "seo_title": "AI Degree After 12th: B.Tech AI vs BCA vs Courses",
+      "focus_keyword": "ai degree after 12th",
+      "secondary_keywords": [
+        "artificial intelligence courses after 12th",
+        "computer programming courses after 12th"
+      ],
+      "meta_description": "Compare an AI degree after 12th with B.Tech AI, BCA and skill courses. Check eligibility, recognition, curriculum and the projects each route supports.",
+      "category": "Courses and Careers",
+      "requested_internal_links": [
+        "ai-courses-after-12th-and-graduation",
+        "coding-courses-after-12th",
+        "ai-ml-courses-in-india"
+      ],
+      "internal_links": [
+        "ai-courses-after-12th-and-graduation",
+        "coding-courses-after-12th",
+        "ai-ml-courses-in-india"
+      ],
+      "faq": [
+        {
+          "q": "Is an online AI course the same as an AI degree?",
+          "a": "<p>Not automatically. Check the awarding body, qualification, recognition and mode. A private skill certificate does not by itself confer a university degree.</p>"
+        },
+        {
+          "q": "Can a commerce student take artificial intelligence courses after 12th?",
+          "a": "<p>Some skill courses and computing routes may be available, but entry rules differ. Check the current official eligibility and required subjects for each programme.</p>"
+        },
+        {
+          "q": "Should I choose B.Tech AI or BCA?",
+          "a": "<p>Compare the specific curricula, your eligibility, mathematics preparation, total cost and longer-term goals. The programme title alone is not enough to choose.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "UGC-DEB student guidance",
+          "url": "https://deb.ugc.ac.in/StudentDEBId/FAQ"
+        },
+        {
+          "title": "IGNOU BCA programme",
+          "url": "https://www.ignou.ac.in/schools/programme/BCA_NEW"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "15-ai-degree-after-12th.html",
+      "content_sha256": "7d33ac76f06cd2e67f994af26ff2aef767938608ef6209468ad0512116e1183c",
+      "canonical_url": "https://codinghubs.in/blog/ai-degree-after-12th",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 647,
+      "excerpt": "An  AI degree after 12th  can provide a structured academic route, while a shorter AI course usually builds a narrower set of practical skills. Compare B.Tech programmes, BCA pathways and online courses by eligibility, recognized award, curriculum and projects. A private course certificate is not automatically equivalent to a university degree, even when both include AI in the title.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 16,
+      "title": "50 Machine Learning MCQs with Answers and Explanations",
+      "slug": "machine-learning-mcq-with-answers",
+      "seo_title": "50 Machine Learning MCQs with Answers and Explanations",
+      "focus_keyword": "machine learning mcq",
+      "secondary_keywords": [
+        "machine learning quiz",
+        "ml questions for beginners"
+      ],
+      "meta_description": "Practise 50 machine learning MCQs with answers and explanations covering algorithms, metrics, data leakage, preprocessing and model evaluation.",
+      "category": "Artificial Intelligence",
+      "requested_internal_links": [
+        "what-is-machine-learning",
+        "ai-engineer-roadmap-for-beginners-your-complete-guide-to-starting-in-2026",
+        "ai-ml-courses-in-india"
+      ],
+      "internal_links": [
+        "what-is-machine-learning",
+        "how-to-become-an-ai-engineer",
+        "ai-ml-courses-in-india"
+      ],
+      "faq": [
+        {
+          "q": "Are these actual company interview questions?",
+          "a": "<p>No. They are original learning questions written to practise ML concepts, not verified questions from a particular employer.</p>"
+        },
+        {
+          "q": "What is a passing score?",
+          "a": "<p>Use the result diagnostically rather than as a certification. Review each mistake and practise the corresponding concept on a small dataset.</p>"
+        },
+        {
+          "q": "What should I learn after this ML quiz?",
+          "a": "<p>Build a baseline model with a clean train-validation-test process and explain its errors, metrics and limitations.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Scikit-learn common pitfalls",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "title": "Scikit-learn evaluation metrics",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+        },
+        {
+          "title": "Scikit-learn cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "16-machine-learning-mcq-with-answers.html",
+      "content_sha256": "6b32e896f9c07ff756754285e22b678fae6fa05f9d9ee86aa07118836301e72c",
+      "canonical_url": "https://codinghubs.in/blog/machine-learning-mcq-with-answers",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 1978,
+      "excerpt": "This  machine learning MCQ  practice set contains 50 original questions with four options, correct answers and short explanations. It covers foundations, algorithms, evaluation, data preparation and practical model use. Use it to identify gaps before building a project; a quiz score alone does not establish production ML competence.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 17,
+      "title": "Top 50 SQL Interview Questions for Freshers",
+      "slug": "sql-interview-questions-for-freshers",
+      "seo_title": "Top 50 SQL Interview Questions for Freshers",
+      "focus_keyword": "sql interview questions for freshers",
+      "secondary_keywords": [
+        "sql queries interview",
+        "dbms interview questions"
+      ],
+      "meta_description": "Prepare with 50 SQL interview questions for freshers, concise answers, a practice schema and ten worked queries covering joins, NULLs and ranking.",
+      "category": "Interview Preparation",
+      "requested_internal_links": [
+        "mongodb-vs-sql",
+        "java-interview-questions",
+        "python-interview-questions",
+        "hr-interview-questions-for-freshers"
+      ],
+      "internal_links": [
+        "mongodb-vs-sql",
+        "java-interview-questions",
+        "python-interview-questions",
+        "hr-interview-questions-for-freshers"
+      ],
+      "faq": [
+        {
+          "q": "Are the SQL queries tested?",
+          "a": "<p>The ten worked queries in this content pack are executed against the included synthetic dataset using SQLite. Check dialect-specific details before adapting them to another database.</p>"
+        },
+        {
+          "q": "Should freshers learn window functions?",
+          "a": "<p>After joins and aggregation, learn basic window functions such as ROW_NUMBER, DENSE_RANK and running totals. Explain partitioning, ordering and ties.</p>"
+        },
+        {
+          "q": "Should I memorize all fifty answers?",
+          "a": "<p>Use them as prompts for reasoning. Write queries, predict results and test NULLs, duplicates and empty groups so you can explain the behaviour.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL SQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+        },
+        {
+          "title": "PostgreSQL window functions",
+          "url": "https://www.postgresql.org/docs/current/functions-window.html"
+        },
+        {
+          "title": "SQLite SELECT documentation",
+          "url": "https://www.sqlite.org/lang_select.html"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "17-sql-interview-questions-for-freshers.html",
+      "content_sha256": "bf14d38cbe8238314ff64fb1ee0aaa78cd097c4f0487bea1f7dd3b95a8c7c68c",
+      "canonical_url": "https://codinghubs.in/blog/sql-interview-questions-for-freshers",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 2055,
+      "excerpt": "These  SQL interview questions for freshers  cover relational basics, joins, aggregation, transactions and practical queries. Each question includes an answer, followed by a reproducible dataset and ten worked query exercises. Explain the assumptions and output of a query, not just its syntax. Database-specific differences are called out where a generic answer would be misleading.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 18,
+      "title": "Fresher Software Developer Resume: Template and Tips",
+      "slug": "developer-resume-for-freshers",
+      "seo_title": "Fresher Software Developer Resume: Template and Tips",
+      "focus_keyword": "fresher software developer resume",
+      "secondary_keywords": [
+        "resume for freshers it",
+        "developer resume template"
+      ],
+      "meta_description": "Write a fresher software developer resume with a simple template, project-focused bullet examples and a checklist for honest, readable applications.",
+      "category": "Courses and Careers",
+      "requested_internal_links": [
+        "github-profile-for-developers",
+        "off-campus-placement-guide",
+        "internships-for-cs-students",
+        "crack-software-developer-interview"
+      ],
+      "internal_links": [
+        "github-profile-for-developers",
+        "off-campus-placement-guide",
+        "internships-for-cs-students",
+        "crack-software-developer-interview"
+      ],
+      "faq": [
+        {
+          "q": "Should a fresher resume be one page?",
+          "a": "<p>One focused page is a sensible starting point when experience is limited. Include additional relevant evidence when it improves the application rather than following a rigid length rule.</p>"
+        },
+        {
+          "q": "Can I include course projects?",
+          "a": "<p>Yes. Label them honestly and explain what you built, changed and tested. Do not present a copied tutorial as paid professional experience.</p>"
+        },
+        {
+          "q": "Can a resume template guarantee an interview?",
+          "a": "<p>No. A template improves organization. Role fit, demonstrated skills and the employer decision still determine whether an interview is offered.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MIT career-service resume guidance",
+          "url": "https://capd.mit.edu/resources/resumes/"
+        },
+        {
+          "title": "GitHub profile README guidance",
+          "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme"
+        }
+      ],
+      "review_note": "Reuses the existing developer-resume-for-freshers URL. Template fields are intentional user-fillable examples, not missing article content.",
+      "action": "update_existing",
+      "content_file": "18-developer-resume-for-freshers.html",
+      "content_sha256": "dfbaefbf78c3aeb7ac0e46e48be47995706ee878d44d151f4b374ad2e0f38b4d",
+      "canonical_url": "https://codinghubs.in/blog/developer-resume-for-freshers",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 693,
+      "excerpt": "A strong  fresher software developer resume  shows the skills you can demonstrate through projects, coursework and real experience. Use a clear structure, link to relevant work and describe what you built and tested. Tailor the evidence to the role without inventing internships, metrics or proficiency. A simple, readable document is a useful starting point for most applications.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 19,
+      "title": "Git and GitHub for Beginners: 25 Essential Commands",
+      "slug": "git-commands-for-beginners",
+      "seo_title": "Git and GitHub for Beginners: 25 Essential Commands",
+      "focus_keyword": "git commands for beginners",
+      "secondary_keywords": [
+        "github for beginners",
+        "git tutorial"
+      ],
+      "meta_description": "Learn 25 Git commands for beginners with explanations, a GitHub collaboration workflow and safe ways to review, stage, branch and undo changes.",
+      "category": "Web Development",
+      "requested_internal_links": [
+        "github-profile-for-developers",
+        "deploy-full-stack-project",
+        "build-mern-stack-project"
+      ],
+      "internal_links": [
+        "github-profile-for-developers",
+        "deploy-full-stack-project",
+        "build-mern-stack-project"
+      ],
+      "faq": [
+        {
+          "q": "Are Git and GitHub the same?",
+          "a": "<p>No. Git is a version-control system. GitHub hosts Git repositories and provides collaboration features such as pull requests and issues.</p>"
+        },
+        {
+          "q": "Does git commit publish my code?",
+          "a": "<p>No. A commit records a local snapshot. Publishing requires an authorized push to a remote repository.</p>"
+        },
+        {
+          "q": "What is the difference between fetch and pull?",
+          "a": "<p>Fetch updates remote references. Pull also integrates remote changes into your current branch according to the selected strategy.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Official Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial"
+        },
+        {
+          "title": "Git command reference",
+          "url": "https://git-scm.com/docs"
+        },
+        {
+          "title": "GitHub Hello World guide",
+          "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world"
+        }
+      ],
+      "review_note": "",
+      "action": "new_draft",
+      "content_file": "19-git-commands-for-beginners.html",
+      "content_sha256": "44dc0927b5faff0956334ba4f62a317ab3bec0e74c40db49acebd546af808090",
+      "canonical_url": "https://codinghubs.in/blog/git-commands-for-beginners",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 744,
+      "excerpt": "These 25  Git commands for beginners  cover creating a repository, reviewing changes, making commits, using branches and collaborating through GitHub. Git tracks project history; GitHub hosts repositories and collaboration tools. Practise in a disposable project, inspect changes before publishing and understand which commands modify files or shared history.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    },
+    {
+      "topic_number": 20,
+      "title": "Playwright Tutorial for Beginners: Your First Test",
+      "slug": "playwright-tutorial-for-beginners",
+      "seo_title": "Playwright Tutorial for Beginners: Your First Test",
+      "focus_keyword": "playwright tutorial",
+      "secondary_keywords": [
+        "playwright automation testing",
+        "playwright vs selenium"
+      ],
+      "meta_description": "Start Playwright automation testing with a runnable TypeScript test. Learn setup, locators, assertions, debugging and how to extend a first browser test.",
+      "category": "Software Testing",
+      "requested_internal_links": [
+        "playwright-vs-selenium",
+        "automation-testing-roadmap",
+        "page-object-model",
+        "test-automation-framework",
+        "selenium-tutorial-for-beginners"
+      ],
+      "internal_links": [
+        "playwright-vs-selenium",
+        "automation-testing-roadmap",
+        "page-object-model",
+        "test-automation-framework",
+        "selenium-tutorial-for-beginners"
+      ],
+      "faq": [
+        {
+          "q": "Do I need TypeScript for Playwright?",
+          "a": "<p>No. Playwright offers several language bindings. This tutorial uses the TypeScript Playwright Test runner; choose the binding and runner that match your project.</p>"
+        },
+        {
+          "q": "Does page.setContent test the full application?",
+          "a": "<p>No. It tests browser behaviour for supplied HTML. Use a running application and appropriate test data for end-to-end journeys involving routing, APIs or persistence.</p>"
+        },
+        {
+          "q": "Should I use waitForTimeout when a test is flaky?",
+          "a": "<p>Usually assert the real readiness condition and inspect traces or network behaviour. A fixed sleep often hides the cause without making the test reliable.</p>"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Playwright installation",
+          "url": "https://playwright.dev/docs/intro"
+        },
+        {
+          "title": "Playwright test writing",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "Playwright best practices",
+          "url": "https://playwright.dev/docs/best-practices"
+        }
+      ],
+      "review_note": "The inline browser example can be run without a web backend. Real application E2E coverage is explicitly outside this tutorial demo.",
+      "action": "new_draft",
+      "content_file": "20-playwright-tutorial-for-beginners.html",
+      "content_sha256": "f5509c6e076571b31bd431631d6c5572c3ac34954ed8368109ae738b827104c9",
+      "canonical_url": "https://codinghubs.in/blog/playwright-tutorial-for-beginners",
+      "author_name": "Coding Hubs Team",
+      "status": "draft",
+      "published_at": null,
+      "word_count": 699,
+      "excerpt": "This  Playwright tutorial  shows beginners how to install Playwright Test, interact with a small page and verify a visible result. The example uses TypeScript and inline HTML, so it does not depend on a public website staying unchanged. It tests a browser interaction first; a real application's backend and persistence need additional checks.",
+      "search_intent": "Answer the topic directly and help readers apply it with examples, comparison criteria and practical next steps."
+    }
+  ]
+}

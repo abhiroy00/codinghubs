@@ -1,16 +1,35 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from apps.accounts.interview import Resources, legacy_redirect
+from apps.newsletter import ssr as newsletter_ssr
+from apps.newsletter.urls import admin_urlpatterns as newsletter_admin_urls
 from apps.foundation import views as foundation
 from apps.learning.lms import MyLearningView
 from apps.learning.ssr import academy_page, learning_page, sitemap as learning_sitemap
+from apps.content.directory_ssr import directory_page, directory_sitemap
+from apps.courses import pages as course_pages
 
 urlpatterns = [
     path('api/health/ready/', foundation.readiness, name='database-readiness'),
     path('api/schema/', foundation.schema, name='foundation-schema'),
     path('api/lms/v1/my-learning/', MyLearningView.as_view(), name='my-learning'),
     path('api/lms/v1/', include('apps.batches.urls')),
+    path('newsletter/', newsletter_ssr.newsletter),
+    path('newsletter/issues/<slug:slug>/', newsletter_ssr.issue),
+    path('brochures/', newsletter_ssr.brochures),
+    re_path(r'^interview-prep(?:/(?P<remainder>.*))?$', legacy_redirect),
+    path('api/interview/resources/', Resources.as_view()),
+    path('book-a-tutor', directory_page, {'kind': 'tutors'}),
+    path('book-a-tutor/', directory_page, {'kind': 'tutors'}),
+    path('book-a-tutor/<str:key>', directory_page, {'kind': 'tutors'}),
+    path('book-a-tutor/<str:key>/', directory_page, {'kind': 'tutors'}),
+    path('latest-jobs', directory_page, {'kind': 'jobs'}),
+    path('latest-jobs/', directory_page, {'kind': 'jobs'}),
+    path('latest-jobs/<slug:key>', directory_page, {'kind': 'jobs'}),
+    path('latest-jobs/<slug:key>/', directory_page, {'kind': 'jobs'}),
+    path('sitemap-directory.xml', directory_sitemap),
     path('learn/', academy_page),
     path('learn/<slug:course>/', learning_page),
     path('learn/<slug:course>/<slug:slug>/', learning_page),
@@ -18,9 +37,13 @@ urlpatterns = [
     path('api/learning/', include('apps.learning.urls')),
     path('api/admin/', include('apps.learning.admin_urls')),
     path('admin/', admin.site.urls),
+    path('api/newsletter/', include('apps.newsletter.urls')),
+    path('api/admin/', include(newsletter_admin_urls)),
     path('api/auth/', include('apps.accounts.urls')),
     path('api/studio/v1/', include('apps.studio.urls')),
     path('api/leads/', include('apps.leads.urls')),
+    path('api/certificates/', include('apps.certificates.urls')),
+    path('api/admin/', include('apps.certificates.admin_urls')),
     path('api/courses/', include('apps.courses.urls')),
     path('api/ai/', include('apps.aicoach.urls')),
     path('api/payments/', include('apps.payments.urls')),
@@ -35,6 +58,7 @@ urlpatterns = [
     path('api/', include('apps.shop.urls')),
     path('api/', include('apps.content.urls')),
     path('', include('apps.content.ssr_urls')),
+    path('courses/<slug:slug>/', course_pages.course_page),
     path('', include('apps.shop.ssr_urls')),
     path('', include('apps.gigs.ssr_urls')),
 ]

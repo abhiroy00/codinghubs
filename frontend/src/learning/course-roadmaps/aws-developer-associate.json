@@ -353,7 +353,8 @@
                 "answer": 3,
                 "explanation": "Multi-AZ deployment within one Region handles the loss of a data centre. Multi-Region is for Region-level disaster recovery and adds more complexity."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         },
         {
@@ -601,7 +602,8 @@
                 "answer": 2,
                 "explanation": "s3:Get* matches GetObject, and the resource wildcard * matches 2026/app.log including the slash. ARNs are case-sensitive, so LOGS does not match."
               }
-            ]
+            ],
+            "content_updated_at": "2026-11-01T20:46:10+05:30"
           }
         }
       ],
@@ -723,6 +725,7 @@
           "id": "aws-developer-associate:assignment:1",
           "title": "AWS Cloud Fundamentals and Global Infrastructure",
           "available": true,
+          "article": "day-1",
           "focus": "Cloud computing is the on-demand delivery of compute, storage, databases and other IT resources over the internet with pay-as-you-go pricing. AWS runs this infrastructure in Regions around the world; each Region contains multiple isolated Availability Zones, and a global network of edge locations brings content closer to users.",
           "objectives": [
             "Explain cloud computing and the IaaS, PaaS and serverless service models in AWS terms.",
@@ -752,6 +755,7 @@
           "id": "aws-developer-associate:assignment:2",
           "title": "IAM Users, Groups, Roles and Policies",
           "available": true,
+          "article": "day-2",
           "focus": "AWS Identity and Access Management (IAM) is the global service that controls who can sign in (authentication) and what they can do (authorisation) in an AWS account. Identities such as users and roles receive permissions through JSON policy documents that allow or deny specific API actions on specific resources.",
           "objectives": [
             "Distinguish the root user, IAM users, groups and roles and when to use each.",

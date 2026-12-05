@@ -5,8 +5,15 @@ import { FS_CSS } from '../lib/fs-css'
 import { useScopedStylesheet } from '../hooks/useScopedStylesheet'
 import { FsFooter, FsHeader } from '../locations/FsShell'
 import './book-tutor.css'
+import '../pages/free-session/home-theme.css'
+import type { Seo } from '../content-pages/api'
+import { useSeo } from '../seo/useSeo'
+import { TUTOR_SEO, MISSING_SEO, directoryInitial, recordSeo } from '../seo/directory'
+import { HeroVideo } from '../components/HeroVideo'
+import { AnimatedCard, Reveal } from '../components/ui'
 
 interface Tutor {
+  seo?: Seo
   id: number
   full_name: string
   profile_image: string
@@ -46,11 +53,15 @@ function bookingError(error: unknown) {
 export function BookTutor() {
   useScopedStylesheet([
     FS_CSS,
-    'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
   ])
 
-  const [tutors, setTutors] = useState<Tutor[]>([])
-  const [loading, setLoading] = useState(true)
+  const initial = useMemo(() => {
+    const listing = directoryInitial<{ results: Tutor[] }>('tutors')
+    const detail = directoryInitial<{ item: Tutor }>('tutor')
+    return listing?.results ?? (detail ? [detail.item] : null)
+  }, [])
+  const [tutors, setTutors] = useState<Tutor[]>(initial ?? [])
+  const [loading, setLoading] = useState(initial === null)
   const [loadError, setLoadError] = useState('')
   const [bookingTutor, setBookingTutor] = useState<Tutor | null | undefined>(undefined)
   const [booking, setBooking] = useState<BookingResponse | null>(null)
@@ -62,22 +73,17 @@ export function BookTutor() {
   const courseOptions = useMemo(() => [...new Set(tutors.flatMap((tutor) => tutor.courses))].sort(), [tutors])
 
   useEffect(() => {
-    document.title = 'Book a Tutor | Coding Hubs School of AI'
     api.get<Tutor[]>('/tutors/')
       .then(({ data }) => setTutors(data))
       .catch(() => setLoadError('Tutor profiles could not be loaded. Please try again later.'))
       .finally(() => setLoading(false))
-    return () => {
-      document.title = 'Coding Hubs School of AI'
-    }
   }, [])
 
-  useEffect(() => {
-    document.title = tutorId && selectedTutor
-      ? `${selectedTutor.full_name} | Book a Tutor | Coding Hubs School of AI`
-      : 'Book a Tutor | Coding Hubs School of AI'
-    window.scrollTo(0, 0)
-  }, [tutorId, selectedTutor])
+  const seo = useMemo(() => !tutorId ? TUTOR_SEO : selectedTutor
+    ? selectedTutor.seo ?? recordSeo(`/book-a-tutor/${selectedTutor.id}`, `${selectedTutor.full_name} | Book a Tutor | Coding Hubs School of AI`, selectedTutor.bio)
+    : { ...MISSING_SEO, title: loading || loadError ? 'Tutor profile | Coding Hubs School of AI' : MISSING_SEO.title }, [tutorId, selectedTutor, loading, loadError])
+  useSeo(seo)
+  useEffect(() => { window.scrollTo(0, 0) }, [tutorId])
 
   useEffect(() => {
     if (bookingTutor === undefined) return
@@ -129,7 +135,7 @@ export function BookTutor() {
   }
 
   return (
-    <div className="fs-page tutors-page">
+    <div className="fs-page tutors-page ch-home">
       <FsHeader />
       <main id="main">
         {tutorId ? (
@@ -151,11 +157,8 @@ export function BookTutor() {
           </section>
         ) : (
           <>
-        <section className="tutors-hero">
+        <section className="tutors-hero hv-host"><HeroVideo clip="book-a-tutor" />
           <div className="container-x tutors-hero-inner">
-            <nav className="tutor-breadcrumbs" aria-label="Breadcrumb">
-              <Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Book a Tutor</span>
-            </nav>
             <p className="eyebrow">PERSONALIZED LEARNING</p>
             <h1 className="display-lg">Learn directly from a <span>tutor</span></h1>
             <p className="lede">Get focused, one-to-one guidance in AI, data and software development. Choose a tutor and request a session that fits your schedule.</p>
@@ -186,9 +189,9 @@ export function BookTutor() {
               </div>
             )}
             {tutors.length > 0 && (
-              <div className="tutor-grid">
+              <Reveal stagger className="tutor-grid">
                 {tutors.map((tutor) => (
-                  <article className="tutor-card" key={tutor.id}>
+                  <AnimatedCard bare className="tutor-card" key={tutor.id}>
                     <TutorPortrait tutor={tutor} />
                     <div className="tutor-card-body">
                       <p className="tutor-designation">{tutor.designation}</p>
@@ -199,9 +202,9 @@ export function BookTutor() {
                         <button type="button" className="btn btn-yellow" onClick={() => { setBooking(null); setBookingTutor(tutor) }}>Book a Tutor</button>
                       </div>
                     </div>
-                  </article>
+                  </AnimatedCard>
                 ))}
-              </div>
+              </Reveal>
             )}
           </div>
         </section>

@@ -1,0 +1,38 @@
+<p><strong>Flexbox vs Grid</strong> is mainly a choice about layout relationships. Flexbox organizes items along one main axis at a time, which suits navigation bars and button rows. CSS Grid defines rows and columns together, which suits page sections and aligned card layouts. They work well together: a grid card can contain a flexbox toolbar.</p>
+<h2>Which CSS layout model arranges items in a single row?</h2>
+<p>Flexbox is the usual answer. Setting <code>display: flex</code> creates a flex formatting context, and the default main-axis direction is a row. Flex items can shrink, grow or wrap when configured. Grid can also create one row, so “single row” is a typical use case rather than a capability exclusive to Flexbox.</p>
+<table><thead><tr><th scope="col">Requirement</th><th scope="col">Useful starting point</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>A toolbar with uneven button labels</td><td>Flexbox</td><td>Distribute space along one axis</td></tr><tr><td>Cards aligned in rows and columns</td><td>Grid</td><td>Coordinate tracks across both dimensions</td></tr><tr><td>A sidebar beside main content</td><td>Grid</td><td>Describe the page relationship explicitly</td></tr><tr><td>Icon beside text inside a card</td><td>Flexbox</td><td>Align a small group of neighbouring items</td></tr></tbody></table>
+<h2>Flexbox example: a responsive action row</h2>
+<p>Put the HTML into a small page and the CSS into its stylesheet. The controls can wrap when the container narrows. The example uses buttons because they perform actions; links would be more appropriate for navigation.</p>
+<pre><code class="language-html">&lt;div class="actions"&gt;
+  &lt;button type="button"&gt;Save draft&lt;/button&gt;
+  &lt;button type="button"&gt;Preview lesson&lt;/button&gt;
+  &lt;button type="button"&gt;Reset filters&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-css">.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.actions button { padding: 0.65rem 1rem; }</code></pre>
+<h2>Grid example: cards that fit the available width</h2>
+<p>This grid creates as many columns as fit, with a minimum preferred card width. The <code>min()</code> expression prevents that preferred minimum from overflowing a container narrower than sixteen rem. At small widths the layout naturally becomes a single column.</p>
+<pre><code class="language-html">&lt;div class="topics"&gt;
+  &lt;article&gt;&lt;h2&gt;Python&lt;/h2&gt;&lt;p&gt;Collections and functions.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;SQL&lt;/h2&gt;&lt;p&gt;Queries and relationships.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Testing&lt;/h2&gt;&lt;p&gt;Assertions and edge cases.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-css">.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.topics article { min-width: 0; padding: 1rem; border: 1px solid #94a3b8; }</code></pre>
+<h2>Can Flexbox make a two-dimensional layout?</h2>
+<p>Flexbox can wrap onto several lines, but each flex line manages its space independently. If you need corresponding columns to line up across rows, Grid is often a clearer expression of the requirement. Avoid adding empty elements or hard-coded widths merely to force a wrapped flex layout into a table-like arrangement.</p>
+<h2>How should you test responsive layouts?</h2>
+<p>Resize the container rather than checking only one desktop screenshot. Try long labels, translated text, browser zoom and a narrow phone viewport. Confirm that controls remain reachable with a keyboard. Text wrapping and focus visibility matter as much as the alignment of the boxes.</p>
+<p>Keep the DOM in a sensible reading order. Visual reordering with CSS can make the screen layout differ from keyboard and assistive-technology navigation. Prefer changing the source order when it reflects the real content sequence.</p>
+<h2>A practice task</h2>
+<p>Create a course page with a Grid-based main area and sidebar, then add a Flexbox row of filters inside the main area. Add enough content to test uneven card heights. Explain which relationships belong to the page grid and which belong to the filter group. This exercise teaches layout choice more effectively than memorizing that one system is newer.</p>
+<h2>Continue learning with Coding Hubs</h2><ul><li><a href="/blog/javascript-concepts-before-react" rel="noopener noreferrer">Javascript concepts before react</a></li><li><a href="/blog/react-js-for-beginners" rel="noopener noreferrer">React js for beginners</a></li><li><a href="/blog/full-stack-developer-roadmap" rel="noopener noreferrer">Full stack developer roadmap</a></li></ul>
+<h2>Sources and further reading</h2><p>Technical references checked on 29 November 2026. Examples and learning exercises are original to this guide.</p><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods" rel="noopener noreferrer">MDN Grid and other layout methods</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" rel="noopener noreferrer">MDN Flexbox basics</a></li></ul>

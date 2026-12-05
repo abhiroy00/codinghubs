@@ -1,9 +1,12 @@
+from datetime import timedelta
 from io import StringIO
+from zoneinfo import ZoneInfo
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.leads.models import Lead
@@ -84,6 +87,49 @@ class AdminPanelTests(TestCase):
         self.assertEqual(resp.status_code, 201)
         lead = Lead.objects.get(name='X Y')
         self.assertEqual((lead.status, lead.notes), ('new', ''))
+
+    def test_editing_or_clearing_staff_notes_preserves_demo_preference_and_retry_identity(self):
+        public = APIClient()
+        tomorrow = timezone.localdate(timezone=ZoneInfo('Asia/Kolkata')) + timedelta(days=1)
+        payload = {
+            'name': 'Demo Notes Learner', 'phone': '+919876543210', 'course': 'Generative AI', 'mode': 'demo',
+            'demo_date': tomorrow.isoformat(), 'demo_time': '14:30',
+        }
+        created = public.post('/api/leads/', payload, format='json')
+        self.assertEqual(created.status_code, 201)
+        lead = Lead.objects.get(pk=created.data['id'])
+        preference = lead.notes
+        self.assertIn(tomorrow.isoformat(), preference)
+        self.assertIn('14:30 IST', preference)
+        self.auth()
+
+        for submitted, staff_notes in (
+            ('Called; waiting for availability.', 'Called; waiting for availability.'),
+            (preference + 'A second call is planned.', 'A second call is planned.'),
+            (preference.replace('14:30', '16:00') + 'Updated call summary.', 'Updated call summary.'),
+            ('', ''),
+        ):
+            with self.subTest(submitted=submitted):
+                updated = self.client.patch(f'/api/admin/leads/{lead.pk}/', {'notes': submitted}, format='json')
+                self.assertEqual(updated.status_code, 200)
+                lead.refresh_from_db()
+                self.assertEqual(lead.notes, preference + staff_notes)
+                self.assertEqual(updated.data['notes'], preference + staff_notes)
+                repeated = public.post('/api/leads/', payload, format='json')
+                self.assertEqual(repeated.status_code, 200)
+                self.assertEqual(set(repeated.data), {'detail', 'duplicate'})
+                self.assertTrue(repeated.data['duplicate'])
+                self.assertEqual(Lead.objects.filter(name=payload['name']).count(), 1)
+
+    def test_staff_can_clear_notes_on_an_undated_enquiry(self):
+        self.auth()
+        lead = Lead.objects.get(name='Asha')
+        lead.notes = 'Old call summary'
+        lead.save(update_fields=['notes'])
+        response = self.client.patch(f'/api/admin/leads/{lead.pk}/', {'notes': ''}, format='json')
+        self.assertEqual(response.status_code, 200)
+        lead.refresh_from_db()
+        self.assertEqual(lead.notes, '')
 
 
 class EnsureAdminCommandTests(TestCase):
