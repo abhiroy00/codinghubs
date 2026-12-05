@@ -12,7 +12,7 @@
     </div>
     <section class="hub-main" aria-labelledby="case-list-title">
       <h2 id="case-list-title" class="hub-title">{% if query %}Results for “{{ query }}”{% else %}All case studies{% endif %}</h2>
-      <div class="bl-grid hub-grid">{% for c in items %}{% include "content/_card.html" %}{% empty %}{% if query or industry %}<p class="ins-state">No case studies match your filters.</p>{% else %}<div class="hub-empty"><b>Case studies are on the way.</b><p>New case studies will appear here. Meanwhile, see learner projects on <a href="/our-work">Projects</a> or read the <a href="/blog">blog</a>.</p></div>{% endif %}{% endfor %}</div>
+      <div class="bl-grid hub-grid">{% for c in items %}{% include "content/_card.html" %}{% empty %}{% if query or industry %}<p class="ins-state">No case studies match your filters.</p>{% else %}<div class="hub-empty"><b>Case studies are on the way.</b><p>New case studies will appear here. Meanwhile, see learner projects on <a href="/projects">Projects</a> or read the <a href="/blog">blog</a>.</p></div>{% endif %}{% endfor %}</div>
       {% if page.paginator.num_pages > 1 %}<nav class="bl-pager" aria-label="Pagination">
         {% if page.has_previous %}<a rel="prev" href="/case-studies{% if page.previous_page_number > 1 %}?page={{ page.previous_page_number }}{% endif %}">Previous</a>{% endif %}
         <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>

@@ -28,7 +28,7 @@ function resolveUrl(urlPath) {
   if (urlPath === '/interview-studio') return { file: 'interview-studio/index.html' }
   if (/^\/interview-studio\/(dashboard|coding-interviews(?:\/(new|history|session\/[a-f0-9-]+))?|practice|problems|company-preparation|dsa-roadmaps|system-design(?:\/interview)?|low-level-design|ai-tutor|analytics|profile)\/?$/.test(urlPath)) return { file: 'index.html', static: true }
   // blog / case studies come from the database: nginx hands these URLs to the backend (server-rendered)
-  if (/^\/(blog|case-studies|projects|project-guides)(\/[^/]+)?$/.test(urlPath)) return { file: 'content-shell.html', dynamic: true }
+  if (/^\/(blog|case-studies|project-guides)(\/[^/]+)?$/.test(urlPath)) return { file: 'content-shell.html', dynamic: true }
   // account / checkout screens are app-only (noindex SPA shell)
   if (urlPath === '/my-account') return { file: 'index.html', static: true }
   if (urlPath === '/') return { file: 'home.html' }
@@ -137,7 +137,7 @@ for (const pg of pages) {
     if (!href.startsWith('/') || href.startsWith('//')) continue
     const clean = href.split('#')[0].split('?')[0] || '/'
     out.add(clean)
-    if (/^\/(store|cart|checkout|payment|my-account\/(orders|downloads)|interview-prep)(\/|$)/.test(clean) || /^\/certificates\/(?!verify\/$)[^/]+/.test(clean)) {
+    if (/^\/(store|cart|checkout|payment|my-account\/(orders|downloads)|interview-prep)(\/|$)/.test(clean) || /^\/certificates\/(?!verify\/$)[^/]+/.test(clean) || /^\/projects\/[^/]+\/?$/.test(clean)) {
       fail(`${where} link to retired/legacy URL ${href}`)
       continue
     }

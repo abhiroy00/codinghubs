@@ -5,7 +5,7 @@ import { BackLink } from '../components/BackLink'
 import { PageFrame, Pager, SearchIcon, useSeo } from '../content-pages/shared'
 import { LOGO_URL, pageSeo } from '../seo/site'
 import { CodeEnhancedHtml, FileList, Html, useDetail } from './catalog'
-import { Arrow, Clock, Cover, cap } from './projects'
+import { Arrow, Clock, Cover, cap } from './project-ui'
 import { get, initial, type Card, type Paged } from './api'
 import './projects.css'
 import './shopui.css'
@@ -194,7 +194,7 @@ export function GuidePage() {
             <ul className="pj-meta">
               <li><Clock /> {g.estimated_time || `${g.reading_time} min read`}</li>
               {g.author_name && <li>By {g.author_name}{g.author_title ? `, ${g.author_title}` : ''}</li>}
-              {project && <li>For <Link to={`/projects/${project.slug}`} className="gd-link">{project.title}</Link></li>}
+              {project && <li>For {project.title}</li>}
             </ul>
           </div>
         </header>
@@ -254,17 +254,11 @@ export function GuidePage() {
                 <dt>Access</dt><dd>{accessLabel(g)}</dd>
               </dl>
               {(g.technologies ?? []).length > 0 && <ul className="pj-tags">{g.technologies.slice(0, 8).map((t: string) => (<li key={t}>{t}</li>))}</ul>}
-              {project && <Link className="btn btn-yellow btn-block" to={`/projects/${project.slug}`}>View the project</Link>}
               <a className="pj-ask" href="/#contact">Stuck? Ask a mentor</a>
             </div>
             {toc.length > 1 && <nav className="pj-toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map((s) => (<li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>))}</ol></nav>}
           </aside>
         </div>
-        {g.related_projects?.length > 0 && (
-          <section className="pj-more"><h2>Related projects</h2>
-            <div className="pj-grid">{g.related_projects.map((r: Card) => (<article key={r.slug} className="pj-card"><Link to={`/projects/${r.slug}`} className="pj-card-media ui-zoom" tabIndex={-1} aria-hidden="true"><Cover c={r} /></Link><div className="pj-card-body"><h2><Link to={`/projects/${r.slug}`}>{r.title}</Link></h2><p className="pj-sum">{r.summary}</p></div></article>))}</div>
-          </section>
-        )}
       </article>
     </PageFrame>
   )

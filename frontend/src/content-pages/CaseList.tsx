@@ -93,7 +93,7 @@ export function CaseList() {
           {!data && !error && <p className="ins-state" role="status">Loading…</p>}
           {data && data.count === 0 && (q || industry || technology
             ? <p className="ins-state">No case studies match your filters.</p>
-            : <div className="hub-empty"><b>Case studies are on the way.</b><p>New case studies will appear here. Meanwhile, see learner projects on <Link to="/our-work">Projects</Link> or read the <Link to="/blog">blog</Link>.</p></div>)}
+            : <div className="hub-empty"><b>Case studies are on the way.</b><p>New case studies will appear here. Meanwhile, see learner projects on <Link to="/projects">Projects</Link> or read the <Link to="/blog">blog</Link>.</p></div>)}
           <Reveal stagger className="bl-grid hub-grid" key={data ? `${page}-${q}-${industry}-${technology}` : 'loading'}>{data?.results.map((c) => <CardView key={c.slug} c={c} base="/case-studies" />)}</Reveal>
           {data && <Pager page={page} count={data.count} size={PAGE_SIZE} onPage={(p) => go({ page: p > 1 ? String(p) : null })} />}
         </section>

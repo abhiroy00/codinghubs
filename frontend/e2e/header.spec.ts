@@ -10,7 +10,7 @@ const primary = (page: Page) => header(page).getByRole('navigation', { name: 'Pr
 
 test('all shells share the requested primary order and existing destinations', async ({ page }) => {
   test.setTimeout(90000)
-  for (const url of ['/', '/courses/', '/interview/', '/our-work', '/ai-tools', '/book-a-tutor/', '/latest-jobs/', '/blog', '/newsletter/', '/brochures/', '/case-studies', '/locations/', '/login', '/policies', '/learn/ai-engineer/', '/interview-studio/', '/missing-page-check']) {
+  for (const url of ['/', '/courses/', '/interview/', '/projects', '/ai-tools', '/book-a-tutor/', '/latest-jobs/', '/blog', '/newsletter/', '/brochures/', '/case-studies', '/locations/', '/login', '/policies', '/learn/ai-engineer/', '/interview-studio/', '/missing-page-check']) {
     await page.goto(url)
     const h = header(page), nav = primary(page)
     await expect(h).toHaveCount(1)
@@ -18,7 +18,7 @@ test('all shells share the requested primary order and existing destinations', a
     await expect(nav.locator(':scope > a:not(.sh-mobile-login), :scope > .sh-res > button')).toHaveText(['Courses', 'Demo Videos', 'Projects', 'Certificates', 'Careers', 'Resources'])
     await expect(nav.getByRole('link', { name: 'Certificates', exact: true })).toHaveAttribute('href', '/certificates/')
     await expect(h.getByRole('button', { name: 'Book Free Demo', exact: true })).toBeVisible()
-    await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', '/our-work')
+    await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', '/projects')
     await expect(nav.getByRole('link', { name: 'Demo Videos', exact: true })).toHaveAttribute('href', '/demo-videos')
     await expect(h.locator('.sh-brand')).toHaveAttribute('href', '/#home')
     for (const [name, links] of Object.entries(menus)) {
@@ -34,7 +34,7 @@ test('all shells share the requested primary order and existing destinations', a
 })
 
 test('desktop hover crosses the gap; click and outside click maintain one open menu', async ({ page }) => {
-  await page.goto('/our-work')
+  await page.goto('/projects')
   const nav = primary(page)
   for (const name of ['Courses', 'Careers', 'Resources'] as const) {
     const trigger = nav.getByRole('button', { name, exact: true })
@@ -79,7 +79,7 @@ test('keyboard Tab, Enter, Space and Escape operate the disclosures', async ({ p
 for (const width of [390, 1024, 1366]) test(`touch navigation uses tap disclosures at ${width}px`, async ({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: true })
   const page = await context.newPage()
-  await page.goto(new URL('/our-work', baseURL!).href)
+  await page.goto(new URL('/projects', baseURL!).href)
   const toggle = header(page).getByRole('button', { name: 'Open menu', exact: true })
   await expect(toggle).toBeVisible(); await toggle.tap()
   for (const name of ['Courses', 'Careers', 'Resources'] as const) {
@@ -101,7 +101,7 @@ for (const width of [390, 1024, 1366]) test(`touch navigation uses tap disclosur
 })
 
 test('inner-page homepage anchors and project content stay intact', async ({ page }) => {
-  await page.goto('/our-work')
+  await page.goto('/projects')
   await expect(page.locator('.ow-item').first()).toBeVisible()
   const count = await page.locator('.ow-item').count(); expect(count).toBeGreaterThan(0)
   await primary(page).getByRole('link', { name: 'Demo Videos', exact: true }).click()
@@ -110,7 +110,7 @@ test('inner-page homepage anchors and project content stay intact', async ({ pag
   await expect(page.locator('.dv-card')).toHaveCount(9)
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await primary(page).getByRole('link', { name: 'Projects', exact: true }).click()
-  await expect(page).toHaveURL(/\/our-work$/); await expect(page.locator('.ow-item')).toHaveCount(count)
+  await expect(page).toHaveURL(/\/projects$/); await expect(page.locator('.ow-item')).toHaveCount(count)
   await primary(page).getByRole('button', { name: 'Resources', exact: true }).click()
   await primary(page).getByRole('link', { name: 'About the Live Demo', exact: true }).click()
   await expect(page).toHaveURL(/\/#session$/)
@@ -118,7 +118,7 @@ test('inner-page homepage anchors and project content stay intact', async ({ pag
   await header(page).locator('.sh-brand').click()
   await expect(page).toHaveURL(/\/#home$/)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(200)
-  await page.goto('/our-work')
+  await page.goto('/projects')
   await page.setViewportSize({ width: 390, height: 844 })
   // Support now lives in the account dropdown and the footer.
   await page.locator('#site-footer').getByRole('link', { name: 'Support', exact: true }).click()
@@ -148,7 +148,7 @@ test('every dropdown link navigates to its existing page and closes its disclosu
   test.setTimeout(60000)
   for (const [menu, links] of Object.entries(menus)) {
     for (const [label, href] of links) {
-      await page.goto('/our-work')
+      await page.goto('/projects')
       await primary(page).getByRole('button', { name: menu, exact: true }).click()
       await primary(page).getByRole('link', { name: label, exact: true }).click()
       await expect(page).toHaveURL(new URL(href, baseURL!).href)

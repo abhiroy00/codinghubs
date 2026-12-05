@@ -25,9 +25,9 @@ async function start() {
   const c = window.location.pathname.match(/^\/(blog|case-studies)(\/|$)/)
   if (c) await (c[1] === 'blog' ? import('./content-pages/BlogList') : import('./content-pages/CaseList')).catch(() => null)
   if (c && window.location.pathname.split('/').filter(Boolean).length > 1) await import('./content-pages/Article').catch(() => null)
-  // Projects / guides pages are lazy chunks too: load theirs first so the server-rendered page is replaced without a flash.
-  const sp = window.location.pathname.match(/^\/(projects|project-guides)(\/|$)/)
-  if (sp) await Promise.all([import('./shop-pages/catalog'), sp[1] === 'projects' ? import('./shop-pages/projects') : import('./shop-pages/guides')]).catch(() => null)
+  // Project guide pages are lazy chunks too: load theirs first so the server-rendered page is replaced without a flash.
+  const sp = window.location.pathname.match(/^\/project-guides(\/|$)/)
+  if (sp) await Promise.all([import('./shop-pages/catalog'), import('./shop-pages/guides')]).catch(() => null)
   // Program, courses, interview prep and the locations index are lazy chunks as well.
   const path = window.location.pathname
   if (/^\/notes(?:\/|$)/.test(path)) await import('./notes/NotesPage').catch(() => null)

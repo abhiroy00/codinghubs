@@ -55,7 +55,7 @@ test('homepage showreel replaces the learning block and preserves the portfolio'
   await expect(block.getByLabel('Project showreel', { exact: true })).toHaveCount(1)
   await expect(block.locator('.hp-slide, .hp-picker')).toHaveCount(0)
   await block.getByRole('link', { name: 'View all 14 projects' }).click()
-  await expect(page).toHaveURL(/\/our-work$/)
+  await expect(page).toHaveURL(/\/projects$/)
   await expect(page.locator('.ow-item')).toHaveCount(14)
 })
 

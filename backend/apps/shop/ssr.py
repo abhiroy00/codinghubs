@@ -7,7 +7,7 @@ from django.views.decorators.http import require_GET
 from apps.content.ssr import fmt_date, not_found, respond
 from apps.content import services as content_services
 from . import payloads
-from .models import Project, ProjectGuide
+from .models import ProjectGuide
 from .views_public import load_published_or_preview
 
 
@@ -15,12 +15,11 @@ PAGE = 12
 
 
 TITLES = {
-    'projects': ('AI & Coding Projects for Students | Coding Hubs', 'Real project ideas with objectives, features, technology stack and learning outcomes, from the team at Coding Hubs School of AI.'),
     'guides': ('Project Guides: Step-by-Step Tutorials | Coding Hubs', 'Step-by-step project guides with setup, code, testing and deployment, from Coding Hubs School of AI.'),
 }
 
 
-BASES = {'projects': ('/projects', 'Projects'), 'guides': ('/project-guides', 'Project Guides')}
+BASES = {'guides': ('/project-guides', 'Project Guides')}
 
 
 def listing_seo(kind, page, extra_qs, indexable):
@@ -60,43 +59,6 @@ def paginate(qs, page):
 
 
 @require_GET
-def projects_list(request):
-    qs = payloads.public_projects()
-    cat, diff, query = request.GET.get('category', ''), request.GET.get('difficulty', ''), request.GET.get('q', '').strip()[:100]
-    if cat:
-        qs = qs.filter(category__iexact=cat)
-    if diff:
-        qs = qs.filter(difficulty=diff)
-    if query:
-        qs = qs.filter(title__icontains=query)
-    try:
-        pg, pager = paginate(qs.order_by('-published_at', '-id'), page_number(request))
-    except Http404:
-        return not_found('Page not found')
-    gmap = payloads.guides_by_project([p.pk for p in pg.object_list])
-    cards = with_urls([payloads.project_card(p, gmap.get(p.pk)) for p in pg.object_list], '/projects')
-    seo = listing_seo('projects', pg.number, ''.join(f'{k}={v}&' for k, v in (('category', cat), ('difficulty', diff)) if v), indexable=not query and not cat and not diff)
-    html = render_to_string('shop/project_list.html', {'items': cards, 'page': pg, 'query': query})
-    all_pub = payloads.public_projects()
-    return respond(seo, html, data={'kind': 'project-list', 'page': pg.number, 'category': cat, 'difficulty': diff, 'q': query, 'results': cards, 'count': pager.count,
-                                    'categories': sorted(set(all_pub.exclude(category='').values_list('category', flat=True)))})
-
-
-@require_GET
-def project_detail(request, slug):
-    try:
-        obj, preview = load_published_or_preview(Project, request, slug, payloads.public_projects())
-    except Http404:
-        return not_found('Project not found')
-    if not preview and 'preview' in request.GET:  # preview link to a live item: use the clean, indexable URL
-        return HttpResponsePermanentRedirect(f'/projects/{obj.slug}')
-    # the HTML is the same for everyone (public data only); the browser app re-fetches the per-user view
-    data = payloads.project_detail(obj, None, preview)
-    html = render_to_string('shop/project_detail.html', {'a': data, 'preview': preview})
-    return respond(data['seo'], html, preview=preview, data={'kind': 'project', 'slug': obj.slug, 'article': data})
-
-
-@require_GET
 def guides_list(request):
     qs = payloads.public_guides()
     cat, query = request.GET.get('category', ''), request.GET.get('q', '').strip()[:100]
@@ -133,15 +95,14 @@ def guide_detail(request, slug):
 def shop_sitemap(request):
     guides = list(payloads.public_guides().only('id', 'summary', 'sections', 'access_type', 'project_id').order_by('-published_at', '-id'))
     guide_ids = {guide.pk for guide in guides if payloads.guide_is_indexable(guide)}
-    rows = [f'{settings.SITE_URL}/projects']
+    rows = []
     if any(guide.pk in guide_ids for guide in guides[:PAGE]):
         rows.append(f'{settings.SITE_URL}/project-guides')
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in rows:
         out.append(f'  <url><loc>{escape(u)}</loc></url>')
-    for qs, base in ((payloads.public_projects(), '/projects'), (payloads.public_guides().filter(pk__in=guide_ids), '/project-guides')):
-        for url, mod in content_services.canonical_sitemap_rows(qs, base):
-            out.append(f'  <url><loc>{escape(url)}</loc><lastmod>{mod.date().isoformat()}</lastmod></url>')
+    for url, mod in content_services.canonical_sitemap_rows(payloads.public_guides().filter(pk__in=guide_ids), '/project-guides'):
+        out.append(f'  <url><loc>{escape(url)}</loc><lastmod>{mod.date().isoformat()}</lastmod></url>')
     out.append('</urlset>')
     r = HttpResponse('\n'.join(out) + '\n', content_type='application/xml; charset=utf-8')
     r['Cache-Control'] = 'public, max-age=0, must-revalidate'

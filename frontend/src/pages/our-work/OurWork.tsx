@@ -9,7 +9,7 @@ import { PROJECTS as WORKS, PROJECT_CATEGORIES as CATEGORIES, type Project as Wo
 
 
 export const OUR_WORK_META: PageMeta = {
-  path: '/our-work',
+  path: '/projects',
   title: 'Our Work: AI Apps, Platforms and Websites | Coding Hubs',
   description: 'Explore projects we have built and shipped: AI applications, business platforms, online stores and websites, with screenshots and live links.',
   image: LOGO_URL,
@@ -21,7 +21,7 @@ export const OUR_WORK_META: PageMeta = {
       {
         '@type': 'CollectionPage',
         name: 'Our Work',
-        url: 'https://codinghubs.in/our-work',
+        url: 'https://codinghubs.in/projects',
         hasPart: WORKS.map((w) => ({ '@type': 'CreativeWork', name: w.name, genre: w.category, description: w.summary, ...(w.href ? { url: w.href } : {}) })),
       },
     ],

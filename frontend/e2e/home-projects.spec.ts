@@ -10,5 +10,5 @@ test('homepage shows the supplied video instead of the project carousel', async 
   await expect(video).toHaveAttribute('controls', '')
   await expect(video).toHaveAttribute('poster', '/assets/showreel/project-showreel-poster.webp')
   await expect(block.locator('.hp-slide, .hp-picker, .hp-controls')).toHaveCount(0)
-  await expect(block.getByRole('link', { name: 'View all 14 projects' })).toHaveAttribute('href', '/our-work')
+  await expect(block.getByRole('link', { name: 'View all 14 projects' })).toHaveAttribute('href', '/projects')
 })

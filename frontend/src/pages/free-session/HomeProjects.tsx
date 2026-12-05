@@ -4,7 +4,7 @@ import { FsIcon } from './icons'
 import { ProjectShowreel } from './ProjectShowreel'
 import './home-projects.css'
 
-/** Reference-inspired split section, using the same real portfolio as /our-work. */
+/** Reference-inspired split section, using the same real portfolio as /projects. */
 export function HomeProjects() {
   return (
     <section className="sec home-projects" id="project-showcase" aria-labelledby="hp-title">
@@ -26,7 +26,7 @@ export function HomeProjects() {
             <p><strong>{PROJECT_CATEGORIES.length}</strong><span>Disciplines</span></p>
             <p><strong>{PROJECTS.filter(project => project.href).length}</strong><span>Live links</span></p>
           </div>
-          <Link className="btn hp-all" to="/our-work">View all {PROJECTS.length} projects <FsIcon id="i-arrow" /></Link>
+          <Link className="btn hp-all" to="/projects">View all {PROJECTS.length} projects <FsIcon id="i-arrow" /></Link>
           <p className="hp-note">Watch our project showreel or explore the full portfolio.</p>
         </div>
       </div>

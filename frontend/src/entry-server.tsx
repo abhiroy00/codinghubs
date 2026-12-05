@@ -117,8 +117,8 @@ export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedP
     })
   }
   pages.push({
-    ...OUR_WORK_META, file: 'our-work.html', fsDesign: true,
-    html: renderToString(<AuthProvider><StaticRouter location="/our-work"><LenisProvider><ModalProvider><OurWork /></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
+    ...OUR_WORK_META, file: 'projects.html', fsDesign: true,
+    html: renderToString(<AuthProvider><StaticRouter location="/projects"><LenisProvider><ModalProvider><OurWork /></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
   })
   pages.push({
     ...AI_TOOLS_META, file: 'ai-tools.html', fsDesign: true,

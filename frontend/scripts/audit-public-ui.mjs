@@ -8,7 +8,7 @@ const catalogue = await readFile('src/learning/catalog.ts', 'utf8')
 const courses = [...catalogue.split('const ROWS: CourseRow[] = [')[1].split('\n]')[0].matchAll(/\['([^']+)', '([^']+)'/g)].map(m => ({ slug: m[1], name: m[2] }))
 const locations = [...(await readFile('src/locations/registry.ts', 'utf8')).matchAll(/\{ slug: '([^']+)'/g)].map(m => `/locations/${m[1]}/`)
 const programs = [...(await readFile('src/pages/free-session/programs.ts', 'utf8')).matchAll(/slug: '([^']+)'/g)].map(m => `/program/${m[1]}/`)
-const main = ['/', '/courses/', '/interview/', '/learn/', '/visual-lab/', '/interview-studio/', '/our-work', '/ai-tools', '/book-a-tutor/', '/latest-jobs/', '/locations/', '/blog', '/case-studies', '/projects', '/project-guides', '/newsletter/', '/brochures/', '/faq', '/policies', '/login', '/register', '/forgot-password', '/ai', '/ai/answer-evaluation', '/ai/mock-interview', '/ai/resume-analyzer', '/ai/job-matcher']
+const main = ['/', '/courses/', '/interview/', '/learn/', '/visual-lab/', '/interview-studio/', '/ai-tools', '/book-a-tutor/', '/latest-jobs/', '/locations/', '/blog', '/case-studies', '/projects', '/project-guides', '/newsletter/', '/brochures/', '/faq', '/policies', '/login', '/register', '/forgot-password', '/ai', '/ai/answer-evaluation', '/ai/mock-interview', '/ai/resume-analyzer', '/ai/job-matcher']
 const routes = [...main, ...programs, ...courses.map(c => `/courses/${c.slug}/`), ...courses.map(c => `/interview/${c.slug}/`), ...locations, '/interview/generative-ai/levels/1/', '/interview/generative-ai/levels/1/articles/ai-ml-deep-learning/']
 await mkdir(out, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', headless: true })

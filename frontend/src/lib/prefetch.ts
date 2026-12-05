@@ -15,7 +15,7 @@ const ROUTES: [RegExp, () => Promise<unknown>][] = [
   [/^\/blog\/?$/, () => import('./../content-pages/BlogList')],
   [/^\/(blog|case-studies)\/[^/]+/, () => import('./../content-pages/Article')],
   [/^\/case-studies\/?$/, () => import('./../content-pages/CaseList')],
-  [/^\/projects(\/|$)/, () => import('./../shop-pages/projects')],
+  [/^\/projects\/?$/, () => import('./../pages/our-work/OurWork')],
   [/^\/project-guides(\/|$)/, () => import('./../shop-pages/guides')],
   [/^\/(courses|interview)(\/|$)/, () => Promise.all([import('./../learning/CourseLearning'), import('./../learning/LearnFrame')])],
   [/^\/program\//, () => import('./../pages/Curriculum')],

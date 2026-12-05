@@ -13,7 +13,7 @@ from rest_framework.test import APIClient
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
 from .models import (
-    Project, ProjectGuide, ProjectQuestion,
+    ProjectGuide, ProjectQuestion,
 )
 
 
@@ -332,16 +332,8 @@ class SeoTests(ShopBase):
     def ld(self, html):
         return json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
 
-    def test_project_filters_remain_noindex(self):
-        Project.objects.create(title='Filtered demo', slug='filtered-demo', category='Python', status='published', published_at=timezone.now())
-        for query in ('category=Python', 'difficulty=beginner', 'q=demo'):
-            response = self.anon.get('/projects?' + query)
-            self.assertEqual(response.status_code, 200)
-            self.assertIn('<meta name="robots" content="noindex, follow">', response.content.decode())
-
-
     def test_unknown_and_draft_pages_are_real_404s(self):
-        for u in ('/store/nope', '/projects/nope', '/project-guides/nope'):
+        for u in ('/store/nope', '/project-guides/nope'):
             r = self.anon.get(u)
             self.assertEqual(r.status_code, 404, u)
             self.assertIn('noindex', r['X-Robots-Tag'])
@@ -350,20 +342,10 @@ class SeoTests(ShopBase):
     def test_sitemap_excludes_retired_store_and_noncanonical_resources(self):
         own_url = 'https://codinghubs.in/store/retired-notes'
         self.assertNotIn(own_url, self.anon.get('/sitemap-shop.xml').content.decode())
-        project = Project.objects.create(title='Syndicated project', slug='syndicated-project', status='published', published_at=timezone.now(), canonical_url='https://codinghubs.in/projects/primary-project')
         guide = ProjectGuide.objects.create(title='Syndicated guide', slug='syndicated-guide', status='published', published_at=timezone.now(), canonical_url='https://example.org/original-guide')
         xml = self.anon.get('/sitemap-shop.xml').content.decode()
-        for url in (own_url, '/projects/' + project.slug, '/project-guides/' + guide.slug):
+        for url in (own_url, '/project-guides/' + guide.slug):
             self.assertNotIn(url, xml)
-
-    def test_project_pages_have_article_data_and_no_hidden_breadcrumb_markup(self):
-        pr = self.api.post('/api/admin/projects/', {'title': 'Chat app', 'summary': 'Realtime chat.'}, format='json').json()
-        self.api.post(f'/api/admin/projects/{pr["id"]}/publish/')
-        html = self.anon.get(f'/projects/{pr["slug"]}').content.decode()
-        types = [n['@type'] for n in self.ld(html)['@graph']]
-        self.assertEqual(types, ['Article'])  # no breadcrumb is shown on the page, so no BreadcrumbList markup either
-        self.assertEqual(html.count('<h1'), 1)
-        self.assertIn(f'href="https://codinghubs.in/projects/{pr["slug"]}"', html)
 
     def test_restricted_guide_structured_data_says_not_free(self):
         g = self.api.post('/api/admin/project-guides/', {'title': 'Restricted guide', 'access_type': 'restricted'}, format='json').json()

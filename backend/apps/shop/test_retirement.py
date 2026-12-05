@@ -29,7 +29,12 @@ class RetiredStoreRoutesTests(TestCase):
                 with self.subTest(path=path, method=method):
                     self.assertEqual(getattr(self.client, method)(f'/api/admin/{path}', {}, format='json').status_code, 404)
 
-    def test_projects_and_guides_stay_available(self):
-        for path in ('/api/projects/', '/api/project-guides/', '/projects', '/project-guides', '/sitemap-shop.xml'):
+    def test_guides_stay_available(self):
+        for path in ('/api/projects/', '/api/project-guides/', '/project-guides', '/sitemap-shop.xml'):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
+
+    def test_project_pages_are_retired(self):
+        for path in ('/projects', '/projects/some-slug'):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 404)
