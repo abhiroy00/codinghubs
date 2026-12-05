@@ -147,6 +147,7 @@ export function Header({ mainId = "main" }: { mainId?: string }) {
             }}
           >
             <CoursesMenu open={dropdown === 'Courses'} onOpenChange={expanded => changeDropdown('Courses', expanded)} />
+            <NavLink to="/lms/" className="sh-link">Student Portal</NavLink>
             <NavLink to="/demo-videos" className="sh-link">Demo Videos</NavLink>
             <NavLink to="/projects" className="sh-link">Projects</NavLink>
             <NavLink to="/certificates/" className="sh-link">Certificates</NavLink>
