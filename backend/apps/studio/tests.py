@@ -18,6 +18,8 @@ from .runner import docker_arguments, equal_output, run_submission
 BASE = '/api/studio/v1/'
 
 
+# These tests cover the AI features themselves, so they run with the master switch on.
+@override_settings(AI_FEATURES_ENABLED=True)
 class StudioTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -124,6 +126,17 @@ class StudioTests(TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(Message.objects.count(), before)
         self.assertEqual(Usage.objects.filter(success=False).count(), 1)
+
+    @override_settings(AI_FEATURES_ENABLED=False)
+    @patch('apps.studio.ai.OpenAIProvider.generate')
+    def test_switched_off_ai_never_calls_the_provider(self, provider):
+        session = self.create()
+        before = Message.objects.count()
+        response = self.client.post(self.path(session,'turn/'), {'content':'My approach', 'request_id':str(uuid.uuid4())}, format='json')
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(Message.objects.count(), before)
+        self.assertFalse(Usage.objects.exists())
+        provider.assert_not_called()
 
     @patch('apps.studio.ai.OpenAIProvider.generate')
     def test_invalid_ai_shape_rejected(self, provider):

@@ -6,6 +6,8 @@ import type { User } from '../../frontend/src/lib/types'
 import { Learning } from '../../frontend/src/learning/Learning'
 import { LiveClasses } from './LiveClasses'
 import { Payments } from './Payments'
+import { ProfileDetails } from './ProfileDetails'
+import { VideoSeries } from './VideoSeries'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 
@@ -16,6 +18,7 @@ interface Enrollment {
   availability: 'ready' | 'materials_pending' | 'access_unavailable'
   resume_lesson_slug: string | null
   progress: { published_lessons: number; completed_lessons: number } | null
+  video_series: { published_videos: number; completed_videos: number } | null
 }
 
 interface Page<T> { count: number; next: string | null; previous: string | null; results: T[] }
@@ -27,6 +30,7 @@ interface CatalogCourse {
   level: string
   skills: string[]
   published_count: number
+  video_count: number
   requires_enrollment: boolean
   commerce_course_slug: string | null
 }
@@ -45,9 +49,20 @@ interface InstituteRecords {
 
 function LessonCard({ entry }: { entry: Enrollment }) {
   const progress = entry.progress
+  const series = entry.video_series
   return <article className="lp-panel">
     <h2>{entry.course_title}</h2>
-    {entry.availability === 'ready' && entry.learning_course_slug && entry.resume_lesson_slug && progress ? <>
+    {entry.availability === 'ready' && entry.learning_course_slug && series && <>
+      <label htmlFor={`series-${entry.enrollment_id}`}>
+        {series.completed_videos} of {series.published_videos} videos watched
+      </label>
+      <progress id={`series-${entry.enrollment_id}`} max={series.published_videos} value={series.completed_videos} />
+      <Link className="lp-button" to={`/lms/videos/${entry.learning_course_slug}`}>
+        {series.completed_videos ? 'Continue series' : 'Start series'}
+      </Link>
+    </>}
+    {entry.availability === 'ready' && series && !entry.resume_lesson_slug ? null :
+    entry.availability === 'ready' && entry.learning_course_slug && entry.resume_lesson_slug && progress ? <>
       <label htmlFor={`progress-${entry.enrollment_id}`}>
         {progress.completed_lessons} of {progress.published_lessons} published lessons complete
       </label>
@@ -110,7 +125,9 @@ function CourseCatalog() {
         <h2>{course.title}</h2>
         <p>{course.summary}</p>
         <div className="lp-actions">
-          <Link to={`/lms/learn/${course.slug}/`} className="lp-button lp-secondary">Course overview</Link>
+          {course.video_count > 0 && <Link to={`/lms/videos/${course.slug}`} className="lp-button">Watch video series</Link>}
+          {course.published_count > 0 || !course.video_count ?
+            <Link to={`/lms/learn/${course.slug}/`} className="lp-button lp-secondary">Course overview</Link> : null}
           {course.requires_enrollment && course.commerce_course_slug &&
             <Link className="lp-button" to={`/enroll/${course.commerce_course_slug}`}>Enrollment options</Link>}
         </div>
@@ -218,6 +235,7 @@ function Profile({ user }: { user: User }) {
       </form>
       <Link to="/forgot-password">Reset password</Link>
     </section>
+    <ProfileDetails />
   </div>
 }
 
@@ -253,6 +271,7 @@ export function StudentPortal() {
         <Route path="certificates" element={<main><Certificates /></main>} />
         <Route path="profile" element={<main><ProfileScreen /></main>} />
         <Route path="learn/:course/:slug?" element={<Learning portal />} />
+        <Route path="videos/:course" element={<main><VideoSeries /></main>} />
         <Route path="*" element={<main className="lp-page"><h1>Page unavailable</h1><Link to="/lms/">Back to My Learning</Link></main>} />
       </Routes>
     </div>

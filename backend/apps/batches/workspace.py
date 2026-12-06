@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
 
-from apps.accounts.roles import EDUCATORS_GROUP, is_educator
+from apps.accounts.roles import EDUCATORS_GROUP, is_educator, workspace_roles
 from apps.learning.assessments import ReviewDetailView, ReviewQueueView
 from apps.learning.models import AssignmentSubmission
 from .models import BatchMembership, Session
@@ -29,14 +29,16 @@ class EducatorLoginView(TokenObtainPairView):
 class WorkspaceView(BatchAPI):
     def get(self, request):
         user = request.user
-        educator = is_educator(user)
-        if not user.is_staff and not educator:
+        roles = workspace_roles(user)
+        if not roles:
             raise PermissionDenied
         return Response({
+            'id': user.pk,
             'name': user.get_full_name() or user.get_username(),
             'email': user.email,
+            'roles': roles,
             'staff': user.is_staff,
-            'educator': educator,
+            'educator': 'instructor' in roles,
             'can_view_educators': operator_can(user, 'accounts.view_user'),
         })
 

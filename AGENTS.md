@@ -32,6 +32,9 @@ Use the [Phase 12 AI Mentor guide](docs/coding-hub-learn-ai-mentor.md) for groun
 Use the [Phase 13 payments guide](docs/coding-hub-learn-payments.md) for checkout confirmation, learner payment history and staff reconciliation.
 Use the [Phase 14 verification guide](docs/coding-hub-learn-verification.md) for release checks and outstanding staging validation.
 Use the [Phase 15 launch guide](docs/coding-hub-learn-launch.md) for production smoke checks, pilot readiness and rollback.
+Use the [Phase 16 operations guide](docs/coding-hub-learn-post-launch.md) for staff pilot triage and follow-up checks.
+Use the [video series guide](docs/coding-hub-learn-video-series.md) for ordered course videos, watch progress and automatic certificates.
+Use the [platform plan](docs/platform/PROJECT_STATUS.md) for the full LMS roadmap, role model, schema and current phase.
 
 - Students should be able to discover and enroll in courses, learn from live and recorded lessons, access resources, submit assignments, take quizzes, practice coding, use an AI mentor, and track progress, attendance, and certificates. Both clients should use the shared API. Admins manage content, users, batches, enrollment, payments, and reports. Educators manage assigned courses and batches, sessions, assessments, and learner progress.
 - Keep the MVP backend a Django/DRF modular monolith. Reuse existing domains and data models before adding new ones. Target PostgreSQL, Redis and Celery where appropriate, JWT authentication, and OpenAPI. Use explicit object-level permissions, database constraints, transactions, and audit records for sensitive actions. Online and offline batches share course content. Track attendance per session and keep payment records traceable and certificates verifiable.

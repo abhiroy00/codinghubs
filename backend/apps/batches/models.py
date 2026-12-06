@@ -33,6 +33,8 @@ class Batch(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='training_batches',
         limit_choices_to={'is_active': True, 'groups__name': EDUCATORS_GROUP},
     )
+    # A partner batch belongs to one organization; its learners and reports stay with that partner.
+    organization = models.ForeignKey('organizations.Organization', on_delete=models.PROTECT, null=True, blank=True, related_name='batches')
     is_active = models.BooleanField(default=True)
 
     class Meta:

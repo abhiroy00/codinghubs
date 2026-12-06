@@ -66,7 +66,8 @@ function clientCssOrder(key) {
   }
   return chunkCss(key)
 }
-const learnFrameCss = clientCssOrder(Object.keys(manifest).find(k => /(^|\/|_)LearnFrame[.-].*\.(js|tsx)$/.test(k)))
+// LearnFrame is a shared chunk (`_LearnFrame-<hash>.js`) when pages import it directly, or its own entry otherwise.
+const learnFrameCss = clientCssOrder(Object.keys(manifest).find(k => /(^|\/|_)LearnFrame([.-].*)?\.(js|tsx)$/.test(k)))
 const courseLearningCss = clientCssOrder('src/learning/CourseLearning.tsx')
 if (!learnFrameCss.length || !courseLearningCss.length) throw new Error('Missing LearnFrame / CourseLearning styles in build manifest')
 const interviewHubCss = clientCssOrder('src/interview/InterviewHub.tsx')

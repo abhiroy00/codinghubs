@@ -4,7 +4,7 @@
 
 The student website and LMS share the site's persistent browser session. Native clients use the same login and registration APIs and receive a JWT pair when they omit the persistent-browser option. They must replace both tokens after refresh and can revoke the current refresh token with `POST /api/auth/logout/` using `{"refresh":"…"}`. Outstanding access tokens expire after their configured lifetime.
 
-The staff and educator workspace stores a separate JWT pair and revokes it at `/api/lms/v1/workspace/logout/`. This endpoint leaves the site's browser session alone. Apply the SimpleJWT blacklist migrations before routing traffic to the new release. Use Django's `flushexpiredtokens` management command periodically to remove expired token records.
+Admins, instructors, mentors and placement officers sign in once on the admin panel with an email address or username (`POST /api/admin/login/`). The response and `GET /api/lms/v1/workspace/` list the account's panel roles. The workspace stores a separate JWT pair and revokes it at `/api/lms/v1/workspace/logout/`. This endpoint leaves the site's browser session alone. Apply the SimpleJWT blacklist migrations before routing traffic to the new release. Use Django's `flushexpiredtokens` management command periodically to remove expired token records.
 
 ## Roles and profiles
 

@@ -74,6 +74,8 @@ class FormulaTests(SimpleTestCase):
         self.assertEqual(verified[0]['status'], 'missing')
 
 
+# These tests cover the AI features themselves, so they run with the master switch on.
+@override_settings(AI_FEATURES_ENABLED=True)
 class JobMatchApiTests(TestCase):
     @classmethod
     def setUpTestData(cls):

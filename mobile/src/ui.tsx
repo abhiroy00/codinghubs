@@ -56,8 +56,8 @@ export function Status({ pending, error, retry }: { pending?: boolean; error?: u
   </View>
 }
 
-export function ProgressBar({ completed, total }: { completed: number; total: number }) {
-  return <View accessibilityRole="progressbar" accessibilityLabel={`${completed} of ${total} lessons complete`} style={styles.progress}>
+export function ProgressBar({ completed, total, label }: { completed: number; total: number; label?: string }) {
+  return <View accessibilityRole="progressbar" accessibilityLabel={label ?? `${completed} of ${total} lessons complete`} style={styles.progress}>
     <View style={[styles.progressFill, { width: `${total ? Math.min(100, completed / total * 100) : 0}%` }]} />
   </View>
 }

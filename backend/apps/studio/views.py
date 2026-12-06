@@ -75,7 +75,7 @@ class Catalog(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        return Response({'topics': TOPICS, 'companies': COMPANIES, 'roles': ROLES, 'levels': LEVELS, 'patterns': [{'title': t, 'lesson': l} for t, l in PATTERNS], 'languages': ['python', 'javascript'], 'ai_available': bool(settings.STUDIO_AI_KEY and settings.STUDIO_AI_MODEL), 'execution_available': settings.STUDIO_EXECUTION_ENABLED, 'problem_count': Problem.objects.filter(published=True, kind='coding').count(), 'stages': ai.STAGES})
+        return Response({'topics': TOPICS, 'companies': COMPANIES, 'roles': ROLES, 'levels': LEVELS, 'patterns': [{'title': t, 'lesson': l} for t, l in PATTERNS], 'languages': ['python', 'javascript'], 'ai_available': bool(settings.AI_FEATURES_ENABLED and settings.STUDIO_AI_KEY and settings.STUDIO_AI_MODEL), 'execution_available': settings.STUDIO_EXECUTION_ENABLED, 'problem_count': Problem.objects.filter(published=True, kind='coding').count(), 'stages': ai.STAGES})
 
 
 class ProblemList(generics.ListAPIView):

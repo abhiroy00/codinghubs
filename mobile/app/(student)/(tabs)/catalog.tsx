@@ -22,6 +22,8 @@ export default function Catalog() {
       <Text style={styles.heading} accessibilityRole="header">{course.title}</Text>
       <Text style={styles.text}>{course.summary}</Text>
       {course.requires_enrollment && <Text style={styles.muted}>Enrollment required</Text>}
+      {course.video_count > 0 && <Button label="Watch video series"
+        onPress={() => router.push({ pathname: '/series/[course]', params: { course: course.slug } })} />}
       <Button label="View course" secondary onPress={() => router.push({ pathname: '/course/[course]', params: { course: course.slug } })} />
     </View>)}
   </Screen>

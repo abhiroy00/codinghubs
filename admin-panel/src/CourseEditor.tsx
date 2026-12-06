@@ -1,6 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { adminApi } from './api'
+import { SITE_URL } from './content/liveUrl'
+import { PageSeo } from './content/seoTools'
+
+/** Mirrors course_seo() in backend/apps/courses/pages.py: the first title that fits in 65 characters. */
+function courseTitle(name: string) {
+  const label = name.toLowerCase().endsWith('course') ? name : `${name} Course`
+  return [`${label} | Coding Hubs School of AI, Delhi`, `${label} | Coding Hubs, Delhi`, `${label} | Coding Hubs`].find((t) => t.length <= 65) ?? `${label} | Coding Hubs`
+}
 
 /** Create or edit a course whose public page is built from these fields (backend apps/courses/pages.py). */
 type Module = { title: string; description: string; topics: string[] }
@@ -181,6 +189,9 @@ export function CourseEditor() {
           <Field label="SEO title" hint={`${form.seo_title.length}/65`} error={errors.seo_title}><input className="ad-input" maxLength={70} value={form.seo_title} onChange={(e) => set('seo_title', e.target.value)} /></Field>
           <Field label="Meta description" hint={`${form.meta_description.length}/160`} error={errors.meta_description}><textarea className="ad-input" rows={2} maxLength={170} value={form.meta_description} onChange={(e) => set('meta_description', e.target.value)} /></Field>
         </div>
+        <PageSeo url={`${SITE_URL}/courses/${form.slug || 'course-slug'}/`} title={form.seo_title} description={form.meta_description}
+          fallbackTitle={courseTitle(form.name || 'Course name')}
+          fallbackDescription={(form.summary || `Explore ${form.name || 'this course'} at Coding Hubs School of AI, Delhi.`).slice(0, 165)} />
       </section>
       <button type="submit" className="ad-btn ad-btn-primary" disabled={busy}>{busy ? 'Saving…' : id ? 'Save course' : 'Create course'}</button>
     </form>

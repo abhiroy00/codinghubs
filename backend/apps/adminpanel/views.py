@@ -17,6 +17,11 @@ from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from django.contrib.auth.models import Group
+from django.db import transaction
+
+from apps.accounts.models import AuditLog
+from apps.accounts.roles import ASSIGNABLE_ROLES, GROUP_ROLES, workspace_roles
 from apps.accounts.tokens import revoke_all_tokens
 from apps.courses.models import Course, CourseCategory, CourseQuestion
 from apps.enrollments.models import Enrollment
@@ -60,36 +65,56 @@ class IsStaff(permissions.BasePermission):
         return user.has_perm(f'{model._meta.app_label}.{action}_{model._meta.model_name}')
 
 
+class IsWorkspaceUser(permissions.BasePermission):
+    """Any admin panel role: admin, instructor, mentor or placement officer."""
+
+    def has_permission(self, request, view):
+        return bool(workspace_roles(request.user))
+
+
+class IsSuperAdmin(permissions.BasePermission):
+    def has_permission(self, request, view):
+        user = request.user
+        return bool(user and user.is_authenticated and user.is_active and user.is_superuser)
+
+
 class AdminLoginView(APIView):
-    """Email + password login for staff only. Same error for every failure so accounts cannot be probed."""
+    """One sign-in for every admin panel role, by email or username.
+
+    The same error is returned for every failure so accounts cannot be probed.
+    """
 
     permission_classes = [permissions.AllowAny]
     throttle_classes = [LoginThrottle]
 
     def post(self, request):
-        email = str(request.data.get('email', '')).strip().lower()
+        # Older panel builds send `email`; both fields accept an email address or a username.
+        identifier = str(request.data.get('identifier') or request.data.get('email') or '').strip()
         password = str(request.data.get('password', ''))
         user = None
-        if email and password:
-            account = User.objects.filter(email__iexact=email).first()
+        if identifier and password:
+            account = (User.objects.filter(email__iexact=identifier).order_by('pk').first() if '@' in identifier
+                       else User.objects.filter(username=identifier).first())
             if account:
                 user = authenticate(request, username=account.get_username(), password=password)
-        if not user or not user.is_staff or not user.is_active:
-            return Response({'detail': 'Invalid email or password.'}, status=status.HTTP_401_UNAUTHORIZED)
+        roles = workspace_roles(user)
+        if not roles:
+            return Response({'detail': 'Invalid sign-in credentials.'}, status=status.HTTP_401_UNAUTHORIZED)
         refresh = RefreshToken.for_user(user)
         return Response(
             {
                 'access': str(refresh.access_token),
                 'refresh': str(refresh),
-                'user': {'id': user.id, 'email': user.email, 'name': user.get_full_name() or user.email},
+                'user': {'id': user.id, 'email': user.email, 'name': user.get_full_name() or user.email or user.get_username()},
+                'roles': roles,
             }
         )
 
 
 class ChangePasswordView(APIView):
-    """Staff change their own password: the current one is required and the new one must pass Django's validators."""
+    """Panel users change their own password: the current one is required and the new one must pass Django's validators."""
 
-    permission_classes = [IsStaff]
+    permission_classes = [IsWorkspaceUser]
     throttle_classes = [LoginThrottle]
 
     def post(self, request):
@@ -246,9 +271,14 @@ class LeadExportView(APIView):
 
 
 class UserRowSerializer(serializers.ModelSerializer):
+    roles = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'phone', 'first_name', 'last_name', 'is_staff', 'is_active', 'date_joined')
+        fields = ('id', 'username', 'email', 'phone', 'first_name', 'last_name', 'is_staff', 'is_active', 'date_joined', 'roles')
+
+    def get_roles(self, user):
+        return workspace_roles(user)
 
 
 class UserListView(generics.ListAPIView):
@@ -260,6 +290,68 @@ class UserListView(generics.ListAPIView):
         qs = User.objects.order_by('-date_joined')
         if q := self.request.query_params.get('q', '').strip():
             qs = qs.filter(Q(username__icontains=q) | Q(email__icontains=q) | Q(phone__icontains=q))
+        role = self.request.query_params.get('role', '')
+        if role == 'admin':
+            qs = qs.filter(is_staff=True)
+        elif role in GROUP_ROLES:
+            qs = qs.filter(groups__name=GROUP_ROLES[role])
+        return qs
+
+
+class UserRolesInput(serializers.Serializer):
+    roles = serializers.ListField(child=serializers.ChoiceField(choices=ASSIGNABLE_ROLES), allow_empty=True,
+                                  max_length=len(ASSIGNABLE_ROLES))
+
+
+class UserRolesView(APIView):
+    """Super Admins grant and remove panel roles. Every change is audited and applies on the next request."""
+
+    permission_classes = [IsSuperAdmin]
+
+    def put(self, request, pk):
+        data = UserRolesInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        wanted = set(data.validated_data['roles'])
+        with transaction.atomic():
+            user = User.objects.select_for_update().filter(pk=pk).first()
+            if not user:
+                return Response({'detail': 'User not found.'}, status=status.HTTP_404_NOT_FOUND)
+            if user.pk == request.user.pk or user.is_superuser:
+                return Response({'detail': 'Super Admin accounts are managed in Django admin, and you cannot change your own roles.'},
+                                status=status.HTTP_400_BAD_REQUEST)
+            before = workspace_roles(user)
+            if user.is_staff != ('admin' in wanted):
+                user.is_staff = 'admin' in wanted
+                user.save(update_fields=['is_staff'])
+            for role, name in GROUP_ROLES.items():
+                group, _ = Group.objects.get_or_create(name=name)
+                (user.groups.add if role in wanted else user.groups.remove)(group)
+            after = workspace_roles(user)
+            if before != after:
+                AuditLog.record(request.user, 'user.roles_changed', user, {'before': before, 'after': after})
+        return Response(UserRowSerializer(user).data)
+
+
+class AuditLogRowSerializer(serializers.ModelSerializer):
+    actor = serializers.CharField(source='actor.username', default='', allow_null=True)
+
+    class Meta:
+        model = AuditLog
+        fields = ('id', 'created_at', 'actor', 'action', 'target_type', 'target_id', 'changes')
+
+
+class AuditLogListView(generics.ListAPIView):
+    permission_classes = [IsSuperAdmin]
+    serializer_class = AuditLogRowSerializer
+    pagination_class = Page
+
+    def get_queryset(self):
+        qs = AuditLog.objects.select_related('actor')
+        params = self.request.query_params
+        if action := params.get('action', '').strip():
+            qs = qs.filter(action=action)
+        if q := params.get('q', '').strip():
+            qs = qs.filter(Q(target_id=q) | Q(actor__username__icontains=q) | Q(action__icontains=q))
         return qs
 
 

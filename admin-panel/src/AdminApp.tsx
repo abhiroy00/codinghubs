@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { adminApi, adminTokens, educatorLogin, logoutAdminSession, workspaceApi } from './api'
+import { adminApi, adminTokens, logoutAdminSession, workspaceApi } from './api'
 import { CampaignsPage } from './CampaignsPage'
 import { CertificatesPage } from './CertificatesPage'
 import { BlogEditor } from './content/BlogEditor'
@@ -23,13 +23,18 @@ import { AssignmentReviewEditor, AssignmentReviewQueue } from './learning/Assign
 import { StudioAdmin } from './StudioAdmin'
 import { BatchDirectory, BatchTimetable, EducatorDirectory, SessionRoster } from './batches/BatchWorkspace'
 import { EducatorWorkspace } from './batches/EducatorWorkspace'
+import { OrganizationDetail, OrganizationList } from './organizations'
+import { AuditLogPage, UsersPage, type Role } from './people'
+import { RoleHome } from './RoleHome'
+import { SeoReport } from './SeoReport'
 import './admin.css'
 
 const NewsletterAdmin = lazy(() => import('./CommunityAdmin').then(m=>({default:m.NewsletterAdmin})))
 const CourseEditor = lazy(() => import('./CourseEditor').then(m=>({default:m.CourseEditor})))
 const BrochureAdmin = lazy(() => import('./CommunityAdmin').then(m=>({default:m.BrochureAdmin})))
 
-const NAV: { heading: string; items: { to: string; label: string; icon: string; end?: boolean; count?: 'blogs' | 'cases' }[] }[] = [
+// `roles` limits an item to those panel roles; items without it are for every staff account.
+const NAV: { heading: string; items: { to: string; label: string; icon: string; end?: boolean; count?: 'blogs' | 'cases'; roles?: Role[] }[] }[] = [
   {
     heading: 'Main',
     items: [
@@ -47,6 +52,7 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
       { to: '/batches', label: 'Batches & attendance', icon: 'M3 5h18v16H3V5Zm3 4v2h12V9H6Zm0 5v2h4v-2H6Z' },
       { to: '/educators', label: 'Educators', icon: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-12 9c0-3.3 3.6-5 8-5s8 1.7 8 5v1H4v-1Z' },
       { to: '/orders', label: 'Course Orders', icon: 'M7 4h10l1 4H6l1-4ZM5 10h14l-1 10H6L5 10Z' },
+      { to: '/organizations', label: 'Organizations', icon: 'M3 21V8l9-5 9 5v13h-7v-6h-4v6H3Zm5-9h2v2H8v-2Zm6 0h2v2h-2v-2Z' },
       { to: '/users', label: 'Users', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z' },
       { to: '/newsletter', label: 'Newsletter', icon: 'M3 5h18v14H3V5Zm0 0 9 7 9-7' },
       { to: '/courses', label: 'Courses', icon: 'M4 5h16v3H4V5Zm0 5h16v3H4v-3Zm0 5h10v3H4v-3Z' },
@@ -93,13 +99,17 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
   {
     heading: 'Settings',
     items: [
+      { to: '/seo-report', label: 'SEO report', icon: 'M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z' },
+      { to: '/audit-log', label: 'Audit log', icon: 'M5 3h11l3 3v15H5V3Zm3 6v2h8V9H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z', roles: ['super_admin'] },
       { to: '/change-password', label: 'Change Password', icon: 'M7 14a4 4 0 1 1 3.9-5H21v3h-2v2h-3v-2h-5.1A4 4 0 0 1 7 14Zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z' },
     ],
   },
 ]
 
 interface WorkspaceIdentity {
+  id: number
   name: string
+  roles: Role[]
   email: string
   staff: boolean
   educator: boolean
@@ -153,7 +163,7 @@ export function AdminApp() {
     })
   }
 
-  if (!authed) return <Login key={educatorPath ? 'educator' : 'admin'} educator={educatorPath} onDone={() => setAuthed(true)} />
+  if (!authed) return <Login onDone={() => setAuthed(true)} />
   if (!identity) return <div className="ad-login"><div className="ad-login-card">
     {error ? <><p role="alert">{error}</p><button className="ad-btn" onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry</button>
       <button className="ad-btn" onClick={logout}>Sign out</button></> : <p role="status">Checking workspace access…</p>}
@@ -161,10 +171,12 @@ export function AdminApp() {
   if (identity.educator && (educatorPath || !identity.staff)) {
     return <EducatorWorkspace name={identity.name} staff={identity.staff} onLogout={logout} />
   }
+  if (!identity.staff) return <RoleHome name={identity.name} email={identity.email} roles={identity.roles} onLogout={logout} />
   return <Shell identity={identity} onLogout={logout} />
 }
 
-function Login({ educator, onDone }: { educator: boolean; onDone: () => void }) {
+/** One sign-in for admins, instructors, mentors and placement officers. The account's roles decide what opens next. */
+function Login({ onDone }: { onDone: () => void }) {
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
@@ -176,9 +188,7 @@ function Login({ educator, onDone }: { educator: boolean; onDone: () => void }) 
     setError('')
     setBusy(true)
     try {
-      const { data } = educator
-        ? await educatorLogin(identifier, password)
-        : await adminApi.post('/login/', { email: identifier, password })
+      const { data } = await adminApi.post('/login/', { identifier, password })
       adminTokens.set(data.access, data.refresh)
       onDone()
     } catch (err) {
@@ -195,10 +205,10 @@ function Login({ educator, onDone }: { educator: boolean; onDone: () => void }) 
         <div className="ad-logo">
           <img src="/assets/coding-hubs-school-of-ai-logo-wide.png" alt="Coding Hubs School of AI" width={720} height={208} />
         </div>
-        <h1>{educator ? 'Educator sign in' : 'Admin Panel'}</h1>
-        <p>{educator ? 'Sign in to view your batches and review student work.' : 'Sign in to manage leads, enrollments and courses.'}</p>
-        <label htmlFor="ad-identifier">{educator ? 'Username' : 'Email'}</label>
-        <input id="ad-identifier" type={educator ? 'text' : 'email'} autoComplete="username" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
+        <h1>Staff sign in</h1>
+        <p>For admins, instructors, mentors and placement officers. Students sign in on the website.</p>
+        <label htmlFor="ad-identifier">Email or username</label>
+        <input id="ad-identifier" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
         <label htmlFor="ad-pass">Password</label>
         <div className="ad-pass">
           <input id="ad-pass" type={show ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -214,7 +224,6 @@ function Login({ educator, onDone }: { educator: boolean; onDone: () => void }) 
         <button type="submit" className="ad-btn ad-btn-primary" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
-        <Link to={educator ? '/' : '/educator'}>{educator ? 'Admin sign in' : 'Educator sign in'}</Link>
       </form>
     </div>
   )
@@ -250,7 +259,7 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
           {NAV.map((g) => (
             <div key={g.heading} className="ad-nav-group">
               <p className="ad-nav-head">{g.heading}</p>
-              {g.items.filter(n => n.to !== '/educators' || identity.can_view_educators).map((n) => (
+              {g.items.filter(n => (n.to !== '/educators' || identity.can_view_educators) && (!n.roles || n.roles.some(r => identity.roles.includes(r)))).map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'on' : '')}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} /></svg>
                   <span>{n.label}</span>
@@ -334,23 +343,11 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
                 />
               }
             />
-            <Route
-              path="users"
-              element={
-                <DataPage
-                  title="Users"
-                  endpoint="/users/"
-                  searchable
-                  columns={[
-                    { key: 'date_joined', label: 'Joined', date: true },
-                    { key: 'username', label: 'Username' },
-                    { key: 'email', label: 'Email' },
-                    { key: 'phone', label: 'Phone' },
-                    { key: 'is_staff', label: 'Staff', bool: true },
-                  ]}
-                />
-              }
-            />
+            <Route path="users" element={<UsersPage canManageRoles={identity.roles.includes('super_admin')} currentUserId={identity.id} />} />
+            {identity.roles.includes('super_admin') && <Route path="audit-log" element={<AuditLogPage />} />}
+            <Route path="seo-report" element={<SeoReport />} />
+            <Route path="organizations" element={<OrganizationList canCreate root="/organizations" />} />
+            <Route path="organizations/:id" element={<OrganizationDetail key={location.pathname} platform root="/organizations" />} />
             <Route path="courses" element={<CoursesPage />} />
             <Route path="courses/new" element={<CourseEditor key="new" />} />
             <Route path="courses/:id/edit" element={<CourseEditor key={location.pathname} />} />

@@ -22,7 +22,15 @@
       "expo-secure-store",
       "expo-notifications",
       "expo-status-bar",
-      "expo-video"
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Coding Hub Learn uses your photo library only when you choose a profile photo.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }

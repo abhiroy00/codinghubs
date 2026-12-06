@@ -100,6 +100,8 @@ def validate_shape(value, schema):
 
 
 def generate(user, operation, instructions, context, schema):
+    if not settings.AI_FEATURES_ENABLED:
+        raise ProviderUnavailable('AI feedback is switched off. Your work is saved.')
     start = time.monotonic()
     usage = {}
     success = False

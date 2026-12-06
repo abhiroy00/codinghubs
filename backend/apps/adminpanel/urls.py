@@ -1,6 +1,7 @@
 from django.urls import include, path
 
 from . import prep_views, views
+from .seo_report import SeoReportView
 from apps.courses import brochures
 from apps.leads import admin_api as campaigns
 
@@ -17,6 +18,9 @@ urlpatterns = [
     path('leads/export/', views.LeadExportView.as_view(), name='admin-leads-export'),
     path('leads/<int:pk>/', views.LeadDetailView.as_view(), name='admin-lead'),
     path('users/', views.UserListView.as_view(), name='admin-users'),
+    path('users/<int:pk>/roles/', views.UserRolesView.as_view(), name='admin-user-roles'),
+    path('audit-log/', views.AuditLogListView.as_view(), name='admin-audit-log'),
+    path('seo/report/', SeoReportView.as_view(), name='admin-seo-report'),
     path('enrollments/', views.EnrollmentListView.as_view(), name='admin-enrollments'),
     path('orders/', views.OrderListView.as_view(), name='admin-orders'),
     path('courses/', views.CourseListView.as_view(), name='admin-courses'),

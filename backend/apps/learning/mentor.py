@@ -65,7 +65,7 @@ class LessonMentorView(PrivateLearningView):
             return Response({'detail': 'Lesson updated. Reload it before asking the mentor.'}, status=409)
         question = form.validated_data['question']
         sources = lesson_sources(lesson.published, question)
-        if not sources or not settings.LESSON_MENTOR_AI_ENABLED:
+        if not sources or not (settings.AI_FEATURES_ENABLED and settings.LESSON_MENTOR_AI_ENABLED):
             return Response({'answer': '', 'sources': list(sources.values())})
         try:
             result = ai_manager.generate_json(

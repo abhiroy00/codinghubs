@@ -2,6 +2,7 @@ from copy import deepcopy
 import uuid
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models, transaction
 from django.utils import timezone
 from .quality import PARTS, question_keys, validate_content
@@ -333,3 +334,44 @@ class ExtractedConcept(models.Model):
 
     def __str__(self):
         return f'{self.document}: page {self.page_number}'
+
+
+class VideoLesson(models.Model):
+    """One video in a course's ordered series. Learners unlock each video by watching the one before it."""
+    course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, related_name='videos')
+    position = models.PositiveSmallIntegerField()
+    title = models.CharField(max_length=180)
+    summary = models.TextField(blank=True)
+    youtube_id = models.CharField(max_length=11, validators=[RegexValidator(r'^[A-Za-z0-9_-]{11}$', 'Enter a YouTube video ID.')])
+    duration_seconds = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    is_published = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['course', 'position', 'pk']
+        constraints = [models.UniqueConstraint(fields=['course', 'position'], name='learning_video_position')]
+
+    def __str__(self):
+        return f'{self.position} · {self.title}'
+
+
+class VideoProgress(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    video = models.ForeignKey(VideoLesson, on_delete=models.PROTECT, related_name='progress')
+    # Furthest point reached by continuous playback. Seeking ahead does not advance it.
+    watched_seconds = models.PositiveIntegerField(default=0)
+    reported_at = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'video'], name='learning_user_video')]
+
+
+class VideoCourseCompletion(models.Model):
+    """Records that a learner finished a series and links the certificate issued for it, so it is issued once."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, related_name='video_completions')
+    certificate = models.OneToOneField('certificates.Certificate', null=True, on_delete=models.SET_NULL, related_name='+')
+    completed_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'course'], name='learning_video_completion')]

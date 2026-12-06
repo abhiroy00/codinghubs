@@ -1,9 +1,17 @@
+from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Count, Exists, OuterRef, Q
 from django.http import HttpResponse
+
+from apps.enrollments.access import eligible_enrollments
+
 from .models import AssignmentReview, AssignmentSubmission, Chapter, Concept, DraftRevision, EditConflict, Module, Progress, QuizAttempt, Revision
 from .forms import ConceptForm
 from .editing import EDITABLE, save_draft
+from .models import VideoLesson
+from .video_series import parse_duration, youtube_id
+from .views import published_video_count
 
 
 @admin.register(Concept)
@@ -110,14 +118,88 @@ class ExtractedConceptAdmin(admin.ModelAdmin):
     search_fields = ('concept', 'document__title', 'lesson__title')
 
 
+class VideoLessonForm(forms.ModelForm):
+    youtube_id = forms.CharField(label='YouTube link or video ID', max_length=200,
+                                 help_text='Upload the video to YouTube as Unlisted, then paste its link.')
+    duration_seconds = forms.CharField(label='Duration', max_length=12, help_text='mm:ss, hh:mm:ss or seconds.')
+
+    class Meta:
+        model = VideoLesson
+        fields = ('position', 'title', 'summary', 'youtube_id', 'duration_seconds', 'is_published')
+
+    def clean_youtube_id(self):
+        return youtube_id(self.cleaned_data['youtube_id'])
+
+    def clean_duration_seconds(self):
+        return parse_duration(self.cleaned_data['duration_seconds'])
+
+
+class VideoLessonInline(admin.StackedInline):
+    model = VideoLesson
+    form = VideoLessonForm
+    extra = 0
+    ordering = ('position', 'pk')
+
+
+def content_ready(course):
+    if course.lesson_count or course.has_empty_module:
+        return course.published_count == course.lesson_count and not course.has_empty_module
+    return course.video_count > 0
+
+
 @admin.register(LearningCourse)
 class LearningCourseAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'level', 'requires_enrollment', 'is_active')
+    list_display = ('title', 'category', 'level', 'requires_enrollment', 'is_active', 'course_mapping', 'published_lessons', 'published_videos')
     list_filter = ('category', 'level', 'is_active', 'requires_enrollment')
     search_fields = ('title', 'summary')
     prepopulated_fields = {'slug': ('title',)}
-    readonly_fields = ('is_active',)
+    readonly_fields = ('is_active', 'pilot_readiness')
     actions = ['publish_complete_courses', 'unpublish_courses']
+    inlines = [VideoLessonInline]
+
+    def get_queryset(self, request):
+        lesson_path = 'modules__chapters__concepts'
+        empty_modules = Module.objects.filter(course_id=OuterRef('pk')).exclude(chapters__concepts__version__gt=0)
+        return super().get_queryset(request).select_related('commerce_course').annotate(
+            lesson_count=Count(lesson_path),
+            published_count=Count(lesson_path, filter=Q(modules__chapters__concepts__version__gt=0)),
+            has_empty_module=Exists(empty_modules),
+            video_count=published_video_count(),
+        )
+
+    @admin.display(description='Commerce course', ordering='commerce_course__name')
+    def course_mapping(self, obj):
+        if not obj.commerce_course_id:
+            return 'Unmapped'
+        return obj.commerce_course.name if obj.commerce_course.is_active else f'{obj.commerce_course.name} (inactive)'
+
+    @admin.display(description='Published lessons', ordering='published_count')
+    def published_lessons(self, obj):
+        return f'{obj.published_count} of {obj.lesson_count}'
+
+    @admin.display(description='Published videos', ordering='video_count')
+    def published_videos(self, obj):
+        return obj.video_count
+
+    @admin.display(description='Enrolled pilot readiness')
+    def pilot_readiness(self, obj):
+        if not obj or not obj.pk:
+            return 'Save the course to see pilot readiness.'
+        blockers = []
+        if not obj.is_active:
+            blockers.append('Publish the course')
+        if not obj.commerce_course_id:
+            blockers.append('Map a commerce course')
+        elif not obj.commerce_course.is_active:
+            blockers.append('Activate the mapped commerce course')
+        if not obj.requires_enrollment:
+            blockers.append('Enable enrollment requirements')
+        if not content_ready(obj):
+            blockers.append(f'Complete reviewed lesson publication ({self.published_lessons(obj)} published)'
+                            if obj.lesson_count or obj.has_empty_module else 'Publish lessons or series videos')
+        if obj.commerce_course_id and not eligible_enrollments().filter(course_id=obj.commerce_course_id, user__is_active=True).exists():
+            blockers.append('Verify a learner enrollment')
+        return '. '.join(blockers) + '.' if blockers else 'Ready for an enrolled learner smoke test.'
 
     def save_model(self, request, obj, form, change):
         if not change:
@@ -130,9 +212,8 @@ class LearningCourseAdmin(admin.ModelAdmin):
     @admin.action(description='Publish complete courses', permissions=['publish'])
     def publish_complete_courses(self, request, queryset):
         for course in queryset:
-            concepts = Concept.objects.filter(chapter__module__course=course)
-            if not concepts.exists() or concepts.filter(version=0).exists() or course.modules.exclude(chapters__concepts__isnull=False).exists():
-                self.message_user(request, f'{course.title}: every module must have published lessons and every lesson must be published.', messages.ERROR)
+            if not content_ready(course):
+                self.message_user(request, f'{course.title}: every module must have published lessons and every lesson must be published, or a video-only course needs a published video.', messages.ERROR)
                 continue
             course.is_active = True
             try:

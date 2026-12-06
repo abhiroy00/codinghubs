@@ -88,8 +88,8 @@ class ClassroomAdmin(admin.ModelAdmin):
 @admin.register(Batch)
 class BatchAdmin(admin.ModelAdmin):
     form = BatchForm
-    list_display = ('name', 'course', 'mode', 'trainer', 'classroom', 'is_active')
-    list_filter = ('mode', 'is_active', 'course')
+    list_display = ('name', 'course', 'mode', 'trainer', 'classroom', 'organization', 'is_active')
+    list_filter = ('mode', 'is_active', 'course', 'organization')
     search_fields = ('name', 'course__name', 'trainer__username')
 
     def get_readonly_fields(self, request, obj=None):

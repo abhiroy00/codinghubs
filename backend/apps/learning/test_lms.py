@@ -132,6 +132,29 @@ class CoreLMSTests(TestCase):
         self.api.force_authenticate(self.student)
         self.assertEqual(self.api.get(self.lesson).status_code, 200)
 
+    def test_pilot_readiness_reports_empty_modules_mapping_and_eligible_access(self):
+        self.client.force_login(self.staff)
+        detail = reverse('admin:learning_learningcourse_change', args=[self.course.pk])
+        self.assertContains(self.client.get(detail), 'Ready for an enrolled learner smoke test.')
+        Module.objects.create(number=2, slug='empty-labs', title='Empty labs', course=self.course)
+        self.product.is_active = False
+        self.product.save(update_fields=['is_active'])
+        self.enrollment.revoked_at = timezone.now()
+        self.enrollment.save(update_fields=['revoked_at'])
+        response = self.client.get(detail)
+        self.assertContains(response, 'Activate the mapped commerce course')
+        self.assertContains(response, 'Complete reviewed lesson publication (2 of 2 published)')
+        self.assertContains(response, 'Verify a learner enrollment')
+        self.assertNotContains(response, 'Ready for an enrolled learner smoke test.')
+
+        self.course.is_active = False
+        self.course.save(update_fields=['is_active'])
+        admin_url = reverse('admin:learning_learningcourse_changelist')
+        self.assertContains(self.client.get(admin_url), '2 of 2')
+        self.client.post(admin_url, {'action': 'publish_complete_courses', '_selected_action': self.course.pk, 'index': 0})
+        self.course.refresh_from_db()
+        self.assertFalse(self.course.is_active)
+
     def test_video_sources_and_transcripts_follow_lesson_access(self):
         video = {
             'type': 'video', 'title': 'Demonstration', 'body': 'https://media.example.com/lesson.mp4',

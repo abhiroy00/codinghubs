@@ -95,10 +95,6 @@ export const workspaceApi = {
   put: <T>(url: string, data: unknown) => adminApi.put<T>(url, data, { baseURL: workspaceBase }),
 }
 
-export function educatorLogin(username: string, password: string) {
-  return axios.post<{ access: string; refresh: string }>(`${workspaceBase}/educator/login/`, { username, password })
-}
-
 export interface Paged<T> {
   count: number
   next: string | null

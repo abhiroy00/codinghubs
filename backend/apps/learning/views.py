@@ -1,12 +1,13 @@
 from copy import deepcopy
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, OuterRef, Q, Subquery
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .models import Concept, LearningCourse, Module, Progress, QuizAttempt
+from .models import Concept, LearningCourse, Module, Progress, QuizAttempt, VideoLesson
 from .assessments import passed_assignments
 from .access import accessible_concepts, accessible_courses, accessible_lesson, can_preview
 from .quality import PARTS
@@ -19,6 +20,11 @@ def public_content(snapshot):
         q.pop('answer', None)
         q.pop('explanation', None)
     return result
+
+
+def published_video_count():
+    videos = VideoLesson.objects.filter(course=OuterRef('pk'), is_published=True).order_by().values('course')
+    return Coalesce(Subquery(videos.annotate(total=Count('pk')).values('total')), 0)
 
 
 class PrivateLearningView(APIView):
@@ -64,6 +70,7 @@ class CourseCatalogView(APIView):
             module_count=Count('modules', distinct=True),
             concept_count=Count('modules__chapters__concepts'),
             published_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
+            video_count=published_video_count(),
         ).order_by('position', 'title', 'pk')
         result = []
         for course in courses:
@@ -72,7 +79,7 @@ class CourseCatalogView(APIView):
                 'requires_enrollment': course.requires_enrollment,
                 'commerce_course_slug': course.commerce_course.slug if course.commerce_course and course.commerce_course.is_active else None,
                 'module_count': course.module_count, 'concept_count': course.concept_count,
-                'published_count': course.published_count,
+                'published_count': course.published_count, 'video_count': course.video_count,
             })
         return Response(result)
 
