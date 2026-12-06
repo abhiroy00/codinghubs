@@ -4,9 +4,9 @@ import { adminApi, STATUSES, type Lead, type Paged, type Stats } from './api'
 
 const fmt = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
 const fmtDay = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' })
-const when = (iso: string) => fmt.format(new Date(iso))
+export const when = (iso: string) => fmt.format(new Date(iso))
 
-function useDebounced<T>(value: T, ms = 350) {
+export function useDebounced<T>(value: T, ms = 350) {
   const [v, setV] = useState(value)
   useEffect(() => {
     const t = setTimeout(() => setV(value), ms)

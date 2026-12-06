@@ -33,11 +33,6 @@ const CourseDetails = lazy(() => import('./learning/CourseLearning').then((m) =>
 const InterviewPrep = lazy(() => import('./learning/CourseLearning').then((m) => ({ default: m.InterviewPrep })))
 const GenAILearning = lazy(() => import('./learning/GenAILearning').then(m => ({default:m.GenAILearning})))
 const CourseRoadmapLearning = lazy(() => import('./learning/CourseRoadmapLearning').then(m => ({default:m.CourseRoadmapLearning})))
-const AiHub = lazy(() => import('./ai/AiHub').then((m) => ({ default: m.AiHub })))
-const AnswerEvaluation = lazy(() => import('./ai/AnswerEvaluation').then((m) => ({ default: m.AnswerEvaluation })))
-const MockInterview = lazy(() => import('./ai/MockInterview').then((m) => ({ default: m.MockInterview })))
-const ResumeAnalyzer = lazy(() => import('./ai/ResumeAnalyzer').then((m) => ({ default: m.ResumeAnalyzer })))
-const JobMatcher = lazy(() => import('./ai/JobMatcher').then((m) => ({ default: m.JobMatcher })))
 const BlogList = lazy(() => import('./content-pages/BlogList').then((m) => ({ default: m.BlogList })))
 const CaseList = lazy(() => import('./content-pages/CaseList').then((m) => ({ default: m.CaseList })))
 const BlogDetail = lazy(() => import('./content-pages/Article').then((m) => ({ default: m.BlogDetail })))
@@ -141,11 +136,8 @@ export function AppContent() {
                 <Route path="interview/:slug/levels/:level" element={<CourseRoadmapLearning />} />
                 <Route path="interview/:slug/levels/:level/articles/:article" element={<CourseRoadmapLearning />} />
                 <Route path="interview/:slug/levels/:level/days/:day" element={<CourseRoadmapLearning />} />
-                <Route path="ai" element={<AiHub />} />
-                <Route path="ai/answer-evaluation" element={<AnswerEvaluation />} />
-                <Route path="ai/mock-interview" element={<MockInterview />} />
-                <Route path="ai/resume-analyzer" element={<ResumeAnalyzer />} />
-                <Route path="ai/job-matcher" element={<JobMatcher />} />
+                {/* AI-powered tools are switched off; old links go to interview preparation. */}
+                <Route path="ai/*" element={<Navigate to="/interview/" replace />} />
                 <Route path="certificates" element={<Certificates />} />
                 <Route path="certificates/verify" element={<CertificateVerify />} />
                 <Route path="certificates/:slug" element={<CertificateRedirect />} />

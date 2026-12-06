@@ -6,7 +6,7 @@ from rest_framework.pagination import PageNumberPagination
 
 from apps.enrollments.access import eligible_enrollments
 from apps.enrollments.models import Enrollment
-from .models import Concept, Progress
+from .models import Concept, Progress, VideoLesson, VideoProgress
 from .views import PrivateLearningView
 
 
@@ -33,6 +33,7 @@ class MyLearningView(PrivateLearningView):
                 'availability': 'materials_pending',
                 'resume_lesson_slug': None,
                 'progress': None,
+                'video_series': None,
             }
             payload.append(item)
             if enrollment.pk not in eligible:
@@ -53,7 +54,18 @@ class MyLearningView(PrivateLearningView):
                 version=F('concept__version'), concept__version__gt=0,
             ).select_related('concept__chapter__module').order_by('-updated_at', '-pk'):
                 current_progress[progress.concept.chapter.module.course_id].append(progress)
+            videos = defaultdict(int)
+            for course_id in VideoLesson.objects.filter(course_id__in=ready, is_published=True).values_list('course_id', flat=True):
+                videos[course_id] += 1
+            watched = defaultdict(int)
+            for course_id in VideoProgress.objects.filter(
+                user=request.user, video__course_id__in=ready, video__is_published=True, completed_at__isnull=False,
+            ).values_list('video__course_id', flat=True):
+                watched[course_id] += 1
             for course_id, item in ready.items():
+                if videos[course_id]:
+                    item.update(availability='ready', video_series={
+                        'published_videos': videos[course_id], 'completed_videos': watched[course_id]})
                 if not lessons[course_id]:
                     continue
                 history = current_progress[course_id]

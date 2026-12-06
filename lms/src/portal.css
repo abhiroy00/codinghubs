@@ -29,3 +29,39 @@
 .lp-skip { position: absolute; z-index: 3; inset-inline-start: 1rem; top: -5rem; padding: 10px 14px; background: var(--learn-surface); }
 .lp-skip:focus { top: 1rem; }
 @media (max-width: 640px) { .lp-header nav { order: 3; width: 100%; gap: var(--learn-space-1); } }
+.lp-series { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--learn-space-6); align-items: start; }
+.lp-series-main { display: grid; gap: var(--learn-space-3); }
+.lp-series-main progress, .lp-series-progress progress { width: 100%; accent-color: var(--learn-success); }
+.lp-series-progress { justify-items: stretch; }
+.lp-video { display: grid; gap: var(--learn-space-2); }
+.lp-video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--learn-panel-radius); background: var(--learn-ink); }
+.lp-video-frame > *, .lp-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lp-certificate-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--learn-space-3); padding: var(--learn-space-4); border-radius: var(--learn-radius); border-inline-start: 4px solid var(--learn-accent); background: var(--learn-canvas); }
+.lp-playlist { justify-items: stretch; padding: var(--learn-space-4); }
+.lp-playlist ol { display: grid; gap: var(--learn-space-1); margin: 0; padding: 0; list-style: none; }
+.lp-playlist button { display: flex; gap: var(--learn-space-3); align-items: flex-start; width: 100%; min-height: var(--learn-target); padding: 10px; border: 1px solid transparent; border-radius: var(--learn-radius); background: none; color: var(--learn-ink); text-align: start; cursor: pointer; font: inherit; }
+.lp-playlist button:hover:not(:disabled), .lp-playlist button[aria-current='true'] { border-color: var(--learn-divider); background: var(--learn-canvas); }
+.lp-playlist button[aria-current='true'] { box-shadow: inset 3px 0 var(--learn-accent); }
+.lp-playlist button:disabled { color: var(--learn-muted); cursor: not-allowed; }
+.lp-playlist small { display: block; color: var(--learn-muted); }
+.lp-playlist-state { flex: none; width: 1.5rem; text-align: center; }
+@media (max-width: 860px) { .lp-series { grid-template-columns: 1fr; } }
+.lp-profile-wide { max-width: 48rem; justify-items: stretch; }
+.lp-details { display: grid; gap: var(--learn-space-6); }
+.lp-details fieldset { display: grid; gap: var(--learn-space-4); margin: 0; padding: 0; border: 0; min-width: 0; }
+.lp-details legend { font-weight: 700; font-size: 1.05rem; color: var(--learn-brand); margin-bottom: var(--learn-space-2); }
+.lp-page textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--learn-control-border); border-radius: var(--learn-radius); background: var(--learn-surface); color: var(--learn-ink); font: inherit; resize: vertical; }
+.lp-page textarea:focus-visible { outline: 3px solid var(--learn-action); outline-offset: 2px; }
+.lp-entry { display: grid; gap: var(--learn-space-3); padding: var(--learn-space-4); border: 1px solid var(--learn-divider); border-radius: var(--learn-radius); }
+.lp-entry-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--learn-space-3); }
+.lp-page .lp-check { display: flex; align-items: center; gap: var(--learn-space-2); }
+.lp-page .lp-check input { width: auto; min-height: 0; }
+.lp-link-button { justify-self: start; padding: 0; border: 0; background: none; color: var(--learn-danger); text-decoration: underline; cursor: pointer; font: inherit; }
+.lp-field-error { color: var(--learn-danger); font-size: .9rem; }
+.lp-success { color: var(--learn-success); font-weight: 600; }
+.lp-photo, .lp-resume { display: grid; gap: var(--learn-space-3); justify-items: start; }
+.lp-photo img, .lp-photo-empty { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.lp-photo-empty { display: grid; place-items: center; background: var(--learn-canvas); border: 1px dashed var(--learn-control-border); color: var(--learn-muted); font-size: .8rem; }
+.lp-file { position: relative; overflow: hidden; }
+.lp-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.lp-file:focus-within { outline: 3px solid var(--learn-action); outline-offset: 3px; }

@@ -203,6 +203,8 @@ class VerificationTests(SimpleTestCase):
         self.assertEqual(cleaned['candidate_name'], '')
 
 
+# These tests cover the AI features themselves, so they run with the master switch on.
+@override_settings(AI_FEATURES_ENABLED=True)
 class ResumeApiTests(TestCase):
     @classmethod
     def setUpTestData(cls):

@@ -48,7 +48,7 @@ class AdminPanelTests(TestCase):
         missing = self.login(email='ghost@example.com')
         for r in (bad, student, missing):
             self.assertEqual(r.status_code, 401)
-            self.assertEqual(r.data, {'detail': 'Invalid email or password.'})
+            self.assertEqual(r.data, {'detail': 'Invalid sign-in credentials.'})
 
     def test_endpoints_require_staff(self):
         self.assertEqual(self.client.get('/api/admin/leads/').status_code, 401)

@@ -636,3 +636,35 @@ select.cx-input{cursor:pointer}
 .ad-cert-facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;margin:0 0 .6rem}
 .ad-cert-facts dt{font-weight:600}
 .ad-cert-facts dd{margin:0}
+/* Role management and the home page for panel roles without staff sections */
+.ad-role-editor{display:grid;gap:.4rem;max-width:32rem;margin:0;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ad-role-editor legend{font-weight:600;padding:0 .3rem}
+.ad-role-editor label{display:flex;gap:.5rem;align-items:center}
+.ad-role-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.ad-role-home{display:block;padding:clamp(16px,4vw,40px)}
+.ad-role-home > *{max-width:52rem;margin-inline:auto}
+.ad-role-home-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.ad-role-home-head p{margin:.2rem 0}
+.ad-role-panel{padding:1rem 1.1rem;margin-bottom:1.25rem;border:1px solid var(--line);border-radius:16px;background:#fff}
+.ad-role-panel h2{margin:0 0 .5rem;font-size:1.1rem;color:var(--navy)}
+.ad-role-actions{align-items:center}
+/* Organizations */
+.ad-org-form{display:grid;gap:.75rem;margin:0 0 1.25rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:#fff}
+.ad-org-form h2{margin:0;font-size:1.1rem;color:var(--navy)}
+.ad-org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.ad-org-form label,.ad-org-inline label{display:grid;gap:.3rem;font-weight:600;font-size:.85rem}
+.ad-org-form input:not([type=checkbox]):not([type=file]),.ad-org-form select{height:40px;padding:0 .7rem;border:1.5px solid #cfd8e8;border-radius:10px;font:inherit;font-weight:400;background:#f8fafd}
+.ad-org-form label.ad-org-check{display:flex;align-items:center;gap:.5rem;font-weight:500}
+.ad-org-inline{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.ad-org-inline .ad-error{flex-basis:100%}
+.ad-org-form code{font-size:.85em;background:var(--bg);padding:0 .25rem;border-radius:4px}
+.ad-table tr.ad-row-error td{background:#fdecea}
+.ad-role-nav{display:flex;gap:.5rem;margin-bottom:1.25rem}
+.ad-role-nav a{padding:.45rem .8rem;border-radius:10px;color:var(--navy);font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff}
+.ad-role-nav a.active{border-color:var(--blue);background:#eaf1ff}
+.ad-org-form > *,.ad-role-home > *{min-width:0}
+.ad-tablewrap{position:relative}
+.ad-org-form > button{justify-self:start}
+.ad-page-seo{display:grid;gap:.5rem;margin-top:1rem}
+.ad-seo-summary{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;margin:0 0 1rem}
+.ad-seo-summary p{margin:0}.ad-seo-summary strong{font-size:1.4rem;color:var(--navy)}

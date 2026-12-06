@@ -1,4 +1,6 @@
 from django.urls import path
+
+from .student_profile import ProfilePhotoView, ProfileResumeView, StudentProfileView
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .interview import StateList, ResourceState
@@ -29,6 +31,9 @@ urlpatterns = [
     path('password-reset/confirm/', PasswordResetConfirmView.as_view(), name='auth-password-reset-confirm'),
     path('me/', MeView.as_view(), name='auth-me'),
     path('profile/', ProfileView.as_view(), name='auth-profile'),
+    path('profile/student/', StudentProfileView.as_view(), name='student-profile'),
+    path('profile/student/photo/', ProfilePhotoView.as_view(), name='student-profile-photo'),
+    path('profile/student/resume/', ProfileResumeView.as_view(), name='student-profile-resume'),
     path('me/export/', AccountExportView.as_view(), name='auth-me-export'),
     path('me/delete/', AccountDeleteView.as_view(), name='auth-me-delete'),
 ]

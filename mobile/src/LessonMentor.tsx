@@ -28,7 +28,7 @@ export function LessonMentor({ slug, version }: { slug: string; version: number 
   }
 
   return <View style={styles.card}>
-    <Button label={open ? 'Hide AI Mentor' : 'Open AI Mentor'} secondary onPress={() => setOpen(!open)} />
+    <Button label={open ? 'Hide lesson search' : 'Search this lesson'} secondary onPress={() => setOpen(!open)} />
     {open && <>
       <Text style={styles.muted}>Ask about this lesson without sharing personal information or secrets.</Text>
       <Field label="Your question" multiline maxLength={600} editable={!busy} value={question} onChangeText={setQuestion} />

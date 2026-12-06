@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
 from apps.aicoach.ai_services.ai_manager import AIResponse
@@ -10,6 +10,8 @@ from apps.aicoach.ai_services.ai_manager import AIResponse
 from .models import Chapter, Concept, LearningCourse, Module
 
 
+# These tests cover the AI features themselves, so they run with the master switch on.
+@override_settings(AI_FEATURES_ENABLED=True)
 class LessonMentorTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -36,6 +38,15 @@ class LessonMentorTests(TestCase):
         self.course.requires_enrollment = True
         self.course.save(update_fields=['requires_enrollment'])
         self.assertEqual(self.ask().status_code, 404)
+        generate.assert_not_called()
+
+    @patch('apps.learning.mentor.ai_manager.generate_json')
+    def test_master_switch_keeps_generation_off_even_when_the_mentor_setting_is_on(self, generate):
+        self.client.force_authenticate(self.user)
+        with self.settings(AI_FEATURES_ENABLED=False, LESSON_MENTOR_AI_ENABLED=True):
+            response = self.ask()
+        self.assertEqual((response.status_code, response.json()['answer']), (200, ''))
+        self.assertTrue(response.json()['sources'])
         generate.assert_not_called()
 
     @patch('apps.learning.mentor.ai_manager.generate_json')

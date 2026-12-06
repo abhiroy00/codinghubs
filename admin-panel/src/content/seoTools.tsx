@@ -80,4 +80,32 @@ export function Checklist({ checks }: { checks: Check[] }) {
   )
 }
 
+/** Rule-based checks shared by pages that only have a title and a description (courses, lessons). */
+export function pageChecks({ title, description, ownTitle, ownDescription }: { title: string; description: string; ownTitle: boolean; ownDescription: boolean }): Check[] {
+  return [
+    { label: 'Search title is 30–60 characters', ok: title.length >= 30 && title.length <= 60 },
+    { label: 'Description is 70–160 characters', ok: description.length >= 70 && description.length <= 160 },
+    { label: 'Title and description say different things', ok: !!description && title.trim().toLowerCase() !== description.trim().toLowerCase() },
+    { label: 'Search title written for this page', ok: ownTitle, hint: 'An automatic title is used until you write one.' },
+    { label: 'Description written for this page', ok: ownDescription, hint: 'An automatic description is used until you write one.' },
+  ]
+}
+
+/**
+ * Search result preview and checks for a page, using what the live page will actually show:
+ * the staff-written value, or the automatic fallback when the field is empty.
+ */
+export function PageSeo({ url, title, description, fallbackTitle, fallbackDescription }: {
+  url: string; title: string; description: string; fallbackTitle: string; fallbackDescription: string
+}) {
+  const shownTitle = title.trim() || fallbackTitle
+  const shownDescription = description.trim() || fallbackDescription
+  return (
+    <div className="ad-page-seo">
+      <SerpPreview title={shownTitle} url={url} description={shownDescription} />
+      <Checklist checks={pageChecks({ title: shownTitle, description: shownDescription, ownTitle: !!title.trim(), ownDescription: !!description.trim() })} />
+    </div>
+  )
+}
+
 export { plain }

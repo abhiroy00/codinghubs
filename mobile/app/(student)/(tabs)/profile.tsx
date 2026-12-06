@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { api, change, errorMessage, type User } from '../../../src/api'
@@ -9,6 +10,7 @@ type Certificates = { certificates: { code: string; course_name: string; issued_
 
 export default function Profile() {
   const { user, logout, updateUser } = useAuth()
+  const router = useRouter()
   const [first, setFirst] = useState(user?.first_name ?? '')
   const [last, setLast] = useState(user?.last_name ?? '')
   const [busy, setBusy] = useState(false)
@@ -42,6 +44,7 @@ export default function Profile() {
       {notice && <Text accessibilityLiveRegion="polite" style={notice.error ? styles.error : styles.text}>{notice.text}</Text>}
       <Button label={busy ? 'Saving…' : 'Save profile'} onPress={() => void save()} disabled={busy} />
     </View>
+    <Button label="Career profile: education, skills, photo and resume" secondary onPress={() => router.push('/career-profile')} />
     <Text style={styles.heading} accessibilityRole="header">Institute certificates</Text>
     <Status pending={certificates.isPending} error={certificates.error} retry={() => void certificates.refetch()} />
     {certificates.data?.certificates.length === 0 && <Text style={styles.muted}>No institute certificates yet.</Text>}

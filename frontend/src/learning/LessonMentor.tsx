@@ -21,7 +21,7 @@ export function LessonMentor({ slug, version }: { slug: string; version: number 
       setResult(data)
     } catch (failure) {
       const body = isAxiosError<Failure>(failure) ? failure.response?.data : undefined
-      setError(body?.detail || 'The mentor could not respond. Please try again.')
+      setError(body?.detail || 'The lesson search did not respond. Please try again.')
       if (body?.sources?.length) setResult({ answer: '', sources: body.sources })
     } finally {
       setBusy(false)
@@ -29,13 +29,13 @@ export function LessonMentor({ slug, version }: { slug: string; version: number 
   }
 
   return <details>
-    <summary>AI Mentor</summary>
+    <summary>Search this lesson</summary>
     <form onSubmit={ask}>
       <p>Ask about this lesson without sharing personal information or secrets.</p>
       <label htmlFor="lesson-mentor-question">Your question</label>
       <textarea id="lesson-mentor-question" rows={3} maxLength={600} value={question} disabled={busy}
         onChange={event => setQuestion(event.target.value)} />
-      <button disabled={busy || question.trim().length < 5}>{busy ? 'Looking up the lesson…' : 'Ask mentor'}</button>
+      <button disabled={busy || question.trim().length < 5}>{busy ? 'Searching the lesson…' : 'Find in lesson'}</button>
     </form>
     {error && <p role="alert">{error}</p>}
     {result && <div aria-live="polite">

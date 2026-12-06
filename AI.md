@@ -1,5 +1,13 @@
 # Coding Hubs audit working record
 
+## Coding Hub Learn release work — 2026-12-06
+
+- Checked production. The student portal and database readiness endpoint returned HTTP 200, and the release endpoint reported `cd5ad566c4f531d16e02b5a9436e2fd2dbedb531` with `catalog_ready: true`.
+- Checked the local release candidate for the LMS foundation, staff roles and audit log, organization import, student career profiles, video series and pilot readiness. Corrected the arrows and separators in the learning library and updated the platform status to reflect the implemented admin SEO report.
+- The enrolled pilot and video-series suites passed all 7 tests on an isolated SQLite test database. The pilot covered review and publication, blocked access before enrollment, resume, lesson search, quiz, progress, assignment review and access revocation. The video series suite covered sequential viewing progress and certificates.
+- The full local backend suite passed with 627 successful tests and 9 skips. Backend lint and migration detection passed. All 69 frontend unit tests passed, along with the production build and content, sitemap and SEO validation. The admin production build, mobile type check, and Android and iOS Expo exports passed.
+- The production pilot still requires approved curriculum and claims, an active course mapping and an authorized learner. Razorpay test-mode capture, staging email and Expo push delivery, and physical device checks remain external acceptance steps. See [the launch guide](docs/coding-hub-learn-launch.md) and [project status](docs/platform/PROJECT_STATUS.md).
+
 Updated: 2026-11-30 (Asia/Kolkata).
 
 Release authorization, 2026-12-01: the owner approved all three SEO content samples, requested all remaining substantive changes be pushed, and explicitly authorized merging and production deployment. The earlier approval requirement below is satisfied for this release. Identical untracked files with ` 2` names remain local.

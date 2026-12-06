@@ -53,7 +53,8 @@ async function send<T>(path: string, { timeoutMs = 12000, ...options }: ApiOptio
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   const headers = new Headers(options.headers)
   headers.set('Accept', 'application/json')
-  if (options.body) headers.set('Content-Type', 'application/json')
+  // A FormData body sets its own multipart boundary.
+  if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json')
   if (token) headers.set('Authorization', `Bearer ${token}`)
   try {
     const response = await fetch(base + path, { ...options, headers, signal: controller.signal, credentials: 'omit' })
@@ -121,6 +122,19 @@ export async function api<T>(path: string, options?: ApiOptions): Promise<T> {
 
 export function change<T>(path: string, method: 'PATCH' | 'POST', body: unknown, timeoutMs?: number) {
   return api<T>(path, { ...json(method, body), timeoutMs })
+}
+
+export function upload<T>(path: string, form: FormData) {
+  return api<T>(path, { method: 'POST', body: form, timeoutMs: 60000 })
+}
+
+export function remove(path: string) {
+  return api<null>(path, { method: 'DELETE' })
+}
+
+/** An image source for a private API file. Use it after a successful API call so the access token is current. */
+export function privateImage(path: string) {
+  return tokens ? { uri: base + path, headers: { Authorization: `Bearer ${tokens.access}` } } : undefined
 }
 
 export function certificateDownloadUrl(path: string) {

@@ -41,6 +41,8 @@ class RecordingProvider(FakeProvider):
         return super().generate(system, prompt, **kwargs)
 
 
+# These tests cover the AI features themselves, so they run with the master switch on.
+@override_settings(AI_FEATURES_ENABLED=True)
 class EvaluateAnswerTests(TestCase):
     @classmethod
     def setUpTestData(cls):

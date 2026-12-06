@@ -14,3 +14,5 @@ The default API base is `https://codinghubs.in/api`. For development, copy `.env
 Run `npm run typecheck`, `npm run bundle:android` and `npm run bundle:ios` to verify the source and platform bundles. Use Expo Go or a development build on each platform to exercise secure token storage, video, and reminder permissions on the device.
 
 See the [mobile pilot guide](../docs/coding-hub-learn-mobile.md) and [AGENTS.md](../AGENTS.md).
+
+The Career profile screen uses `expo-image-picker` (photo library only; camera and microphone permissions are removed) and `expo-document-picker`. Expo Go includes both. Rebuild development and store builds after pulling these dependencies.

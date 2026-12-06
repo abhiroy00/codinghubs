@@ -101,6 +101,15 @@ for (const pg of pages) {
   if (!html.includes('<html lang="en-IN">')) fail(`${where} missing lang="en-IN"`)
   for (const k of ['og:title', 'og:description', 'og:url', 'og:image']) if (!html.includes(`property="${k}"`)) fail(`${where} missing ${k}`)
   if (tag(/property="og:url" content="([^"]*)"/) !== pg.url) fail(`${where} og:url differs from canonical`)
+  // Structured data: at least one parseable JSON-LD block, and every item in it names a schema.org type.
+  const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  if (!ldBlocks.length) fail(`${where} has no JSON-LD structured data`)
+  for (const block of ldBlocks) {
+    let data
+    try { data = JSON.parse(block) } catch { fail(`${where} JSON-LD does not parse`); continue }
+    const items = [data].flat().flatMap((d) => d?.['@graph'] ?? [d])
+    if (!items.length || items.some((d) => !d?.['@type'])) fail(`${where} JSON-LD item without @type`)
+  }
   const ogImage = tag(/property="og:image" content="([^"]*)"/) ?? ''
   if (ogImage.startsWith(SITE) && !existsSync(path.join(dist, decodeURI(ogImage.slice(SITE.length))))) fail(`${where} og:image file missing: ${ogImage}`)
 

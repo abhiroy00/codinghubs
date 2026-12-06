@@ -89,6 +89,8 @@ class RulesTests(SimpleTestCase):
         self.assertFalse(is_repeat(QUESTIONS[3], asked))
 
 
+# These tests cover the AI features themselves, so they run with the master switch on.
+@override_settings(AI_FEATURES_ENABLED=True)
 class InterviewFlowTests(TestCase):
     @classmethod
     def setUpTestData(cls):
