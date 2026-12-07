@@ -1,6 +1,7 @@
 import uuid
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -86,6 +87,8 @@ class StudentProfile(models.Model):
     resume_name = models.CharField(max_length=120, blank=True)
     resume_size = models.PositiveIntegerField(default=0)
     resume_uploaded_at = models.DateTimeField(null=True, blank=True)
+    # How many days a week the learner aims to study; the dashboard shows progress against it.
+    weekly_goal_days = models.PositiveSmallIntegerField(default=5, validators=[MinValueValidator(1), MaxValueValidator(7)])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

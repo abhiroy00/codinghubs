@@ -11,6 +11,7 @@ from rest_framework.response import Response
 
 from apps.certificates.services import issue_direct
 from .access import accessible_courses
+from .activity import record_learning
 from .models import LearningCourse, VideoCourseCompletion, VideoLesson, VideoProgress
 from .views import PrivateLearningView
 
@@ -123,12 +124,15 @@ class VideoProgressView(PrivateLearningView):
             now = timezone.now()
             gap = min((now - row.reported_at).total_seconds(), MAX_GAP) if row.reported_at else 0
             position = min(int(data.validated_data['position']), video.duration_seconds)
+            watched_before = row.watched_seconds
             if position <= row.watched_seconds + gap * MAX_RATE + GRACE:
                 row.watched_seconds = max(row.watched_seconds, position)
             row.reported_at = now
             if not row.completed_at and row.watched_seconds >= video.duration_seconds * COMPLETE_RATIO:
                 row.completed_at = now
             row.save(update_fields=['watched_seconds', 'reported_at', 'completed_at'])
+            if row.watched_seconds > watched_before:
+                record_learning(request.user)
             if row.completed_at:
                 issue_completion_certificate(request.user, video.course)
         return Response(series_state(request.user, video.course))

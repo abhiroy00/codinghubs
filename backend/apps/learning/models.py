@@ -375,3 +375,14 @@ class VideoCourseCompletion(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['user', 'course'], name='learning_video_completion')]
+
+
+class LearningDay(models.Model):
+    """One row per learner per local day with learning activity. Streaks and weekly goals are counted from these."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='learning_days')
+    day = models.DateField()
+    actions = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ['-day']
+        constraints = [models.UniqueConstraint(fields=['user', 'day'], name='learning_day_once')]

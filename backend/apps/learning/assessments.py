@@ -10,6 +10,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
+from .activity import record_learning
 from .models import AssignmentReview, AssignmentSubmission, Module, Progress, QuizAttempt
 from .access import accessible_courses, accessible_lesson
 
@@ -123,6 +124,7 @@ class SubmissionsView(PrivateAssessmentView):
                     repository_url=values['repository_url'], assignment_snapshot={'title': concept.published['title'], 'assignment': deepcopy(assignment)})
         except IntegrityError:
             return Response({'detail': 'Another submission was saved. Reload your assignment history before retrying.'}, status=409)
+        record_learning(request.user)
         return Response(submission_payload(submission), status=201)
 
 

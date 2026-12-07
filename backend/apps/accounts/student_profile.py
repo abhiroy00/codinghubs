@@ -112,7 +112,7 @@ class StudentProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = StudentProfile
         fields = ('headline', 'location', 'about', 'education', 'experience', 'skills', 'career_interests',
-                  'github_url', 'linkedin_url', 'portfolio_url', 'has_photo', 'resume', 'updated_at')
+                  'github_url', 'linkedin_url', 'portfolio_url', 'weekly_goal_days', 'has_photo', 'resume', 'updated_at')
         read_only_fields = ('updated_at',)
 
     def get_has_photo(self, profile):
