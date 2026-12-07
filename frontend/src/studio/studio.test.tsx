@@ -120,6 +120,14 @@ beforeEach(() => {
     },
   );
 });
+// The workspace fills the editor from the loaded session after it first renders. Typing before that would be
+// overwritten, so tests wait for the saved code ("pass") before editing.
+async function loadedEditor() {
+  const editor = (await screen.findByLabelText("Interview code editor")) as HTMLTextAreaElement;
+  await waitFor(() => expect(editor.value).toBe("pass"));
+  return editor;
+}
+
 describe("Interview Studio workflows", () => {
   it("shows honest new-account metrics and an actionable empty state", async () => {
     shell(<Dashboard />);
@@ -210,7 +218,7 @@ describe("Interview Studio workflows", () => {
       </Routes>,
       "/session/example-session",
     );
-    const editor = await screen.findByLabelText("Interview code editor");
+    const editor = await loadedEditor();
     fireEvent.change(editor, { target: { value: "print(1)" } });
     fireEvent.click(screen.getByRole("button", { name: /Run samples/ }));
     await screen.findByText(/Test 1 · Passed/);
@@ -234,7 +242,7 @@ describe("Interview Studio workflows", () => {
       </Routes>,
       "/session/example-session",
     );
-    const editor = await screen.findByLabelText("Interview code editor");
+    const editor = await loadedEditor();
     fireEvent.change(editor, { target: { value: "my unsaved work" } });
     fireEvent.click(screen.getByRole("button", { name: /Run samples/ }));
     await screen.findByRole("alert");
