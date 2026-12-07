@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { User } from '../../frontend/src/lib/types'
 import type { Course } from '../../frontend/src/lib/types'
 import type { CatalogCourse, Enrollment, Page } from './StudentPortal'
+import { courseStudyLink, enrollmentStudyLink } from './course-links'
 import type { Dashboard } from './Dashboard'
 import { clock, Player, useSeriesPlayback, type Series } from './VideoSeries'
 import { LearnerAvatar, PortalIcon, type IconName } from './portal-visuals'
@@ -43,7 +44,7 @@ function DashboardPlaylist({ initial, slug }: { initial: Series; slug: string })
       : <VideoPoster title={current.title} label={`Episode ${current.number}`} onPlay={() => setPlaying(true)} />) : <p className="lp-preview-unavailable">This video is currently unavailable.</p>}
     <div className="lp-preview-body">
       <h2 id="lp-preview-heading">{series.course.title}</h2>
-      <p>{series.progress.total} lessons ? {clock(series.videos.reduce((sum, video) => sum + video.duration_seconds, 0))} total runtime</p>
+      <p>{series.progress.total} lessons · {clock(series.videos.reduce((sum, video) => sum + video.duration_seconds, 0))} total runtime</p>
       <div className="lp-progress-row"><progress aria-label="Video series progress" value={percent} max={100} /><span>{percent}% complete</span></div>
       {error && <p role="alert">{error}</p>}
       <ol className="lp-episodes">{series.videos.slice(0, 5).map(video => <li key={video.id} className={video.id === current?.id ? 'lp-current-episode' : undefined}>
@@ -78,17 +79,14 @@ function SchoolPreview() {
 
 export function DashboardHome({ user, dashboard }: { user: User; dashboard: ReturnType<typeof usePortalData<Dashboard>> }) {
   const learning = usePortalData<Page<Enrollment>>('/lms/v1/my-learning/')
-  const catalog = usePortalData<CatalogCourse[]>('/learning/courses/')
+  const catalog = usePortalData<CatalogCourse[]>('/learning/courses/?student=1')
   const commerce = usePortalData<Page<Course> | Course[]>('/courses/')
   const enrollments = learning.data?.results ?? []
   const activeLesson = dashboard.data?.continue.find(item => item.course_slug)
-  const resume = enrollments.find(entry => entry.availability === 'ready' && entry.learning_course_slug && entry.resume_lesson_slug)
   const series = enrollments.find(entry => entry.availability === 'ready' && entry.learning_course_slug && entry.video_series?.published_videos)
-  const seriesSlug = series?.learning_course_slug ?? catalog.data?.find(course => course.video_count && !course.requires_enrollment)?.slug
+  const seriesSlug = series?.learning_course_slug ?? catalog.data?.find(course => course.video_count && courseStudyLink(course))?.slug
   const resumeLink = activeLesson ? `/lms/learn/${activeLesson.course_slug}/${activeLesson.slug}/`
-    : resume ? `/lms/learn/${resume.learning_course_slug}/${resume.resume_lesson_slug}/`
-    : series ? `/lms/videos/${series.learning_course_slug}`
-    : learning.data?.count ? '/lms/my-learning' : '/lms/catalog'
+    : enrollments.map(enrollmentStudyLink).find(Boolean) ?? (seriesSlug ? `/lms/videos/${seriesSlug}` : '/lms/catalog')
   const courses = Array.isArray(commerce.data) ? commerce.data : commerce.data?.results ?? []
   const featured = [...courses].sort((a, b) => {
     const priority = (slug: string) => (recommended.indexOf(slug) + 1 || recommended.length + 1)
@@ -135,7 +133,10 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
           const total = (enrollment?.progress?.published_lessons ?? 0) + (enrollment?.video_series?.published_videos ?? 0)
           const complete = (enrollment?.progress?.completed_lessons ?? 0) + (enrollment?.video_series?.completed_videos ?? 0)
           const percent = total ? Math.round(complete / total * 100) : 0
-          return <Link key={path.slug} className="lp-path-card" to={path.to ?? `/lms/learn/${path.slug}/`}>
+          const destination = (enrollment && enrollmentStudyLink(enrollment)) ||
+            (course && (courseStudyLink(course) || (course.commerce_course_slug && `/enroll/${course.commerce_course_slug}`))) ||
+            path.to || `/lms/learn/${path.slug}/`
+          return <Link key={path.slug} className="lp-path-card" to={destination}>
             <PortalIcon name={path.icon} /><h3>{path.title}</h3>
             <p>{course?.effort_hours ? `${course.effort_hours} hrs · ${course.level}` : 'View learning path'}</p>
             <div className="lp-progress-row"><progress value={percent} max={100} aria-label={`${path.title} progress`} /><span>{percent}%</span></div>
@@ -147,12 +148,19 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
         <div className="lp-section-heading"><h2 id="lp-courses-heading">Popular Courses</h2>
           <Link className="lp-card-link" to="/courses/">View all <PortalIcon name="arrow" /></Link></div>
         <RequestStatus {...commerce} />
-        {featured.length ? <div className="lp-home-cards">{featured.map((course, index) => <article key={course.slug} className="lp-featured-card">
-          <PortalIcon name={paths[index].icon} />
-          <h3><Link to={`/courses/${course.slug}/`}>{course.name}</Link></h3>
-          <p>{course.duration_display || course.category_name}</p>
-          <Link className="lp-enroll" to={`/enroll/${course.slug}`} aria-label={`Enroll in ${course.name}`}>Enroll</Link>
-        </article>)}</div> : commerce.data && <p><Link to="/courses/">Browse available programs</Link></p>}
+        {featured.length ? <div className="lp-home-cards">{featured.map((course, index) => {
+          const enrollment = enrollments.find(entry => entry.course_slug === course.slug)
+          const learningCourse = catalog.data?.find(entry => entry.commerce_course_slug === course.slug)
+          const study = (enrollment && enrollmentStudyLink(enrollment)) || (learningCourse && courseStudyLink(learningCourse))
+          return <article key={course.slug} className="lp-featured-card">
+            <PortalIcon name={paths[index].icon} />
+            <h3><Link to={study || `/courses/${course.slug}/`}>{course.name}</Link></h3>
+            <p>{course.duration_display || course.category_name}</p>
+            <Link className="lp-enroll" to={study || `/enroll/${course.slug}`} aria-label={`${study ? 'Open' : 'Enroll in'} ${course.name}`}>
+              {study ? 'Open course' : 'Enroll'}
+            </Link>
+          </article>
+        })}</div> : commerce.data && <p><Link to="/courses/">Browse available programs</Link></p>}
       </section>
     </div>
     {seriesSlug ? <LessonPreview key={seriesSlug} slug={seriesSlug} /> : <SchoolPreview />}
