@@ -110,8 +110,8 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
       </div>
       {(dashboard.error || learning.error) && <RequestStatus {...(dashboard.error ? dashboard : learning)} />}
       <dl className="lp-metrics">{stats.map(stat => <div key={stat.icon}>
-        <span className="lp-metric-icon"><PortalIcon name={stat.icon} /></span>
-        <dt>{stat.label}</dt><dd>{stat.value ?? '—'}</dd>
+        <dt><span className="lp-metric-icon"><PortalIcon name={stat.icon} /></span>{stat.label}</dt>
+        <dd>{stat.value ?? '—'}</dd>
       </div>)}</dl>
 
       <section className="lp-hero" aria-labelledby="lp-hero-heading">
