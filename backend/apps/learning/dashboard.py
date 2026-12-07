@@ -1,7 +1,8 @@
 """The learner's dashboard: streak, weekly goal, work to continue, classes, and recent activity in one request."""
+from collections import Counter
 from datetime import timedelta
 
-from django.db.models import Exists, F
+from django.db.models import Count, Exists, F, Sum
 from django.utils import timezone
 from rest_framework import permissions
 from rest_framework.response import Response
@@ -10,10 +11,10 @@ from apps.accounts.models import StudentProfile
 from apps.batches.models import ClassNotification, Session
 from apps.batches.views import session_membership, session_payload
 from apps.certificates.models import Certificate
-from .access import accessible_concepts
+from .access import accessible_concepts, accessible_courses
 from .activity import streaks
 from .assessments import passed_assignments
-from .models import AssignmentSubmission, LearningDay, Progress, QuizAttempt, VideoProgress
+from .models import AssignmentSubmission, Concept, LearningDay, Progress, QuizAttempt, VideoCourseCompletion, VideoProgress
 from .views import PrivateLearningView
 
 CLASS_WINDOW_DAYS = 14
@@ -65,6 +66,26 @@ def recent_activity(user, limit=8):
     return sorted(events, key=lambda event: event['at'], reverse=True)[:limit]
 
 
+def learning_totals(user):
+    course_key = 'chapter__module__course_id'
+    published = Concept.objects.filter(
+        accessible_courses(user, 'chapter__module__course__'), version__gt=0,
+    ).order_by()
+    lesson_totals = dict(published.values(course_key).annotate(total=Count('pk')).values_list(course_key, 'total'))
+    finished_lessons = Counter(
+        course_id for course_id, parts in Progress.objects.filter(
+            user=user, concept_id__in=published.values('pk'),
+            version=F('concept__version'), best_score__gte=80,
+        ).values_list(f'concept__{course_key}', 'parts') if len(set(parts)) == 4
+    )
+    finished_courses = {course_id for course_id, total in lesson_totals.items() if finished_lessons[course_id] == total}
+    finished_courses.update(VideoCourseCompletion.objects.filter(user=user).values_list('course_id', flat=True))
+    return {
+        'completed_courses': len(finished_courses),
+        'watched_seconds': VideoProgress.objects.filter(user=user).aggregate(total=Sum('watched_seconds', default=0))['total'],
+    }
+
+
 class DashboardView(PrivateLearningView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -81,6 +102,7 @@ class DashboardView(PrivateLearningView):
                     .select_related('batch__classroom').order_by('starts_at')[:5])
         return Response({
             'today': today,
+            **learning_totals(user),
             'streak': {'current': current, 'longest': longest, 'active_today': today in days},
             'goal': {'days_per_week': profile.weekly_goal_days if profile else 5,
                      'active_days': sum(day in days for day in week),

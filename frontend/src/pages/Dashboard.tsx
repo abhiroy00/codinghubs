@@ -167,7 +167,7 @@ export function Dashboard({ embedded = false }: {embedded?:boolean} = {}) {
         <header className="db-hello">
           {embedded ? <h2 id="pf-section-title">Your learning dashboard</h2> : <h1>Hi {name} <span aria-hidden="true">👋</span></h1>}
           <p>Welcome back to Coding Hubs</p>
-          <Link className="db-btn" to="/lms/">Open My Learning</Link>
+          <Link className="db-btn" to="/lms/my-learning">Open My Learning</Link>
         </header>
 
         <nav className="db-tabs" aria-label="Dashboard sections">

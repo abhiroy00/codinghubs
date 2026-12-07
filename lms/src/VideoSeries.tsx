@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { RequestStatus, usePortalData } from './portal-data'
 
@@ -15,7 +15,7 @@ interface Video {
   youtube_id: string | null
 }
 
-interface Series {
+export interface Series {
   course: { slug: string; title: string; summary: string }
   videos: Video[]
   progress: { completed: number; total: number }
@@ -35,7 +35,11 @@ interface YouTubeApi {
     width: string
     height: string
     playerVars: Record<string, number | string>
-    events: { onStateChange: (event: { data: number }) => void }
+    events: {
+      onReady: (event: { target: YouTubePlayer }) => void
+      onStateChange: (event: { data: number }) => void
+      onError: () => void
+    }
   }) => YouTubePlayer
 }
 
@@ -52,30 +56,37 @@ const SEEK_TOLERANCE = 3
 let youtubeApi: Promise<YouTubeApi> | undefined
 
 function loadYouTube() {
-  youtubeApi ??= new Promise(resolve => {
+  youtubeApi ??= new Promise<YouTubeApi>((resolve, reject) => {
     if (window.YT?.Player) return resolve(window.YT)
     const previous = window.onYouTubeIframeAPIReady
     window.onYouTubeIframeAPIReady = () => { previous?.(); resolve(window.YT!) }
     const script = document.createElement('script')
     script.src = 'https://www.youtube.com/iframe_api'
+    script.onerror = () => {
+      script.remove()
+      window.onYouTubeIframeAPIReady = previous
+      youtubeApi = undefined
+      reject(new Error('Could not load the YouTube player.'))
+    }
     document.head.append(script)
   })
   return youtubeApi
 }
 
-function clock(seconds: number) {
+export function clock(seconds: number) {
   const s = Math.floor(seconds)
   const parts = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
   return (parts[0] ? parts : parts.slice(1)).map((n, i) => i ? String(n).padStart(2, '0') : String(n)).join(':')
 }
 
-function Player({ video, onReport }: { video: Video; onReport: (position: number, ended: boolean) => Promise<void> }) {
+export function Player({ video, onReport, autoPlay = false }: { video: Video; autoPlay?: boolean; onReport: (position: number, ended: boolean) => Promise<void> }) {
   const host = useRef<HTMLDivElement>(null)
   const furthest = useRef(video.watched_seconds)
   const report = useRef(onReport)
   // Read through a ref so finishing the video mid-playback does not recreate the player.
   const completed = useRef(video.completed)
   const [notice, setNotice] = useState('')
+  const [unavailable, setUnavailable] = useState(false)
   report.current = onReport
   completed.current = video.completed
 
@@ -105,8 +116,12 @@ function Player({ video, onReport }: { video: Video; onReport: (position: number
         videoId: video.youtube_id!,
         width: '100%',
         height: '100%',
-        playerVars: { rel: 0, playsinline: 1, modestbranding: 1, origin: window.location.origin },
+        playerVars: { autoplay: Number(autoPlay), rel: 0, playsinline: 1, modestbranding: 1, origin: window.location.origin },
         events: {
+          onReady: ({ target }) => {
+            if (!completed.current && furthest.current > 0) target.seekTo(furthest.current, true)
+          },
+          onError: () => { stop(); setUnavailable(true) },
           onStateChange: ({ data }) => {
             stop()
             if (guard()) return
@@ -118,23 +133,25 @@ function Player({ video, onReport }: { video: Video; onReport: (position: number
           },
         },
       })
-    })
+    }).catch(() => { if (!cancelled) setUnavailable(true) })
     return () => { cancelled = true; stop(); player?.destroy() }
-  }, [video.youtube_id, video.duration_seconds])
+  }, [video.youtube_id, video.duration_seconds, autoPlay])
 
   return <div className="lp-video">
     <div className="lp-video-frame"><div ref={host} title={video.title} /></div>
-    {notice && <p role="status" className="lp-muted">{notice}</p>}
+    {unavailable ? <p role="status" className="lp-muted">The embedded player is unavailable.{' '}
+      <a href={`https://www.youtube.com/watch?v=${video.youtube_id}`} target="_blank" rel="noreferrer">Watch on YouTube</a>.
+      Progress is saved while watching inside the LMS.</p>
+      : notice && <p role="status" className="lp-muted">{notice}</p>}
   </div>
 }
 
-function SeriesPlayer({ initial }: { initial: Series }) {
+export function useSeriesPlayback(initial: Series, episode = 0) {
   const [series, setSeries] = useState(initial)
   const [selected, setSelected] = useState(() =>
-    (initial.videos.find(v => v.unlocked && !v.completed) ?? initial.videos[0])?.id)
+    (initial.videos.find(v => v.id === episode && v.unlocked) ?? initial.videos.find(v => v.unlocked && !v.completed) ?? initial.videos[0])?.id)
   const [error, setError] = useState('')
   const current = series.videos.find(v => v.id === selected)
-  const { completed, total } = series.progress
 
   async function report(video: Video, position: number, ended: boolean) {
     try {
@@ -148,10 +165,17 @@ function SeriesPlayer({ initial }: { initial: Series }) {
     }
   }
 
+  return { series, current, select: setSelected, error, report }
+}
+
+function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }) {
+  const { series, current, select, error, report } = useSeriesPlayback(initial, episode)
+  const { completed, total } = series.progress
+
   return <div className="lp-page">
     <div className="lp-heading">
       <div><p className="lp-muted">Video series</p><h1>{series.course.title}</h1></div>
-      <Link to="/lms/" className="lp-button lp-secondary">My Learning</Link>
+      <Link to="/lms/my-learning" className="lp-button lp-secondary">My Learning</Link>
     </div>
     <section className="lp-panel lp-series-progress" aria-label="Series progress">
       <label htmlFor="series-progress">{completed} of {total} videos complete</label>
@@ -179,8 +203,8 @@ function SeriesPlayer({ initial }: { initial: Series }) {
         <nav className="lp-panel lp-playlist" aria-label="Videos in this series">
           <h2>Playlist</h2>
           <ol>{series.videos.map(video => <li key={video.id}>
-            <button type="button" disabled={!video.unlocked} aria-current={video.id === selected ? 'true' : undefined}
-              onClick={() => setSelected(video.id)}>
+            <button type="button" disabled={!video.unlocked} aria-current={video.id === current?.id ? 'true' : undefined}
+              onClick={() => select(video.id)}>
               <span className="lp-playlist-state" aria-hidden="true">{video.completed ? '✓' : video.unlocked ? '▶' : '🔒'}</span>
               <span><strong>{video.number}. {video.title}</strong>
                 <small>{clock(video.duration_seconds)} · {video.completed ? 'Completed' : video.unlocked ? 'Unlocked' : 'Locked'}</small></span>
@@ -193,8 +217,10 @@ function SeriesPlayer({ initial }: { initial: Series }) {
 
 export function VideoSeries() {
   const { course = '' } = useParams()
+  const [params] = useSearchParams()
+  const episode = Number(params.get('episode'))
   const series = usePortalData<Series>(`/learning/courses/${encodeURIComponent(course)}/videos/`)
-  if (series.data) return <SeriesPlayer key={course} initial={series.data} />
+  if (series.data) return <SeriesPlayer key={`${course}:${episode}`} initial={series.data} episode={episode} />
   return <div className="lp-page"><h1>Video series</h1><RequestStatus {...series} />
     {series.error && <Link to="/lms/catalog">Back to the catalog</Link>}
   </div>
