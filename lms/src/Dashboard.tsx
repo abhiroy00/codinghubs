@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
-import { RequestStatus, usePortalData } from './portal-data'
+import { RequestStatus, type usePortalData } from './portal-data'
 
 interface LessonRef { title: string; slug: string; course_slug: string | null }
 interface ClassRow { id: number; title: string; starts_at: string; ends_at: string; batch: string; mode: 'online' | 'offline'; classroom: { name: string } | null }
 
 export interface Dashboard {
   today: string
+  completed_courses?: number
+  watched_seconds?: number
   streak: { current: number; longest: number; active_today: boolean }
   goal: { days_per_week: number; active_days: number; week: { date: string; active: boolean }[] }
   continue: (LessonRef & { parts_done: number; best_score: number })[]
@@ -61,8 +63,7 @@ function Goal({ goal, onSaved }: { goal: Dashboard['goal']; onSaved: () => void 
   </section>
 }
 
-export function DashboardSummary() {
-  const dashboard = usePortalData<Dashboard>('/lms/v1/dashboard/')
+export function DashboardSummary({ dashboard }: { dashboard: ReturnType<typeof usePortalData<Dashboard>> }) {
   const data = dashboard.data
   if (!data) return <RequestStatus {...dashboard} />
   const work = data.awaiting_review.length + data.resubmit.length

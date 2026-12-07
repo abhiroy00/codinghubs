@@ -7,7 +7,7 @@ html body,
 html body :not(code,pre,kbd,samp,pre *,code *,.monaco-editor,.monaco-editor *):not(#_){font-family:'Poppins','Poppins Fallback','Noto Sans Devanagari',system-ui,sans-serif!important}
 
 /* Headings: 32px, easing down to 28px on small phones. */
-html body main :is(h1,h2):not(#_),
+html body main:not(.lp-home) :is(h1,h2):not(#_),
 html body :is(.display-xl,.display-lg,.display-md,.h2):not(#_){font-size:clamp(28px,24px + 1.2vw,32px)!important;line-height:1.25}
 h1,h2,h3,h4,h5,h6,.h2,.display-xl,.display-lg,.display-md,.font-display{font-weight:600!important;letter-spacing:-.02em}
 h1,main h2,.display-xl,.display-lg{letter-spacing:-.03em!important}
@@ -16,10 +16,10 @@ h1,main h2,.display-xl,.display-lg{letter-spacing:-.03em!important}
 html body main :is(h1,h2) :is(span,em):not(#_){font-size:inherit!important}
 
 /* Titles of sidebar and form cards are sub-headings, even where the markup uses h2. */
-html body main :is(aside h2,.form-head h2):not(#_){font-size:21px!important;line-height:1.35}
+html body main:not(.lp-home) :is(aside h2,.form-head h2):not(#_){font-size:21px!important;line-height:1.35}
 
 /* Sub-headings. */
-html body main h3:not(#_){font-size:21px!important;line-height:1.35}
+html body main:not(.lp-home) h3:not(#_){font-size:21px!important;line-height:1.35}
 
 /* Paragraphs. Small uppercase labels above headings (kickers / eyebrows) keep their own style. */
 html body p:not([class*='kicker'],[class*='eyebrow'],#_){font-size:14px!important;line-height:1.7}

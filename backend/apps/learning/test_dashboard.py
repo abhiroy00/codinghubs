@@ -12,7 +12,7 @@ from apps.accounts.models import StudentProfile
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
 from .activity import record_learning, streaks
-from .models import AssignmentSubmission, Chapter, Concept, LearningCourse, LearningDay, Module, empty_content
+from .models import AssignmentSubmission, Chapter, Concept, LearningCourse, LearningDay, Module, Progress, VideoLesson, VideoProgress, empty_content
 
 URL = '/api/lms/v1/dashboard/'
 
@@ -80,6 +80,21 @@ class DashboardTests(TestCase):
         StudentProfile.objects.create(user=self.student, weekly_goal_days=3)
         self.assertEqual(self.api.get(URL).json()['goal']['days_per_week'], 3)
         self.assertEqual(self.api.patch('/api/auth/profile/student/', {'weekly_goal_days': 8}, format='json').status_code, 400)
+
+    def test_dashboard_totals_are_scoped_to_the_learner(self):
+        course = self.lesson.chapter.module.course
+        video = VideoLesson.objects.create(course=course, position=1, title='Functions', duration_seconds=240)
+        VideoProgress.objects.create(user=self.student, video=video, watched_seconds=120)
+        VideoProgress.objects.create(user=get_user_model().objects.create_user('other'), video=video, watched_seconds=180)
+        parts = ['concept', 'example', 'practice', 'review']
+        Progress.objects.create(user=self.student, concept=self.lesson, version=1, parts=parts, best_score=90)
+        Progress.objects.create(user=self.student, concept=self.reviewed, version=0, parts=parts, best_score=90)
+        data = self.api.get(URL).json()
+        self.assertEqual((data['completed_courses'], data['watched_seconds']), (0, 120))
+
+        Progress.objects.filter(user=self.student, concept=self.reviewed).update(version=1)
+        data = self.api.get(URL).json()
+        self.assertEqual((data['completed_courses'], data['watched_seconds']), (1, 120))
 
     def test_pending_assignments_follow_the_latest_submission(self):
         data = self.api.get(URL).json()

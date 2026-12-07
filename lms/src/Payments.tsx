@@ -26,7 +26,7 @@ export function Payments() {
         <p>Order placed {new Date(order.created_at).toLocaleDateString('en-IN')}</p>
         <p>Order reference {order.order_reference}</p>
         {order.payment_reference && <p>Payment reference {order.payment_reference}</p>}
-        {order.access_active ? <Link to="/lms/">Open My Learning</Link> : <p>Course access is unavailable.</p>}
+        {order.access_active ? <Link to="/lms/my-learning">Open My Learning</Link> : <p>Course access is unavailable.</p>}
       </article>)}</div>
       {(orders.data.previous || orders.data.next) && <nav className="lp-actions" aria-label="Payment history pages">
         <button className="lp-button lp-secondary" disabled={!orders.data.previous} onClick={() => setPage(page - 1)}>Previous</button>

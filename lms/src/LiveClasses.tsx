@@ -9,7 +9,7 @@ interface LiveClass {
 }
 interface Notice { id: number; label: string; title: string; created_at: string; starts_at: string; read_at: string | null }
 interface Page<T> { results: T[]; previous: string | null; next: string | null }
-interface Inbox extends Page<Notice> { unread_count: number }
+export interface Inbox extends Page<Notice> { unread_count: number }
 interface Preferences { email_enabled: boolean; email_available: boolean }
 const format = new Intl.DateTimeFormat('en-IN', { timeStyle: 'short', dateStyle: 'medium', timeZone: 'Asia/Kolkata' })
 const time = (date: string) => format.format(new Date(date))
