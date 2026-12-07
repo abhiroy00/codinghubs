@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 from .models import Concept, LearningCourse, Module, Progress, QuizAttempt, VideoLesson
 from .assessments import passed_assignments
 from .access import accessible_concepts, accessible_courses, accessible_lesson, can_preview
+from .activity import record_learning
 from .quality import PARTS
 
 
@@ -163,6 +164,7 @@ class ProgressView(PrivateLearningView):
         for k, v in data.items():
             setattr(p, k, list(dict.fromkeys(v)) if k == 'parts' else v)
         p.save()
+        record_learning(request.user)
         return Response(progress_data(p))
 
 
@@ -189,4 +191,5 @@ class QuizView(PrivateLearningView):
         p.version = concept.version
         p.best_score = max(p.best_score, score)
         p.save()
+        record_learning(request.user)
         return Response({'score': score, 'feedback': [{'correct': c, 'explanation': q['explanation']} for c, q in zip(correct, quiz)], 'progress': progress_data(p)})

@@ -1,0 +1,93 @@
+"""The learner's dashboard: streak, weekly goal, work to continue, classes, and recent activity in one request."""
+from datetime import timedelta
+
+from django.db.models import Exists, F
+from django.utils import timezone
+from rest_framework import permissions
+from rest_framework.response import Response
+
+from apps.accounts.models import StudentProfile
+from apps.batches.models import ClassNotification, Session
+from apps.batches.views import session_membership, session_payload
+from apps.certificates.models import Certificate
+from .access import accessible_concepts
+from .activity import streaks
+from .assessments import passed_assignments
+from .models import AssignmentSubmission, LearningDay, Progress, QuizAttempt, VideoProgress
+from .views import PrivateLearningView
+
+CLASS_WINDOW_DAYS = 14
+
+
+def lesson_ref(concept):
+    course = concept.chapter.module.course
+    return {'title': concept.published.get('title', concept.title), 'slug': concept.slug, 'course_slug': course.slug if course else None}
+
+
+def pending_work(user):
+    current = accessible_concepts(user, 'concept__')
+    submissions = (AssignmentSubmission.objects.filter(current, user=user, concept_version=F('concept__version'))
+                   .select_related('concept__chapter__module__course').order_by('-submitted_at'))
+    passed = passed_assignments(user)
+    awaiting, resubmit, seen = [], [], set()
+    for submission in submissions:
+        concept = submission.concept
+        if concept.pk in seen:
+            continue
+        seen.add(concept.pk)
+        # The newest submission for the current lesson version decides what the learner should do next.
+        if submission.status == 'submitted':
+            awaiting.append({**lesson_ref(concept), 'submitted_at': submission.submitted_at})
+        elif (concept.pk, concept.version) not in passed:
+            resubmit.append({**lesson_ref(concept), 'score': submission.score, 'reviewed_at': submission.reviewed_at})
+    in_progress = []
+    for row in (Progress.objects.filter(current, user=user, version=F('concept__version'))
+                .select_related('concept__chapter__module__course').order_by('-updated_at')[:20]):
+        if len(set(row.parts)) < 4 or row.best_score < 80:
+            in_progress.append({**lesson_ref(row.concept), 'parts_done': len(set(row.parts)), 'best_score': row.best_score})
+        if len(in_progress) == 3:
+            break
+    return {'continue': in_progress, 'awaiting_review': awaiting[:5], 'resubmit': resubmit[:5]}
+
+
+def recent_activity(user, limit=8):
+    events = []
+    for attempt in QuizAttempt.objects.filter(user=user).select_related('concept').order_by('-created_at')[:limit]:
+        events.append({'kind': 'quiz', 'title': attempt.concept.published.get('title', attempt.concept.title),
+                       'detail': f'Quiz score {attempt.score}%', 'at': attempt.created_at})
+    for submission in AssignmentSubmission.objects.filter(user=user).select_related('concept').order_by('-submitted_at')[:limit]:
+        title = submission.assignment_snapshot.get('title') or submission.concept.title
+        events.append({'kind': 'assignment', 'title': title, 'detail': 'Assignment submitted', 'at': submission.submitted_at})
+        if submission.reviewed_at:
+            events.append({'kind': 'review', 'title': title, 'detail': f'Assignment reviewed: {submission.score}%', 'at': submission.reviewed_at})
+    for row in VideoProgress.objects.filter(user=user, completed_at__isnull=False).select_related('video').order_by('-completed_at')[:limit]:
+        events.append({'kind': 'video', 'title': row.video.title, 'detail': 'Video completed', 'at': row.completed_at})
+    return sorted(events, key=lambda event: event['at'], reverse=True)[:limit]
+
+
+class DashboardView(PrivateLearningView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        user, now = request.user, timezone.now()
+        today = timezone.localdate()
+        days = list(LearningDay.objects.filter(user=user, day__gte=today - timedelta(days=400)).values_list('day', flat=True))
+        current, longest = streaks(days, today)
+        monday = today - timedelta(days=today.weekday())
+        week = [monday + timedelta(days=offset) for offset in range(7)]
+        profile = StudentProfile.objects.filter(user=user).only('weekly_goal_days').first()
+        sessions = (Session.objects.filter(Exists(session_membership(user)), batch__is_active=True, cancelled=False,
+                                           ends_at__gt=now, starts_at__lt=now + timedelta(days=CLASS_WINDOW_DAYS))
+                    .select_related('batch__classroom').order_by('starts_at')[:5])
+        return Response({
+            'today': today,
+            'streak': {'current': current, 'longest': longest, 'active_today': today in days},
+            'goal': {'days_per_week': profile.weekly_goal_days if profile else 5,
+                     'active_days': sum(day in days for day in week),
+                     'week': [{'date': day, 'active': day in days} for day in week]},
+            **pending_work(user),
+            'upcoming_classes': [session_payload(session, now, include_link=False) for session in sessions],
+            'recent_activity': recent_activity(user),
+            'certificates': Certificate.objects.filter(user=user, status=Certificate.VALID).count(),
+            'unread_notifications': ClassNotification.objects.filter(user=user, read_at__isnull=True).count(),
+        })

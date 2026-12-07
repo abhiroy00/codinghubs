@@ -5,6 +5,7 @@ import { useAuth } from '../../frontend/src/lib/auth-context'
 import type { User } from '../../frontend/src/lib/types'
 import { Learning } from '../../frontend/src/learning/Learning'
 import { LiveClasses } from './LiveClasses'
+import { DashboardSummary } from './Dashboard'
 import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
@@ -79,6 +80,8 @@ function MyLearning() {
   const courses = usePortalData<Page<Enrollment>>(`/lms/v1/my-learning/?page=${page}`)
   return <div className="lp-page">
     <div className="lp-heading"><h1>My Learning</h1><Link to="/lms/catalog" className="lp-button lp-secondary">Browse courses</Link></div>
+    <DashboardSummary />
+    <h2>Your courses</h2>
     <RequestStatus {...courses} />
     {courses.data && <>
       {courses.data.count ? <div className="lp-grid">
