@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { RequestStatus, usePortalData } from './portal-data'
+import { PortalIcon } from './portal-visuals'
 
 interface Video {
   id: number
@@ -87,6 +88,7 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
   const completed = useRef(video.completed)
   const [notice, setNotice] = useState('')
   const [unavailable, setUnavailable] = useState(false)
+  const [ready, setReady] = useState(false)
   report.current = onReport
   completed.current = video.completed
 
@@ -119,6 +121,7 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
         playerVars: { autoplay: Number(autoPlay), rel: 0, playsinline: 1, modestbranding: 1, origin: window.location.origin },
         events: {
           onReady: ({ target }) => {
+            setReady(true)
             if (!completed.current && furthest.current > 0) target.seekTo(furthest.current, true)
           },
           onError: () => { stop(); setUnavailable(true) },
@@ -138,7 +141,10 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
   }, [video.youtube_id, video.duration_seconds, autoPlay])
 
   return <div className="lp-video">
-    <div className="lp-video-frame"><div ref={host} title={video.title} /></div>
+    <div className="lp-video-frame">
+      <div ref={host} title={video.title} />
+      {!ready && !unavailable && <p className="lp-video-loading" role="status">Loading video...</p>}
+    </div>
     {unavailable ? <p role="status" className="lp-muted">The embedded player is unavailable.{' '}
       <a href={`https://www.youtube.com/watch?v=${video.youtube_id}`} target="_blank" rel="noreferrer">Watch on YouTube</a>.
       Progress is saved while watching inside the LMS.</p>
@@ -159,7 +165,7 @@ export function useSeriesPlayback(initial: Series, episode = 0) {
       setSeries(data)
       setError('')
       const next = data.videos.find(v => v.number === video.number + 1)
-      if (ended && next?.unlocked) setSelected(next.id)
+      if (ended && next?.unlocked) setSelected(selectedId => selectedId === video.id ? next.id : selectedId)
     } catch {
       setError('Your progress could not be saved. Check your connection; playback can continue.')
     }
@@ -172,44 +178,41 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
   const { series, current, select, error, report } = useSeriesPlayback(initial, episode)
   const { completed, total } = series.progress
 
-  return <div className="lp-page">
+  return <div className="lp-page lp-watch-page">
     <div className="lp-heading">
-      <div><p className="lp-muted">Video series</p><h1>{series.course.title}</h1></div>
+      <h1>{series.course.title}</h1>
       <Link to="/lms/my-learning" className="lp-button lp-secondary">My Learning</Link>
     </div>
-    <section className="lp-panel lp-series-progress" aria-label="Series progress">
-      <label htmlFor="series-progress">{completed} of {total} videos complete</label>
-      <progress id="series-progress" max={Math.max(1, total)} value={completed} />
-      {series.certificate ? <div className="lp-certificate-note" role="status">
-        <strong>Series complete. Your certificate has been issued.</strong>
-        <span>Certificate ID {series.certificate.code}</span>
-        <Link className="lp-button" to="/lms/certificates">View certificate</Link>
-      </div> : total > 0 && <p className="lp-muted">Watch every video to receive your certificate.</p>}
-    </section>
     {error && <p role="alert">{error}</p>}
     {total === 0 ? <section className="lp-panel"><h2>Videos are being prepared</h2><p>Check back soon.</p></section> :
       <div className="lp-series">
-        <div className="lp-series-main">
+        <section className="lp-series-main" aria-label="Current lesson">
           {current?.youtube_id ? <>
-            <Player key={current.id} video={current} onReport={(position, ended) => report(current, position, ended)} />
+            <Player key={current.id} video={current} autoPlay onReport={(position, ended) => report(current, position, ended)} />
             <h2>{current.number}. {current.title}</h2>
             <label htmlFor="video-progress" className="lp-muted">
               {current.completed ? 'Completed' : `Watched ${clock(current.watched_seconds)} of ${clock(current.duration_seconds)}`}
             </label>
             <progress id="video-progress" max={current.duration_seconds} value={current.watched_seconds} />
             {current.summary && <p>{current.summary}</p>}
-          </> : <section className="lp-panel"><p>Finish the previous video to unlock this one.</p></section>}
-        </div>
+          </> : <p className="lp-panel">Finish the previous video to unlock this one.</p>}
+        </section>
         <nav className="lp-panel lp-playlist" aria-label="Videos in this series">
-          <h2>Playlist</h2>
+          <h2>Course playlist</h2>
+          <label htmlFor="series-progress">{completed} of {total} lessons complete</label>
+          <progress id="series-progress" max={total} value={completed} />
           <ol>{series.videos.map(video => <li key={video.id}>
             <button type="button" disabled={!video.unlocked} aria-current={video.id === current?.id ? 'true' : undefined}
               onClick={() => select(video.id)}>
-              <span className="lp-playlist-state" aria-hidden="true">{video.completed ? '✓' : video.unlocked ? '▶' : '🔒'}</span>
+              <PortalIcon name={video.completed ? 'check' : video.unlocked ? 'play' : 'lock'} />
               <span><strong>{video.number}. {video.title}</strong>
-                <small>{clock(video.duration_seconds)} · {video.completed ? 'Completed' : video.unlocked ? 'Unlocked' : 'Locked'}</small></span>
+                <small>{clock(video.duration_seconds)} {'·'} {video.completed ? 'Completed' : video.unlocked ? 'Unlocked' : 'Locked'}</small></span>
             </button>
           </li>)}</ol>
+          {series.certificate && <div className="lp-certificate-note" role="status">
+            <strong>Series complete</strong>
+            <Link to="/lms/certificates">View certificate {series.certificate.code}</Link>
+          </div>}
         </nav>
       </div>}
   </div>

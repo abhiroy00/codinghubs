@@ -11,6 +11,7 @@ import { LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-
 import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
+import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './course-links'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 import './dashboard-home.css'
@@ -38,6 +39,8 @@ export interface CatalogCourse {
   published_count: number
   video_count: number
   requires_enrollment: boolean
+  can_study?: boolean
+  first_lesson_slug?: string | null
   commerce_course_slug: string | null
 }
 
@@ -56,8 +59,9 @@ interface InstituteRecords {
 function LessonCard({ entry }: { entry: Enrollment }) {
   const progress = entry.progress
   const series = entry.video_series
+  const destination = enrollmentStudyLink(entry)
   return <article className="lp-panel">
-    <h2>{entry.course_title}</h2>
+    <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
     {entry.availability === 'ready' && entry.learning_course_slug && series && <>
       <label htmlFor={`series-${entry.enrollment_id}`}>
         {series.completed_videos} of {series.published_videos} videos watched
@@ -85,7 +89,6 @@ function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<
   const courses = usePortalData<Page<Enrollment>>(`/lms/v1/my-learning/?page=${page}`)
   return <div className="lp-page">
     <div className="lp-heading"><h1>My Learning</h1><Link to="/lms/catalog" className="lp-button lp-secondary">Browse courses</Link></div>
-    <DashboardSummary dashboard={dashboard} />
     <h2>Your courses</h2>
     <RequestStatus {...courses} />
     {courses.data && <>
@@ -100,11 +103,12 @@ function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<
         <button className="lp-button lp-secondary" disabled={!courses.data.next} onClick={() => setPage(page + 1)}>Next</button>
       </nav>}
     </>}
+    <DashboardSummary dashboard={dashboard} />
   </div>
 }
 
 function CourseCatalog() {
-  const catalog = usePortalData<CatalogCourse[]>('/learning/courses/')
+  const catalog = usePortalData<CatalogCourse[]>('/learning/courses/?student=1')
   const [params, setParams] = useSearchParams()
   const search = params.get('q') ?? ''
   const [category, setCategory] = useState('')
@@ -129,18 +133,23 @@ function CourseCatalog() {
         </select></label>
       </div>
       <p role="status">{results.length ? `${results.length} ${results.length === 1 ? 'course' : 'courses'}` : 'No courses match.'}</p>
-      <div className="lp-grid">{results.map(course => <article className="lp-panel lp-catalog-card" key={course.slug}>
-        <p className="lp-muted">{course.category} · {course.level}</p>
-        <h2>{course.title}</h2>
-        <p>{course.summary}</p>
-        <div className="lp-actions">
-          {course.video_count > 0 && <Link to={`/lms/videos/${course.slug}`} className="lp-button">Watch video series</Link>}
-          {course.published_count > 0 || !course.video_count ?
-            <Link to={`/lms/learn/${course.slug}/`} className="lp-button lp-secondary">Course overview</Link> : null}
-          {course.requires_enrollment && course.commerce_course_slug &&
-            <Link className="lp-button" to={`/enroll/${course.commerce_course_slug}`}>Enrollment options</Link>}
-        </div>
-      </article>)}</div>
+      <div className="lp-grid">{results.map(course => {
+        const study = courseStudyLink(course)
+        const enroll = !study && course.commerce_course_slug ? `/enroll/${course.commerce_course_slug}` : null
+        const destination = study || enroll
+        return <article className="lp-panel lp-catalog-card" key={course.slug}>
+          <p className="lp-muted">{course.category} {'·'} {course.level}</p>
+          <h2>{destination ? <Link to={destination}>{course.title}</Link> : course.title}</h2>
+          <p>{course.summary}</p>
+          <div className="lp-actions">
+            {study && <Link to={study} className="lp-button">{course.video_count ? 'Open playlist' : course.published_count ? 'Open lessons' : 'Course overview'}</Link>}
+            {study && course.video_count > 0 && course.published_count > 0 &&
+              <Link to={courseReadingLink(course)} className="lp-button lp-secondary">Read lessons</Link>}
+            {enroll && <Link to={enroll} className="lp-button">Enrollment options</Link>}
+            {!destination && <p>Enrollment is currently unavailable.</p>}
+          </div>
+        </article>
+      })}</div>
     </>}
   </div>
 }
@@ -260,7 +269,8 @@ const navigation: { label: string; to: string; icon: IconName }[] = [
   { label: 'Projects', to: '/projects/', icon: 'code' },
   { label: 'Interview Prep', to: '/interview/', icon: 'user' },
   { label: 'Jobs & Internships', to: '/latest-jobs/', icon: 'jobs' },
-  { label: 'Community', to: '/newsletter/', icon: 'community' },
+  // The discussion forum arrives in Phase 5; until then this opens the newsletter, so it is named for what it opens.
+  { label: 'Newsletter', to: '/newsletter/', icon: 'community' },
 ]
 
 function NotificationMenu({ unread }: { unread: number }) {
@@ -334,8 +344,8 @@ export function StudentPortal() {
         aria-expanded={!collapsed} aria-controls="lp-sidebar-nav" onClick={() => setCollapsed(!collapsed)}><PortalIcon name="menu" /></button>
       <div className="lp-top-actions">
         <NavLink to="/lms/my-learning"><PortalIcon name="layers" /><span>My Learning</span></NavLink>
-        <NotificationMenu key={location.key} unread={unread} />
-        <details className="lp-account" key={location.key}>
+        <NotificationMenu key={`notices-${location.key}`} unread={unread} />
+        <details className="lp-account" key={`account-${location.key}`}>
           <summary><LearnerAvatar user={user} /><span><strong>{learnerName(user)}</strong><small>Learner</small></span></summary>
           <div className="lp-account-menu">
             <NavLink to="/lms/profile">Profile</NavLink>

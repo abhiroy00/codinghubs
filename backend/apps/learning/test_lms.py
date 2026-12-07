@@ -82,6 +82,23 @@ class CoreLMSTests(TestCase):
         summary = self.api.get(f'/api/learning/summary/?course={self.course.slug}').json()
         self.assertEqual(summary['modules'], [])
 
+    def test_student_catalog_only_exposes_study_destination_to_eligible_learners(self):
+        catalog = '/api/learning/courses/'
+        student_catalog = catalog + '?student=1'
+        self.assertNotIn('can_study', self.api.get(catalog).json()[0])
+        response = self.api.get(student_catalog)
+        self.assertEqual(response['Cache-Control'], 'private, no-store')
+        self.assertFalse(response.json()[0]['can_study'])
+        self.assertIsNone(response.json()[0]['first_lesson_slug'])
+        self.api.force_authenticate(self.student)
+        course = self.api.get(student_catalog).json()[0]
+        self.assertTrue(course['can_study'])
+        self.assertEqual(course['first_lesson_slug'], self.first.slug)
+        Enrollment.objects.filter(pk=self.enrollment.pk).update(revoked_at=timezone.now())
+        course = self.api.get(student_catalog).json()[0]
+        self.assertFalse(course['can_study'])
+        self.assertIsNone(course['first_lesson_slug'])
+
     def test_my_learning_tracks_current_progress_and_preserves_unmapped_enrollments(self):
         path = reverse('my-learning')
         self.assertEqual(self.api.get(path).status_code, 401)

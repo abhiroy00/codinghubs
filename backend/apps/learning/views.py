@@ -1,7 +1,7 @@
 from copy import deepcopy
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Count, OuterRef, Q, Subquery
+from django.db.models import Count, Exists, OuterRef, Q, Subquery
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, serializers
@@ -73,6 +73,13 @@ class CourseCatalogView(APIView):
             published_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
             video_count=published_video_count(),
         ).order_by('position', 'title', 'pk')
+        student_catalog = request.query_params.get('student') == '1'
+        if student_catalog:
+            accessible = LearningCourse.objects.filter(accessible_courses(request.user), pk=OuterRef('pk'))
+            first_lesson = Concept.objects.filter(
+                chapter__module__course=OuterRef('pk'), version__gt=0,
+            ).order_by('chapter__module__number', 'chapter__position', 'position', 'pk')
+            courses = courses.annotate(can_study=Exists(accessible), first_lesson_slug=Subquery(first_lesson.values('slug')[:1]))
         result = []
         for course in courses:
             result.append({
@@ -81,8 +88,15 @@ class CourseCatalogView(APIView):
                 'commerce_course_slug': course.commerce_course.slug if course.commerce_course and course.commerce_course.is_active else None,
                 'module_count': course.module_count, 'concept_count': course.concept_count,
                 'published_count': course.published_count, 'video_count': course.video_count,
+                **({
+                    'can_study': course.can_study,
+                    'first_lesson_slug': course.first_lesson_slug if course.can_study else None,
+                } if student_catalog else {}),
             })
-        return Response(result)
+        response = Response(result)
+        if student_catalog:
+            response['Cache-Control'] = 'private, no-store'
+        return response
 
 
 class DeploymentStatusView(APIView):

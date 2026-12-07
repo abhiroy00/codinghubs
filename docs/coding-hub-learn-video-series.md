@@ -12,7 +12,7 @@ A learning course can carry an ordered video series, such as a full AI Engineer 
 
 ## Learner experience
 
-The Student Portal shows **Watch video series** in the catalog and **Start series** or **Continue series** in My Learning. The series page at `/lms/videos/{course_slug}` has the player, a playlist with locked, unlocked and completed states, and progress bars. When a video ends, the next one opens.
+In the Student Portal, select a course title in **Courses** or **My Learning**. An accessible video course opens its player at `/lms/videos/{course_slug}` with the next unfinished episode selected and the playlist beside the player. Episodes display available, completed and locked states. The next episode opens after the current one is watched. Courses with written material also offer **Read lessons**, and students who need access see enrollment options.
 
 The Android and iOS app has the same series screen, opened from the catalog or a My Learning card. It plays the YouTube embed in `react-native-webview` with `https://codinghubs.in` as the page origin and reports progress to the same API. Expo Go includes this module. A development or store build needs a rebuild after the dependency was added.
 
