@@ -4,14 +4,15 @@ A learning course can carry an ordered video series, such as a full AI Engineer 
 
 ## Add a series
 
-1. Upload each video to YouTube with visibility **Unlisted**. YouTube hosting keeps the bandwidth cost at zero.
-2. In the admin panel, open **Learning platform → Video series**. Create a series, or open an existing course with **Manage videos**.
-3. Under **Add a video**, paste the YouTube link (`youtu.be`, `watch?v=`, `embed`, `shorts` or the 11-character ID), then enter the title, duration (`mm:ss`, `hh:mm:ss` or seconds) and an optional summary. The thumbnail preview confirms the link. Leave **Published** ticked to show it to learners once the course is live.
-4. Use the arrows to change the episode order, **Edit** to correct a video, and **Unpublish** to hide one. A video that learners have started cannot be deleted, so their progress and certificates stay intact.
-5. Select **Publish course**. A course without modules needs at least one published video; a course with modules still needs every lesson published. **Take offline** hides it again.
-6. New series start free. For a paid series, map the commerce course and enable **Requires enrollment** in Django admin (**Learning → Learning courses**) before publishing.
+1. Upload the video to YouTube. **Unlisted** is fine; YouTube hosting keeps the bandwidth cost at zero.
+2. In the admin panel, open **Learning platform → Video series**. Create a series, or open a course with **Manage videos**.
+3. Paste the YouTube link under **Add a video**. The title and length fill in from YouTube; correct them if needed. Select **Add to series**.
+4. A free course goes live as soon as it has its first visible video, so students see it straight away in the portal and the mobile app. **Take offline** hides the whole course again.
+5. Use the arrows to change the episode order, **Edit** to correct a video, and **Hide from students** to remove one from view. A video that students have started cannot be deleted, so their progress and certificates stay intact.
 
-The panel needs staff permissions for learning courses and video lessons; publishing also needs the lesson publication permission. Every change is recorded in the audit log. Django admin's **Video lessons** inline on a learning course remains available.
+New series are free. A course that requires enrollment keeps the explicit **Publish course** step and needs its commerce course mapped in Django admin first.
+
+The panel needs staff permissions for learning courses and video lessons; taking a course live also needs the lesson publication permission. Every change is recorded in the audit log.
 
 ## Learner experience
 

@@ -46,6 +46,23 @@ def blockers(course):
     return found
 
 
+def go_live_if_ready(course_id, user):
+    """A free course with nothing blocking it goes live as soon as it has a published video, so staff need no extra step.
+
+    Paid courses (requires_enrollment) keep the explicit Publish course step.
+    """
+    if not can_publish_courses(user):
+        return False
+    get_object_or_404(LearningCourse.objects.select_for_update(), pk=course_id)
+    course = courses().get(pk=course_id)
+    if course.is_active or course.requires_enrollment or blockers(course):
+        return False
+    course.is_active = True
+    course.save(update_fields=['is_active'])
+    AuditLog.record(user, 'learning.series_published', course, {'automatic': True})
+    return True
+
+
 def course_data(course, user=None):
     data = {
         'id': course.pk, 'slug': course.slug, 'title': course.title, 'category': course.category, 'summary': course.summary,
@@ -141,8 +158,9 @@ class SeriesDetailView(APIView):
             video = VideoLesson.objects.create(course=course, position=position, title=values['title'], summary=values['summary'],
                                                youtube_id=values['youtube'], duration_seconds=values['duration'],
                                                is_published=values['is_published'])
-        AuditLog.record(request.user, 'learning.video_added', video, {'course': course.slug, 'title': video.title})
-        return Response(video_data(video), status=status.HTTP_201_CREATED)
+            AuditLog.record(request.user, 'learning.video_added', video, {'course': course.slug, 'title': video.title})
+            went_live = video.is_published and go_live_if_ready(course.pk, request.user)
+        return Response({**video_data(video), 'course_went_live': went_live}, status=status.HTTP_201_CREATED)
 
 
 class VideoDetailView(APIView):
@@ -158,11 +176,15 @@ class VideoDetailView(APIView):
             if key in data.validated_data and getattr(video, attribute) != data.validated_data[key]:
                 setattr(video, attribute, data.validated_data[key])
                 changed[attribute] = str(data.validated_data[key])
+        went_live = False
         if changed:
-            video.save(update_fields=list(changed))
-            AuditLog.record(request.user, 'learning.video_changed', video, changed)
+            with transaction.atomic():
+                video.save(update_fields=list(changed))
+                AuditLog.record(request.user, 'learning.video_changed', video, changed)
+                if changed.get('is_published') == 'True':
+                    went_live = go_live_if_ready(video.course_id, request.user)
         video.learners = video.progress.count()
-        return Response(video_data(video))
+        return Response({**video_data(video), 'course_went_live': went_live})
 
     def delete(self, request, pk):
         video = get_object_or_404(VideoLesson, pk=pk)
