@@ -44,10 +44,10 @@ class SeriesAdminTests(TestCase):
         learner = APIClient()
         learner.force_authenticate(self.learner)
         series_url = f"/api/learning/courses/{course['slug']}/videos/"
-        self.assertEqual(learner.get(series_url).status_code, 404)  # offline until published
 
-        published = self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': True}, format='json')
-        self.assertTrue(published.data['is_active'])
+        # Adding the first published video already took this free course live.
+        self.assertTrue(first.data['course_went_live'])
+        self.assertTrue(LearningCourse.objects.get(pk=course['id']).is_active)
         self.assertEqual([v['title'] for v in learner.get(series_url).json()['videos']], ['Intro'])
         catalog = {c['slug']: c for c in learner.get('/api/learning/courses/').json()}
         self.assertEqual(catalog[course['slug']]['video_count'], 1)
@@ -59,15 +59,30 @@ class SeriesAdminTests(TestCase):
         self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': False}, format='json')
         self.assertEqual(learner.get(series_url).status_code, 404)
         actions = list(AuditLog.objects.order_by('pk').values_list('action', flat=True))
-        self.assertEqual(actions, ['learning.series_created', 'learning.series_created', 'learning.video_added', 'learning.video_added',
-                                   'learning.series_published', 'learning.video_changed', 'learning.series_reordered',
+        self.assertEqual(actions, ['learning.series_created', 'learning.series_created', 'learning.video_added', 'learning.series_published',
+                                   'learning.video_added', 'learning.video_changed', 'learning.series_reordered',
                                    'learning.series_unpublished'])
+
+    def test_drafts_and_paid_courses_do_not_go_live_on_their_own(self):
+        course = self.create_series()
+        draft = self.add_video(course['id'], is_published=False).data
+        self.assertFalse(draft['course_went_live'])
+        self.assertFalse(LearningCourse.objects.get(pk=course['id']).is_active)
+        self.assertTrue(self.admin.patch(f"{BASE}videos/{draft['id']}/", {'is_published': True}, format='json').data['course_went_live'])
+
+        paid = self.create_series('Paid series')
+        LearningCourse.objects.filter(pk=paid['id']).update(requires_enrollment=True)
+        self.assertFalse(self.add_video(paid['id']).data['course_went_live'])
+        self.assertFalse(LearningCourse.objects.get(pk=paid['id']).is_active)
 
     def test_publishing_needs_a_published_video_and_a_mapping_for_paid_courses(self):
         course = self.create_series()
         refused = self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': True}, format='json')
         self.assertEqual((refused.status_code, refused.data['publish_blockers']), (400, ['Publish at least one video.']))
-        self.add_video(course['id'])
+        self.add_video(course['id'], is_published=False)
+        refused = self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': True}, format='json')
+        self.assertEqual(refused.status_code, 400)
+        VideoLesson.objects.update(is_published=True)
         LearningCourse.objects.filter(pk=course['id']).update(requires_enrollment=True)
         refused = self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': True}, format='json')
         self.assertIn('A paid course needs its commerce course mapped in Django admin.', refused.data['publish_blockers'])

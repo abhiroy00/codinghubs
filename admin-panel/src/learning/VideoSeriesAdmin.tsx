@@ -83,7 +83,7 @@ function NewSeries({ onCreated }: { onCreated: (course: Course) => void }) {
 
   return <form className="ad-org-form" onSubmit={submit}>
     <h2>New series</h2>
-    <p className="ad-muted">Creates an offline, free course. Add videos, then publish it. Paid access and pricing are set in Django admin.</p>
+    <p className="ad-muted">Creates a free course. It goes live for students as soon as you add its first video.</p>
     <div className="ad-org-grid">
       <label>Title<input id="series-title" required maxLength={180} value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
       <label>Category<input id="series-category" required maxLength={100} placeholder="Artificial intelligence" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} /></label>
@@ -109,7 +109,7 @@ export function VideoSeriesList() {
 
   return <>
     <h1 className="ad-h1">Video series</h1>
-    <p className="ad-muted">Upload each video to YouTube (Unlisted for paid courses), then add its link here. Published videos of a live course appear in the student portal and the mobile app.</p>
+    <p className="ad-muted">Upload the video to YouTube (Unlisted is fine), open a course and paste the link. The title and length fill in automatically, and students see it in the portal and the mobile app.</p>
     <NewSeries onCreated={course => { setNotice(`${course.title} created. Add its videos below.`); setReload(n => n + 1) }} />
     {notice && <p className="ad-notice ok" role="status">{notice}</p>}
     {error && <p className="ad-error" role="alert">{error}</p>}
@@ -134,20 +134,110 @@ export function VideoSeriesList() {
 
 interface VideoForm { title: string; youtube: string; duration: string; summary: string; is_published: boolean }
 const emptyVideo: VideoForm = { title: '', youtube: '', duration: '', summary: '', is_published: true }
+type Update = (change: (form: VideoForm) => VideoForm) => void
 
-function VideoFields({ form, set }: { form: VideoForm; set: (form: VideoForm) => void }) {
+interface ProbePlayer { getDuration(): number; getVideoData?: () => { title?: string }; destroy(): void }
+interface YouTubeApi {
+  Player: new (element: HTMLElement, options: {
+    videoId: string; width: number; height: number; playerVars: Record<string, number>
+    events: { onReady: (event: { target: ProbePlayer }) => void; onError: () => void }
+  }) => ProbePlayer
+}
+declare global {
+  interface Window { YT?: YouTubeApi; onYouTubeIframeAPIReady?: () => void }
+}
+
+let youtubeApi: Promise<YouTubeApi> | undefined
+function loadYouTube() {
+  youtubeApi ??= new Promise(resolve => {
+    if (window.YT?.Player) return resolve(window.YT)
+    const previous = window.onYouTubeIframeAPIReady
+    window.onYouTubeIframeAPIReady = () => { previous?.(); resolve(window.YT!) }
+    const script = document.createElement('script')
+    script.src = 'https://www.youtube.com/iframe_api'
+    document.head.append(script)
+  })
+  return youtubeApi
+}
+
+type Details = { status: 'idle' | 'reading' | 'done' | 'failed'; title?: string; seconds?: number }
+
+/** Reads a video's title and length from YouTube's own player, so staff only paste the link. No API key is needed. */
+function useYouTubeDetails(id: string): Details {
+  const [details, setDetails] = useState<Details & { id?: string }>({ status: 'idle' })
+  useEffect(() => {
+    if (!id) return
+    let cancelled = false
+    let poll: number | undefined
+    let player: ProbePlayer | undefined
+    const host = document.createElement('div')
+    const box = document.createElement('div')
+    box.style.cssText = 'position:fixed;left:-10000px;top:0;width:320px;height:180px;'
+    box.setAttribute('aria-hidden', 'true')
+    box.append(host)
+    document.body.append(box)
+    const finish = (result: Details) => { if (!cancelled) setDetails({ ...result, id }) }
+    const giveUp = window.setTimeout(() => finish({ status: 'failed' }), 15000)
+    void loadYouTube().then(YT => {
+      if (cancelled) return
+      player = new YT.Player(host, {
+        videoId: id, width: 320, height: 180, playerVars: { autoplay: 0, controls: 0 },
+        events: {
+          onReady: ({ target }) => {
+            let tries = 0
+            // The length can read 0 for a moment after the player is ready.
+            poll = window.setInterval(() => {
+              const seconds = Math.round(target.getDuration())
+              if (seconds > 0 || ++tries > 20) {
+                window.clearInterval(poll)
+                window.clearTimeout(giveUp)
+                finish(seconds > 0 ? { status: 'done', seconds, title: target.getVideoData?.().title || undefined } : { status: 'failed' })
+              }
+            }, 200)
+          },
+          onError: () => { window.clearTimeout(giveUp); finish({ status: 'failed' }) },
+        },
+      })
+    })
+    return () => {
+      cancelled = true
+      window.clearInterval(poll)
+      window.clearTimeout(giveUp)
+      player?.destroy()
+      box.remove()
+    }
+  }, [id])
+  if (!id) return { status: 'idle' }
+  return details.id === id ? details : { status: 'reading' }
+}
+
+function VideoFields({ form, update }: { form: VideoForm; update: Update }) {
   const id = previewId(form.youtube)
+  const details = useYouTubeDetails(id)
+  useEffect(() => {
+    if (details.status !== 'done') return
+    // Fill only what staff have not typed themselves, and only for the link still in the field.
+    update(current => previewId(current.youtube) !== id ? current : {
+      ...current,
+      title: current.title || details.title || '',
+      duration: current.duration || clock(details.seconds ?? 0),
+    })
+  }, [details, id, update])
+  const set = (patch: Partial<VideoForm>) => update(current => ({ ...current, ...patch }))
   return <div className="vs-fields">
     <Thumbnail id={id} title={form.title} />
     <div className="ad-org-grid">
-      <label>YouTube link<input required placeholder="https://youtu.be/…" value={form.youtube} onChange={e => set({ ...form, youtube: e.target.value })} />
-        {form.youtube && !id && <small className="ad-error">This does not look like a YouTube video link.</small>}</label>
-      <label>Title<input required maxLength={180} value={form.title} onChange={e => set({ ...form, title: e.target.value })} /></label>
-      <label>Duration<input required placeholder="12:34" value={form.duration} onChange={e => set({ ...form, duration: e.target.value })} />
-        <small className="ad-muted">mm:ss, hh:mm:ss or seconds. Learners complete a video at 90% watched.</small></label>
+      <label>YouTube link<input required placeholder="https://youtu.be/…" value={form.youtube} onChange={e => set({ youtube: e.target.value })} />
+        {form.youtube && !id && <small className="ad-error">This does not look like a YouTube video link.</small>}
+        {details.status === 'reading' && <small className="ad-muted" role="status">Reading the title and length from YouTube…</small>}
+        {details.status === 'done' && <small className="ad-muted" role="status">Title and length filled from YouTube ({clock(details.seconds ?? 0)}).</small>}
+        {details.status === 'failed' && <small className="ad-muted" role="status">YouTube did not share the details. Type the title and length.</small>}</label>
+      <label>Title<input required maxLength={180} value={form.title} onChange={e => set({ title: e.target.value })} /></label>
+      <label>Length<input required placeholder="12:34" value={form.duration} onChange={e => set({ duration: e.target.value })} />
+        <small className="ad-muted">Filled automatically. Students finish a video at 90% watched.</small></label>
     </div>
-    <label>Summary (optional)<textarea rows={2} maxLength={2000} value={form.summary} onChange={e => set({ ...form, summary: e.target.value })} /></label>
-    <label className="ad-org-check"><input type="checkbox" checked={form.is_published} onChange={e => set({ ...form, is_published: e.target.checked })} /> Published (visible to learners when the course is live)</label>
+    <label>Summary (optional)<textarea rows={2} maxLength={2000} value={form.summary} onChange={e => set({ summary: e.target.value })} /></label>
+    <label className="ad-org-check"><input type="checkbox" checked={form.is_published} onChange={e => set({ is_published: e.target.checked })} /> Show to students</label>
   </div>
 }
 
@@ -192,12 +282,12 @@ function VideoRow({ video, index, count, onSaved, onMove, onDeleted }: {
       <div className="vs-video-text">
         <strong>{video.title}</strong>
         <small className="ad-muted">{clock(video.duration_seconds)} · {video.learners} learner{video.learners === 1 ? '' : 's'} started</small>
-        <span className={`ad-badge ${video.is_published ? 'st-paid' : 'st-pending'}`}>{video.is_published ? 'Published' : 'Draft'}</span>
+        <span className={`ad-badge ${video.is_published ? 'st-paid' : 'st-pending'}`}>{video.is_published ? 'Visible' : 'Hidden'}</span>
       </div>
       <div className="vs-video-actions">
         <button type="button" className="ad-btn" disabled={busy || index === 0} onClick={() => onMove(index, index - 1)} aria-label={`Move ${video.title} up`}>↑</button>
         <button type="button" className="ad-btn" disabled={busy || index === count - 1} onClick={() => onMove(index, index + 1)} aria-label={`Move ${video.title} down`}>↓</button>
-        <button type="button" className="ad-btn" disabled={busy} onClick={() => void send({ is_published: !video.is_published })}>{video.is_published ? 'Unpublish' : 'Publish'}</button>
+        <button type="button" className="ad-btn" disabled={busy} onClick={() => void send({ is_published: !video.is_published })}>{video.is_published ? 'Hide from students' : 'Show to students'}</button>
         <button type="button" className="ad-btn" disabled={busy} aria-expanded={editing} onClick={() => {
           setForm({ title: video.title, youtube: video.youtube_id, duration: clock(video.duration_seconds), summary: video.summary, is_published: video.is_published })
           setEditing(!editing)
@@ -210,7 +300,7 @@ function VideoRow({ video, index, count, onSaved, onMove, onDeleted }: {
     </div>
     {error && <p className="ad-error" role="alert">{error}</p>}
     {editing && form && <form className="vs-edit" onSubmit={event => { event.preventDefault(); void send(form) }}>
-      <VideoFields form={form} set={setForm} />
+      <VideoFields form={form} update={change => setForm(current => current && change(current))} />
       <div className="ad-role-actions">
         <button className="ad-btn ad-btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save video'}</button>
         <button type="button" className="ad-btn" onClick={() => setEditing(false)}>Cancel</button>
@@ -245,9 +335,12 @@ export function VideoSeriesDetail() {
     setBusy(true)
     setMessage(undefined)
     try {
-      const { data } = await adminApi.post<Video>(`/learning/series/${id}/`, form)
+      const { data } = await adminApi.post<Video & { course_went_live: boolean }>(`/learning/series/${id}/`, form)
       setForm({ ...emptyVideo, is_published: form.is_published })
-      setMessage({ text: `Added episode ${data.position}: ${data.title}.` })
+      const live = data.course_went_live || course?.is_active
+      setMessage({ text: !data.is_published ? `Added episode ${data.position} as hidden. Select Show to students when it is ready.`
+        : live ? `Added episode ${data.position}. Students can watch it now in the portal and the app.`
+        : `Added episode ${data.position}. Publish the course to show it to students.` })
       setReload(n => n + 1)
     } catch (failure) {
       setMessage({ text: problem(failure, 'The video was not added.'), error: true })
@@ -306,13 +399,13 @@ export function VideoSeriesDetail() {
 
     <form className="ad-org-form" onSubmit={add}>
       <h2>Add a video</h2>
-      <VideoFields form={form} set={setForm} />
+      <VideoFields form={form} update={setForm} />
       <button className="ad-btn ad-btn-primary" disabled={busy}>{busy ? 'Adding…' : 'Add to series'}</button>
     </form>
 
     <section className="ad-org-form" aria-labelledby="episodes-heading">
       <h2 id="episodes-heading">Episodes</h2>
-      <p className="ad-muted">Learners watch in this order; each episode unlocks after the previous one. Videos that learners have started can be unpublished but not deleted.</p>
+      <p className="ad-muted">Students watch in this order; each episode unlocks after the previous one. A video that students have started can be hidden but not deleted.</p>
       {videos.length ? <ol className="vs-videos">{videos.map((video, index) => <VideoRow key={video.id} video={video} index={index} count={videos.length}
         onMove={(from, to) => void move(from, to)} onDeleted={() => setReload(n => n + 1)}
         onSaved={saved => { setVideos(list => list.map(v => (v.id === saved.id ? saved : v))); setReload(n => n + 1) }} />)}</ol>
