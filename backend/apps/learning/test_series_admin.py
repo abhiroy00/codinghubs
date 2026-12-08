@@ -65,7 +65,7 @@ class SeriesAdminTests(TestCase):
         self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': False}, format='json')
         self.assertEqual(learner.get(series_url).status_code, 404)
         actions = list(AuditLog.objects.order_by('pk').values_list('action', flat=True))
-        self.assertEqual(actions, ['learning.series_created', 'learning.series_created', 'learning.video_added', 'learning.series_published',
+        self.assertEqual(actions, ['learning.series_created', 'learning.video_added', 'learning.series_published',
                                    'learning.video_added', 'learning.video_changed', 'learning.series_reordered',
                                    'learning.series_unpublished'])
 
