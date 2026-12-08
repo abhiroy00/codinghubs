@@ -181,7 +181,7 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
   return <div className="lp-page lp-watch-page">
     <div className="lp-heading">
       <h1>{series.course.title}</h1>
-      <Link to="/lms/my-learning" className="lp-button lp-secondary">My Learning</Link>
+      <Link to="/lms/my-learning" className="lp-button lp-secondary">My courses</Link>
     </div>
     {error && <p role="alert">{error}</p>}
     {total === 0 ? <section className="lp-panel"><h2>Videos are being prepared</h2><p>Check back soon.</p></section> :
@@ -211,7 +211,8 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
           </li>)}</ol>
           {series.certificate && <div className="lp-certificate-note" role="status">
             <strong>Series complete</strong>
-            <Link to="/lms/certificates">View certificate {series.certificate.code}</Link>
+            <Link className="lp-text-button" to="/lms/certificates">View certificate <PortalIcon name="arrow" /></Link>
+            <small>Certificate {series.certificate.code}</small>
           </div>}
         </nav>
       </div>}

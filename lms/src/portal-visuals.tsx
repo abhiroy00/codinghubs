@@ -1,5 +1,6 @@
 import type { User } from '../../frontend/src/lib/types'
 
+// One line-icon set (24px grid, 1.8 stroke, round joins) for the whole learner portal.
 const shapes = {
   circle: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z',
   menu: 'M3 5h18M3 12h18M3 19h18',
@@ -22,6 +23,19 @@ const shapes = {
   arrow: 'M3 12h17m-6-6 6 6-6 6',
   lock: 'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',
   trophy: 'M7 3h10v8a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 5v5m-4 0h8',
+  video: 'M15 10l6-4v12l-6-4zM3 6h12v12H3z',
+  calendar: 'M3 6h18v15H3zM3 10h18M8 3v4m8-4v4',
+  award: 'M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM8.2 13.9 7 22l5-3 5 3-1.2-8.1',
+  card: 'M2 6h20v13H2zM2 10h20M6 15h4',
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zm-5.8-4.2-2.1 6.3-6.3 2.1 2.1-6.3z',
+  newspaper: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
+  target: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+  file: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
+  grid: 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  external: 'M14 3h7v7m0-7L10 14M19 14v6H4V5h6',
+  chevron: 'M9 18l6-6-6-6',
+  logout: 'M9 21H4V3h5m7 14 5-5-5-5m5 5H9',
 } as const
 
 export type IconName = keyof typeof shapes
@@ -29,6 +43,11 @@ export type IconName = keyof typeof shapes
 export function PortalIcon({ name }: { name: IconName }) {
   return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={shapes[name]} /></svg>
+}
+
+/** The Coding Hubs "hub" mark used on codinghubs.in. */
+export function BrandMark() {
+  return <img className="lp-brand-mark" src="/assets/logo-mark.png" alt="" width={40} height={40} />
 }
 
 export function learnerName(user: User) {
