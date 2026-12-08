@@ -40,6 +40,9 @@ class SeriesAdminTests(TestCase):
 
         detail = self.admin.get(f"{BASE}series/{course['id']}/").data
         self.assertEqual((detail['videos_total'], detail['videos_published'], detail['publish_blockers'], detail['can_publish']), (2, 1, [], True))
+        self.assertEqual((detail['cover_youtube_id'], detail['runtime_seconds']), ('aircAruvnKk', 1153))
+        listed = {row['id']: row for row in self.admin.get(BASE + 'series/').data}
+        self.assertEqual((listed[course['id']]['videos_total'], listed[course['id']]['runtime_seconds']), (2, 1153))
 
         learner = APIClient()
         learner.force_authenticate(self.learner)

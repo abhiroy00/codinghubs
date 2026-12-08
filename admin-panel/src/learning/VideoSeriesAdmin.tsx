@@ -14,6 +14,8 @@ interface Course {
   commerce_course: string | null
   videos_total: number
   videos_published: number
+  cover_youtube_id?: string | null
+  runtime_seconds?: number
   lessons_total: number
   lessons_published: number
   publish_blockers: string[]
@@ -118,9 +120,13 @@ export function VideoSeriesList() {
         <thead><tr><th>Course</th><th>Status</th><th>Videos</th><th>Access</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows?.map(course => <tr key={course.id}>
-            <td><Link to={`${ROOT}/${course.id}`}>{course.title}</Link><br /><small className="ad-muted">{course.category}</small></td>
+            <td><div className="vs-series-cell">
+              <Thumbnail id={course.cover_youtube_id ?? ''} title={course.title} />
+              <span><Link to={`${ROOT}/${course.id}`}>{course.title}</Link><br /><small className="ad-muted">{course.category}</small></span>
+            </div></td>
             <td><span className={`ad-badge ${course.is_active ? 'st-paid' : 'st-pending'}`}>{course.is_active ? 'Live' : 'Offline'}</span></td>
-            <td>{course.videos_published} published{course.videos_total > course.videos_published && ` · ${course.videos_total - course.videos_published} draft`}</td>
+            <td>{course.videos_published} published{course.videos_total > course.videos_published && ` · ${course.videos_total - course.videos_published} draft`}
+              {!!course.runtime_seconds && <><br /><small className="ad-muted">{clock(course.runtime_seconds)} total</small></>}</td>
             <td>{course.requires_enrollment ? `Paid${course.commerce_course ? ` · ${course.commerce_course}` : ' · not mapped'}` : 'Free'}</td>
             <td className="nowrap"><Link className="ad-btn" to={`${ROOT}/${course.id}`}>Manage videos</Link></td>
           </tr>)}

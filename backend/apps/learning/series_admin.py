@@ -4,7 +4,8 @@ Learners see published videos of a live course in the web portal and the mobile 
 """
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
-from django.db.models import Count, Max, Q
+from django.db.models import Count, IntegerField, Max, OuterRef, Q, Subquery, Sum
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.utils.text import slugify
 from rest_framework import permissions, serializers, status
@@ -71,6 +72,7 @@ def course_data(course, user=None):
         'videos_total': course.videos_total, 'videos_published': course.video_count,
         'lessons_total': course.lesson_count, 'lessons_published': course.published_count,
         'publish_blockers': blockers(course),
+        'cover_youtube_id': course.cover_youtube_id, 'runtime_seconds': course.runtime_seconds,
     }
     if user is not None:
         data['can_publish'] = can_publish_courses(user)
@@ -78,8 +80,15 @@ def course_data(course, user=None):
 
 
 def courses():
+    # Subqueries, not joins, so these values are not multiplied by the lesson counts in with_readiness.
+    ordered = VideoLesson.objects.filter(course=OuterRef('pk')).order_by('position', 'pk')
+    visible = VideoLesson.objects.filter(course=OuterRef('pk'), is_published=True).order_by().values('course')
     return with_readiness(LearningCourse.objects.select_related('commerce_course')).annotate(
-        videos_total=Count('videos', distinct=True))
+        videos_total=Count('videos', distinct=True),
+        cover_youtube_id=Subquery(ordered.values('youtube_id')[:1]),
+        runtime_seconds=Coalesce(Subquery(visible.annotate(total=Sum('duration_seconds')).values('total')[:1],
+                                          output_field=IntegerField()), 0),
+    )
 
 
 class NewCourseInput(serializers.Serializer):
