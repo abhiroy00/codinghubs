@@ -15,4 +15,3 @@ export function enrollmentStudyLink(entry: Enrollment) {
   if (entry.video_series?.published_videos) return `/lms/videos/${entry.learning_course_slug}`
   return entry.resume_lesson_slug && `/lms/learn/${entry.learning_course_slug}/${entry.resume_lesson_slug}/`
 }
-
