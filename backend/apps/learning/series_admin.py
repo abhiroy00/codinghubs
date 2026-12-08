@@ -97,6 +97,11 @@ class NewCourseInput(serializers.Serializer):
     summary = serializers.CharField(max_length=2000)
     level = serializers.ChoiceField(choices=['beginner', 'intermediate', 'advanced'], default='beginner')
 
+    def validate_title(self, value):
+        if LearningCourse.objects.filter(title__iexact=value).exists():
+            raise serializers.ValidationError('A course with this name already exists.')
+        return value
+
 
 class SeriesListView(APIView):
     permission_classes = [SeriesPermission]
