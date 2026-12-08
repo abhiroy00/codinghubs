@@ -45,6 +45,17 @@ export function PortalIcon({ name }: { name: IconName }) {
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={shapes[name]} /></svg>
 }
 
+/** A reusable, data-led course cover built from portal icons and brand colors. */
+export function CourseArtwork({ icon, eyebrow, badge }: { icon: IconName; eyebrow: string; badge: string }) {
+  return <div className={`lp-course-artwork lp-course-artwork-${icon}`} aria-hidden="true">
+    <span className="lp-course-artwork-eyebrow">{eyebrow}</span>
+    <span className="lp-course-artwork-badge">{badge}</span>
+    <span className="lp-course-artwork-glyph"><PortalIcon name={icon} /></span>
+    <span className="lp-course-artwork-orbit" />
+    <span className="lp-course-artwork-caption">CODING HUBS <i /> LEARN</span>
+  </div>
+}
+
 /** The Coding Hubs "hub" mark used on codinghubs.in. */
 export function BrandMark() {
   return <img className="lp-brand-mark" src="/assets/logo-mark.png" alt="" width={40} height={40} />
