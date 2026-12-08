@@ -11,8 +11,7 @@
   color: var(--ip-ink);
   line-height: 1.75;
 }
-/* Scoped exceptions to the site's fixed Poppins typography keep this page editorial. */
-html body main .ip :is(h1, h2, h3, h1 em, h2 em, h2 span, .ip-track-name strong, .ip-stage-number, .ip-enquiry-summary > strong, .ip-duration-tabs strong, .ip-nav-title):not(#_) { font-family: Georgia, 'Times New Roman', serif !important; }
+/* Keep internship headings and display figures on the site's Poppins typeface. */
 html body main .ip :is(h1, h2, h3):not(#_) { font-weight: 500 !important; letter-spacing: -.035em !important; color: var(--ip-ink); }
 html body main .ip h2:not(#_) { font-size: clamp(30px, 3vw, 42px) !important; }
 .ip h2 { margin: 0; line-height: 1.18; }
@@ -34,7 +33,7 @@ html body main .ip .ip-banner-selection:not(#_) { margin: 16px 0 0; font-size: 1
 .ip .ip-btn-secondary:hover { background: var(--ip-paper); }
 .ip .ip-text-link { display: inline-flex; align-items: center; gap: 12px; padding: 4px 0; border: 0; border-bottom: 1px solid #cdd6e4; background: transparent; color: var(--ip-ink); font: 500 12px/1.6 var(--f-body, sans-serif); text-decoration: none; cursor: pointer; }
 .ip-section-nav { position: sticky; top: 84px; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 4px 0; border-bottom: 1px solid var(--ip-line); background: #fff; }
-.ip-nav-title { font: italic 17px/1.5 Georgia, serif; white-space: nowrap; }
+.ip-nav-title { font: italic 17px/1.5 var(--f-head, Poppins, sans-serif); white-space: nowrap; }
 .ip-nav-title > span { color: var(--ip-highlight); margin-left: 16px; }
 .ip-section-nav > div { display: flex; gap: 24px; overflow-x: auto; }
 .ip-section-nav a { position: relative; display: block; flex-shrink: 0; padding: 16px 0; color: var(--ip-muted); font-size: 11px; text-decoration: none; }
@@ -61,7 +60,7 @@ html body main .ip .ip-result-count:not(#_) { font-size: 10px !important; }
 .ip-track.is-active { background: var(--ip-paper); box-shadow: inset 3px 0 var(--ip-accent); }
 .ip-track-number { flex-shrink: 0; min-width: 24px; color: var(--ip-highlight); font: 11px/1.5 monospace; }
 .ip-track-name { min-width: 0; flex: 1; }
-.ip-track-name strong { display: block; font: 500 19px/1.3 Georgia, serif; }
+.ip-track-name strong { display: block; font: 500 19px/1.3 var(--f-head, Poppins, sans-serif); }
 .ip-track-name > span { display: block; margin-top: 6px; color: var(--ip-muted); font: 400 10px/1.7 var(--f-body, sans-serif); }
 .ip-track-arrow { color: var(--ip-accent); font-size: 22px; }
 .ip-track-details { position: sticky; top: 172px; padding: 28px; border: 1px solid var(--ip-line); background: var(--ip-paper); scroll-margin-top: 144px; }
@@ -91,7 +90,7 @@ html body main .ip .ip-caption:not(#_) { margin: 14px 0 0; color: var(--ip-muted
 .ip-stage-dot { width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: #b1bac4; }
 [aria-selected='true'] > .ip-stage-dot { background: #cfe0ff; }
 .ip-journey-panel { display: grid; grid-template-columns: 100px minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 32px; min-height: 300px; padding: 40px 32px; border: 1px solid var(--ip-line); border-top: 0; background: var(--ip-paper); }
-.ip-stage-number { align-self: start; color: var(--ip-accent); font: 400 80px/1 Georgia, serif; }
+.ip-stage-number { align-self: start; color: var(--ip-accent); font: 400 80px/1 var(--f-head, Poppins, sans-serif); }
 .ip-stage-copy .ip-eyebrow { margin-bottom: 12px; }
 html body main .ip .ip-stage-copy h3:not(#_) { font-size: 30px !important; }
 .ip-stage-copy h3 { margin-bottom: 16px; }
@@ -128,13 +127,13 @@ html body main .ip .ip-learning h2:not(#_) { color: #fff; }
 .ip-duration-label { margin-top: 24px; }
 .ip-duration-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
 .ip-duration-tabs button { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; min-height: 88px; border: 1px solid var(--ip-line); border-radius: 3px; background: #fff; color: var(--ip-ink); cursor: pointer; }
-.ip-duration-tabs button > strong { font: 400 30px/1 Georgia, serif; }
+.ip-duration-tabs button > strong { font: 400 30px/1 var(--f-head, Poppins, sans-serif); }
 .ip-duration-tabs button > span { font: 400 10px/1.6 var(--f-body, sans-serif); margin-top: 6px; }
 .ip-duration-tabs .ip-duration-check { position: absolute; right: 12px; top: 4px; color: var(--ip-highlight); }
 .ip-duration-tabs button[aria-pressed='true'] { border-color: var(--ip-accent); background: var(--ip-paper); box-shadow: inset 0 0 0 1px var(--ip-accent); }
 .ip-enquiry-summary { display: grid; gap: 8px; padding: 20px; border-left: 2px solid var(--ip-highlight); background: var(--ip-paper); }
 .ip-enquiry-summary > span:first-child { color: var(--ip-highlight); font-size: 9px; letter-spacing: .12em; }
-.ip-enquiry-summary > strong { font: 400 24px/1.3 Georgia, serif; }
+.ip-enquiry-summary > strong { font: 400 24px/1.3 var(--f-head, Poppins, sans-serif); }
 .ip-enquiry-summary > span:last-child { color: var(--ip-muted); font-size: 11px; }
 html body main .ip .ip-duration-guide:not(#_) { min-height: 40px; margin: 16px 0 24px; color: var(--ip-muted); font-size: 11px !important; }
 .ip-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
