@@ -6,7 +6,7 @@ from rest_framework.pagination import PageNumberPagination
 
 from apps.enrollments.access import eligible_enrollments
 from apps.enrollments.models import Enrollment
-from .models import Concept, Progress, VideoLesson, VideoProgress
+from .models import Concept, LearningCourse, Progress, VideoLesson, VideoProgress
 from .views import PrivateLearningView
 
 
@@ -14,17 +14,19 @@ class MyLearningView(PrivateLearningView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
-        enrollments = Enrollment.objects.filter(user=request.user).select_related(
+        enrollments = list(Enrollment.objects.filter(user=request.user).select_related(
             'course__learning_course',
-        ).order_by('-enrolled_at', '-pk')
+        ).order_by('-enrolled_at', '-pk'))
         pagination = PageNumberPagination()
         pagination.page_size = 25
-        page = pagination.paginate_queryset(enrollments, request)
-        eligible = set(eligible_enrollments().filter(pk__in=[row.pk for row in page]).values_list('pk', flat=True))
+        eligible = set(eligible_enrollments().filter(pk__in=[row.pk for row in enrollments]).values_list('pk', flat=True))
         payload = []
         ready = {}
-        for enrollment in page:
+        represented_courses = set()
+        for enrollment in enrollments:
             learning = getattr(enrollment.course, 'learning_course', None)
+            if learning:
+                represented_courses.add(learning.pk)
             item = {
                 'enrollment_id': enrollment.pk,
                 'course_slug': enrollment.course.slug,
@@ -77,4 +79,42 @@ class MyLearningView(PrivateLearningView):
                         'completed_lessons': sum(len(set(row.parts)) == 4 and row.best_score >= 80 for row in history),
                     },
                 )
-        return pagination.get_paginated_response(payload)
+
+        # Free video series do not create commerce enrollments. Keep a learner's
+        # started, currently accessible series in My Learning so progress is findable.
+        started_ids = set(VideoProgress.objects.filter(
+            user=request.user, video__is_published=True,
+            video__course__in=LearningCourse.objects.filter(accessible_courses(request.user)),
+        ).values_list('video__course_id', flat=True).distinct()) - represented_courses
+        if started_ids:
+            started_courses = LearningCourse.objects.filter(
+                pk__in=started_ids, videos__is_published=True,
+            ).distinct().order_by('title', 'pk')
+            published_counts = defaultdict(int)
+            completed_counts = defaultdict(int)
+            for course_id in VideoLesson.objects.filter(
+                course__in=started_courses, is_published=True,
+            ).values_list('course_id', flat=True):
+                published_counts[course_id] += 1
+            for course_id in VideoProgress.objects.filter(
+                user=request.user, video__course__in=started_courses,
+                video__is_published=True, completed_at__isnull=False,
+            ).values_list('video__course_id', flat=True):
+                completed_counts[course_id] += 1
+            for course in started_courses:
+                payload.append({
+                    'enrollment_id': -course.pk,
+                    'course_slug': course.slug,
+                    'course_title': course.title,
+                    'learning_course_slug': course.slug,
+                    'availability': 'ready',
+                    'resume_lesson_slug': None,
+                    'progress': None,
+                    'video_series': {
+                        'published_videos': published_counts[course.pk],
+                        'completed_videos': completed_counts[course.pk],
+                    },
+                })
+
+        page = pagination.paginate_queryset(payload, request)
+        return pagination.get_paginated_response(page)
