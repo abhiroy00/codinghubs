@@ -7,7 +7,7 @@ import { Learning } from '../../frontend/src/learning/Learning'
 import { LiveClasses, type Inbox } from './LiveClasses'
 import { plural, RecentActivity, type Dashboard } from './Dashboard'
 import { categoryIcon, DashboardHome, enrollmentProgress } from './DashboardHome'
-import { BrandMark, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
+import { BrandMark, CourseArtwork, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
 import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
@@ -74,7 +74,7 @@ function MyCourseCard({ entry }: { entry: Enrollment }) {
   const { done, total, percent } = enrollmentProgress(entry)
   const videos = !!entry.video_series?.published_videos
   return <article className="lp-my-course">
-    <span className="lp-course-icon"><PortalIcon name={videos ? 'video' : 'book'} /></span>
+    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} />
     <div className="lp-my-course-body">
       <span className={`lp-status lp-status-${status}`}>{STATUS_LABEL[status]}</span>
       <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
@@ -167,7 +167,7 @@ function CourseCatalog() {
         const enroll = !study && course.commerce_course_slug ? `/enroll/${course.commerce_course_slug}` : null
         const destination = study || enroll
         return <article className="lp-catalog-card" key={course.slug}>
-          <span className="lp-course-icon"><PortalIcon name={categoryIcon(course.category)} /></span>
+          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} />
           <p className="lp-course-meta">{course.category} · {course.level}{course.effort_hours ? ` · ${course.effort_hours} h` : ''}</p>
           <h2>{destination ? <Link to={destination}>{course.title}</Link> : course.title}</h2>
           <p className="lp-muted">{course.summary}</p>
