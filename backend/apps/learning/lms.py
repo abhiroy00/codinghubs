@@ -6,6 +6,7 @@ from rest_framework.pagination import PageNumberPagination
 
 from apps.enrollments.access import eligible_enrollments
 from apps.enrollments.models import Enrollment
+from .access import accessible_courses
 from .models import Concept, LearningCourse, Progress, VideoLesson, VideoProgress
 from .views import PrivateLearningView
 
