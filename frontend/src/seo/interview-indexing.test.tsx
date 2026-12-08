@@ -45,10 +45,9 @@ describe('published interview indexing', () => {
     expect(genaiHubStatus({ ...GENAI_LEVELS[2], questionCount: 0 })).toBe('PLACEHOLDER')
     expect(genaiHubStatus({ ...GENAI_LEVELS[2], days: [] })).toBe('PLACEHOLDER')
   })
-  it('preserves completeness checks on individual GenAI articles', () => {
+  it('indexes existing public GenAI articles independently of completeness', () => {
     for (const level of GENAI_LEVELS) for (const article of level.articleSlugs) {
-      expect(genaiMeta(level.level, article.slug).robots).toBe(article.status === 'COMPLETE'
-        ? 'index, follow, max-image-preview:large' : 'noindex, follow')
+      expect(genaiMeta(level.level, article.slug).robots).toBe('index, follow, max-image-preview:large')
     }
   })
   it('only describes FAQs while the lesson can display them',()=>{
@@ -58,16 +57,16 @@ describe('published interview indexing', () => {
     expect(visible).toContain(article.faqs[0].question)
     expect(JSON.stringify(genaiMeta(1,article.slug,undefined,false).json_ld)).not.toContain('FAQPage')
   })
-  it('keeps a course without any COMPLETE lesson out of the index', () => {
-    expect(learningMeta('interview', 'cissp').robots).toBe('noindex, follow')
+  it('indexes an existing course without COMPLETE lessons', () => {
+    expect(learningMeta('interview', 'cissp').robots).toBe('index, follow, max-image-preview:large')
   })
   it('consolidates the Data Science alias on its published primary', () => {
     const seo = learningMeta('interview', 'data-science-pro')
-    expect(seo.robots).toBe('noindex, follow')
+    expect(seo.robots).toBe('index, follow, max-image-preview:large')
     expect(seo.canonical).toBe('https://codinghubs.in/interview/data-science/')
   })
-  it('keeps a workspace without a published source excluded', () => {
-    expect(learningMeta('interview', 'advanced-digital-marketing').robots).toContain('noindex')
+  it('indexes existing public workspaces while excluding missing routes', () => {
+    expect(learningMeta('interview', 'advanced-digital-marketing').robots).toMatch(/^index, follow/)
     expect(learningMeta('interview', 'does-not-exist').robots).toContain('noindex')
   })
   it('replaces private metadata when navigating to a published guide', () => {

@@ -14,8 +14,8 @@ for(const course of Object.values(manifest)){
  const data=JSON.parse(fs.readFileSync(path.join(dir,course.slug+'.json'),'utf8'))
  assert(data.levels.length===4&&data.levels.flatMap(l=>l.days).length===30,'Incomplete roadmap: '+course.slug)
  const landing=fs.readFileSync(path.join(dist,'interview',course.slug,'index.html'),'utf8')
- // Public HTML links only levels that have a published lesson (signed-in learners also get the rest client-side).
- assert((landing.match(/class="genai-arrow"/g)??[]).length===course.levels.filter(l=>l.articleCount>0).length,'Roadmap arrows must match levels with lessons: '+course.slug)
+ // Every existing public level is linked, including clearly labeled study plans.
+ assert((landing.match(/class="genai-arrow"/g)??[]).length===course.levels.length,'Roadmap arrows must match levels with lessons: '+course.slug)
  const daySet=new Set()
  for(const level of data.levels){
   const summary=course.levels.find(l=>l.level===level.level)
@@ -37,12 +37,11 @@ for(const course of Object.values(manifest)){
   const routes=[{suffix:'',ready:level.articles.length>0},...level.articles.map(a=>({suffix:`articles/${a.slug}/`,ready:true})),...level.days.filter(d=>!d.article).map(d=>({suffix:`days/${d.day}/`,ready:false}))]
   for(const route of routes){
    const url=base+route.suffix,html=fs.readFileSync(path.join(dist,url.slice(1),'index.html'),'utf8')
-   // Alias duplicates stay noindex and point at the primary course; only primaries enter the sitemap.
-   const shouldIndex=course.primary===course.slug&&route.ready,inSitemap=shouldIndex
+   // Existing public pages are indexable; aliases consolidate with their preferred canonical.
+   const shouldIndex=true,inSitemap=course.primary===course.slug
    assert((html.match(/<h1[\s>]/g)??[]).length===1,'H1 mismatch: '+url)
    assert((html.match(/<main[\s>]/g)??[]).length===1,'Main landmark mismatch: '+url)
    assert(sitemap.includes(`<loc>https://codinghubs.in${url}</loc>`)===inSitemap,'Sitemap gate mismatch: '+url)
-   assert(!/<a [^>]*href="[^"]*\/days\/\d+\/"/.test(html),'Public HTML links a day page: '+url)
    assert(html.includes(`content="${shouldIndex?'index':'noindex'}, follow`),'Robots mismatch: '+url)
    if(route.suffix.startsWith('days/')&&!route.ready){
     assert(level.questions.every(q=>!html.includes(`id="${q.id}"`)),'Unrelated questions on an unpublished day: '+url)
@@ -53,4 +52,4 @@ for(const course of Object.values(manifest)){
  }
  assert(daySet.size===30&&Math.min(...daySet)===1&&Math.max(...daySet)===30,'Wrong day range')
 }
-console.log(`PASS: ${slugs.length} additional courses, ${pages} routes, ${articles} existing lesson articles and ${questions} source questions; accurate counts, isolated IDs and gated sitemap inclusion.`)
+console.log(`PASS: ${slugs.length} additional courses, ${pages} routes, ${articles} existing lesson articles and ${questions} source questions; accurate counts, isolated IDs and canonical sitemap inclusion.`)

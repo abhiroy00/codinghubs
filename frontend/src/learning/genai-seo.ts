@@ -1,8 +1,8 @@
-import { GENAI_LEVELS, genaiPath, genaiHubStatus } from './genai-content'
+import { GENAI_LEVELS, genaiPath } from './genai-content'
 import { SITE_URL } from '../locations/registry'
 import { LOGO_URL, ORG_ID, organizationNode } from '../seo/site'
 import type { Seo } from '../content-pages/api'
-import { getRobotsDirective, type ContentStatus } from '../seo/robots'
+import { getRobotsDirective } from '../seo/robots'
 
 function snippet(text: string) {
   return text.length <= 165 ? text : text.slice(0, 162).replace(/\s+\S*$/, '') + '…'
@@ -21,10 +21,8 @@ export function genaiMeta(level: number, article?: string, day?: number, visible
   const path = genaiPath(level) + (article ? `articles/${article}/` : day !== undefined ? `days/${day}/` : '')
   // Each day is served by its first article (days/<n>/ 301s there), so the article is the one canonical URL.
   const canonical = SITE_URL + (daily?.article ? genaiPath(level) + `articles/${daily.article}/` : path)
-  // Article status is computed from the authored source by scripts/sync-genai-content.mjs with the shared rule.
-  const status: ContentStatus = !valid ? 'PLACEHOLDER' : reading ? reading.status as ContentStatus : daily ? 'THIN'
-    : genaiHubStatus(entry)
-  const robots = getRobotsDirective({ kind: 'content', status })
+  // Published public routes are indexable; editorial completeness does not control robots.
+  const robots = getRobotsDirective({ kind: 'content', status: valid ? 'COMPLETE' : 'PLACEHOLDER' })
   const indexable = robots.startsWith('index')
   const description = snippet(reading ? reading.seo_description ?? reading.summary
     : daily ? `Day ${daily.day}: study ${daily.title.toLowerCase()}. Explore worked Python examples, interview answers, a practical assignment and revision checklist.`

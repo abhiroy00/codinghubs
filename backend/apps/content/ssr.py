@@ -146,7 +146,8 @@ def listing_seo(kind, page, filters, indexable, topic='', items=()):
     else:
         title = f'Case Studies{suffix} | Coding Hubs School of AI'
         desc = 'Real learning and project stories from Coding Hubs School of AI, with only the details the people involved have verified.'
-    params = [(k, v) for k, v in filters if v] + ([('page', page)] if page > 1 else [])
+    # Blog filters/search canonicalize to /blog, while unfiltered pagination is self-canonical.
+    params = [] if kind == 'blog' and filters else [(k, v) for k, v in filters if v] + ([('page', page)] if page > 1 else [])
     canonical = f'{settings.SITE_URL}{path}' + (f'?{urlencode(params)}' if params else '')
     return {
         'title': title, 'description': desc, 'robots': 'index, follow, max-image-preview:large' if indexable else 'noindex, follow',
@@ -187,7 +188,7 @@ def blog_list(request):
     try:
         pg = paginator.page(page)
     except EmptyPage:
-        if query:  # a search past its last page still shows the last results; it is noindex anyway
+        if query:  # Search beyond the last page retains results and canonicalizes to /blog.
             pg = paginator.page(paginator.num_pages)
             page = pg.number
         else:  # a listing page that does not exist is a real 404, not a copy of the last page
@@ -195,7 +196,7 @@ def blog_list(request):
     from .serializers import BlogCardSerializer
 
     items = BlogCardSerializer(pg.object_list, many=True).data
-    seo = listing_seo('blog', page, [('category', cat)], indexable=not query and not cat and paginator.count > 0, topic=topic, items=items)
+    seo = listing_seo('blog', page, [('category', cat), ('q', query)] if cat or query else [], indexable=True, topic=topic, items=items)
     public = Blog.objects.public().values('pk')
     cats = [{'name': c.name, 'slug': c.slug, 'blog_count': c.n} for c in BlogCategory.objects.annotate(n=Count('blogs', filter=Q(blogs__pk__in=public))).filter(n__gt=0).order_by('name')]
     html = render_to_string('content/blog_list.html', {'items': card_ctx(items, '/blog'), 'page': pg, 'cat': cat, 'topic': topic, 'categories': cats, 'query': query})
@@ -269,8 +270,10 @@ def case_detail(request, slug):
 @require_GET
 def content_sitemap(request):
     rows = [(f'{settings.SITE_URL}/newsletter/', None), (f'{settings.SITE_URL}/brochures/', None)]
-    # A listing with nothing published is served noindex (listing_seo), so it stays out of the sitemap until it has items.
-    rows += [(f'{settings.SITE_URL}{path}', None) for path, qs in (('/blog', public_blog_qs()), ('/case-studies', public_case_qs())) if qs.exists()]
+    # The public blog stays indexable; case studies enter only when published content exists.
+    rows += [(f'{settings.SITE_URL}/blog', None)]
+    if public_case_qs().exists():
+        rows.append((f'{settings.SITE_URL}/case-studies', None))
     from apps.newsletter.models import Issue
     rows += [(f'{settings.SITE_URL}/newsletter/issues/{slug}/', modified) for slug, modified in Issue.objects.filter(published=True).values_list('slug', 'updated_at')]
     rows += list(services.canonical_sitemap_rows(public_blog_qs(), '/blog'))

@@ -20,14 +20,13 @@ for (const level of manifest) {
     assert(!fs.existsSync(path.join(dist, base.slice(1), `days/${day.day}/index.html`)), 'Duplicate day still prerendered: ' + base + `days/${day.day}/`)
     assert(redirects.includes(`${base}days/${day.day}/ ${base}articles/${day.article}/;`), 'Missing day redirect: ' + base + `days/${day.day}/`)
   }
-  const publishedOverview = level.articleSlugs.some(a => a.status !== 'PLACEHOLDER' && a.summary.trim()) && level.questionCount > 0 && level.days.length > 0
-  const routes = [{ suffix: '', complete: publishedOverview }, ...level.articleSlugs.map(article => ({ suffix: `articles/${article.slug}/`, article, complete: article.status === 'COMPLETE' }))]
+  const routes = [{ suffix: '' }, ...level.articleSlugs.map(article => ({ suffix: `articles/${article.slug}/`, article }))]
   for (const route of routes) {
     const url = base + route.suffix
     const html = fs.readFileSync(path.join(dist, url.slice(1), 'index.html'), 'utf8')
-    // Published overview pages index independently; individual articles retain the lesson completeness rule.
+    // Every existing public overview and article is indexable.
     const indexed = /<meta name="robots" content="index, follow/.test(html)
-    assert(indexed === route.complete, 'Robots does not follow article status: ' + url)
+    assert(indexed, 'Public route must be indexable: ' + url)
     assert(sitemap.includes(`<loc>${site + url}</loc>`) === indexed, 'Sitemap gate mismatch: ' + url)
     if (indexed) indexedPages++
     assert((html.match(/<main\b/g) ?? []).length === 1, 'Nested main landmarks: ' + url)
@@ -54,5 +53,5 @@ for (const level of manifest) {
 const landing = fs.readFileSync(path.join(dist, 'interview/generative-ai/index.html'), 'utf8')
 assert(graph(landing).some(n => n['@type'] === 'ItemList' && n.numberOfItems === 4), 'Missing four-level roadmap schema')
 assert(answers === 400, 'Not all interview answers are discoverable in article HTML')
-console.log(`PASS: ${pages} GenAI pages (${indexedPages} indexed by the completeness rule), 30 day URLs redirected to articles, distinct descriptions, first-paint CSS and ${answers} prerendered question answers.`)
+console.log(`PASS: ${pages} GenAI pages (${indexedPages} indexable public pages), 30 day URLs redirected to articles, distinct descriptions, first-paint CSS and ${answers} prerendered question answers.`)
 await import('./validate-interview-sitemap.mjs')

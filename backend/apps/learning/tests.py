@@ -124,38 +124,40 @@ class LearningTests(TestCase):
     def test_seo_only_published_content_and_escaped_html(self):
         self.assertEqual(self.client.get('/learn/ai-engineering/cosine/').status_code, 404)
         self.assertNotIn('cosine/', self.client.get('/sitemap-learning.xml').content.decode())
-        self.assertContains(self.client.get('/learn/'), 'content="noindex, follow"')
+        self.assertContains(self.client.get('/learn/'), 'content="noindex, nofollow"')
         self.assertNotIn('<loc>', self.client.get('/sitemap-learning.xml').content.decode())
         self.publish_fixture()
         response = self.client.get('/learn/ai-engineering/cosine/')
-        self.assertContains(response, 'rel="canonical"')
+        self.assertNotContains(response, 'rel="canonical"')
+        self.assertIn('noindex', response['X-Robots-Tag'])
         self.assertContains(response, '&lt;script&gt;')
         self.assertNotContains(response, '<script>alert(1)</script>')
         sitemap = self.client.get('/sitemap-learning.xml').content.decode()
-        self.assertIn('cosine/', sitemap)
-        self.assertIn('https://codinghubs.in/learn/</loc>', sitemap)
-        self.assertContains(self.client.get('/learn/'), 'content="index, follow, max-image-preview:large"')
+        self.assertNotIn('<loc>', sitemap)
+        self.assertNotIn('/learn/', sitemap)
+        self.assertContains(self.client.get('/learn/'), 'content="noindex, nofollow"')
         self.assertNotIn('<lastmod>', sitemap)  # no published revision recorded, so no date is claimed
-        self.assertIn('content="index, follow, max-image-preview:large"', response.content.decode())
+        self.assertIn('content="noindex, nofollow"', response.content.decode())
 
-    def test_learning_path_is_indexed_only_once_a_concept_is_published(self):
+    def test_learning_path_stays_noindex_after_a_concept_is_published(self):
         from .models import LearningCourse
         LearningCourse.objects.get_or_create(slug='ai-engineering', defaults={'title': 'AI Engineering', 'summary': 'Path', 'is_active': True})
         LearningCourse.objects.filter(slug='ai-engineering').update(is_active=True)
         self.concept.chapter.module.course = LearningCourse.objects.get(slug='ai-engineering')
         self.concept.chapter.module.save()
         hub = self.client.get('/learn/ai-engineering/')
-        self.assertContains(hub, 'content="noindex, follow"')
+        self.assertContains(hub, 'content="noindex, nofollow"')
         self.assertNotContains(hub, 'rel="canonical"')
         self.publish_fixture()
         from .models import Revision
         Revision.objects.create(concept=self.concept, version=1, snapshot=self.concept.published)
         hub = self.client.get('/learn/ai-engineering/')
-        self.assertContains(hub, 'content="index, follow, max-image-preview:large"')
-        self.assertContains(hub, '<link rel="canonical" href="https://codinghubs.in/learn/ai-engineering/">')
+        self.assertContains(hub, 'content="noindex, nofollow"')
+        self.assertIn('noindex', hub['X-Robots-Tag'])
+        self.assertNotContains(hub, 'rel="canonical"')
         sitemap = self.client.get('/sitemap-learning.xml').content.decode()
-        self.assertIn('/learn/ai-engineering/</loc><lastmod>', sitemap)
-        self.assertIn('/learn/ai-engineering/cosine/</loc><lastmod>', sitemap)
+        self.assertNotIn('<loc>', sitemap)
+        self.assertNotIn('/learn/', sitemap)
 
     def test_publication_creates_immutable_history(self):
         self.concept.status = 'approved'

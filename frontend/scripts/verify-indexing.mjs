@@ -12,16 +12,23 @@ const get = async path => {
   return { path, status: response.status, location: response.headers.get('location'),
     xRobotsTag: response.headers.get('x-robots-tag'), ...inspectSeoHtml(html), html }
 }
-const sitemap = await get('/sitemap.xml')
-assert.equal(sitemap.status, 200)
-const interviewSitemap=await get('/sitemap-interview.xml')
-assert.equal(interviewSitemap.status,200)
-const urls = [...(sitemap.html+interviewSitemap.html).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+const sitemapIndex = await get('/sitemap-index.xml')
+assert.equal(sitemapIndex.status, 200)
+const children = [...sitemapIndex.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+assert.equal(children.length, 5)
+const urls = []
+for (const child of children) {
+  assert.equal(new URL(child).origin, SITE)
+  const sitemap = await get(new URL(child).pathname)
+  assert.equal(sitemap.status, 200, child)
+  urls.push(...[...sitemap.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]))
+}
 assert.equal(new Set(urls).size, urls.length)
 const rows = []
 for (const url of urls) {
   assert.equal(new URL(url).origin, SITE)
   assert.equal(new URL(url).search, '')
+  assert.ok(!/^\/(dashboard|lms|learn|login|register|admin|api|enroll|my-account)(\/|$)/.test(new URL(url).pathname), url)
   const row = await get(new URL(url).pathname)
   assert.equal(row.status, 200, url)
   assert.deepEqual(row.canonicals, [url], url)
@@ -42,8 +49,25 @@ assert.equal(robots.status, 200)
 assert.ok(robots.html.includes(`Sitemap: ${SITE}/sitemap-index.xml`))
 assert.ok(!/^Disallow:\s*\/interview/m.test(robots.html))
 
+// Query duplicates use the blog canonical, without an HTML or header exclusion.
+const blog = await get('/blog')
+const seed = JSON.parse(blog.html.match(/<script id="__CONTENT__" type="application\/json">([\s\S]*?)<\/script>/)?.[1] ?? '{}')
+const queries = ['/blog?q=python&utm_source=verification']
+if (seed.categories?.length) queries.push('/blog?category=' + encodeURIComponent(seed.categories[0].slug))
+const filtered = []
+for (const path of queries) {
+  const { html: _, ...row } = await get(path)
+  assert.equal(row.status, 200, path)
+  assert.deepEqual(row.canonicals, [SITE + '/blog'], path)
+  assert.equal(row.noindex || excludesIndexing(row.xRobotsTag ?? ''), false, path)
+  filtered.push(row)
+}
+const learningSitemap = await get('/sitemap-learning.xml')
+assert.equal(learningSitemap.status, 200)
+assert.ok(!learningSitemap.html.includes('<loc>'))
+
 const excluded = []
-for (const path of ['/login', '/forgot-password', '/my-account', '/interview-studio/practice', '/interview/advanced-digital-marketing/']) {
+for (const path of ['/login', '/forgot-password', '/my-account', '/interview-studio/practice', '/dashboard', '/lms/', '/learn/']) {
   const { html: _, ...row } = await get(path)
   assert.equal(row.status, 200, path)
   assert.ok(row.noindex || excludesIndexing(row.xRobotsTag ?? ''), path)
@@ -55,7 +79,7 @@ for (const [slug, primary] of [['data-science-pro', 'data-science'], ['aws-solut
   const { html: _, ...row } = await get(`/interview/${slug}/`)
   assert.equal(row.status, 200)
   assert.deepEqual(row.canonicals, [`${SITE}/interview/${primary}/`])
-  assert.equal(row.noindex || excludesIndexing(row.xRobotsTag ?? ''), true)
+  assert.equal(row.noindex || excludesIndexing(row.xRobotsTag ?? ''), false)
   assert.ok(!urls.includes(SITE + row.path))
   aliases.push(row)
 }
@@ -84,4 +108,4 @@ for (const path of ['/store', '/store/', '/store/old-product', '/store/old-produ
   assert.ok(!urls.includes(SITE + path), path)
   retired.push({ path, status: row.status })
 }
-console.log(JSON.stringify({ base, checkedAt: new Date().toISOString(), sitemapPages: rows.length, rows, excluded, aliases, redirects, retired }, null, 2))
+console.log(JSON.stringify({ base, checkedAt: new Date().toISOString(), sitemapPages: rows.length, rows, filtered, excluded, aliases, redirects, retired }, null, 2))

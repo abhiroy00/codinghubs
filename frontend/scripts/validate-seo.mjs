@@ -8,7 +8,7 @@ import { inspectSeoHtml, matchesRobotsPath } from './seo-html.mjs'
 
 const dist = path.resolve(import.meta.dirname, '..', 'dist')
 const SITE = 'https://codinghubs.in'
-const APP_ONLY = /^\/(login|register|dashboard|lms|enroll|cart|checkout|payment|my-account|admin-panel|ai|gigs|certificates\/verify)(\/|$)/
+const APP_ONLY = /^\/(login|register|dashboard|lms|learn|enroll|cart|checkout|payment|my-account|admin-panel|ai|gigs|certificates\/verify)(\/|$)/
 const PROXIED = /^\/(api|admin|static)\//
 const failures = []
 const warnings = []
@@ -55,8 +55,7 @@ if (!robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`)) fail('robots.txt has
 const sitemapIndex = await read('sitemap-index.xml')
 if (!sitemapIndex.startsWith('<?xml') || !/<sitemapindex\s+xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/.test(sitemapIndex) || !sitemapIndex.trim().endsWith('</sitemapindex>')) fail('sitemap-index.xml is not a sitemap index')
 const children = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
-// sitemap-learning.xml is left out while it has 0 published /learn/ concepts (apps/learning/ssr.py:sitemap) -
-// an empty child sitemap would be submitted to Search Console for nothing. Add it back once that content ships.
+// /learn/ workspaces remain noindex and never enter the sitemap index.
 const expectedChildren = ['sitemap.xml', 'sitemap-interview.xml', 'sitemap-content.xml', 'sitemap-shop.xml', 'sitemap-directory.xml'].map(name => `${SITE}/${name}`)
 if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference all five public child sitemaps')
 if (/<lastmod>/.test(sitemapIndex)) fail('Sitemap index must not invent child modification dates')
@@ -178,26 +177,22 @@ for (const pg of pages) if (!reach.has(pg.urlPath)) fail(`orphan (not reachable 
 
 // ---------- source-backed prep coverage and preserved non-indexable routes ----------
 const sources = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/prep-generated/manifest.json'), 'utf8'))
-const summary = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/seo/roadmap-summary.json'), 'utf8'))
-const genaiPublishedLevels = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/genai-generated/manifest.json'), 'utf8')).filter(l => l.articleSlugs.some(a => a.status !== 'PLACEHOLDER' && a.summary.trim()) && l.questionCount > 0 && l.days.length > 0).length
 const catalog = await readFile(path.resolve(import.meta.dirname, '../src/learning/catalog.ts'), 'utf8')
 const courseSlugs = [...catalog.matchAll(/^  \['([^']+)',/gm)].map(m => m[1])
 for (const slug of courseSlugs) {
   const p = '/interview/' + slug + '/'
   const html = await read('interview/' + slug + '/index.html')
   const source = sources[slug]
-  // GenAI publishes standalone overviews; other hubs need a COMPLETE lesson.
-  const ready = (slug === 'generative-ai' ? genaiPublishedLevels : summary[slug]?.completeLessons ?? 0) > 0
-  const indexed = ready && (source?.primary ?? slug) === slug
+  const indexed = (source?.primary ?? slug) === slug
   if (urls.includes(SITE + p) !== indexed) fail('Prep source/sitemap mismatch: ' + p)
-  if (indexed) {
+  if (indexed && source) {
     for (const id of ['prep-outcomes', 'prep-answers', 'prep-roadmap']) if (!html.includes('id="' + id + '"')) fail(p + ' missing readable guide section ' + id)
     const guide = JSON.parse(await readFile(path.resolve(import.meta.dirname, '../src/learning/prep-generated/' + source.curriculum + '.json'), 'utf8'))
     for (const sample of guide.samples) {
       if (!html.includes(sample.interview[0].question.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;'))) fail(p + ' missing source-backed answer ' + sample.day)
     }
-  } else if (!ready && !/<meta name="robots" content="noindex, follow"/.test(html)) fail(p + ' should remain noindex until distinct content is available')
-  if (ready && source && source.primary !== slug && !/<meta name="robots" content="noindex/.test(html)) fail(p + ' duplicate alias must remain noindex')
+  }
+  if (inspectSeoHtml(html).noindex) fail(p + ' public interview page must be indexable')
   if (/is a core concept in|It improves reliability, maintainability and clarity|An unrelated concept/.test(html) && source) fail(p + ' exposes source template placeholders')
   const expected = SITE + '/interview/' + (source?.primary ?? slug) + '/'
   if (!html.includes('<link rel="canonical" href="' + expected + '"')) fail(p + ' canonical differs from source mapping')
