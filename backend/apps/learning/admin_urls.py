@@ -3,8 +3,14 @@ from .authoring import Action, ConceptDetail, ConceptList, History, HistoryDetai
 from .assessments import ReviewDetailView, ReviewQueueView
 from .documents import DocumentsView, DocumentDetailView
 from .research import SourceViewSet, ClaimViewSet
+from .series_admin import SeriesDetailView, SeriesListView, SeriesOrderView, SeriesPublishView, VideoDetailView
 
 urlpatterns = [
+    path('learning/series/', SeriesListView.as_view(), name='admin-series'),
+    path('learning/series/<int:pk>/', SeriesDetailView.as_view(), name='admin-series-detail'),
+    path('learning/series/<int:pk>/order/', SeriesOrderView.as_view(), name='admin-series-order'),
+    path('learning/series/<int:pk>/publish/', SeriesPublishView.as_view(), name='admin-series-publish'),
+    path('learning/videos/<int:pk>/', VideoDetailView.as_view(), name='admin-video'),
     path('learning/documents/', DocumentsView.as_view()),
     path('learning/documents/<int:pk>/', DocumentDetailView.as_view()),
     path('learning/research/sources/', SourceViewSet.as_view({'get': 'list', 'post': 'create'})),
