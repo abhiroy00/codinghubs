@@ -5,10 +5,13 @@ A learning course can carry an ordered video series, such as a full AI Engineer 
 ## Add a series
 
 1. Upload each video to YouTube with visibility **Unlisted**. YouTube hosting keeps the bandwidth cost at zero.
-2. In Django admin, open **Learning → Learning courses** and select the course. Under **Video lessons**, add a row for each video with its position, title, summary, YouTube link and duration (`mm:ss`, `hh:mm:ss` or seconds). The link may be a `youtu.be`, `watch?v=`, `embed` or `shorts` URL, or the 11-character ID.
-3. Tick **Is published** on the videos that are ready. Learners see only published videos, in position order.
-4. A course with no modules can be published with **Publish complete courses** once it has a published video. A course that also has modules still needs every lesson published.
-5. For a paid series, map the commerce course and enable **Requires enrollment**, as for any restricted course. The series page then requires eligible enrollment.
+2. In the admin panel, open **Learning platform → Video series**. Create a series, or open an existing course with **Manage videos**.
+3. Under **Add a video**, paste the YouTube link (`youtu.be`, `watch?v=`, `embed`, `shorts` or the 11-character ID), then enter the title, duration (`mm:ss`, `hh:mm:ss` or seconds) and an optional summary. The thumbnail preview confirms the link. Leave **Published** ticked to show it to learners once the course is live.
+4. Use the arrows to change the episode order, **Edit** to correct a video, and **Unpublish** to hide one. A video that learners have started cannot be deleted, so their progress and certificates stay intact.
+5. Select **Publish course**. A course without modules needs at least one published video; a course with modules still needs every lesson published. **Take offline** hides it again.
+6. New series start free. For a paid series, map the commerce course and enable **Requires enrollment** in Django admin (**Learning → Learning courses**) before publishing.
+
+The panel needs staff permissions for learning courses and video lessons; publishing also needs the lesson publication permission. Every change is recorded in the audit log. Django admin's **Video lessons** inline on a learning course remains available.
 
 ## Learner experience
 

@@ -1,7 +1,6 @@
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Count, Exists, OuterRef, Q
 from django.http import HttpResponse
 
 from apps.enrollments.access import eligible_enrollments
@@ -11,7 +10,7 @@ from .forms import ConceptForm
 from .editing import EDITABLE, save_draft
 from .models import VideoLesson
 from .video_series import parse_duration, youtube_id
-from .views import published_video_count
+from .publishing import content_ready, with_readiness
 
 
 @admin.register(Concept)
@@ -141,12 +140,6 @@ class VideoLessonInline(admin.StackedInline):
     ordering = ('position', 'pk')
 
 
-def content_ready(course):
-    if course.lesson_count or course.has_empty_module:
-        return course.published_count == course.lesson_count and not course.has_empty_module
-    return course.video_count > 0
-
-
 @admin.register(LearningCourse)
 class LearningCourseAdmin(admin.ModelAdmin):
     list_display = ('title', 'category', 'level', 'requires_enrollment', 'is_active', 'course_mapping', 'published_lessons', 'published_videos')
@@ -158,14 +151,7 @@ class LearningCourseAdmin(admin.ModelAdmin):
     inlines = [VideoLessonInline]
 
     def get_queryset(self, request):
-        lesson_path = 'modules__chapters__concepts'
-        empty_modules = Module.objects.filter(course_id=OuterRef('pk')).exclude(chapters__concepts__version__gt=0)
-        return super().get_queryset(request).select_related('commerce_course').annotate(
-            lesson_count=Count(lesson_path),
-            published_count=Count(lesson_path, filter=Q(modules__chapters__concepts__version__gt=0)),
-            has_empty_module=Exists(empty_modules),
-            video_count=published_video_count(),
-        )
+        return with_readiness(super().get_queryset(request).select_related('commerce_course'))
 
     @admin.display(description='Commerce course', ordering='commerce_course__name')
     def course_mapping(self, obj):
