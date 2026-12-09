@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { RequestStatus, usePortalData } from './portal-data'
-import { PortalIcon } from './portal-visuals'
+import { PageHeader, PortalIcon } from './portal-visuals'
 
 interface Video {
   id: number
@@ -179,10 +179,9 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
   const { completed, total } = series.progress
 
   return <div className="lp-page lp-watch-page">
-    <div className="lp-heading">
-      <h1>{series.course.title}</h1>
-      <Link to="/lms/my-learning" className="lp-button lp-secondary">My Learning</Link>
-    </div>
+    <PageHeader icon="video" title={series.course.title} actions={<Link to="/lms/my-learning" className="lp-ghost">My Learning</Link>}>
+      {total ? `${completed} of ${total} videos complete` : 'Video series'}
+    </PageHeader>
     {error && <p role="alert">{error}</p>}
     {total === 0 ? <section className="lp-panel"><h2>Videos are being prepared</h2><p>Check back soon.</p></section> :
       <div className="lp-series">

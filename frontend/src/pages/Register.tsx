@@ -20,7 +20,7 @@ export function Register() {
     setLoading(true)
     try {
       await register(form)
-      navigate(location.state?.from?.pathname ?? '/dashboard', { replace: true })
+      navigate(location.state?.from?.pathname ?? '/lms/', { replace: true })
     } catch (err) {
       const detail = (err as { response?: { data?: Record<string, string[]> } }).response?.data
       const firstError = detail ? Object.values(detail)[0]?.[0] : undefined

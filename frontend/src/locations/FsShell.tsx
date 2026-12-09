@@ -6,6 +6,7 @@ import { CareerFooterBanner } from '../components/CareerFooterBanner'
 import { FloatingContact } from '../components/FloatingContact'
 import { Header } from '../components/Header'
 import { useOptionalAuth } from '../lib/auth-context'
+import { useInPortal } from '../lib/portal-embed'
 import { BRAND_LOGO_SRCSET } from '../lib/brand-images'
 import './footer-cta.css'
 import { GROUP_LABELS, GROUP_ORDER, HEAD_OFFICE, LOCATIONS } from './registry'
@@ -63,7 +64,11 @@ export function FsHeader() {
   return <Header />
 }
 
-export function FsFooter({ home = false }: { home?: boolean }) {
+export function FsFooter(props: { home?: boolean }) {
+  return useInPortal() ? null : <SiteFsFooter {...props} />
+}
+
+function SiteFsFooter({ home = false }: { home?: boolean }) {
   const auth = useOptionalAuth()
   // On the home page the in-page anchors scroll; everywhere else they go back to the home page section.
   const h = (hash: string) => (home ? hash : `/${hash}`)

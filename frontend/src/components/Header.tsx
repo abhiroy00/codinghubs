@@ -13,11 +13,16 @@ import { CareersMenu } from "./CareersMenu";
 import { DESKTOP_NAV_QUERY, MOBILE_NAV_QUERY } from "./HeaderDropdown";
 import "./chrome-colors.css";
 import { BRAND_LOGO_SRCSET } from '../lib/brand-images';
+import { useInPortal } from '../lib/portal-embed';
 
 type Menu = 'Courses' | 'Careers' | 'Resources';
 
 /** One primary navigation for marketing pages, accounts and learning workspaces. */
-export function Header({ mainId = "main" }: { mainId?: string }) {
+export function Header(props: { mainId?: string }) {
+  return useInPortal() ? null : <SiteHeader {...props} />;
+}
+
+function SiteHeader({ mainId = "main" }: { mainId?: string }) {
   const auth = useOptionalAuth();
   const { pathname, hash } = useLocation();
   const [open, setOpen] = useState(false);

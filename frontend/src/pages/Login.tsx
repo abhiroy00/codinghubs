@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { isAxiosError } from "axios";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { GoogleSignIn } from "../components/GoogleSignIn";
 import { useAuth } from "../lib/auth-context";
 import "./login.css";
 
 export function Login() {
-  const { login, loginWithGoogle } = useAuth();
+  const { user, loading: checkingSession, login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation() as { state?: { from?: { pathname: string; search?:string; hash?:string } } };
   const [username, setUsername] = useState("");
@@ -17,8 +17,8 @@ export function Login() {
   const [loading, setLoading] = useState(false);
   const [googleCredential, setGoogleCredential] = useState<string | null>(null);
 
-  const goNext = () =>
-    navigate(location.state?.from ? location.state.from.pathname + (location.state.from.search || "") + (location.state.from.hash || "") : "/my-account", { replace: true });
+  const destination = location.state?.from ? location.state.from.pathname + (location.state.from.search || "") + (location.state.from.hash || "") : "/lms/";
+  const goNext = () => navigate(destination, { replace: true });
 
   async function signInWithGoogle(
     credential: string,
@@ -71,6 +71,9 @@ export function Login() {
       setLoading(false);
     }
   }
+
+  // A signed-in learner who opens the login page goes straight to their dashboard.
+  if (!checkingSession && user && !loading) return <Navigate to={destination} replace />;
 
   return (
     <section className="auth-page" aria-labelledby="login-heading">

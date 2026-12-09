@@ -10,6 +10,7 @@ import { RegisterPopupProvider } from './lib/register-popup'
 import { FreeSession } from './pages/FreeSession'
 import { NotFound } from './pages/NotFound'
 import { LocationRoute } from './locations/LocationRoute'
+import { KeepInPortal } from './lib/portal-embed'
 const Internship = lazy(() => import('./internship/Internship').then(m=>({default:m.Internship})))
 const Newsletter = lazy(() => import('./community/Newsletter').then(m => ({default:m.Newsletter})))
 const NewsletterIssue = lazy(() => import('./community/Newsletter').then(m => ({default:m.NewsletterIssue})))
@@ -59,35 +60,16 @@ const StudioApp = lazy(() => import('./studio/Studio').then((m) => ({ default: m
 
 function LegacyInterviewRedirect(){const location=useLocation();return <Navigate to={location.pathname.replace(/^\/interview-prep(?=\/|$)/,'/interview')+location.search+location.hash} replace/>}
 
-function DashboardRedirect(){const location=useLocation();const params=new URLSearchParams(location.search);params.set('section','learning');return <Navigate to={'/my-account?'+params.toString()+location.hash} replace/>}
+function DashboardRedirect(){const location=useLocation();return <Navigate to={'/lms/'+location.search+location.hash} replace/>}
 
 function CertificateRedirect() {
   const { slug = '' } = useParams()
   return <Navigate to={`/interview/${slug}/#certificate`} replace />
 }
 
-export function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <AppContent />
-      </BrowserRouter>
-    </AuthProvider>
-  )
-}
-
-/** Keep the homepage's server and client trees identical so React can reuse its HTML. */
-export function AppContent() {
-  return (
-    <>
-        <ScrollManager />
-        <PrivateRouteMeta />
-        <LenisProvider>
-          <ModalProvider>
-            <RegisterPopupProvider>
-            <OfferCampaign />
-            <Suspense fallback={null}>
-<Routes>
+/** Every site page. The student portal reuses them (embedded) so its links open pages inside the portal. */
+export function siteRoutes(embedded = false) {
+  return <>
 <Route path="internship" element={<Internship/>}/>
 <Route path="notes" element={<NotesPage />} />
 <Route path="notes/:subject" element={<NotesPage />} />
@@ -96,10 +78,10 @@ export function AppContent() {
               <Route path="learn" element={<LearnFrame><Academy /></LearnFrame>} />
               <Route path="learn/:course" element={<Learning />} />
               <Route path="learn/:course/:slug" element={<Learning />} />
-              <Route element={<ProtectedRoute />}><Route path="lms/*" element={<StudentPortal />} /></Route>
+              {!embedded && <Route element={<ProtectedRoute />}><Route path="lms/*" element={<StudentPortal />} /></Route>}
               <Route path="visual-lab" element={<LearnFrame><VisualLab /></LearnFrame>} />
               {/* Main page. Has its own header/footer, not the shared Layout chrome. */}
-              <Route path="/" element={<FreeSession />} />
+              {!embedded && <Route path="/" element={<FreeSession />} />}
               <Route path="interview-studio/*" element={<LearnFrame><StudioApp /></LearnFrame>} />
               <Route path="program/:slug" element={<Curriculum />} />
               <Route path="gigs" element={<GigsPage />} />
@@ -150,6 +132,33 @@ export function AppContent() {
                 <Route path="enroll/:slug" element={<CourseCheckout />} />
               </Route>
               <Route path="*" element={<NotFound />} />
+  </>
+}
+
+export function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}
+
+/** Keep the homepage's server and client trees identical so React can reuse its HTML. */
+export function AppContent() {
+  return (
+    <>
+        <ScrollManager />
+        <KeepInPortal />
+        <PrivateRouteMeta />
+        <LenisProvider>
+          <ModalProvider>
+            <RegisterPopupProvider>
+            <OfferCampaign />
+            <Suspense fallback={null}>
+<Routes>
+{siteRoutes()}
             </Routes>
 </Suspense>
             </RegisterPopupProvider>

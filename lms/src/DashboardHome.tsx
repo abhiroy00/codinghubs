@@ -13,7 +13,7 @@ const paths: { slug: string; title: string; icon: IconName; to?: string }[] = [
   { slug: 'python', title: 'Python Development', icon: 'code' },
   { slug: 'web-development', title: 'Full Stack Development', icon: 'layers' },
   { slug: 'ai-engineering', title: 'AI Engineering', icon: 'chip' },
-  { slug: 'java-full-stack-developer-gen-ai', title: 'Java Development', icon: 'code', to: '/courses/java-full-stack-developer-gen-ai/' },
+  { slug: 'java-full-stack-developer-gen-ai', title: 'Java Development', icon: 'code', to: '/lms/courses/java-full-stack-developer-gen-ai/' },
 ]
 
 const recommended = ['mern-stack', 'generative-ai', 'python-full-stack', 'ai-integrated-full-stack']
@@ -134,7 +134,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
           const complete = (enrollment?.progress?.completed_lessons ?? 0) + (enrollment?.video_series?.completed_videos ?? 0)
           const percent = total ? Math.round(complete / total * 100) : 0
           const destination = (enrollment && enrollmentStudyLink(enrollment)) ||
-            (course && (courseStudyLink(course) || (course.commerce_course_slug && `/enroll/${course.commerce_course_slug}`))) ||
+            (course && (courseStudyLink(course) || (course.commerce_course_slug && `/lms/enroll/${course.commerce_course_slug}`))) ||
             path.to || `/lms/learn/${path.slug}/`
           return <Link key={path.slug} className="lp-path-card" to={destination}>
             <PortalIcon name={path.icon} /><h3>{path.title}</h3>
@@ -146,7 +146,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
 
       <section className="lp-home-section" aria-labelledby="lp-courses-heading">
         <div className="lp-section-heading"><h2 id="lp-courses-heading">Popular Courses</h2>
-          <Link className="lp-card-link" to="/courses/">View all <PortalIcon name="arrow" /></Link></div>
+          <Link className="lp-card-link" to="/lms/courses/">View all <PortalIcon name="arrow" /></Link></div>
         <RequestStatus {...commerce} />
         {featured.length ? <div className="lp-home-cards">{featured.map((course, index) => {
           const enrollment = enrollments.find(entry => entry.course_slug === course.slug)
@@ -154,13 +154,13 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
           const study = (enrollment && enrollmentStudyLink(enrollment)) || (learningCourse && courseStudyLink(learningCourse))
           return <article key={course.slug} className="lp-featured-card">
             <PortalIcon name={paths[index].icon} />
-            <h3><Link to={study || `/courses/${course.slug}/`}>{course.name}</Link></h3>
+            <h3><Link to={study || `/lms/courses/${course.slug}/`}>{course.name}</Link></h3>
             <p>{course.duration_display || course.category_name}</p>
-            <Link className="lp-enroll" to={study || `/enroll/${course.slug}`} aria-label={`${study ? 'Open' : 'Enroll in'} ${course.name}`}>
+            <Link className="lp-enroll" to={study || `/lms/enroll/${course.slug}`} aria-label={`${study ? 'Open' : 'Enroll in'} ${course.name}`}>
               {study ? 'Open course' : 'Enroll'}
             </Link>
           </article>
-        })}</div> : commerce.data && <p><Link to="/courses/">Browse available programs</Link></p>}
+        })}</div> : commerce.data && <p><Link to="/lms/courses/">Browse available programs</Link></p>}
       </section>
     </div>
     {seriesSlug ? <LessonPreview key={seriesSlug} slug={seriesSlug} /> : <SchoolPreview />}

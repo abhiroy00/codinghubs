@@ -1,4 +1,5 @@
 import { FsFooter } from '../locations/FsShell'
+import { useInPortal } from '../lib/portal-embed'
 import '../pages/free-session/home-theme.css'
 
 /**
@@ -7,6 +8,7 @@ import '../pages/free-session/home-theme.css'
  * Use this on any page that should carry the Course footer; never render it next to FsFooter.
  */
 export function SiteFooter() {
+  if (useInPortal()) return null
   return (
     <div className="ch-home site-footer-scope">
       <FsFooter />
