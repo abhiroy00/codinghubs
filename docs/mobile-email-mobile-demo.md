@@ -1,5 +1,7 @@
 # Email/mobile demo sign-in
 
+**Later update:** The founder chose to retain demo login while browsing real public LMS courses. Discovery now reads live public metadata; local sample work stays isolated. This supersedes the sample-only library behavior below. See [public library update](mobile-demo-public-library.md).
+
 On 9 December 2026, the founder requested email and mobile sign-in while continuing with a demo account for now. The local preview is therefore back in demo mode; this supersedes the preview-mode choice in the preceding live-library report.
 
 The concise login now has two tabs, Email and Mobile number, with password sign-in selected initially. The corresponding sample ID and password are prefilled. Selecting another channel or method resets stale OTP/error state. Editing an identifier clears the secret. Optional OTP remains available and is explicitly local: no message is sent.

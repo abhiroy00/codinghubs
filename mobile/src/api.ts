@@ -32,8 +32,12 @@ let tokens: Tokens | null = null
 let revision = 0
 let writeQueue: Promise<void> = Promise.resolve()
 let rotating: Promise<void> | undefined
+let authenticating = false
 export type SessionEndReason = 'signed-out' | 'expired'
 const ended = new Set<(reason: SessionEndReason) => void>()
+
+/** Demo availability is a build option; the active session may still be a real LMS account. */
+export const usingDemoSession = () => DEMO_LOGIN_ENABLED && demoSession.active()
 
 export function onSessionEnd(callback: (reason: SessionEndReason) => void) {
   ended.add(callback)
@@ -68,6 +72,23 @@ async function send<T>(path: string, { timeoutMs = 12000, ...options }: ApiOptio
   } finally {
     clearTimeout(timer)
   }
+}
+
+/** Fixed anonymous read: no demo identifiers, stored tokens, cookies or mutations. */
+export function publicCourseCatalog() {
+  return send<unknown>('/learning/courses/?student=1')
+}
+
+/** No account credentials or progress writes: the server exposes only public course videos. */
+export function publicVideoSeries<T>(course: string) {
+  if (!/^[a-zA-Z0-9_-]{1,200}$/.test(course)) throw new Error('Invalid course.')
+  return send<T>(`/learning/courses/${encodeURIComponent(course)}/public-videos/`).catch(error => {
+    // Public playback has no account token. A missing route/course is not an account failure.
+    if (error instanceof ApiError && [401, 403, 404].includes(error.status)) {
+      error.message = 'These videos are unavailable right now. Please try again later.'
+    }
+    throw error
+  })
 }
 
 const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) })
@@ -106,8 +127,7 @@ function rotate() {
 }
 
 export async function api<T>(path: string, options?: ApiOptions): Promise<T> {
-  if (DEMO_LOGIN_ENABLED) {
-    if (!demoSession.active()) throw new ApiError(401)
+  if (usingDemoSession()) {
     let body: unknown
     try { body = typeof options?.body === 'string' ? JSON.parse(options.body) : undefined } catch { throw new ApiError(400) }
     try { return demoSession.request(path, options?.method ?? 'GET', body) as T }
@@ -144,7 +164,7 @@ export function remove(path: string) {
 
 /** An image source for a private API file. Use it after a successful API call so the access token is current. */
 export function privateImage(path: string) {
-  if (DEMO_LOGIN_ENABLED) return undefined
+  if (usingDemoSession()) return undefined
   return tokens ? { uri: base + path, headers: { Authorization: `Bearer ${tokens.access}` } } : undefined
 }
 
@@ -156,7 +176,6 @@ export function certificateDownloadUrl(path: string) {
 }
 
 export async function restore(): Promise<User | null> {
-  if (DEMO_LOGIN_ENABLED) return null
   const current = revision
   const stored = await SecureStore.getItemAsync(storageKey, storageOptions)
   if (!stored || current !== revision) return null
@@ -176,22 +195,30 @@ export async function restore(): Promise<User | null> {
 }
 
 export async function signIn(path: '/auth/login/' | '/auth/register/', fields: Registration | Pick<Registration, 'username' | 'password'>) {
-  if (DEMO_LOGIN_ENABLED) throw new Error('Use the demo login panel.')
-  await writeQueue
-  const { user, access, refresh } = await send<AuthResult>(path, json('POST', fields))
-  if (!access || !refresh || !user) throw new Error('Expected a native login session.')
-  const pair = { access, refresh }
-  revision += 1
-  await persist(pair)
-  tokens = pair
-  return user
+  if (authenticating) throw new Error('Sign-in is already in progress.')
+  authenticating = true
+  try {
+    const current = revision
+    await writeQueue
+    const { user, access, refresh } = await send<AuthResult>(path, json('POST', fields))
+    if (!access || !refresh || !user) throw new Error('Expected a native login session.')
+    const pair = { access, refresh }
+    if (current !== revision) { void revoke(refresh); throw new ApiError(401) }
+    try { await persist(pair) }
+    catch (error) { void revoke(refresh); throw error }
+    if (current !== revision) { void revoke(refresh); throw new ApiError(401) }
+    // Keep the demo active on a failed login; switch only after secure persistence succeeds.
+    demoSession.clear()
+    revision += 1
+    tokens = pair
+    return user
+  } finally { authenticating = false }
 }
 
 export async function signOut() {
-  if (DEMO_LOGIN_ENABLED) {
+  if (usingDemoSession()) {
     demoSession.clear()
-    revision += 1
-    ended.forEach(callback => callback('signed-out'))
+    await clearSession('signed-out')
     return
   }
   const device = await storedPushDevice().catch(() => null)

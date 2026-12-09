@@ -1,15 +1,15 @@
 import { useRouter } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { CourseCover } from './CourseCover'
-import { courseContentLabel } from './course-navigation'
+import { canWatchCourse, courseContentLabel } from './course-navigation'
 import { Icon } from './icons'
 import type { Course } from './learning'
 import { colors, fonts } from './ui'
 
 export function ExploreCourseCard({ course, compact = false }: { course: Course; compact?: boolean }) {
   const router = useRouter()
-  const restricted = !(course.can_study ?? !course.requires_enrollment)
-  return <Pressable accessibilityRole="button" accessibilityLabel={`View ${course.title}. ${courseContentLabel(course)}${restricted ? '. Enrollment required' : ''}`}
+  const restricted = !(course.can_study ?? !course.requires_enrollment) && !canWatchCourse(course)
+  return <Pressable accessibilityRole="button" accessibilityLabel={`View ${course.title}. ${courseContentLabel(course)}${restricted ? course.catalog_source === 'public' ? '. Study access unavailable in demo' : '. Enrollment required' : ''}`}
     onPress={() => router.push({ pathname: '/course/[course]', params: { course: course.slug } })}
     style={({ pressed }) => [s.card, pressed && { opacity: .88 }]}>
     <CourseCover course={course} small={compact} />

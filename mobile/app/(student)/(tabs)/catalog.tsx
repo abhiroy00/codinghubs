@@ -7,6 +7,8 @@ import { ExploreCourseCard } from '../../../src/ExploreCourseCard'
 import { defaultExploreFilters, exploreCategories, exploreCourses, type ExploreCollection, type ExploreSort } from '../../../src/explore-model'
 import { Icon } from '../../../src/icons'
 import { catalog } from '../../../src/learning'
+import { useAuth } from '../../../src/auth'
+import { discoveryCourses } from '../../../src/public-library'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { Button, Screen, Status, colors, fonts, styles } from '../../../src/ui'
 
@@ -19,12 +21,13 @@ const sorts: { value: ExploreSort; label: string }[] = [
 ]
 
 export default function Catalog() {
+  const { user } = useAuth()
   useLearningRefresh()
   const [filters, setFilters] = useState(defaultExploreFilters)
   const [showFilters, setShowFilters] = useState(false)
   const [externalError, setExternalError] = useState('')
   const query = useQuery({ queryKey: ['catalog'], queryFn: catalog })
-  const courses = query.data ?? []
+  const courses = discoveryCourses(query.data ?? [])
   const categories = exploreCategories(courses)
   const levels = [...new Set(courses.map(course => course.level).filter(Boolean))].sort()
   const results = exploreCourses(courses, filters)
@@ -36,6 +39,7 @@ export default function Catalog() {
   return <Screen compact topInset bottomInset={false} refreshing={query.isFetching && !query.isPending} onRefresh={refresh}>
     <AppHeader compact />
     <Text accessibilityRole="header" style={s.title}>Explore courses</Text>
+    {user && user.id < 0 && <Text style={s.resultsCount}>Live LMS library · Demo login</Text>}
     <View style={s.search}>
       <Icon name="search" size={19} color={colors.muted} />
       <TextInput value={filters.search} onChangeText={search => setFilters(current => ({ ...current, search }))}

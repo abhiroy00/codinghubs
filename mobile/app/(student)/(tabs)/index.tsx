@@ -9,6 +9,7 @@ import { demoClass, homeClass } from '../../../src/home-class'
 import { HomeClassBanner } from '../../../src/HomeClassBanner'
 import { Icon } from '../../../src/icons'
 import { catalog, enrollments } from '../../../src/learning'
+import { discoveryCourses } from '../../../src/public-library'
 import type { IconName } from '../../../src/theme'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { colors, fonts, Screen, Status } from '../../../src/ui'
@@ -27,12 +28,13 @@ export default function Home() {
   const courses = useQuery({ queryKey: ['catalog'], queryFn: catalog })
   const featured = homeClass(courses.data ?? [], learning.data ?? [])
   const demo = DEMO_LOGIN_ENABLED && !!user && user.id < 0
+  const sample = demo && !featured
   const resume = learning.data?.find(entry => enrollmentTarget(entry))
   const target = resume && enrollmentTarget(resume)
   const refreshing = [courses, learning].some(query => query.isFetching && !query.isPending)
   const openClass = () => {
-    if (demo) router.push('/sample-class')
-    else if (featured) router.push({ pathname: '/series/[course]', params: { course: featured.slug } })
+    if (featured) router.push({ pathname: '/series/[course]', params: { course: featured.slug } })
+    else if (demo) router.push('/sample-class')
   }
   return <Screen topInset bottomInset={false} refreshing={refreshing} onRefresh={() => { void courses.refetch(); void learning.refetch() }}>
     <AppHeader compact />
@@ -40,7 +42,7 @@ export default function Home() {
       <View style={s.greetingText}><Text style={s.hello}>Hi, {user?.first_name || 'learner'}</Text><Text accessibilityRole="header" style={s.title}>Ready to learn?</Text></View>
       <Pressable accessibilityRole="button" accessibilityLabel="Search courses" onPress={() => router.push('/catalog')} style={s.search}><Icon name="search" size={23} color={colors.brand} /></Pressable>
     </View>
-    {(demo || featured) && <HomeClassBanner title={demo ? demoClass.title : featured!.title} demo={demo} onPress={openClass} />}
+    {(demo || featured) && <HomeClassBanner title={sample ? demoClass.title : featured!.title} demo={sample} onPress={openClass} />}
     <Status pending={!demo && courses.isPending} error={courses.error} retry={() => { void courses.refetch() }} />
     {resume && target && <Pressable accessibilityRole="button" accessibilityLabel={`Continue learning ${resume.course_title}`} onPress={() => router.push(target)} style={s.resume}>
       <View style={s.resumeIcon}><Icon name="auto_stories" size={23} color={colors.blue} /></View>
@@ -56,12 +58,12 @@ export default function Home() {
       <View style={s.sectionHeading}><Text accessibilityRole="header" style={s.heading}>Explore courses</Text>
         <Pressable accessibilityRole="button" accessibilityLabel="View all courses" onPress={() => router.push('/catalog')} style={s.viewAll}><Text style={s.link}>View all</Text><Icon name="arrow_forward" color={colors.blue} size={17} /></Pressable>
       </View>
-      {(courses.data ?? []).slice(0, 3).map((course, index) => <Pressable key={course.slug} accessibilityRole="button" accessibilityLabel={`View ${course.title}`} onPress={() => router.push({ pathname: '/course/[course]', params: { course: course.slug } })} style={s.course}>
+      {discoveryCourses(courses.data ?? []).slice(0, 3).map((course, index) => <Pressable key={course.slug} accessibilityRole="button" accessibilityLabel={`View ${course.title}`} onPress={() => router.push({ pathname: '/course/[course]', params: { course: course.slug } })} style={s.course}>
         <View style={[s.courseArt, { backgroundColor: index % 2 ? colors.blueTint : colors.accentTint }]}><Icon name={course.video_count ? 'play_circle' : 'code'} size={27} color={colors.brand} /></View>
         <View style={s.resumeBody}><Text style={s.courseTitle} numberOfLines={2}>{course.title}</Text><Text style={s.courseMeta}>{course.category || 'Course'}{course.video_count > 0 ? ` · ${course.video_count} videos` : ''}</Text></View>
         <Icon name="chevron_right" size={22} color={colors.muted} />
       </Pressable>)}
-      {courses.data?.length === 0 && <Text style={s.hello}>Courses are on their way. Pull down to refresh.</Text>}
+      {courses.data && discoveryCourses(courses.data).length === 0 && <Text style={s.hello}>Courses are on their way. Pull down to refresh.</Text>}
     </View>
   </Screen>
 }

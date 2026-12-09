@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queries.clear()
     if (reason === 'signed-out' && endedUser) clearOfflineData(endedUser)
     else suspendOfflineWrites()
-    if (!DEMO_LOGIN_ENABLED) void clearReminders().catch(() => undefined)
+    if (endedUser && endedUser.id >= 0) void clearReminders().catch(() => undefined)
   }), [queries])
 
   useEffect(() => {
@@ -51,11 +51,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user, checking, failed, updateUser: setUser,
     retry: () => { setChecking(true); setFailed(false); setRetry(count => count + 1) },
     login: async (username, password) => {
+      const previous = currentUser.current
       const account = await signIn('/auth/login/', { username, password })
+      suspendOfflineWrites()
+      await queries.cancelQueries()
+      queries.clear()
+      if (previous && previous.id !== account.id) {
+        // Storage cleanup must not undo an already established real session.
+        try { clearOfflineData(previous) } catch { /* Old files remain isolated by account. */ }
+      }
       setUser(account)
     },
     register: async input => {
       const account = await signIn('/auth/register/', input)
+      await queries.cancelQueries()
+      queries.clear()
       setUser(account)
     },
     loginDemo: (channel, identifier, method, secret) => {

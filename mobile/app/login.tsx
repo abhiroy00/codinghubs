@@ -7,7 +7,7 @@ import { Button, Field, colors, fonts, styles } from '../src/ui'
 import { DemoLogin } from '../src/DemoLogin'
 import { DEMO_LOGIN_ENABLED } from '../src/demo-mode'
 
-function AccountLogin() {
+function AccountLogin({ onDemo }: { onDemo?: () => void }) {
   const { login, register } = useAuth()
   const [isRegister, setIsRegister] = useState(false)
   const [username, setUsername] = useState('')
@@ -48,11 +48,15 @@ function AccountLogin() {
       onPress={() => { setError(''); setIsRegister(!isRegister) }}>
       <Text style={s.prompt}>{isRegister ? 'Already registered? ' : 'New here? '}<Text style={s.link}>{isRegister ? 'Sign in' : 'Create account'}</Text></Text>
     </Pressable>
+    {onDemo && <Button label="Try demo instead" secondary disabled={busy} onPress={onDemo} />}
   </LoginShell>
 }
 
 export default function Login() {
-  return DEMO_LOGIN_ENABLED ? <DemoLogin /> : <AccountLogin />
+  const [realAccount, setRealAccount] = useState(false)
+  return DEMO_LOGIN_ENABLED && !realAccount
+    ? <DemoLogin onLmsSignIn={() => setRealAccount(true)} />
+    : <AccountLogin onDemo={DEMO_LOGIN_ENABLED ? () => setRealAccount(false) : undefined} />
 }
 
 const s = StyleSheet.create({

@@ -21,6 +21,7 @@ export default function ProjectsScreen() {
   const saved = useQuery({ queryKey: ['progress'], queryFn: progress })
   const available = courses.data ?? []
   const current = available.find(course => course.slug === courseSlug)
+    ?? available.find(course => (course.can_study ?? !course.requires_enrollment) && (course.projects.length > 0 || course.published_count > 0))
     ?? available.find(course => course.projects.length > 0 || course.published_count > 0) ?? available[0]
   const canStudy = current && (current.can_study ?? !current.requires_enrollment)
   const outline = useQuery({ queryKey: ['curriculum', current?.slug], queryFn: () => curriculum(current!.slug), enabled: !!canStudy })
@@ -45,7 +46,7 @@ export default function ProjectsScreen() {
       </>}
       {!current.projects.length && <Text style={styles.muted}>No course project briefs published yet.</Text>}
       <Text accessibilityRole="header" style={styles.heading}>Lesson submissions</Text>
-      {!canStudy ? <View style={styles.card}><Text style={styles.muted}>Enroll in this course to open its submission workspaces.</Text>
+      {!canStudy ? <View style={styles.card}><Text style={styles.muted}>{current.catalog_source === 'public' ? 'LMS sign-in is required for this course’s submissions.' : 'Enroll in this course to open its submission workspaces.'}</Text>
         <Button label="Course details" onPress={() => router.push({ pathname: '/course/[course]', params: { course: current.slug } })} /></View> : <>
         <Status pending={outline.isPending} error={outline.error} retry={() => void outline.refetch()} />
         {lessons.length > 0 && <WorkspaceTabs items={lessons.map(item => ({ value: item.slug, label: item.title }))} value={selected?.slug ?? ''} onChange={setLessonSlug} />}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useFocusEffect } from 'expo-router'
-import { AppState, Linking, Text, View } from 'react-native'
+import { AppState, Text, View } from 'react-native'
 import { WebView } from 'react-native-webview'
 import { ORIGIN, playerMessage, playerNavigation, playerPage } from './video-player'
 import { Button, styles } from './ui'
@@ -80,19 +80,17 @@ function EmbeddedPlayer({ id, title, watched = 0, lastPosition, completed = fals
         mediaPlaybackRequiresUserAction={completed || !tracked} accessibilityLabel={`Video player: ${title}`}
         onShouldStartLoadWithRequest={request => {
           const action = playerNavigation(request.url, request.isTopFrame !== false)
-          if (action === 'external') void Linking.openURL(request.url).catch(() => setFailed(true))
           return action === 'internal'
         }} />
     </View>}
     {!ready && !failed && <Text style={styles.muted}>Loading video…</Text>}
     {failed && <>
-      <Text accessibilityRole="alert" style={styles.muted}>The video player could not load. Retry or watch on YouTube.</Text>
+      <Text accessibilityRole="alert" style={styles.muted}>The video could not play inside the app. Check your connection and retry. Some videos restrict embedded playback.</Text>
       <Button label="Retry video" secondary onPress={() => {
         latestPosition.current = undefined; lastReported.current = undefined
         setInitial({ youtube_id: id, watched_seconds: watched, last_position: lastPosition, completed })
         setReady(false); setFailed(false); setAttempt(value => value + 1)
       }} />
-      <Button label="Watch on YouTube" secondary onPress={() => void Linking.openURL(`https://www.youtube.com/watch?v=${id}`).catch(() => undefined)} />
       {tracked && <Text style={styles.muted}>Watch inside the app to save progress and unlock the next video.</Text>}
     </>}
   </View>

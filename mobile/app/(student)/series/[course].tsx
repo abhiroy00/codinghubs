@@ -24,10 +24,12 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
   const [notice, setNotice] = useState('')
   const details = useQuery({ queryKey: ['catalog'], queryFn: catalog })
   const current = selectedVideo(series, selected)
+  const publicPlayback = series.public_playback === true
   const { completed, total } = series.progress
   const sources = details.data?.find(item => item.slug === course)?.sources ?? []
 
   function report(video: SeriesVideo, position: number, ended: boolean) {
+    if (publicPlayback) return
     reports.current = reports.current.then(async () => {
       try {
         const data = await reportVideo(video.id, ended ? video.duration_seconds : position)
@@ -42,14 +44,14 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
   return <>
     <Text style={[styles.title, { fontSize: 25, lineHeight: 32 }]} accessibilityRole="header">{series.course.title}</Text>
     {current?.youtube_id && <YouTubePlayer key={current.id} id={current.youtube_id} title={current.title} watched={current.watched_seconds} lastPosition={current.last_position}
-      completed={current.completed} tracked onReport={(position, ended) => report(current, position, ended)}
+      completed={current.completed} tracked={!publicPlayback} onReport={publicPlayback ? undefined : (position, ended) => report(current, position, ended)}
       onSkip={() => setNotice('Finish this part before skipping ahead.')} />}
     {current && <>
       <Text style={styles.heading} accessibilityRole="header">{current.number}. {current.title}</Text>
-      <Text style={styles.muted}>{current.completed ? 'Completed' : `${clock(current.watched_seconds)} / ${clock(current.duration_seconds)}`}</Text>
+      <Text style={styles.muted}>{publicPlayback ? clock(current.duration_seconds) : current.completed ? 'Completed' : `${clock(current.watched_seconds)} / ${clock(current.duration_seconds)}`}</Text>
     </>}
-    <View style={{ gap: 8 }}><Text style={styles.muted}>{completed}/{total} videos complete</Text>
-      <ProgressBar completed={completed} total={total} label={`${completed} of ${total} videos complete`} /></View>
+    {publicPlayback ? <Text style={styles.muted}>Public videos · Progress is not saved in demo mode.</Text> : <View style={{ gap: 8 }}><Text style={styles.muted}>{completed}/{total} videos complete</Text>
+      <ProgressBar completed={completed} total={total} label={`${completed} of ${total} videos complete`} /></View>}
     {!!notice && <Text accessibilityRole="alert" style={styles.error}>{notice}</Text>}
     {series.certificate && <View style={styles.card}>
       <Text style={styles.heading}>Course complete</Text><Button label="View certificate" onPress={() => router.push('/certificates')} />
@@ -78,7 +80,7 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
     {tab === 'about' && <View style={styles.card}>
       <Text style={styles.text}>{series.course.summary}</Text>
       {!!current?.summary && <Text style={styles.muted}>{current.summary}</Text>}
-      {total > 0 && !series.certificate && <Text style={styles.muted}>Complete every video to earn your course certificate.</Text>}
+      {!publicPlayback && total > 0 && !series.certificate && <Text style={styles.muted}>Complete every video to earn your course certificate.</Text>}
     </View>}
     <Button label="Course path & practice" secondary onPress={() => router.push({ pathname: '/course/[course]', params: { course } })} />
   </>

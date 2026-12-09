@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native'
 import { api, change, errorMessage, privateImage, type User } from '../../../src/api'
 import { AppHeader } from '../../../src/app-header'
@@ -44,6 +44,10 @@ export default function Profile() {
   const [editingName, setEditingName] = useState(false)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<{ text: string; error?: boolean }>()
+  useEffect(() => {
+    setFirst(user?.first_name ?? ''); setLast(user?.last_name ?? '')
+    setEditingName(false); setNotice(undefined)
+  }, [user?.id])
   const certificates = useQuery({ queryKey: ['certificates'], queryFn: () => api<Certificates>('/certificates/mine/') })
   const career = useQuery({ queryKey: ['student-profile'], queryFn: () => api<StudentProfile>('/auth/profile/student/') })
   const home = useQuery({ queryKey: ['dashboard'], queryFn: dashboard })

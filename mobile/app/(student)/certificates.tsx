@@ -4,7 +4,6 @@ import { Linking, Text, View } from 'react-native'
 import { ApiError, api, certificateDownloadUrl, change, errorMessage } from '../../src/api'
 import { useAuth } from '../../src/auth'
 import { acceptedCertificateRequest, certificateRequest, certificateRequestBlock, indiaToday, type CertificateRequest, type CertificateApplicationRecord, type InstituteRecords } from '../../src/certificate-application'
-import { DEMO_LOGIN_ENABLED } from '../../src/demo-mode'
 import { ResourceLink } from '../../src/LessonPartContent'
 import { Reveal } from '../../src/reveal'
 import { Button, Field, Screen, Status, styles } from '../../src/ui'
@@ -20,6 +19,7 @@ type RoadmapCertificate = {
 
 function CertificateApplicationForm({ loadRecords, onDone }: { loadRecords: () => Promise<InstituteRecords>; onDone: () => void }) {
   const { user } = useAuth()
+  const demo = !!user && user.id < 0
   const [form, setForm] = useState<CertificateRequest>({ full_name: [user?.first_name, user?.last_name].filter(Boolean).join(' '), course_name: '', completed_on: '', batch: '', phone: user?.phone ?? '', note: '' })
   const [busy, setBusy] = useState(false)
   const [uncertain, setUncertain] = useState(false)
@@ -54,9 +54,9 @@ function CertificateApplicationForm({ loadRecords, onDone }: { loadRecords: () =
   }
 
   return <View style={styles.card}>
-    <Text accessibilityRole="header" style={styles.heading}>{DEMO_LOGIN_ENABLED ? 'Demo certificate request' : 'Request certificate'}</Text>
+    <Text accessibilityRole="header" style={styles.heading}>{demo ? 'Demo certificate request' : 'Request certificate'}</Text>
     <Text style={styles.muted}>For completed classroom or live courses. The academic team checks attendance, assessments and fee clearance.</Text>
-    {DEMO_LOGIN_ENABLED && <Text style={styles.muted}>Local demo only. No certificate is issued.</Text>}
+    {demo && <Text style={styles.muted}>Local demo only. No certificate is issued.</Text>}
     <Field label="Full name" maxLength={80} autoComplete="name" value={form.full_name} onChangeText={value => set('full_name', value)} editable={editable} />
     <Field label="Completed course" maxLength={120} value={form.course_name} onChangeText={value => set('course_name', value)} editable={editable} />
     <Field label="Completed on (YYYY-MM-DD)" placeholder={indiaToday()} maxLength={10} autoCorrect={false} value={form.completed_on} onChangeText={value => set('completed_on', value)} editable={editable} />
@@ -64,12 +64,14 @@ function CertificateApplicationForm({ loadRecords, onDone }: { loadRecords: () =
     <Field label="Phone (optional)" keyboardType="phone-pad" maxLength={20} value={form.phone} onChangeText={value => set('phone', value)} editable={editable} />
     <Field label="Note (optional)" multiline maxLength={500} value={form.note} onChangeText={value => set('note', value)} editable={editable} />
     {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
-    <Button label={busy ? 'Checking…' : uncertain ? 'Check status & retry' : DEMO_LOGIN_ENABLED ? 'Submit demo request' : 'Submit application'}
+    <Button label={busy ? 'Checking…' : uncertain ? 'Check status & retry' : demo ? 'Submit demo request' : 'Submit application'}
       disabled={busy || (!uncertain && (!form.full_name.trim() || !form.course_name.trim() || !form.completed_on))} onPress={() => void submit()} />
   </View>
 }
 
 export default function CertificatesScreen() {
+  const { user } = useAuth()
+  const demo = !!user && user.id < 0
   const records = useQuery({ queryKey: ['certificates'], queryFn: () => api<InstituteRecords>('/certificates/mine/') })
   const roadmap = useQuery({ queryKey: ['roadmap-certificates'], queryFn: () => api<RoadmapCertificate[]>('/courses/certificates/') })
   const [downloading, setDownloading] = useState('')
@@ -107,8 +109,8 @@ export default function CertificatesScreen() {
     <Button label={applying ? 'Hide application' : 'Request certificate'} secondary onPress={() => setApplying(value => !value)} />
     {!!applicationNotice && <Text accessibilityLiveRegion="polite" style={styles.text}>{applicationNotice}</Text>}
     <View style={applying ? undefined : { display: 'none' }} accessibilityElementsHidden={!applying} importantForAccessibility={applying ? 'auto' : 'no-hide-descendants'}>
-      <CertificateApplicationForm loadRecords={loadRecords} onDone={() => {
-        setApplicationNotice(DEMO_LOGIN_ENABLED ? 'Demo request saved for this session.' : 'Application received. Track its review below.')
+      <CertificateApplicationForm key={user?.id} loadRecords={loadRecords} onDone={() => {
+        setApplicationNotice(demo ? 'Demo request saved for this session.' : 'Application received. Track its review below.')
         setApplying(false); void records.refetch()
       }} />
     </View>

@@ -1,5 +1,11 @@
 import type { Course, Enrollment, Series, SeriesVideo } from './learning'
 
+export function canWatchCourse(course: Pick<Course, 'video_count' | 'catalog_source' | 'requires_enrollment' | 'can_study'>) {
+  return course.video_count > 0 && (course.catalog_source === 'public'
+    ? !course.requires_enrollment
+    : (course.can_study ?? !course.requires_enrollment))
+}
+
 export function courseContentLabel(course: Pick<Course, 'video_count' | 'published_count'>) {
   const parts = []
   if (course.video_count > 0) parts.push(`${course.video_count} video ${course.video_count === 1 ? 'lesson' : 'lessons'}`)

@@ -2,10 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
-import { courseContentLabel, readingTarget } from './course-navigation'
+import { canWatchCourse, courseContentLabel, readingTarget } from './course-navigation'
 import { ExploreChip } from './ExploreControls'
 import { defaultExploreFilters, exploreCourses, type ExploreCollection } from './explore-model'
 import { catalog } from './learning'
+import { discoveryCourses } from './public-library'
 import { Button, Status, styles } from './ui'
 
 const formats: { value: ExploreCollection; label: string }[] = [
@@ -17,7 +18,7 @@ export function LmsLibrary() {
   const router = useRouter()
   const [collection, setCollection] = useState<ExploreCollection>('all')
   const query = useQuery({ queryKey: ['catalog'], queryFn: catalog })
-  const courses = query.data ?? []
+  const courses = discoveryCourses(query.data ?? [])
   const results = exploreCourses(courses, { ...defaultExploreFilters, collection })
   const videos = courses.reduce((sum, course) => sum + course.video_count, 0)
   const lessons = courses.reduce((sum, course) => sum + course.published_count, 0)
@@ -36,12 +37,12 @@ export function LmsLibrary() {
           <Text style={styles.muted}>{[course.category, course.level].filter(Boolean).join(' · ')}</Text>
           <Text accessibilityRole="header" style={styles.heading}>{course.title}</Text>
           <Text style={styles.muted}>{courseContentLabel(course)}</Text>
-          {canStudy && course.video_count > 0 && <Button compact label={`Watch videos (${course.video_count})`}
+          {canWatchCourse(course) && <Button compact label={`Watch videos (${course.video_count})`}
             onPress={() => router.push({ pathname: '/series/[course]', params: { course: course.slug } })} />}
           {canStudy && course.published_count > 0 && <Button compact label={`Read lessons (${course.published_count})`} secondary={course.video_count > 0}
             onPress={() => router.push(readingTarget(course))} />}
-          {!canStudy && hasContent && <Text style={styles.muted}>Enrollment required</Text>}
-          <Button compact label={canStudy ? 'Course details & resources' : 'Course details & enrollment'} secondary
+          {!canStudy && hasContent && !canWatchCourse(course) && <Text style={styles.muted}>{course.catalog_source === 'public' ? 'Not included in demo access' : 'Enrollment required'}</Text>}
+          <Button compact label={canStudy || canWatchCourse(course) ? 'Course details & resources' : 'Course details & enrollment'} secondary
             onPress={() => router.push({ pathname: '/course/[course]', params: { course: course.slug } })} />
         </View>
       })}

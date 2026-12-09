@@ -7,7 +7,7 @@ import { Button, Field, colors, fonts, styles } from './ui'
 
 const channels: { key: DemoChannel; label: string }[] = [{ key: 'email', label: 'Email' }, { key: 'mobile', label: 'Mobile number' }]
 
-export function DemoLogin() {
+export function DemoLogin({ onLmsSignIn }: { onLmsSignIn?: () => void }) {
   const { loginDemo } = useAuth()
   const [channel, setChannel] = useState<DemoChannel>('email')
   const [method, setMethod] = useState<DemoMethod>('password')
@@ -47,6 +47,7 @@ export function DemoLogin() {
     {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     <Button label={method === 'otp' && !requested ? 'Get demo OTP' : 'Sign in'}
       disabled={!identifier.trim() || (needsSecret && !secret)} onPress={method === 'otp' && !requested ? requestCode : submit} />
+    {onLmsSignIn && <Button label="Use my LMS account" secondary onPress={onLmsSignIn} />}
     <View style={s.demoNote}>
       <Text style={s.hint}>{channel === 'email' ? 'Email' : 'Mobile'}: {DEMO_CONTACTS[channel]}</Text>
       <Text accessibilityLiveRegion="polite" style={s.hint}>{method === 'otp' ? `Demo OTP: ${DEMO_OTP}` : `Password: ${DEMO_PASSWORD}`}</Text>

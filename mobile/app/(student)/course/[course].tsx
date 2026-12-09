@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { CourseCover } from '../../../src/CourseCover'
 import { CoursePath } from '../../../src/CoursePath'
-import { courseContentLabel } from '../../../src/course-navigation'
+import { canWatchCourse, courseContentLabel } from '../../../src/course-navigation'
 import { catalog, curriculum, progress } from '../../../src/learning'
 import { LearningEvidence } from '../../../src/LearningEvidence'
 import { ResourceLink } from '../../../src/LessonPartContent'
@@ -34,13 +34,14 @@ export default function CourseOverview() {
       <Text style={styles.muted}>{current.category} · {current.level}</Text>
       <Text style={[styles.title, { fontSize: 26, lineHeight: 33 }]} accessibilityRole="header">{current.title}</Text>
       <Text style={styles.muted}>{courseContentLabel(current)}</Text>
-      {canStudy && current.video_count > 0 && <Button label="Watch videos" onPress={() => router.push({ pathname: '/series/[course]', params: { course } })} />}
+      {canWatchCourse(current) && <Button label={`Watch videos (${current.video_count})`} onPress={() => router.push({ pathname: '/series/[course]', params: { course } })} />}
       {canStudy && next && <Button label={saved.data?.some(row => row.slug === next.slug) ? 'Continue lesson' : 'Start learning'} secondary={current.video_count > 0}
         onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course, lesson: next.slug } })} />}
-      {!canStudy && <View style={styles.card}><Text style={styles.text}>Enrollment required</Text>
-        {current.commerce_course_slug && <ResourceLink title="View enrollment options" url={`https://codinghubs.in/courses/${encodeURIComponent(current.commerce_course_slug)}/`} />}</View>}
+      {!canStudy && !canWatchCourse(current) && <View style={styles.card}><Text style={styles.text}>{current.catalog_source === 'public' ? current.requires_enrollment ? 'This course is not included in demo access.' : 'Lessons are in preparation.' : 'Enrollment required'}</Text>
+        {current.catalog_source !== 'public' && current.commerce_course_slug && <ResourceLink title="View enrollment options" url={`https://codinghubs.in/courses/${encodeURIComponent(current.commerce_course_slug)}/`} />}</View>}
       <WorkspaceTabs items={sections} value={section} onChange={setSection} />
       {section === 'path' && <>
+        {current.catalog_source === 'public' && canWatchCourse(current) && <Text style={styles.muted}>Watch the public video lessons above.</Text>}
         {canStudy && <Status pending={outline.isPending} error={outline.error} retry={() => void outline.refetch()} />}
         {canStudy && outline.data && <>
           {!published.length && <Text style={styles.muted}>Written lessons are in preparation.{current.video_count > 0 ? ' Start with the videos above.' : ''}</Text>}

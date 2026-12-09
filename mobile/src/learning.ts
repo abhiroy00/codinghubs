@@ -1,4 +1,6 @@
-import { api, change, list } from './api'
+import { api, change, list, publicCourseCatalog, publicVideoSeries, usingDemoSession } from './api'
+import { course as sampleCourse } from './demo-content'
+import { demoPublicLibrary } from './public-library'
 import type { Lesson as WebLesson, Part, Progress as WebProgress } from '../../frontend/src/learning/types'
 
 export type Enrollment = {
@@ -11,6 +13,7 @@ export type Enrollment = {
   video_series: { published_videos: number; completed_videos: number } | null
 }
 export type Course = {
+  catalog_source?: 'public' | 'demo'
   slug: string; title: string; summary: string; category: string; level: string; skills: string[]
   effort_hours: number; requires_enrollment: boolean; published_count: number; video_count: number
   commerce_course_slug: string | null; can_study?: boolean; first_lesson_slug?: string | null
@@ -45,6 +48,7 @@ export type SeriesVideo = {
   watched_seconds: number; last_position?: number; completed: boolean; unlocked: boolean; youtube_id: string | null
 }
 export type Series = {
+  public_playback?: boolean
   course: { slug: string; title: string; summary: string }
   videos: SeriesVideo[]
   progress: { completed: number; total: number }
@@ -72,7 +76,9 @@ export type Dashboard = {
 }
 
 export const enrollments = () => list<Enrollment>('/lms/v1/my-learning/')
-export const catalog = () => api<Course[]>('/learning/courses/?student=1')
+export const catalog = async (): Promise<Course[]> => usingDemoSession()
+  ? demoPublicLibrary(await publicCourseCatalog(), sampleCourse)
+  : api<Course[]>('/learning/courses/?student=1')
 export const progress = () => api<Progress[]>('/learning/progress/')
 export const curriculum = (course: string) => api<Outline[]>(`/learning/curriculum/?course=${encodeURIComponent(course)}`)
 export const learningSummary = (course: string) => api<LearningSummary>(`/learning/summary/?course=${encodeURIComponent(course)}`)
@@ -81,6 +87,8 @@ export const setWeeklyGoal = (days: number) => change('/auth/profile/student/', 
 
 export const upcomingClasses = () => list<ScheduledClass>('/lms/v1/classes/')
 
-export const videoSeries = (course: string) => api<Series>(`/learning/courses/${encodeURIComponent(course)}/videos/`)
+export const videoSeries = (course: string) => usingDemoSession()
+  ? publicVideoSeries<Series>(course)
+  : api<Series>(`/learning/courses/${encodeURIComponent(course)}/videos/`)
 export const reportVideo = (video: number, position: number) =>
   change<Series>(`/learning/videos/${video}/progress/`, 'POST', { position })

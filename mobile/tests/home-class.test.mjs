@@ -11,3 +11,9 @@ test('Home never advertises locked or empty courses as playable classes', () => 
 test('Unavailable enrollments do not take priority over playable public courses', () => {
   assert.equal(homeClass([video('public'), video('old')], [{ availability: 'access_unavailable', learning_course_slug: 'old' }]).slug, 'public')
 })
+test('demo Home opens public LMS videos without granting study or restricted-course access', () => {
+  const free = video('python', { catalog_source: 'public', can_study: false })
+  const paid = video('paid', { catalog_source: 'public', can_study: false, requires_enrollment: true })
+  assert.equal(homeClass([paid, free], []).slug, 'python')
+  assert.equal(homeClass([paid], []), null)
+})

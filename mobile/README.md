@@ -1,5 +1,11 @@
 # Coding Hub Learn Mobile
 
+**Latest Watch video behavior:** Public courses now use direct in-app playback in demo mode, with no second username/password form. This requires the new backend `public-videos/` endpoint to be deployed. Existing real accounts keep their authenticated playback/progress. See [direct public playback and deployment scope](../docs/mobile-direct-public-video.md).
+
+**Native playback:** Course → Watch videos stays inside the app. Demo users can select **Sign in to watch**, enter their existing LMS username/password in the native form and return to the same course player. Demo browsing remains available. A real session is securely restored even when the development demo option is enabled. The video player no longer opens a browser/YouTube fallback; playback errors offer an in-app retry. See [native LMS video flow](../docs/mobile-native-lms-video.md).
+
+**Latest demo behavior:** Demo login browses the live public LMS catalog in Courses, Home discovery and My Learning → All content. Course metadata and published video/lesson counts come from an anonymous read of the existing API; no sample entries count as live courses. My Learning → Demo classroom keeps local practice available. Private playback and study still require real LMS sign-in. See [public library in demo mode](../docs/mobile-demo-public-library.md).
+
 The Android and iOS app uses Expo, Expo Router, React Native, TypeScript and TanStack Query. It uses the same Django API and student account as the web portal.
 
 From this directory, install the locked dependencies and start Metro.

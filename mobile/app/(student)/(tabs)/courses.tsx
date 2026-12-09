@@ -8,14 +8,17 @@ import { LmsLibrary } from '../../../src/LmsLibrary'
 import { EnrollmentCard } from '../../../src/EnrollmentCard'
 import { Icon } from '../../../src/icons'
 import { enrollments } from '../../../src/learning'
+import { useAuth } from '../../../src/auth'
 import { Reveal } from '../../../src/reveal'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { Button, Screen, Status, colors, fonts } from '../../../src/ui'
 
 export default function MyCourses() {
+  const { user } = useAuth()
+  const demo = !!user && user.id < 0
   const router = useRouter()
   const queries = useQueryClient()
-  const [view, setView] = useState<'library' | 'enrolled'>('enrolled')
+  const [view, setView] = useState<'library' | 'enrolled'>(demo ? 'library' : 'enrolled')
   useLearningRefresh()
   const query = useQuery({ queryKey: ['enrollments'], queryFn: enrollments })
   const refresh = () => { void query.refetch(); void queries.refetchQueries({ queryKey: ['catalog'], type: 'active' }) }
@@ -33,7 +36,7 @@ export default function MyCourses() {
     </View>
     <View style={{ flexDirection: 'row', gap: 8 }}>
       <ExploreChip label="All content" active={view === 'library'} onPress={() => setView('library')} />
-      <ExploreChip label="My courses" active={view === 'enrolled'} onPress={() => setView('enrolled')} />
+      <ExploreChip label={demo ? 'Demo classroom' : 'My courses'} active={view === 'enrolled'} onPress={() => setView('enrolled')} />
     </View>
     {view === 'library' ? <LmsLibrary /> : <>
       <Status pending={query.isPending} error={query.error} retry={refresh} />

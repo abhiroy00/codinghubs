@@ -11,6 +11,7 @@ export default function StudentLayout() {
       <Stack.Screen name="downloads" options={{ title: 'Saved offline' }} />
       <Stack.Screen name="projects" options={{ title: 'Projects' }} />
       <Stack.Screen name="sample-class" options={{ title: 'Sample class' }} />
+      <Stack.Screen name="lms-sign-in" options={{ title: 'LMS sign-in' }} />
       <Stack.Screen name="resources" options={{ title: 'Learning resources' }} />
       <Stack.Screen name="progress" options={{ title: 'My progress' }} />
       <Stack.Screen name="course/[course]" options={{ title: 'Course overview' }} />
