@@ -58,6 +58,8 @@ const s = StyleSheet.create({
   heading: { fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20, color: colors.brand },
   meta: { fontFamily: fonts.sans, fontSize: 12, lineHeight: 18, color: colors.muted },
   text: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 20, color: colors.ink },
-  refresh: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
-  empty: { padding: 12, gap: 8, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  refresh: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center',
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
+  empty: { padding: 12, gap: 8, borderRadius: 12, backgroundColor: colors.surface,
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
 })

@@ -20,11 +20,13 @@ function BannerCard({ banner, width }: { banner: LearningBannerData; width: numb
   const photo = safeBannerPhoto(banner.photo_url)
   if (!target) return null
   return <Pressable accessibilityRole="button" accessibilityLabel={`${banner.headline}. ${banner.photo_alt}`}
-    onPress={() => router.push(target)} style={({ pressed }) => [s.banner, { width }, pressed && { opacity: .85 }]}>
-    <View style={s.copy}><Text style={s.kicker}>CODING HUBS</Text><Text style={s.title} numberOfLines={2}>{banner.headline}</Text>
-      <View style={s.action}><Text style={s.actionText}>Explore</Text><Icon name="arrow_forward" color={colors.brand} size={17} /></View>
+    onPress={() => router.push(target)} style={({ pressed }) => [s.bannerWrap, { width }, pressed && { opacity: .85 }]}>
+    <View style={s.banner}>
+      <View style={s.copy}><Text style={s.kicker}>CODING HUBS</Text><Text style={s.title} numberOfLines={2}>{banner.headline}</Text>
+        <View style={s.action}><Text style={s.actionText}>Explore</Text><Icon name="arrow_forward" color={colors.brand} size={17} /></View>
+      </View>
+      {photo && !failed && <Image source={localPhotos[photo] ?? { uri: photo }} resizeMode="cover" style={s.photo} accessible={false} onError={() => setFailed(true)} />}
     </View>
-    {photo && !failed && <Image source={localPhotos[photo] ?? { uri: photo }} resizeMode="cover" style={s.photo} accessible={false} onError={() => setFailed(true)} />}
   </Pressable>
 }
 
@@ -55,6 +57,7 @@ export function LearningBanner({ nextClass }: { nextClass?: DashboardClass }) {
 const s = StyleSheet.create({
   stack: { gap: 8 },
   rail: { gap: 12 },
+  bannerWrap: { borderRadius: 12, shadowColor: colors.brand, shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
   banner: { minHeight: 112, backgroundColor: '#EAF0FA', borderRadius: 12, overflow: 'hidden', flexDirection: 'row' },
   copy: { flex: 1, padding: 12, gap: 4, justifyContent: 'space-between' },
   kicker: { fontFamily: fonts.sansSemiBold, color: colors.muted, fontSize: 8, letterSpacing: 1.1 },
@@ -65,7 +68,8 @@ const s = StyleSheet.create({
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 5 },
   dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: '#CCD6E6' },
   activeDot: { width: 16, backgroundColor: colors.blue },
-  classCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.line },
+  classCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: colors.surface, borderRadius: 12,
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
   classTitle: { color: colors.ink, fontFamily: fonts.sansSemiBold, fontSize: 13, lineHeight: 19 },
   when: { color: colors.muted, fontFamily: fonts.sans, fontSize: 11 },
 })

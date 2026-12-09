@@ -17,7 +17,8 @@ export function CoursePath({ course, outline, progress }: { course: string; outl
     const available = lessons.filter(lesson => lesson.available)
     const done = available.filter(lesson => progress.some(row => row.slug === lesson.slug && row.completed)).length
     const open = expanded === module.slug
-    return <View key={module.slug} style={s.module}>
+    return <View key={module.slug} style={s.moduleWrap}>
+     <View style={s.module}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setExpanded(open ? undefined : module.slug)} style={s.header}>
         <View style={s.number}><Text style={s.numberText}>{String(module.number).padStart(2, '0')}</Text></View>
         <View style={s.copy}><Text style={s.title}>{module.title}</Text><Text style={s.meta}>{available.length ? `${done}/${available.length} lessons complete` : 'In preparation'}</Text></View>
@@ -38,12 +39,14 @@ export function CoursePath({ course, outline, progress }: { course: string; outl
           </Pressable>
         })}
       </View>)}
+     </View>
     </View>
   })}</View>
 }
 
 const s = StyleSheet.create({
-  module: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 14, overflow: 'hidden' },
+  moduleWrap: { borderRadius: 14, shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  module: { backgroundColor: colors.surface, borderRadius: 14, overflow: 'hidden' },
   header: { minHeight: 72, flexDirection: 'row', gap: 12, alignItems: 'center', padding: 16 },
   number: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
   numberText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.blue },

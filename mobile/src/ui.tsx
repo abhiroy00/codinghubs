@@ -10,7 +10,8 @@ export { colors, fonts } from './theme'
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.canvas },
   content: { padding: 20, paddingBottom: 32, gap: 16, width: '100%', maxWidth: 760, alignSelf: 'center' },
-  card: { padding: 20, borderRadius: 16, backgroundColor: colors.surface, gap: 12, borderWidth: 1, borderColor: colors.line },
+  card: { padding: 20, borderRadius: 16, backgroundColor: colors.surface, gap: 12, borderWidth: 1, borderColor: colors.line,
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   title: { fontFamily: fonts.sansMedium, fontSize: 30, lineHeight: 35, letterSpacing: -1.2, color: colors.brand },
   heading: { fontFamily: fonts.sansSemiBold, fontSize: 17, lineHeight: 23, letterSpacing: -0.3, color: colors.brand },
   text: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 24, color: colors.ink },
@@ -78,7 +79,8 @@ export const styles = StyleSheet.create({
   streakPill: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.accentTint, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 7 },
   streakPillText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.ink },
   avatarButton: { width: 48, height: 48, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1,
-    borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
+    borderColor: colors.line, alignItems: 'center', justifyContent: 'center',
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
 
   goalBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface,
     borderRadius: 16, padding: 16 },

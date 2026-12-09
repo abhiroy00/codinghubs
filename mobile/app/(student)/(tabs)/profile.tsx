@@ -212,7 +212,8 @@ export default function Profile() {
 }
 
 const s = StyleSheet.create({
-  card: { padding: 12, gap: 8, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  card: { padding: 12, gap: 8, borderRadius: 12, backgroundColor: colors.surface,
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   photo: { width: 48, height: 48, borderRadius: 24, borderWidth: 2, borderColor: colors.surface },
   name: { fontFamily: fonts.sansSemiBold, fontSize: 20, lineHeight: 26, color: colors.brand },

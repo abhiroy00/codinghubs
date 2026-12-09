@@ -28,6 +28,7 @@ const s = StyleSheet.create({
   label: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.brand },
   activeLabel: { color: colors.onPrimary },
   loadingCard: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 80, padding: 12,
-    borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+    borderRadius: 12, backgroundColor: colors.surface,
+    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   placeholder: { backgroundColor: colors.blueTint, borderRadius: 6 },
 })
