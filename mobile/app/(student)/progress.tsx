@@ -1,21 +1,17 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
-import { Icon } from '../../src/icons'
+import { GoalCard, plural } from '../../src/GoalCard'
 import { DashedRule } from '../../src/reference-components'
 import { EnrollmentCard } from '../../src/EnrollmentCard'
 import { LmsLibrary } from '../../src/LmsLibrary'
 import { useLearningRefresh } from '../../src/use-learning-refresh'
-import { dashboard, enrollments, setWeeklyGoal, type Dashboard, type LessonRef } from '../../src/learning'
+import { dashboard, enrollments, type LessonRef } from '../../src/learning'
 import { Reveal } from '../../src/reveal'
-import { Button, Screen, StatPill, Status, colors, styles } from '../../src/ui'
+import { Button, Screen, StatPill, Status, styles } from '../../src/ui'
 
-const dayLetter = new Intl.DateTimeFormat('en-IN', { weekday: 'narrow' })
-const longDay = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })
 const shortDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' })
 const classTime = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 function LessonLink({ item, suffix, router }: { item: LessonRef; suffix?: string; router: ReturnType<typeof useRouter> }) {
   const body = <>
@@ -27,71 +23,6 @@ function LessonLink({ item, suffix, router }: { item: LessonRef; suffix?: string
     onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course: item.course_slug!, lesson: item.slug } })}>
     {body}
   </Pressable>
-}
-
-function GoalBanner({ data, refresh }: { data: Dashboard; refresh: () => void }) {
-  const [expanded, setExpanded] = useState(false)
-  const [editing, setEditing] = useState(false)
-  const [target, setTarget] = useState(data.goal.days_per_week)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const met = data.goal.active_days >= data.goal.days_per_week
-
-  async function save() {
-    setBusy(true)
-    setError('')
-    try {
-      await setWeeklyGoal(target)
-      setEditing(false)
-      refresh()
-    } catch {
-      setError('The goal was not saved. Try again.')
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return <View style={[styles.card, { padding: 0, overflow: 'hidden' }]}>
-    <Pressable accessibilityRole="button" style={styles.goalBanner} onPress={() => setExpanded(current => !current)}>
-      <View style={[styles.goalIcon, { backgroundColor: colors.accentTint }]}><Icon name="bolt" size={21} /></View>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.goalEyebrow}>{data.streak.current ? 'YOUR STREAK' : 'FIRST FOR TODAY'}</Text>
-        <Text style={styles.goalText}>{data.streak.current ? `${plural(data.streak.current, 'day')} streak · keep going` : 'Start a streak'}</Text>
-      </View>
-      <Text style={styles.chevron}>{expanded ? '⌄' : '›'}</Text>
-    </Pressable>
-    {expanded && <View style={{ padding: 16, paddingTop: 0, gap: 10 }}>
-      <Text style={styles.muted}>
-        {data.streak.active_today ? 'You studied today.' : data.streak.current ? 'Study today to keep your streak.' : 'Complete a lesson, quiz or video to start a streak.'}
-        {' '}Longest: {plural(data.streak.longest, 'day')}.
-      </Text>
-      <View style={[styles.listRow, { borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 12 }]}>
-        <Text style={styles.text}>This week: {data.goal.active_days} of {data.goal.days_per_week} days</Text>
-        <View style={styles.weekRow}>
-          {data.goal.week.map(entry => <View key={entry.date} style={[styles.dayChip, entry.active && styles.dayChipActive]}
-            accessibilityLabel={`${longDay.format(new Date(entry.date))}: ${entry.active ? 'studied' : 'not studied'}`}>
-            <Text style={[styles.dayChipText, entry.active && styles.dayChipTextActive]}>{dayLetter.format(new Date(entry.date))}</Text>
-          </View>)}
-        </View>
-        <Text style={styles.muted}>{met ? 'Weekly goal reached.' : `${plural(data.goal.days_per_week - data.goal.active_days, 'more day')} to reach your goal.`}</Text>
-        {editing ? <>
-          <View style={styles.row}>
-            {[1, 2, 3, 4, 5, 6, 7].map(n => <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: n === target }}
-              onPress={() => setTarget(n)} style={[styles.dayChip, { flex: undefined, width: 40 }, n === target && styles.dayChipActive]}>
-              <Text style={[styles.dayChipText, n === target && styles.dayChipTextActive]}>{n}</Text>
-            </Pressable>)}
-          </View>
-          {error ? <Text style={styles.error}>{error}</Text> : null}
-          <View style={styles.row}>
-            <Button label={busy ? 'Saving…' : 'Save goal'} disabled={busy} onPress={() => void save()} />
-            <Button label="Cancel" secondary disabled={busy} onPress={() => setEditing(false)} />
-          </View>
-        </> : <Pressable accessibilityRole="button" onPress={() => { setTarget(data.goal.days_per_week); setEditing(true) }}>
-          <Text style={styles.linkText}>Change weekly goal</Text>
-        </Pressable>}
-      </View>
-    </View>}
-  </View>
 }
 
 export default function MyProgress() {
@@ -121,7 +52,7 @@ export default function MyProgress() {
       </View>
     </Reveal>
 
-    {dash.data && <Reveal delay={190}><GoalBanner data={dash.data} refresh={() => void queries.invalidateQueries({ queryKey: ['dashboard'] })} /></Reveal>}
+    {dash.data && <Reveal delay={190}><GoalCard data={dash.data} refresh={() => void queries.invalidateQueries({ queryKey: ['dashboard'] })} /></Reveal>}
 
     <Status pending={learning.isPending} error={learning.error} retry={() => void learning.refetch()} />
 

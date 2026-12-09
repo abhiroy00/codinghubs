@@ -4,7 +4,7 @@ import { SafeAreaView, type Edge } from 'react-native-safe-area-context'
 import { errorMessage } from './api'
 
 import { Icon } from './icons'
-import { colors, fonts } from './theme'
+import { colors, fonts, type IconName } from './theme'
 export { colors, fonts } from './theme'
 
 export const styles = StyleSheet.create({
@@ -42,6 +42,9 @@ export const styles = StyleSheet.create({
   statPill: { flexGrow: 1, flexBasis: '45%', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 18, paddingVertical: 16, paddingHorizontal: 12, alignItems: 'center', gap: 5 },
   statNumber: { fontFamily: fonts.sansMedium, fontSize: 26, letterSpacing: -0.8, color: colors.brand },
   statLabel: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, textAlign: 'center' },
+  statTile: { flexGrow: 1, flexBasis: '45%', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 18, padding: 14, gap: 6 },
+  statTileIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  statTileValue: { fontFamily: fonts.sansMedium, fontSize: 22, letterSpacing: -0.6, color: colors.ink },
   heroCardDark: { borderRadius: 24, backgroundColor: colors.deep, padding: 22, gap: 18,
     shadowColor: '#000', shadowOpacity: 0.32, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 8 },
   avatarGlow: { shadowColor: colors.accent, shadowOpacity: 0.65, shadowRadius: 16, shadowOffset: { width: 0, height: 0 }, elevation: 10 },
@@ -188,6 +191,14 @@ export function Avatar({ label, size = 64 }: { label: string; size?: number }) {
 export function StatPill({ number, label }: { number: number; label: string }) {
   return <View style={styles.statPill} accessibilityLabel={`${number} ${label}`}>
     <Text style={styles.statNumber}>{number}</Text>
+    <Text style={styles.statLabel}>{label}</Text>
+  </View>
+}
+
+export function StatTile({ icon, value, label, tint }: { icon: IconName; value?: string | number; label: string; tint: string }) {
+  return <View style={styles.statTile} accessibilityLabel={`${value ?? 'Not available'} ${label}`}>
+    <View style={[styles.statTileIcon, { backgroundColor: tint }]}><Icon name={icon} size={19} color={colors.brand} /></View>
+    <Text style={styles.statTileValue}>{value ?? '—'}</Text>
     <Text style={styles.statLabel}>{label}</Text>
   </View>
 }

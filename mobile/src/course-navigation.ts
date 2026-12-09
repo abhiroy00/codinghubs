@@ -1,4 +1,13 @@
 import type { Course, Enrollment, Series, SeriesVideo } from './learning'
+import type { IconName } from './theme'
+
+export function categoryIcon(category: string): IconName {
+  const text = category.toLowerCase()
+  if (text.includes('artificial') || text.includes('ai') || text.includes('data')) return 'memory'
+  if (text.includes('security')) return 'lock'
+  if (text.includes('cloud') || text.includes('infrastructure')) return 'layers'
+  return 'code'
+}
 
 export function canWatchCourse(course: Pick<Course, 'video_count' | 'catalog_source' | 'requires_enrollment' | 'can_study'>) {
   return course.video_count > 0 && (course.catalog_source === 'public'
@@ -24,6 +33,21 @@ export function studyTarget(course: Course) {
   return course.video_count > 0
     ? { pathname: '/series/[course]' as const, params: { course: course.slug } }
     : readingTarget(course)
+}
+
+export function enrollmentProgress(entry: Enrollment) {
+  const total = (entry.progress?.published_lessons ?? 0) + (entry.video_series?.published_videos ?? 0)
+  const done = (entry.progress?.completed_lessons ?? 0) + (entry.video_series?.completed_videos ?? 0)
+  return { total, done, percent: total ? Math.round(done / total * 100) : 0 }
+}
+
+/** The course the learner should resume: an unfinished one they have started, then any unfinished, then any ready one. */
+export function currentEnrollment(entries: Enrollment[], continueCourseSlug?: string | null) {
+  const ready = entries.filter(entry => entry.availability === 'ready' && entry.learning_course_slug)
+  return ready.find(entry => entry.learning_course_slug === continueCourseSlug)
+    ?? ready.find(entry => { const { done, total } = enrollmentProgress(entry); return done > 0 && done < total })
+    ?? ready.find(entry => { const { done, total } = enrollmentProgress(entry); return done < total })
+    ?? ready[0]
 }
 
 export function enrollmentTarget(entry: Enrollment) {

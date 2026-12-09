@@ -1,15 +1,24 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createDemoSession, demoIdentifier } from '../src/demo-session.ts'
-import { demoLoginEnabled } from '../src/demo-mode.ts'
+import { DEMO_LOGIN_ENABLED } from '../src/demo-mode.ts'
 import { appEntryStage } from '../src/app-entry.ts'
 
-test('demo login cannot be enabled in a production build', () => {
-  assert.equal(demoLoginEnabled(false, '1'), false)
-  assert.equal(demoLoginEnabled(false, 'true'), false)
-  assert.equal(demoLoginEnabled(true, undefined), false)
-  assert.equal(demoLoginEnabled(true, '0'), false)
-  assert.equal(demoLoginEnabled(true, '1'), true)
+test('demo authentication is retired even when an old preview flag is present', async () => {
+  const beforeDev = globalThis.__DEV__
+  const beforeFlag = process.env.EXPO_PUBLIC_DEMO_LOGIN
+  try {
+    globalThis.__DEV__ = true
+    process.env.EXPO_PUBLIC_DEMO_LOGIN = '1'
+    assert.equal(DEMO_LOGIN_ENABLED, false)
+    const preview = await import('../src/demo-mode.ts?old-preview-flag')
+    assert.equal(preview.DEMO_LOGIN_ENABLED, false)
+  } finally {
+    if (beforeDev === undefined) delete globalThis.__DEV__
+    else globalThis.__DEV__ = beforeDev
+    if (beforeFlag === undefined) delete process.env.EXPO_PUBLIC_DEMO_LOGIN
+    else process.env.EXPO_PUBLIC_DEMO_LOGIN = beforeFlag
+  }
 })
 
 test('demo mobile/email/WhatsApp support OTP and password without creating real tokens', () => {
