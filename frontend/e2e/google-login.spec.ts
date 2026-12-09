@@ -39,12 +39,15 @@ test("Google button signs a new user in and opens the account dashboard", async 
     }
   });
   await page.route("**/api/auth/me/", (route) => route.fulfill({ json: user }));
+  // The audit server answers unknown APIs with [], which is not dashboard data.
+  await page.route("**/api/lms/v1/dashboard/", (route) => route.fulfill({ status: 503 }));
   await page.goto("/login");
   await page
     .getByRole("button", { name: "Continue with Google", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/my-account$/);
-  await expect(page.getByRole('heading', { name: 'My account', exact: true })).toBeVisible();
+  // Signing in opens the student dashboard.
+  await expect(page).toHaveURL(/\/lms\/$/);
+  await expect(page.getByRole('heading', { name: 'Welcome back, Asha', exact: true })).toBeVisible();
   expect(sent).toEqual({
     credential: "signed-google-fixture",
     persistent: true,
@@ -89,6 +92,8 @@ test("existing non-Gmail accounts confirm their password before Google linking",
   await page.route("**/api/auth/me/", (route) =>
     route.fulfill({ json: { ...user, email: "learner@example.com" } }),
   );
+  // The audit server answers unknown APIs with [], which is not dashboard data.
+  await page.route("**/api/lms/v1/dashboard/", (route) => route.fulfill({ status: 503 }));
   await page.goto("/login");
   await page
     .getByRole("button", { name: "Continue with Google", exact: true })
@@ -99,8 +104,9 @@ test("existing non-Gmail accounts confirm their password before Google linking",
   await expect(page.locator("#username")).toHaveValue("learner@example.com");
   await page.getByLabel("Password", { exact: true }).fill("existing-password");
   await page.getByRole("button", { name: "Link Google & log in" }).click();
-  await expect(page).toHaveURL(/\/my-account$/);
-  await expect(page.getByRole('heading', { name: 'My account', exact: true })).toBeVisible();
+  // Signing in opens the student dashboard.
+  await expect(page).toHaveURL(/\/lms\/$/);
+  await expect(page.getByRole('heading', { name: 'Welcome back, Asha', exact: true })).toBeVisible();
   expect(sent).toEqual([
     { credential: "signed-google-fixture", persistent: true },
     {

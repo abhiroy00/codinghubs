@@ -10,7 +10,7 @@ type Order = {
 type Orders = { results: Order[]; next: string | null; previous: string | null }
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
 const statuses = {
-  created: { label: 'Awaiting confirmation', tone: 'warning' },
+  created: { label: 'Awaiting payment confirmation', tone: 'warning' },
   paid: { label: 'Paid', tone: 'success' },
   failed: { label: 'Payment failed', tone: 'danger' },
 } as const
@@ -22,7 +22,7 @@ export function Payments() {
   const paid = orders.data?.results.filter(order => order.status === 'paid') ?? []
   return <div className="lp-page">
     <PageHeader title="Payments" actions={<button className="lp-button lp-secondary" disabled={orders.loading}
-      onClick={orders.retry}>Refresh</button>}>Your course orders, payment references and access status.</PageHeader>
+      onClick={orders.retry}>Refresh payments</button>}>Your course orders, payment references and access status.</PageHeader>
     {paid.length > 0 && <StatChips items={[
       { icon: 'check', label: 'Paid orders', value: paid.length },
       { icon: 'card', label: 'Total paid', value: money.format(paid.reduce((sum, order) => sum + order.amount_paise, 0) / 100) },
