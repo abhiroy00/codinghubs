@@ -1,10 +1,10 @@
 /* Site-wide type rules: one font (Poppins) on every page, headings (h1, h2) 32px, sub-headings (h3) 21px,
    paragraphs 14px in #363636. !important and the :not(#_) specificity bump are deliberate: page stylesheets
    loaded later (e.g. /free-session.css) must not drift from these values.
-   Noto Sans Devanagari only ever draws Hindi text. Code blocks and the code editor stay monospace. */
-:root{--font-sans:'Poppins','Poppins Fallback','Noto Sans Devanagari',system-ui,sans-serif;--font-display:var(--font-sans);--f-head:var(--font-sans);--f-body:var(--font-sans)}
+   Poppins is used for all website text, including code and editor content. */
+:root{--font-sans:'Poppins';--font-display:'Poppins';--f-head:'Poppins';--f-body:'Poppins'}
 html body,
-html body :not(code,pre,kbd,samp,pre *,code *,.monaco-editor,.monaco-editor *):not(#_){font-family:'Poppins','Poppins Fallback','Noto Sans Devanagari',system-ui,sans-serif!important}
+html body *:not(#_){font-family:'Poppins'!important}
 
 /* Headings: 32px, easing down to 28px on small phones. */
 html body main:not(.lp-home,#lp-main main) :is(h1,h2):not(#_),

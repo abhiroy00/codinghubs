@@ -17,8 +17,8 @@ def with_readiness(queryset):
 
 
 def content_ready(course):
-    """Every module has published lessons and every lesson is published, or a course without modules has a published video."""
-    if course.lesson_count or course.has_empty_module:
+    """Publish complete curricula, or a video series with no lesson content."""
+    if course.lesson_count:
         return course.published_count == course.lesson_count and not course.has_empty_module
     return course.video_count > 0
 

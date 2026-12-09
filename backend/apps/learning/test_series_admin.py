@@ -30,7 +30,10 @@ class SeriesAdminTests(TestCase):
     def test_staff_build_publish_and_learners_see_published_videos(self):
         course = self.create_series()
         self.assertEqual((course['slug'], course['is_active'], course['requires_enrollment']), ('ai-engineer-bootcamp', False, False))
-        self.assertEqual(self.create_series()['slug'], 'ai-engineer-bootcamp-2')
+        duplicate = self.admin.post(BASE + 'series/', {'title': 'AI Engineer Bootcamp', 'category': 'Artificial intelligence',
+                                                        'summary': 'Duplicate title.'}, format='json')
+        self.assertEqual(duplicate.status_code, 400)
+        self.assertIn('already exists', duplicate.data['title'][0])
 
         first = self.add_video(course['id'])
         self.assertEqual((first.status_code, first.data['youtube_id'], first.data['duration_seconds'], first.data['position']),
@@ -62,7 +65,7 @@ class SeriesAdminTests(TestCase):
         self.admin.post(f"{BASE}series/{course['id']}/publish/", {'live': False}, format='json')
         self.assertEqual(learner.get(series_url).status_code, 404)
         actions = list(AuditLog.objects.order_by('pk').values_list('action', flat=True))
-        self.assertEqual(actions, ['learning.series_created', 'learning.series_created', 'learning.video_added', 'learning.series_published',
+        self.assertEqual(actions, ['learning.series_created', 'learning.video_added', 'learning.series_published',
                                    'learning.video_added', 'learning.video_changed', 'learning.series_reordered',
                                    'learning.series_unpublished'])
 
