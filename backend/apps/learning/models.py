@@ -30,6 +30,7 @@ class LearningCourse(models.Model):
     projects = models.JSONField(default=list, blank=True)
     sources = models.JSONField(default=list, blank=True)
     is_active = models.BooleanField(default=True)
+    is_archived = models.BooleanField(default=False, db_index=True)
     position = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

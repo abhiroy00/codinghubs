@@ -67,7 +67,8 @@ def go_live_if_ready(course_id, user):
 def course_data(course, user=None):
     data = {
         'id': course.pk, 'slug': course.slug, 'title': course.title, 'category': course.category, 'summary': course.summary,
-        'level': course.level, 'is_active': course.is_active, 'requires_enrollment': course.requires_enrollment,
+        'level': course.level, 'is_active': course.is_active, 'is_archived': course.is_archived,
+        'requires_enrollment': course.requires_enrollment,
         'commerce_course': course.commerce_course.name if course.commerce_course_id else None,
         'videos_total': course.videos_total, 'videos_published': course.video_count,
         'lessons_total': course.lesson_count, 'lessons_published': course.published_count,
@@ -76,6 +77,8 @@ def course_data(course, user=None):
     }
     if user is not None:
         data['can_publish'] = can_publish_courses(user)
+        data['can_delete'] = user.has_perm('learning.delete_learningcourse')
+        data['can_restore'] = user.has_perm('learning.change_learningcourse')
     return data
 
 
@@ -111,10 +114,11 @@ class SeriesListView(APIView):
         return 'learningcourse'
 
     def get(self, request):
-        rows = courses().order_by('position', 'title', 'pk')
+        archived = request.query_params.get('archived') == '1'
+        rows = courses().filter(is_archived=archived).order_by('position', 'title', 'pk')
         if q := request.query_params.get('q', '').strip()[:100]:
             rows = rows.filter(Q(title__icontains=q) | Q(slug__icontains=q) | Q(category__icontains=q))
-        return Response([course_data(course) for course in rows])
+        return Response([course_data(course, request.user) for course in rows])
 
     def post(self, request):
         data = NewCourseInput(data=request.data)
@@ -127,6 +131,39 @@ class SeriesListView(APIView):
         course = LearningCourse.objects.create(slug=slug, is_active=False, requires_enrollment=False, **data.validated_data)
         AuditLog.record(request.user, 'learning.series_created', course, {'title': course.title})
         return Response(course_data(courses().get(pk=course.pk), request.user), status=status.HTTP_201_CREATED)
+
+
+class SeriesArchiveView(APIView):
+    """Hide a series from learners and the active admin list without deleting learner history."""
+    permission_classes = [SeriesPermission]
+    permission_model = 'learningcourse'
+    permission_action = 'delete'
+
+    def delete(self, request, pk):
+        with transaction.atomic():
+            course = get_object_or_404(LearningCourse.objects.select_for_update(), pk=pk)
+            if not course.is_archived:
+                course.is_archived = True
+                course.is_active = False
+                course.save(update_fields=['is_archived', 'is_active'])
+                AuditLog.record(request.user, 'learning.series_archived', course, {'title': course.title})
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class SeriesRestoreView(APIView):
+    """Restore an archived series offline; staff can explicitly publish it again."""
+    permission_classes = [SeriesPermission]
+    permission_model = 'learningcourse'
+    permission_action = 'change'
+
+    def post(self, request, pk):
+        with transaction.atomic():
+            course = get_object_or_404(LearningCourse.objects.select_for_update(), pk=pk, is_archived=True)
+            course.is_archived = False
+            course.is_active = False
+            course.save(update_fields=['is_archived', 'is_active'])
+            AuditLog.record(request.user, 'learning.series_restored', course, {'title': course.title})
+        return Response(course_data(courses().get(pk=pk), request.user))
 
 
 class VideoInput(serializers.Serializer):

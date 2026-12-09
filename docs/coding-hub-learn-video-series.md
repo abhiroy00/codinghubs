@@ -14,6 +14,8 @@ New series are free, and a case-insensitive duplicate course title is rejected. 
 
 The panel needs staff permissions for learning courses and video lessons; taking a course live also needs the lesson publication permission. Every change is recorded in the audit log.
 
+Use **Delete** in the series list to archive an unused course. It disappears from the active list and student catalog, while videos, lessons, progress and certificates remain stored. **View archived series** lets staff restore it offline.
+
 ## Learner experience
 
 In the Student Portal, select a course title in **Courses** or **My Learning**. An accessible video course opens its player at `/lms/videos/{course_slug}` with the next unfinished episode selected and the playlist beside the player. Episodes display available, completed and locked states. The next episode opens after the current one is watched. Courses with written material also offer **Read lessons**, and students who need access see enrollment options.

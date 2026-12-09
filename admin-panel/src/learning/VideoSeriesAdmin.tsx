@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { adminApi } from '../api'
 import { SITE_URL } from '../content/liveUrl'
 
@@ -10,6 +10,7 @@ interface Course {
   category: string
   summary: string
   is_active: boolean
+  is_archived: boolean
   requires_enrollment: boolean
   commerce_course: string | null
   videos_total: number
@@ -20,6 +21,8 @@ interface Course {
   lessons_published: number
   publish_blockers: string[]
   can_publish?: boolean
+  can_delete?: boolean
+  can_restore?: boolean
 }
 
 interface Video {
@@ -101,18 +104,54 @@ export function VideoSeriesList() {
   const [error, setError] = useState('')
   const [reload, setReload] = useState(0)
   const [notice, setNotice] = useState('')
+  const [showArchived, setShowArchived] = useState(false)
+  const [busyId, setBusyId] = useState<number | null>(null)
 
   useEffect(() => {
     let active = true
-    adminApi.get<Course[]>('/learning/series/').then(r => { if (active) setRows(r.data) })
+    adminApi.get<Course[]>(`/learning/series/${showArchived ? '?archived=1' : ''}`).then(r => { if (active) setRows(r.data) })
       .catch(failure => { if (active) setError(problem(failure, 'Courses could not be loaded.')) })
     return () => { active = false }
-  }, [reload])
+  }, [reload, showArchived])
+
+  async function archive(course: Course) {
+    const confirmed = window.confirm(`Remove “${course.title}” from the active list and hide it from students? Its lessons, videos, learner progress and certificates will be preserved. You can restore it from Archived.`)
+    if (!confirmed) return
+    setBusyId(course.id)
+    setError('')
+    try {
+      await adminApi.delete(`/learning/series/${course.id}/archive/`)
+      setRows(current => current?.filter(row => row.id !== course.id))
+      setNotice(`${course.title} was removed from the active list. Its learning records are preserved under Archived.`)
+    } catch (failure) {
+      setError(problem(failure, 'The course could not be removed. Try again.'))
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  async function restore(course: Course) {
+    setBusyId(course.id)
+    setError('')
+    try {
+      await adminApi.post(`/learning/series/${course.id}/restore/`, {})
+      setRows(current => current?.filter(row => row.id !== course.id))
+      setNotice(`${course.title} was restored offline. Publish it when it is ready for students.`)
+    } catch (failure) {
+      setError(problem(failure, 'The course could not be restored. Try again.'))
+    } finally {
+      setBusyId(null)
+    }
+  }
 
   return <>
     <h1 className="ad-h1">Video series</h1>
     <p className="ad-muted">Upload the video to YouTube (Unlisted is fine), open a course and paste the link. The title and length fill in automatically, and students see it in the portal and the mobile app.</p>
     <NewSeries onCreated={course => { setNotice(`${course.title} created. Add its videos below.`); setReload(n => n + 1) }} />
+    <button type="button" className="ad-btn" aria-pressed={showArchived} onClick={() => { setShowArchived(value => !value); setRows(undefined); setNotice(''); setError('') }}>
+      {showArchived ? 'Back to active series' : 'View archived series'}
+    </button>
+    <p className="ad-muted">{showArchived ? 'Archived courses are hidden from students. Restore one to make it available for publishing again.' : 'Remove an unused course with Delete. Learner history is preserved, and archived courses can be restored.'}</p>
     {notice && <p className="ad-notice ok" role="status">{notice}</p>}
     {error && <p className="ad-error" role="alert">{error}</p>}
     <div className="ad-tablewrap">
@@ -128,9 +167,13 @@ export function VideoSeriesList() {
             <td>{course.videos_published} published{course.videos_total > course.videos_published && ` · ${course.videos_total - course.videos_published} draft`}
               {!!course.runtime_seconds && <><br /><small className="ad-muted">{clock(course.runtime_seconds)} total</small></>}</td>
             <td>{course.requires_enrollment ? `Paid${course.commerce_course ? ` · ${course.commerce_course}` : ' · not mapped'}` : 'Free'}</td>
-            <td className="nowrap"><Link className="ad-btn" to={`${ROOT}/${course.id}`}>Manage videos</Link></td>
+            <td className="nowrap">
+              <Link className="ad-btn" to={`${ROOT}/${course.id}`}>Manage videos</Link>{' '}
+              {showArchived && course.can_restore && <button type="button" className="ad-btn" disabled={busyId === course.id} onClick={() => void restore(course)}>{busyId === course.id ? 'Restoring…' : 'Restore'}</button>}
+              {!showArchived && course.can_delete && <button type="button" className="ad-btn ad-btn-danger" disabled={busyId === course.id} onClick={() => void archive(course)}>{busyId === course.id ? 'Removing…' : 'Delete'}</button>}
+            </td>
           </tr>)}
-          {rows && rows.length === 0 && <tr><td colSpan={5} className="ad-muted">No courses yet. Create the first series above.</td></tr>}
+          {rows && rows.length === 0 && <tr><td colSpan={5} className="ad-muted">{showArchived ? 'No archived courses.' : 'No courses yet. Create the first series above.'}</td></tr>}
         </tbody>
       </table>
     </div>
@@ -317,6 +360,7 @@ function VideoRow({ video, index, count, onSaved, onMove, onDeleted }: {
 
 export function VideoSeriesDetail() {
   const { id = '' } = useParams()
+  const navigate = useNavigate()
   const [course, setCourse] = useState<Course>()
   const [videos, setVideos] = useState<Video[]>([])
   const [loadError, setLoadError] = useState('')
@@ -381,6 +425,19 @@ export function VideoSeriesDetail() {
     }
   }
 
+  async function archiveSeries() {
+    if (!course || !window.confirm(`Delete “${course.title}” from the active list and hide it from students? Learner progress and certificates are preserved, and you can restore it later.`)) return
+    setBusy(true)
+    setMessage(undefined)
+    try {
+      await adminApi.delete(`/learning/series/${id}/archive/`)
+      navigate(ROOT)
+    } catch (failure) {
+      setMessage({ text: problem(failure, 'The course could not be removed.'), error: true })
+      setBusy(false)
+    }
+  }
+
   if (loadError) return <><p className="ad-error" role="alert">{loadError}</p><Link to={ROOT}>Back to video series</Link></>
   if (!course) return <p role="status">Loading course…</p>
   const published = videos.filter(v => v.is_published).length
@@ -396,6 +453,7 @@ export function VideoSeriesDetail() {
         {course.can_publish && (course.is_active
           ? <button type="button" className="ad-btn" disabled={busy} onClick={() => void publish(false)}>Take offline</button>
           : <button type="button" className="ad-btn ad-btn-primary" disabled={busy || course.publish_blockers.length > 0} onClick={() => void publish(true)}>Publish course</button>)}
+        {!course.is_archived && course.can_delete && <button type="button" className="ad-btn ad-btn-danger" disabled={busy} onClick={() => void archiveSeries()}>{busy ? 'Removing…' : 'Delete series'}</button>}
         {course.is_active && <a className="ad-btn" href={`${SITE_URL}/lms/videos/${course.slug}`} target="_blank" rel="noopener noreferrer">Learner view ↗</a>}
       </div>
     </div>
