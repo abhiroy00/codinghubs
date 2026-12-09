@@ -105,6 +105,27 @@ class VideoSeriesView(PrivateLearningView):
         return Response(series_state(request.user, course))
 
 
+class PublicVideoSeriesView(PrivateLearningView):
+    """Read-only playback for explicitly public, active courses; no learner state."""
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def get(self, request, course):
+        course = get_object_or_404(LearningCourse, slug=course, is_active=True, requires_enrollment=False)
+        videos = published_videos(course)
+        return Response({
+            'public_playback': True,
+            'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary},
+            'videos': [{
+                'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
+                'duration_seconds': video.duration_seconds, 'youtube_id': video.youtube_id,
+                'watched_seconds': 0, 'last_position': 0, 'completed': False, 'unlocked': True,
+            } for number, video in enumerate(videos, 1)],
+            'progress': {'completed': 0, 'total': len(videos)},
+            'certificate': None,
+        })
+
+
 class VideoProgressInput(serializers.Serializer):
     position = serializers.FloatField(min_value=0, max_value=86400)
 

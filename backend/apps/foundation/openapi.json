@@ -7,6 +7,39 @@
   },
   "servers": [{ "url": "/" }],
   "paths": {
+    "/api/learning/courses/{course}/public-videos/": {
+      "parameters": [
+        {
+          "name": "course",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getPublicLearningVideoSeries",
+        "summary": "Play published videos from an active public course without another login.",
+        "description": "Read-only public playback. Never returns personal progress or certificates. Restricted and inactive courses are unavailable. Does not grant completion or authenticated study access.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "All published public videos, playable without learner progress. public_playback is true; certificate is null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicLearningVideoSeries"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Course is restricted, inactive, or unknown."
+          }
+        }
+      }
+    },
     "/api/learning/courses/{course}/videos/": {
       "parameters": [
         {
@@ -913,6 +946,35 @@
       }
     },
     "schemas": {
+      "PublicLearningVideoSeries": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/LearningVideoSeries"
+          },
+          {
+            "type": "object",
+            "required": [
+              "public_playback"
+            ],
+            "properties": {
+              "public_playback": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              "certificate": {
+                "type": "object",
+                "nullable": true,
+                "enum": [
+                  null
+                ],
+                "description": "Always null; public playback does not issue credentials."
+              }
+            }
+          }
+        ]
+      },
       "LearningSeriesVideo": {
         "type": "object",
         "required": [

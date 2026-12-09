@@ -5,7 +5,7 @@ from .documents import DocumentsView, DocumentDetailView, DocumentDownloadView
 from .mentor import LessonMentorView
 from .banners import LearningBannerView
 from .doubts import DoubtDetailView, DoubtReviewQueueView, LessonDoubtsView
-from .video_series import VideoProgressView, VideoSeriesView
+from .video_series import PublicVideoSeriesView, VideoProgressView, VideoSeriesView
 from rest_framework.routers import SimpleRouter
 from .research import ClaimViewSet, SourceViewSet
 
@@ -24,6 +24,7 @@ urlpatterns = [
     path('documents/<int:pk>/', DocumentDetailView.as_view()),
     path('courses/', CourseCatalogView.as_view()),
     path('courses/<slug:course>/videos/', VideoSeriesView.as_view(), name='video-series'),
+    path('courses/<slug:course>/public-videos/', PublicVideoSeriesView.as_view(), name='public-video-series'),
     path('videos/<int:pk>/progress/', VideoProgressView.as_view(), name='video-progress'),
     path('summary/', LearningSummaryView.as_view()),
     path('concepts/<slug:slug>/submissions/', SubmissionsView.as_view()),
