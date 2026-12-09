@@ -46,7 +46,8 @@
           "backgroundColor": "#F7F9FC"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-web-browser"
     ]
   }
 }

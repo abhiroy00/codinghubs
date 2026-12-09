@@ -12,6 +12,7 @@ interface Auth {
   failed: boolean
   retry: () => void
   login: (username: string, password: string) => Promise<void>
+  loginWithGoogle: (credential: string, password?: string) => Promise<void>
   register: (input: Registration) => Promise<void>
   logout: () => Promise<void>
   updateUser: (user: User) => void
@@ -66,6 +67,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const account = await signIn('/auth/register/', input)
       await queries.cancelQueries()
       queries.clear()
+      setUser(account)
+    },
+    loginWithGoogle: async (credential, password) => {
+      const previous = currentUser.current
+      const account = await signIn('/auth/google/', password ? { credential, password } : { credential })
+      suspendOfflineWrites()
+      await queries.cancelQueries()
+      queries.clear()
+      if (previous && previous.id !== account.id) {
+        try { clearOfflineData(previous) } catch { /* Old files remain isolated by account. */ }
+      }
       setUser(account)
     },
     loginDemo: (channel, identifier, method, secret) => {

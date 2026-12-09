@@ -50,9 +50,19 @@ class LoginView(APIView):
         return 'Bearer realm="api"'
 
     def post(self, request):
-        serializer = TokenObtainSerializer(data=request.data, context={'request': request})
+        data = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
+        data['username'] = self._resolve_username(data.get('username', ''))
+        serializer = TokenObtainSerializer(data=data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         return login_response(serializer.user, request)
+
+    @staticmethod
+    def _resolve_username(identifier):
+        identifier = str(identifier or '').strip()
+        if not identifier or User.objects.filter(username=identifier).exists():
+            return identifier
+        matches = list(User.objects.filter(email__iexact=identifier).values_list('username', flat=True)[:2])
+        return matches[0] if len(matches) == 1 else identifier
 
 
 class SessionView(APIView):

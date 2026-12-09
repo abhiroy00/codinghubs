@@ -17,6 +17,8 @@ npm start
 
 The default API base is `https://codinghubs.in/api`. For development, copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_BASE_URL` to the address the device can reach. A physical phone needs the computer's LAN address. The Android emulator can use `http://10.0.2.2:8000/api` for a local Django server. Production targets use HTTPS.
 
+Sign-in with Google needs its own native OAuth client ids set in `.env.local` (`EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`); the button stays hidden until they're set. See the [mobile pilot guide](../docs/coding-hub-learn-mobile.md) for how to create them and why the website's web client id can't be reused.
+
 Run `npm run typecheck`, `npm run bundle:android` and `npm run bundle:ios` to verify the source and platform bundles. Use Expo Go or a development build on each platform to exercise secure token storage, video, and reminder permissions on the device.
 
 See the [mobile pilot guide](../docs/coding-hub-learn-mobile.md) and [AGENTS.md](../AGENTS.md).

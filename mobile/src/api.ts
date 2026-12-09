@@ -194,7 +194,8 @@ export async function restore(): Promise<User | null> {
   }
 }
 
-export async function signIn(path: '/auth/login/' | '/auth/register/', fields: Registration | Pick<Registration, 'username' | 'password'>) {
+export async function signIn(path: '/auth/login/' | '/auth/register/' | '/auth/google/',
+  fields: Registration | Pick<Registration, 'username' | 'password'> | { credential: string; password?: string }) {
   if (authenticating) throw new Error('Sign-in is already in progress.')
   authenticating = true
   try {
