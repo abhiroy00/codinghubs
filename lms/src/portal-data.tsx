@@ -21,9 +21,9 @@ export function usePortalData<T>(path: string) {
 }
 
 export function RequestStatus({ loading, error, retry }: { loading: boolean; error?: boolean; retry: () => void }) {
-  if (loading) return <p role="status">Loading…</p>
+  if (loading) return <div className="lp-skeleton" role="status"><span className="lp-visually-hidden">Loading…</span><i /><i /><i /></div>
   if (!error) return null
-  return <div className="lp-panel"><p role="alert">We couldn't load this information.</p>
+  return <div className="lp-panel lp-error-panel"><p role="alert">We couldn't load this information.</p>
     <button className="lp-button lp-secondary" onClick={retry}>Try again</button>
   </div>
 }

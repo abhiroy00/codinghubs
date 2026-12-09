@@ -1,9 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { lazy, useState, type FormEvent } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { useAuth } from '../../frontend/src/lib/auth-context'
 import type { User } from '../../frontend/src/lib/types'
 import { Learning } from '../../frontend/src/learning/Learning'
+import { siteRoutes } from '../../frontend/src/App'
+import { PortalEmbedContext, portalLinkClick } from '../../frontend/src/lib/portal-embed'
 import { LiveClasses, type Inbox } from './LiveClasses'
 import { plural, RecentActivity, type Dashboard } from './Dashboard'
 import { categoryIcon, DashboardHome, enrollmentProgress } from './DashboardHome'
@@ -15,6 +17,9 @@ import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './cours
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 import './dashboard-home.css'
+import './portal-pages.css'
+
+const InstituteCertificates = lazy(() => import('../../frontend/src/pages/Certificates').then(m => ({ default: m.Certificates })))
 
 export interface Enrollment {
   enrollment_id: number
@@ -147,7 +152,7 @@ function CourseCatalog() {
     && [course.title, course.summary, course.category, ...course.skills].some(value => value.toLowerCase().includes(query)))
   return <div className="lp-page">
     <div className="lp-heading"><div><h1>Explore courses</h1><p className="lp-muted">AI, programming and full stack paths from Coding Hubs.</p></div>
-      <Link className="lp-text-button" to="/courses/">Programs and pricing <PortalIcon name="external" /></Link></div>
+      <Link className="lp-text-button" to="/lms/courses/">Programs and pricing <PortalIcon name="arrow" /></Link></div>
     <RequestStatus {...catalog} />
     {catalog.data && <>
       <div className="lp-filters">
@@ -209,8 +214,8 @@ function Certificates() {
   return <div className="lp-page">
     <h1>Certificates</h1>
     <div className="lp-actions">
-      <a href="/certificates/#apply">Apply for a certificate</a>
-      <a href="/certificates/#verify">Verify a certificate</a>
+      <Link to="/lms/certificates/apply#apply">Apply for a certificate</Link>
+      <Link to="/lms/certificates/verify/">Verify a certificate</Link>
     </div>
     <h2>Institute certificates</h2>
     <RequestStatus {...institute} />
@@ -223,7 +228,7 @@ function Certificates() {
         <p>Issued on <time dateTime={record.issued_on}>{record.issued_on}</time></p>
         {record.status === 'valid' ? <button className="lp-button lp-secondary" disabled={!!downloading}
           onClick={() => void download(record.code)}>{downloading === record.code ? 'Preparing PDF…' : 'Download PDF'}</button> : <p>Revoked</p>}
-        <Link to={`/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Check verification status</Link>
+        <Link to={`/lms/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Check verification status</Link>
       </article>)}</div>
       <h2>Applications</h2>
       {institute.data.applications.length === 0 && <p>No applications yet.</p>}
@@ -240,7 +245,7 @@ function Certificates() {
         <h2>{record.course_name}</h2>
         <p>Completed {new Date(record.completed_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</p>
         <p>Certificate ID {record.certificate_id}</p>
-        <Link className="lp-button lp-secondary" to={`/certificates/${record.course_slug}`}>View certificate</Link>
+        <Link className="lp-button lp-secondary" to={`/lms/certificates/${record.course_slug}`}>View certificate</Link>
       </article>
     )}</div> : <section className="lp-panel"><h2>No issued certificates yet</h2><p>Certificates will appear here once issued.</p></section>)}
   </div>
@@ -284,7 +289,7 @@ function Profile({ user }: { user: User }) {
         {message && <p role={failed ? 'alert' : 'status'}>{message}</p>}
         <button className="lp-button" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
       </form>
-      <Link to="/forgot-password">Reset password</Link>
+      <Link to="/lms/forgot-password">Reset password</Link>
     </section>
     <ProfileDetails />
   </div>
@@ -296,9 +301,9 @@ function ProfileScreen() {
   return <div className="lp-page"><h1>Profile</h1><RequestStatus {...profile} /></div>
 }
 
-interface NavItem { label: string; to: string; icon: IconName; external?: boolean }
+interface NavItem { label: string; to: string; icon: IconName }
 
-// Only modules that exist. Site pages outside the portal are marked so they read as leaving the portal.
+// Only modules that exist. Site pages open inside the portal at /lms/<path>.
 const navigation: { heading: string; items: NavItem[] }[] = [
   { heading: 'Learn', items: [
     { label: 'Dashboard', to: '/lms/', icon: 'home' },
@@ -308,13 +313,13 @@ const navigation: { heading: string; items: NavItem[] }[] = [
   ] },
   { heading: 'Career', items: [
     { label: 'Certificates', to: '/lms/certificates', icon: 'award' },
-    { label: 'Interview prep', to: '/interview/', icon: 'target', external: true },
-    { label: 'Jobs & internships', to: '/latest-jobs/', icon: 'jobs', external: true },
-    { label: 'Projects', to: '/projects/', icon: 'code', external: true },
+    { label: 'Interview prep', to: '/lms/interview/', icon: 'target' },
+    { label: 'Jobs & internships', to: '/lms/latest-jobs/', icon: 'jobs' },
+    { label: 'Projects', to: '/lms/projects/', icon: 'code' },
   ] },
   { heading: 'More', items: [
     // The discussion forum arrives later; until then this opens the newsletter, so it is named for what it opens.
-    { label: 'Newsletter', to: '/newsletter/', icon: 'newspaper', external: true },
+    { label: 'Newsletter', to: '/lms/newsletter/', icon: 'newspaper' },
     { label: 'Payments', to: '/lms/payments', icon: 'card' },
   ] },
 ]
@@ -358,7 +363,8 @@ export function StudentPortal() {
     navigate(query ? `/lms/catalog?q=${encodeURIComponent(query)}` : '/lms/catalog')
   }
 
-  return <div className={`lp-shell lp-workspace${collapsed ? ' lp-collapsed' : ''}`} key={user.id}>
+  return <div className={`lp-shell lp-workspace${collapsed ? ' lp-collapsed' : ''}`} key={user.id}
+    onClickCapture={event => portalLinkClick(event, navigate)}>
     <a className="lp-skip" href="#lp-main">Skip to content</a>
     <aside className="lp-sidebar" onKeyDown={event => { if (event.key === 'Escape') setDrawer(false) }}>
       <Link to="/lms/" className="lp-sidebar-brand" aria-label="Coding Hubs School of AI dashboard">
@@ -372,7 +378,6 @@ export function StudentPortal() {
           {group.items.map(item => <NavLink key={item.to} to={item.to} end={item.to === '/lms/'}
             title={collapsed ? item.label : undefined} onClick={() => setDrawer(false)}>
             <PortalIcon name={item.icon} /><span>{item.label}</span>
-            {item.external && <i className="lp-nav-external" aria-label="opens the main website"><PortalIcon name="external" /></i>}
           </NavLink>)}
         </div>)}
         <div className="lp-nav-group lp-nav-bottom">
@@ -403,6 +408,7 @@ export function StudentPortal() {
       </div>
     </header>
     <div id="lp-main" tabIndex={-1}>
+      <PortalEmbedContext.Provider value={true}>
       <Routes>
         <Route index element={<DashboardHome user={user} dashboard={dashboard} />} />
         <Route path="my-learning" element={<main><MyLearning dashboard={dashboard} /></main>} />
@@ -413,8 +419,12 @@ export function StudentPortal() {
         <Route path="profile" element={<main><ProfileScreen /></main>} />
         <Route path="learn/:course/:slug?" element={<Learning portal />} />
         <Route path="videos/:course" element={<main><VideoSeries /></main>} />
+        <Route path="certificates/apply" element={<InstituteCertificates />} />
         <Route path="*" element={<main className="lp-page"><h1>Page unavailable</h1><Link to="/lms/">Back to dashboard</Link></main>} />
+        {/* Site pages (courses, projects, interview prep, jobs…) open inside the portal at /lms/<path>. */}
+        {siteRoutes(true)}
       </Routes>
+      </PortalEmbedContext.Provider>
     </div>
   </div>
 }

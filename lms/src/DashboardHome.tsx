@@ -147,7 +147,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
         <Link className="lp-text-button" to="/lms/catalog">View all <PortalIcon name="arrow" /></Link>
       </div>
       <div className="lp-course-grid">{explore.map(course => {
-        const to = courseStudyLink(course) || (course.commerce_course_slug ? `/enroll/${course.commerce_course_slug}` : `/lms/learn/${course.slug}/`)
+        const to = courseStudyLink(course) || (course.commerce_course_slug ? `/lms/enroll/${course.commerce_course_slug}` : `/lms/learn/${course.slug}/`)
         const content = course.video_count ? plural(course.video_count, 'video') : course.published_count ? plural(course.published_count, 'lesson') : 'Curriculum preview'
         return <Link key={course.slug} className="lp-course-card" to={to}>
           <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={courseImage(course.slug, course.title, course.category)} />

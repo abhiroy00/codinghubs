@@ -3,14 +3,24 @@ import { useLocation, useNavigationType } from 'react-router-dom'
 import { trackPath } from '../lib/nav'
 import { trackContentView } from '../lib/analytics'
 
+function restoringDocument() {
+  const [load] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  return load?.type === 'reload' || load?.type === 'back_forward'
+}
+
 /**
  * Scroll behaviour for every route: a new page opens at the top, and Back / Forward returns to the exact
  * place the visitor was (the browser's own restoration is off because pages are rendered after they load).
  */
 export function ScrollManager() {
-  const { key, pathname, hash } = useLocation()
+  const { key: entry, pathname, hash } = useLocation()
+  // Every page opened directly shares the entry key "default", so the path keeps their positions apart.
+  const key = `${entry}:${pathname}`
   const type = useNavigationType()
   const lastPath = useRef(pathname)
+  // Still on the entry the document opened with (effects can run twice for it in development).
+  const firstEntry = useRef(entry)
+  const moved = useRef(false)
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
@@ -30,10 +40,13 @@ export function ScrollManager() {
 
   useEffect(() => {
     const changed = lastPath.current !== pathname
+    if (entry !== firstEntry.current) moved.current = true
+    const initial = !moved.current
     lastPath.current = pathname
     trackPath(pathname)
     trackContentView(pathname)
-    if (type === 'POP') {
+    // A page opened from a link or the address bar also reports POP; only a reload or Back / Forward restores.
+    if (type === 'POP' && !(initial && !restoringDocument())) {
       let y = 0
       try {
         y = Number(sessionStorage.getItem(`sy:${key}`) || 0)
@@ -61,7 +74,7 @@ export function ScrollManager() {
       }, 80)
       return () => clearInterval(t)
     }
-  }, [key, pathname, hash, type])
+  }, [entry, key, pathname, hash, type])
 
   return null
 }

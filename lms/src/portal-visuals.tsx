@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { User } from '../../frontend/src/lib/types'
 
 // One line-icon set (24px grid, 1.8 stroke, round joins) for the whole learner portal.
@@ -23,6 +24,9 @@ const shapes = {
   arrow: 'M3 12h17m-6-6 6 6-6 6',
   lock: 'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',
   trophy: 'M7 3h10v8a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 5v5m-4 0h8',
+  mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  map: 'M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zm-3-10 2 2 4-4',
   video: 'M15 10l6-4v12l-6-4zM3 6h12v12H3z',
   calendar: 'M3 6h18v15H3zM3 10h18M8 3v4m8-4v4',
   award: 'M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM8.2 13.9 7 22l5-3 5 3-1.2-8.1',
@@ -86,4 +90,31 @@ export function LearnerAvatar({ user }: { user: User }) {
   return <span className="lp-avatar" aria-hidden="true">
     {user.avatar_url ? <img src={user.avatar_url} alt="" /> : learnerName(user).charAt(0).toUpperCase()}
   </span>
+}
+
+export function PageHeader({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
+  return <div className="lp-heading">
+    <div><h1>{title}</h1>{children && <p className="lp-muted">{children}</p>}</div>
+    {actions}
+  </div>
+}
+
+export function EmptyState({ icon, title, children, action }: { icon: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
+  return <section className="lp-empty">
+    <span className="lp-empty-icon"><PortalIcon name={icon} /></span>
+    <h2>{title}</h2>
+    {children && <p className="lp-muted">{children}</p>}
+    {action}
+  </section>
+}
+
+export function Badge({ tone = 'neutral', children }: { tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info'; children: ReactNode }) {
+  return <span className={`lp-badge lp-badge-${tone}`}>{children}</span>
+}
+
+export function StatChips({ items }: { items: { icon: IconName; label: string; value: ReactNode }[] }) {
+  return <dl className="lp-chips">{items.map((item, index) => <div key={item.label} className={`lp-tone-${index % 4}`}>
+    <span className="lp-chip-icon"><PortalIcon name={item.icon} /></span>
+    <dt>{item.label}</dt><dd>{item.value}</dd>
+  </div>)}</dl>
 }

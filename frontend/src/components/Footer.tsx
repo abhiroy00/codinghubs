@@ -2,8 +2,13 @@ import { Link } from 'react-router-dom'
 import { PHONE, WA, Logo } from '../lib/icons'
 import { INSTITUTE } from '../pages/free-session/data'
 import { useOptionalAuth } from '../lib/auth-context'
+import { useInPortal } from '../lib/portal-embed'
 
 export function Footer() {
+  return useInPortal() ? null : <SiteChromeFooter />
+}
+
+function SiteChromeFooter() {
   const auth = useOptionalAuth()
   return (
     <footer id="site-footer">

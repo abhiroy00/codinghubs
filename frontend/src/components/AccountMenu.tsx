@@ -35,8 +35,8 @@ export function UserAvatar({ user }: { user: User }) {
 }
 
 const links = [
+  ["/lms/", "Dashboard", "grid"],
   ["/my-account", "My account", "person"],
-  ["/lms/", "Student Portal", "grid"],
   ["/my-account?section=learning", "Courses & progress", "grid"],
   ["/#contact", "Support", "help"],
   ["/locations/", "Locations", "pin"],
