@@ -4,6 +4,7 @@ import * as ImagePicker from 'expo-image-picker'
 import { useState } from 'react'
 import { Image, Pressable, Switch, Text, View } from 'react-native'
 import { api, ApiError, change, errorMessage, privateImage, remove, upload } from '../../src/api'
+import { Reveal } from '../../src/reveal'
 import { Button, colors, Field, Screen, Status, styles } from '../../src/ui'
 
 type Education = { institution: string; degree: string; field: string; start_year: number | null; end_year: number | null }
@@ -184,12 +185,16 @@ export default function CareerProfile() {
   const query = useQuery({ queryKey: ['student-profile'], queryFn: () => api<Profile>(PROFILE) })
   const update = (profile: Profile) => queries.setQueryData(['student-profile'], profile)
   return <Screen>
-    <Text style={styles.title} accessibilityRole="header">Career profile</Text>
-    <Text style={styles.muted}>Only you can see these details. They will be used for your resume builder and placement applications.</Text>
+    <Reveal>
+      <View>
+        <Text style={styles.sectionHeading} accessibilityRole="header">Career profile</Text>
+        <Text style={styles.sectionSubtitle}>Only you can see these details. They will be used for your resume builder and placement applications.</Text>
+      </View>
+    </Reveal>
     <Status pending={query.isPending} error={query.error} retry={() => void query.refetch()} />
     {query.data && <>
-      <Files profile={query.data} onChange={update} />
-      <Details initial={query.data} onSaved={update} />
+      <Reveal delay={60}><Files profile={query.data} onChange={update} /></Reveal>
+      <Reveal delay={110}><Details initial={query.data} onSaved={update} /></Reveal>
     </>}
   </Screen>
 }

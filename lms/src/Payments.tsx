@@ -21,7 +21,7 @@ export function Payments() {
 
   const paid = orders.data?.results.filter(order => order.status === 'paid') ?? []
   return <div className="lp-page">
-    <PageHeader icon="card" title="Payments" actions={<button className="lp-ghost" disabled={orders.loading}
+    <PageHeader title="Payments" actions={<button className="lp-button lp-secondary" disabled={orders.loading}
       onClick={orders.retry}>Refresh</button>}>Your course orders, payment references and access status.</PageHeader>
     {paid.length > 0 && <StatChips items={[
       { icon: 'check', label: 'Paid orders', value: paid.length },
@@ -30,10 +30,10 @@ export function Payments() {
     <RequestStatus {...orders} />
     {orders.data && <>
       {orders.data.results.length === 0 && <EmptyState icon="card" title="No course orders yet"
-        action={<Link className="lp-yellow" to="/lms/courses/">Explore programs <PortalIcon name="arrow" /></Link>}>
+        action={<Link className="lp-button" to="/lms/courses/">Explore programs <PortalIcon name="arrow" /></Link>}>
         When you enroll in a paid course, the order and its receipt details appear here.
       </EmptyState>}
-      <ul className="lp-rows lp-orders">{orders.data.results.map(order => <li key={order.id}>
+      <ul className="lp-item-rows lp-orders">{orders.data.results.map(order => <li key={order.id}>
         <span className="lp-row-icon"><PortalIcon name="card" /></span>
         <span>
           <strong>{order.course_name}</strong>
@@ -44,9 +44,9 @@ export function Payments() {
         <span className="lp-order-side"><strong>{money.format(order.amount_paise / 100)}</strong><Badge tone={statuses[order.status].tone}>{statuses[order.status].label}</Badge></span>
       </li>)}</ul>
       {(orders.data.previous || orders.data.next) && <nav className="lp-pager" aria-label="Payment history pages">
-        <button className="lp-ghost" disabled={!orders.data.previous} onClick={() => setPage(page - 1)}>Previous</button>
+        <button className="lp-button lp-secondary" disabled={!orders.data.previous} onClick={() => setPage(page - 1)}>Previous</button>
         <span>Page {page}</span>
-        <button className="lp-ghost" disabled={!orders.data.next} onClick={() => setPage(page + 1)}>Next</button>
+        <button className="lp-button lp-secondary" disabled={!orders.data.next} onClick={() => setPage(page + 1)}>Next</button>
       </nav>}
     </>}
   </div>

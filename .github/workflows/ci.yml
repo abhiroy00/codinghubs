@@ -147,6 +147,8 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - name: Mobile LMS content, sync and player regression tests
+        run: npm test
       - run: npx expo export --platform android --platform ios --output-dir dist/ci
 
   deploy:

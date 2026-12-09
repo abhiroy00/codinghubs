@@ -8,7 +8,7 @@ export function PrivateRouteMeta() {
   const { pathname } = useLocation()
   const seo = useMemo(() => {
     const section = pathname.split('/')[1]
-    const names: Record<string, string> = { login:'Sign in', register:'Create an account', 'forgot-password':'Reset your password', 'reset-password':'Choose a new password', dashboard:'Your dashboard', lms:'My Learning', enroll:'Course enrollment', 'my-account':'Your account', ai:'AI practice tools' }
+    const names: Record<string, string> = { login:'Sign in', register:'Create an account', 'forgot-password':'Reset your password', 'reset-password':'Choose a new password', dashboard:'Your dashboard', learn:'Learning workspace', lms:'My Learning', enroll:'Course enrollment', 'my-account':'Your account', ai:'AI practice tools' }
     if (!names[section]) return null
     const title = names[section] + ' | Coding Hubs'
     const description = 'Your Coding Hubs account and application workspace.'

@@ -7,6 +7,458 @@
   },
   "servers": [{ "url": "/" }],
   "paths": {
+    "/api/learning/courses/{course}/public-videos/": {
+      "parameters": [
+        {
+          "name": "course",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getPublicLearningVideoSeries",
+        "summary": "Play published videos from an active public course without another login.",
+        "description": "Read-only public playback. Never returns personal progress or certificates. Restricted and inactive courses are unavailable. Does not grant completion or authenticated study access.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "All published public videos, playable without learner progress. public_playback is true; certificate is null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicLearningVideoSeries"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Course is restricted, inactive, or unknown."
+          }
+        }
+      }
+    },
+    "/api/learning/courses/{course}/videos/": {
+      "parameters": [
+        {
+          "name": "course",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getLearningVideoSeries",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ordered published series with own progress; locked video IDs are omitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningVideoSeries"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Student login required."
+          },
+          "404": {
+            "description": "Course access unavailable."
+          }
+        }
+      }
+    },
+    "/api/learning/videos/{video_id}/progress/": {
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "reportLearningVideoPosition",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Latest accepted server-arrival position becomes last_position, including legitimate rewinds. watched_seconds and completion evidence remain monotonic. Forward samples beyond the accepted continuous-watch window do not change last_position or watched_seconds. Native clients serialize reports; concurrent devices use the last accepted arrival as their resume point.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "position"
+                ],
+                "properties": {
+                  "position": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 86400
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current series state; reports for one learner are serialized to protect aggregate completion/certificate issuance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningVideoSeries"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid playback position."
+          },
+          "401": {
+            "description": "Student login required."
+          },
+          "403": {
+            "description": "Finish the previous published video first."
+          },
+          "404": {
+            "description": "Video, publication or course access unavailable."
+          }
+        }
+      }
+    },
+    "/api/learning/banners/": {
+      "get": {
+        "operationId": "listPublishedLearningBanners",
+        "description": "Read-only feed managed in Django admin. Only published banners are returned, ordered by display_order then id. Course targets also require an active course. Destinations are typed in-app routes, never arbitrary URLs.",
+        "responses": {
+          "200": {
+            "description": "Published photo banners; no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LearningBanner"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/learning/release/": {
+      "get": {
+        "operationId": "getLearningReleaseCapabilities",
+        "description": "Clients must observe notes_compare_and_set=true before sending an offline draft with expected_notes. Older backends may omit the capability.",
+        "responses": {
+          "200": {
+            "description": "Current release and supported learning capabilities; no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningRelease"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/learning/concepts/{slug}/progress/": {
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "patch": {
+        "operationId": "updateOwnLessonProgress",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Updates the authenticated learner only. Optional expected_notes is compared with the existing notes under a row lock before any progress/activity mutation. Omitting it retains legacy write behavior.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningProgressInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Own updated progress; no-store."
+          },
+          "400": {
+            "description": "Invalid input; expected_notes requires notes."
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "404": {
+            "description": "Published lesson or course access unavailable."
+          },
+          "409": {
+            "description": "Lesson version changed or account notes no longer match expected_notes; no write occurred."
+          }
+        }
+      }
+    },
+    "/api/learning/concepts/{slug}/doubts/": {
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listOwnLessonDoubts",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Own lesson questions; private and no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDoubtPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "404": {
+            "description": "Lesson, course access or page unavailable."
+          }
+        }
+      },
+      "post": {
+        "operationId": "askLessonDoubt",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonDoubtInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Question saved against the published lesson version.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDoubt"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Identical request key safely replayed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDoubt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unsupported fields."
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "404": {
+            "description": "Published lesson or course access unavailable."
+          },
+          "409": {
+            "description": "Stale lesson version or conflicting request key."
+          },
+          "429": {
+            "description": "Question rate limit reached."
+          }
+        }
+      }
+    },
+    "/api/learning/doubts/review/": {
+      "get": {
+        "operationId": "listReviewableLessonDoubts",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "answered"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Questions scoped to an assigned educator or explicitly permitted staff.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDoubtPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "403": {
+            "description": "Educator role or staff doubts permission required."
+          }
+        }
+      }
+    },
+    "/api/learning/doubts/{doubt_id}/": {
+      "parameters": [
+        {
+          "name": "doubt_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "readLessonDoubt",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Own or reviewable question, including append-only answer revisions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDoubt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "404": {
+            "description": "Question unavailable to this account."
+          }
+        }
+      },
+      "post": {
+        "operationId": "answerLessonDoubt",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonDoubtAnswerInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Answer updated and a revision recorded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDoubt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input."
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "403": {
+            "description": "Answer permission required; self-review forbidden."
+          },
+          "404": {
+            "description": "Question outside educator assignment or staff scope."
+          },
+          "409": {
+            "description": "Stale answer version; reload before replying."
+          },
+          "429": {
+            "description": "Reply rate limit reached."
+          }
+        }
+      }
+    },
     "/api/lms/v1/classes/": {
       "get": {
         "operationId": "getStudentClasses",
@@ -494,6 +946,412 @@
       }
     },
     "schemas": {
+      "PublicLearningVideoSeries": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/LearningVideoSeries"
+          },
+          {
+            "type": "object",
+            "required": [
+              "public_playback"
+            ],
+            "properties": {
+              "public_playback": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              "certificate": {
+                "type": "object",
+                "nullable": true,
+                "enum": [
+                  null
+                ],
+                "description": "Always null; public playback does not issue credentials."
+              }
+            }
+          }
+        ]
+      },
+      "LearningSeriesVideo": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "title",
+          "summary",
+          "duration_seconds",
+          "watched_seconds",
+          "last_position",
+          "completed",
+          "unlocked",
+          "youtube_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "watched_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Furthest accepted continuously watched point; never retracted by rewinds."
+          },
+          "last_position": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Last accepted playback checkpoint, including rewinds. New rows start at zero; existing rows migrate from watched_seconds. Does not exceed watched_seconds."
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "unlocked": {
+            "type": "boolean"
+          },
+          "youtube_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Present only when sequential access is unlocked."
+          }
+        }
+      },
+      "LearningVideoSeries": {
+        "type": "object",
+        "required": [
+          "course",
+          "videos",
+          "progress",
+          "certificate"
+        ],
+        "properties": {
+          "course": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LearningSeriesVideo"
+            }
+          },
+          "progress": {
+            "type": "object",
+            "properties": {
+              "completed": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "certificate": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "LearningBanner": {
+        "type": "object",
+        "required": [
+          "id",
+          "photo_url",
+          "photo_alt",
+          "headline",
+          "destination",
+          "course_slug",
+          "display_order"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "photo_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 1000,
+            "description": "An administrator-selected HTTPS photo URL."
+          },
+          "photo_alt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "destination": {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "practice",
+              "my_learning",
+              "projects",
+              "certificates",
+              "course"
+            ]
+          },
+          "course_slug": {
+            "type": "string",
+            "nullable": true,
+            "description": "Required only for the course destination; null otherwise."
+          },
+          "display_order": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "LearningRelease": {
+        "type": "object",
+        "required": [
+          "release",
+          "catalog_ready",
+          "notes_compare_and_set"
+        ],
+        "properties": {
+          "release": {
+            "type": "string"
+          },
+          "catalog_ready": {
+            "type": "boolean"
+          },
+          "notes_compare_and_set": {
+            "type": "boolean",
+            "description": "True when the progress PATCH endpoint atomically checks expected_notes. Clients must treat omission or false as unsupported."
+          }
+        }
+      },
+      "LearningProgressInput": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "parts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "concept",
+                "practice",
+                "industry",
+                "assessment"
+              ]
+            }
+          },
+          "bookmark": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "expected_notes": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Optional exact snapshot of current account notes, including whitespace. Requires notes. Use an empty string when no progress row exists. A mismatch returns 409 without changing notes, progress or activity."
+          }
+        }
+      },
+      "LessonDoubt": {
+        "type": "object",
+        "required": [
+          "id",
+          "concept",
+          "title",
+          "concept_version",
+          "is_current_version",
+          "question",
+          "created_at",
+          "answer",
+          "answered_at",
+          "answered_by",
+          "reply_version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "concept": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "concept_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "is_current_version": {
+            "type": "boolean"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "answered_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "answered_by": {
+            "type": "string",
+            "nullable": true
+          },
+          "reply_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "learner": {
+            "type": "string",
+            "description": "Present only in reviewer queue."
+          },
+          "replies": {
+            "type": "array",
+            "description": "Present in detail responses.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer"
+                },
+                "answer": {
+                  "type": "string"
+                },
+                "reviewer": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
+      "LessonDoubtPage": {
+        "type": "object",
+        "required": [
+          "count",
+          "next",
+          "previous",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonDoubt"
+            }
+          }
+        }
+      },
+      "LessonDoubtInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_key",
+          "version",
+          "question"
+        ],
+        "properties": {
+          "request_key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 2000
+          }
+        }
+      },
+      "LessonDoubtAnswerInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reply_version",
+          "answer"
+        ],
+        "properties": {
+          "reply_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 4000
+          }
+        }
+      },
       "MyLearningEntry": {
         "type": "object",
         "required": ["enrollment_id", "course_slug", "course_title", "learning_course_slug", "availability", "resume_lesson_slug", "progress"],

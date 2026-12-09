@@ -280,3 +280,7 @@ class AssignmentReviewAdmin(ReadOnlyEvidenceAdmin):
 @admin.register(QuizAttempt)
 class QuizAttemptAdmin(ReadOnlyEvidenceAdmin):
     list_display = ('user', 'concept', 'concept_version', 'score', 'created_at')
+
+# Register the private doubts inbox after the common read-only evidence admin is defined.
+from . import doubts_admin  # noqa: E402,F401
+from . import banners_admin  # noqa: E402,F401

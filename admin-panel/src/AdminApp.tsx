@@ -17,6 +17,7 @@ import { TutorBookingsPage } from './TutorBookingsPage'
 import { TutorsPage } from './TutorsPage'
 import { JobsPage } from './JobsPage'
 import { LearningList } from './learning/LearningList'
+import { MobileWorkspace } from './learning/MobileWorkspace'
 import { VideoSeriesDetail, VideoSeriesList } from './learning/VideoSeriesAdmin'
 const ResearchDesk = lazy(() => import('./learning/ResearchDesk').then(m => ({default:m.ResearchDesk})))
 const LearningEditor = lazy(() => import('./learning/LearningEditor').then(m => ({default:m.LearningEditor})))
@@ -92,6 +93,7 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
   {
     heading: 'Learning platform',
     items: [
+      { to: '/mobile-workspace', label: 'Mobile workspace', icon: 'M7 2h10v20H7V2Zm2 3v12h6V5H9Zm2 14v1h2v-1h-2Z' },
       { to: '/learning-research', label: 'Research & PDF registry', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Z' },
       { to: '/learning', label: 'Generative AI curriculum', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
       { to: '/video-series', label: 'Video series', icon: 'M4 5h16v12H4V5Zm6 3v6l5-3-5-3ZM8 20h8' },
@@ -303,6 +305,7 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
             <Route path="batches/:batchId" element={<BatchTimetable root="/batches" />} />
             <Route path="batches/:batchId/sessions/:sessionId" element={<SessionRoster root="/batches" />} />
             {identity.can_view_educators && <Route path="educators" element={<EducatorDirectory />} />}
+            <Route path="mobile-workspace" element={<MobileWorkspace />} />
             <Route path="learning" element={<LearningList />} />
             <Route path="learning-research" element={<ResearchDesk />} />
             <Route path="video-series" element={<VideoSeriesList />} />

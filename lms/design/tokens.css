@@ -1,24 +1,46 @@
+/* Coding Hubs School of AI — learner portal design tokens.
+   Colours follow codinghubs.in: royal blue actions, navy surfaces, yellow used sparingly as the accent. */
 :root {
-  --learn-brand: #153b73;
-  --learn-action: #2563eb;
-  --learn-accent: #f4c542;
-  --learn-canvas: #f7f9fc;
+  --learn-brand: #153b73;          /* navy: sidebar, headings on light surfaces */
+  --learn-brand-deep: #0d2350;     /* deepest navy for the sidebar background */
+  --learn-action: #1d4ed8;         /* royal blue: primary buttons, links, progress */
+  --learn-action-strong: #1e40af;
+  --learn-action-soft: #e8efff;
+  --learn-accent: #f4c542;         /* yellow accent: active markers, highlights */
+  --learn-accent-soft: #fff6d6;
+  --learn-canvas: #f5f7fb;
   --learn-surface: #ffffff;
-  --learn-ink: #172033;
-  --learn-muted: #475569;
-  --learn-divider: #dbe3ee;
+  --learn-surface-muted: #f8fafd;
+  --learn-ink: #0b1220;
+  --learn-muted: #5b6478;
+  --learn-divider: #e4e9f2;
   --learn-control-border: #64748b;
-  --learn-success: #166534;
-  --learn-warning: #854d0e;
+  --learn-success: #15803d;
+  --learn-success-soft: #e6f6ec;
+  --learn-warning: #a16207;
+  --learn-warning-soft: #fdf4dc;
   --learn-danger: #b91c1c;
+  --learn-danger-soft: #fdecec;
+
   --learn-space-1: 4px;
   --learn-space-2: 8px;
   --learn-space-3: 12px;
   --learn-space-4: 16px;
   --learn-space-6: 24px;
   --learn-space-8: 32px;
-  --learn-radius: 8px;
-  --learn-panel-radius: 12px;
-  --learn-target: 48px;
-  --learn-font: system-ui, sans-serif;
+  --learn-space-10: 40px;
+  --learn-space-12: 48px;
+
+  --learn-radius-sm: 8px;          /* inputs, small controls */
+  --learn-radius: 10px;            /* buttons */
+  --learn-panel-radius: 14px;      /* cards */
+  --learn-radius-lg: 18px;         /* large panels */
+
+  --learn-shadow-sm: 0 1px 2px rgba(11, 18, 32, .06);
+  --learn-shadow: 0 6px 20px -12px rgba(11, 18, 32, .25);
+  --learn-shadow-hover: 0 14px 30px -16px rgba(29, 78, 216, .35);
+
+  --learn-target: 44px;
+  --learn-font: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --learn-ease: cubic-bezier(.16, 1, .3, 1);
 }

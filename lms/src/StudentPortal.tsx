@@ -7,9 +7,9 @@ import { Learning } from '../../frontend/src/learning/Learning'
 import { siteRoutes } from '../../frontend/src/App'
 import { PortalEmbedContext, portalLinkClick } from '../../frontend/src/lib/portal-embed'
 import { LiveClasses, type Inbox } from './LiveClasses'
-import { DashboardSummary, type Dashboard } from './Dashboard'
-import { DashboardHome } from './DashboardHome'
-import { Badge, EmptyState, LearnerAvatar, learnerName, PageHeader, PortalIcon, StatChips, type IconName } from './portal-visuals'
+import { plural, RecentActivity, type Dashboard } from './Dashboard'
+import { categoryIcon, DashboardHome, enrollmentProgress } from './DashboardHome'
+import { BrandMark, CourseArtwork, courseImage, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
 import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
@@ -61,73 +61,82 @@ interface InstituteRecords {
   certificates: { code: string; course_name: string; issued_on: string; status: 'valid' | 'revoked' }[]
 }
 
-function courseProgress(entry: Enrollment) {
-  const total = (entry.progress?.published_lessons ?? 0) + (entry.video_series?.published_videos ?? 0)
-  const done = (entry.progress?.completed_lessons ?? 0) + (entry.video_series?.completed_videos ?? 0)
-  return { total, done, percent: total ? Math.round(done / total * 100) : 0 }
+type CourseStatus = 'not-started' | 'in-progress' | 'completed' | 'unavailable'
+
+function courseStatus(entry: Enrollment): CourseStatus {
+  if (entry.availability !== 'ready') return 'unavailable'
+  const { done, total } = enrollmentProgress(entry)
+  return !done ? 'not-started' : total && done >= total ? 'completed' : 'in-progress'
 }
 
-function LessonCard({ entry, index }: { entry: Enrollment; index: number }) {
-  const progress = entry.progress
-  const series = entry.video_series
+const STATUS_LABEL: Record<CourseStatus, string> = {
+  'not-started': 'Not started', 'in-progress': 'In progress', completed: 'Completed', unavailable: 'Not available yet',
+}
+
+function MyCourseCard({ entry }: { entry: Enrollment }) {
   const destination = enrollmentStudyLink(entry)
-  const { total, done, percent } = courseProgress(entry)
-  const ready = entry.availability === 'ready'
-  const status = !ready ? <Badge tone={entry.availability === 'access_unavailable' ? 'danger' : 'warning'}>
-      {entry.availability === 'access_unavailable' ? 'Access unavailable' : 'Materials coming soon'}</Badge>
-    : total && done >= total ? <Badge tone="success">Completed</Badge>
-    : done ? <Badge tone="info">In progress</Badge> : <Badge>Not started</Badge>
-  return <article className={`lp-course-card lp-tone-${index % 4}`}>
-    <div className="lp-course-top">
-      <span className="lp-course-icon"><PortalIcon name={series?.published_videos ? 'video' : 'book'} /></span>
-      {status}
+  const status = courseStatus(entry)
+  const { done, total, percent } = enrollmentProgress(entry)
+  const videos = !!entry.video_series?.published_videos
+  return <article className="lp-my-course">
+    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title)} />
+    <div className="lp-my-course-body">
+      <span className={`lp-status lp-status-${status}`}>{STATUS_LABEL[status]}</span>
+      <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
+      {entry.availability === 'ready' ? <>
+        <p className="lp-muted">{videos ? 'Video course' : 'Lessons'} · {done} of {plural(total, videos ? 'item' : 'lesson')} complete</p>
+        <progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} />
+      </> : <p className="lp-muted">{entry.availability === 'access_unavailable' ? 'Your access to this course is not active.' : 'Course materials are being prepared.'}</p>}
     </div>
-    <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
-    <p className="lp-course-meta">
-      {series?.published_videos ? <span><PortalIcon name="play" />{series.completed_videos}/{series.published_videos} videos</span> : null}
-      {progress?.published_lessons ? <span><PortalIcon name="file" />{progress.completed_lessons}/{progress.published_lessons} lessons</span> : null}
-      {!ready && <span>{entry.availability === 'access_unavailable' ? 'Contact support to restore access.' : 'Your educator is preparing this course.'}</span>}
-    </p>
-    {ready && total > 0 && <div className="lp-progress-row"><progress value={percent} max={100} aria-label={`${entry.course_title} progress`} /><span>{percent}%</span></div>}
-    <div className="lp-card-actions">
-      {ready && entry.learning_course_slug && series?.published_videos ? <Link className="lp-enroll" to={`/lms/videos/${entry.learning_course_slug}`}>
-        {series.completed_videos ? 'Continue series' : 'Start series'}</Link> : null}
-      {ready && entry.learning_course_slug && entry.resume_lesson_slug && progress ? <Link className={series?.published_videos ? 'lp-ghost' : 'lp-enroll'}
-        to={`/lms/learn/${entry.learning_course_slug}/${entry.resume_lesson_slug}/`}>{progress.completed_lessons ? 'Resume lesson' : 'Start lessons'}</Link> : null}
-    </div>
+    {destination && <Link className={`lp-button${status === 'completed' ? ' lp-secondary' : ''}`} to={destination}>
+      {status === 'completed' ? 'Review' : status === 'not-started' ? 'Start' : 'Continue'}</Link>}
   </article>
 }
 
 function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<Dashboard>> }) {
   const [page, setPage] = useState(1)
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState<CourseStatus | ''>('')
+  const [view, setView] = useState<'grid' | 'list'>('grid')
   const courses = usePortalData<Page<Enrollment>>(`/lms/v1/my-learning/?page=${page}`)
-  const rows = courses.data?.results ?? []
-  const completed = rows.filter(entry => { const p = courseProgress(entry); return p.total > 0 && p.done >= p.total }).length
-  const active = rows.filter(entry => { const p = courseProgress(entry); return p.done > 0 && p.done < p.total }).length
+  const rows = (courses.data?.results ?? []).filter(entry => (!status || courseStatus(entry) === status)
+    && entry.course_title.toLowerCase().includes(query.trim().toLowerCase()))
   return <div className="lp-page">
-    <PageHeader icon="layers" title="My Learning" actions={<Link to="/lms/catalog" className="lp-ghost">Browse courses</Link>}>
-      Your enrolled courses, progress, streak and upcoming work in one place.
-    </PageHeader>
-    {courses.data && courses.data.count > 0 && <StatChips items={[
-      { icon: 'layers', label: 'Enrolled', value: courses.data.count },
-      { icon: 'flame', label: 'In progress', value: active },
-      { icon: 'trophy', label: 'Completed', value: completed },
-    ]} />}
+    <div className="lp-heading">
+      <div><h1>My courses</h1><p className="lp-muted">Everything you are enrolled in, with your progress.</p></div>
+      <Link to="/lms/catalog" className="lp-button lp-secondary"><PortalIcon name="compass" /> Explore courses</Link>
+    </div>
     <RequestStatus {...courses} />
-    {courses.data && <>
-      {courses.data.count ? <div className="lp-card-grid">
-        {rows.map((entry, index) => <LessonCard key={entry.enrollment_id} entry={entry} index={index} />)}
-      </div> : <EmptyState icon="book" title="No enrollments yet" action={<Link className="lp-yellow" to="/lms/catalog">Explore the catalog <PortalIcon name="arrow" /></Link>}>
-        Choose a course to start learning. Your progress will appear here.
-      </EmptyState>}
-      {(courses.data.previous || courses.data.next) && <nav className="lp-pager" aria-label="Enrollment pages">
-        <button className="lp-ghost" disabled={!courses.data.previous} onClick={() => setPage(page - 1)}>Previous</button>
+    {courses.data && (courses.data.count ? <>
+      <div className="lp-toolbar">
+        <label className="lp-search-field"><PortalIcon name="search" /><span className="sr-only">Search my courses</span>
+          <input type="search" placeholder="Search my courses" value={query} onChange={event => setQuery(event.target.value)} /></label>
+        <label><span className="sr-only">Filter by status</span>
+          <select value={status} onChange={event => setStatus(event.target.value as CourseStatus | '')}>
+            <option value="">All courses</option>
+            <option value="in-progress">In progress</option>
+            <option value="not-started">Not started</option>
+            <option value="completed">Completed</option>
+          </select></label>
+        <div className="lp-view-toggle" role="group" aria-label="Layout">
+          <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')} title="Grid"><PortalIcon name="grid" /><span className="sr-only">Grid view</span></button>
+          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} title="List"><PortalIcon name="list" /><span className="sr-only">List view</span></button>
+        </div>
+      </div>
+      {rows.length ? <div className={view === 'grid' ? 'lp-my-grid' : 'lp-my-list'}>{rows.map(entry => <MyCourseCard key={entry.enrollment_id} entry={entry} />)}</div>
+        : <p className="lp-empty-line">No courses match these filters.</p>}
+      {(courses.data.previous || courses.data.next) && <nav className="lp-actions" aria-label="Course pages">
+        <button className="lp-button lp-secondary" disabled={!courses.data.previous} onClick={() => setPage(page - 1)}>Previous</button>
         <span>Page {page}</span>
-        <button className="lp-ghost" disabled={!courses.data.next} onClick={() => setPage(page + 1)}>Next</button>
+        <button className="lp-button lp-secondary" disabled={!courses.data.next} onClick={() => setPage(page + 1)}>Next</button>
       </nav>}
-    </>}
-    <h2 className="lp-subhead">Your week</h2>
-    <DashboardSummary dashboard={dashboard} />
+    </> : <section className="lp-empty">
+      <span className="lp-empty-icon"><PortalIcon name="book" /></span>
+      <h2>No courses yet</h2>
+      <p className="lp-muted">Start a free course or enroll in a program, and it will appear here with your progress.</p>
+      <Link className="lp-button" to="/lms/catalog">Explore courses</Link>
+    </section>)}
+    {dashboard.data && <RecentActivity data={dashboard.data} />}
   </div>
 }
 
@@ -142,13 +151,12 @@ function CourseCatalog() {
   const results = courses.filter(course => (!category || course.category === category) && (!level || course.level === level)
     && [course.title, course.summary, course.category, ...course.skills].some(value => value.toLowerCase().includes(query)))
   return <div className="lp-page">
-    <PageHeader icon="book" title="Course catalog" actions={<Link className="lp-ghost" to="/lms/courses/">Programs and pricing</Link>}>
-      Find a course, open its playlist or lessons, and keep learning at your pace.
-    </PageHeader>
+    <div className="lp-heading"><div><h1>Explore courses</h1><p className="lp-muted">AI, programming and full stack paths from Coding Hubs.</p></div>
+      <Link className="lp-text-button" to="/lms/courses/">Programs and pricing <PortalIcon name="arrow" /></Link></div>
     <RequestStatus {...catalog} />
     {catalog.data && <>
-      <div className="lp-filters lp-filter-bar">
-        <label>Search courses<input type="search" placeholder="Python, React, GenAI…" value={search} onChange={event => setParams(event.target.value ? { q: event.target.value } : {}, { replace: true })} /></label>
+      <div className="lp-filters">
+        <label>Search courses<input type="search" value={search} onChange={event => setParams(event.target.value ? { q: event.target.value } : {}, { replace: true })} /></label>
         <label>Category<select value={category} onChange={event => setCategory(event.target.value)}>
           <option value="">All categories</option>
           {[...new Set(courses.map(course => course.category))].sort().map(value => <option key={value}>{value}</option>)}
@@ -158,35 +166,25 @@ function CourseCatalog() {
           {[...new Set(courses.map(course => course.level))].sort().map(value => <option key={value}>{value}</option>)}
         </select></label>
       </div>
-      <p role="status" className="lp-result-count">{results.length ? `${results.length} ${results.length === 1 ? 'course' : 'courses'}` : 'No courses match.'}</p>
-      {results.length === 0 && <EmptyState icon="search" title="No courses match your search"
-        action={<button type="button" className="lp-ghost" onClick={() => { setParams({}, { replace: true }); setCategory(''); setLevel('') }}>Clear filters</button>}>
-        Try another keyword or clear the filters.
-      </EmptyState>}
-      <div className="lp-card-grid">{results.map((course, index) => {
+      <p role="status" className="lp-muted">{results.length ? `${results.length} ${results.length === 1 ? 'course' : 'courses'}` : 'No courses match.'}</p>
+      <div className="lp-catalog-grid">{results.map(course => {
         const study = courseStudyLink(course)
-        const enroll = !study && course.commerce_course_slug ? `/lms/enroll/${course.commerce_course_slug}` : null
+        const enroll = !study && course.commerce_course_slug ? `/enroll/${course.commerce_course_slug}` : null
         const destination = study || enroll
-        return <article className={`lp-course-card lp-tone-${index % 4}`} key={course.slug}>
-          <div className="lp-course-top">
-            <span className="lp-course-icon"><PortalIcon name={course.video_count ? 'video' : 'book'} /></span>
-            {study ? <Badge tone="success">Open to you</Badge> : enroll ? <Badge tone="info">Enrollment required</Badge> : <Badge>Coming soon</Badge>}
-          </div>
-          <p className="lp-eyebrow">{course.category} {'·'} {course.level}</p>
+        return <article className="lp-catalog-card" key={course.slug}>
+          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={courseImage(course.slug, course.title, course.category)} />
+          <p className="lp-course-meta">{course.category} · {course.level}{course.effort_hours ? ` · ${course.effort_hours} h` : ''}</p>
           <h2>{destination ? <Link to={destination}>{course.title}</Link> : course.title}</h2>
-          <p className="lp-summary">{course.summary}</p>
-          <p className="lp-course-meta">
-            {course.video_count > 0 && <span><PortalIcon name="play" />{course.video_count} videos</span>}
-            {course.published_count > 0 && <span><PortalIcon name="file" />{course.published_count} lessons</span>}
-            {course.effort_hours ? <span><PortalIcon name="clock" />{course.effort_hours} hrs</span> : null}
-          </p>
-          {course.skills.length > 0 && <ul className="lp-skill-list" aria-label="Skills">{course.skills.slice(0, 4).map(skill => <li key={skill}>{skill}</li>)}</ul>}
-          <div className="lp-card-actions">
-            {study && <Link to={study} className="lp-enroll">{course.video_count ? 'Open playlist' : course.published_count ? 'Open lessons' : 'Course overview'}</Link>}
+          <p className="lp-muted">{course.summary}</p>
+          {(course.video_count > 0 || course.published_count > 0) && <p className="lp-course-facts">
+            {course.video_count > 0 && <span><PortalIcon name="video" /> {plural(course.video_count, 'video')}</span>}
+            {course.published_count > 0 && <span><PortalIcon name="book" /> {plural(course.published_count, 'lesson')}</span>}</p>}
+          <div className="lp-actions">
+            {study && <Link to={study} className="lp-button">{course.video_count ? 'Open playlist' : course.published_count ? 'Open lessons' : 'Course overview'}</Link>}
             {study && course.video_count > 0 && course.published_count > 0 &&
-              <Link to={courseReadingLink(course)} className="lp-ghost">Read lessons</Link>}
-            {enroll && <Link to={enroll} className="lp-enroll">Enrollment options</Link>}
-            {!destination && <span className="lp-muted">Enrollment is currently unavailable.</span>}
+              <Link to={courseReadingLink(course)} className="lp-button lp-secondary">Read lessons</Link>}
+            {enroll && <Link to={enroll} className="lp-button">Enrollment options</Link>}
+            {!destination && <p>Enrollment is currently unavailable.</p>}
           </div>
         </article>
       })}</div>
@@ -214,49 +212,42 @@ function Certificates() {
   }
 
   return <div className="lp-page">
-    <PageHeader icon="award" title="Certificates">Download, share and verify the certificates you have earned.</PageHeader>
-    <div className="lp-quick-links">
-      <Link to="/lms/certificates/apply#apply"><PortalIcon name="file" /><span><strong>Apply for a certificate</strong><small>Request an institute certificate after your course.</small></span></Link>
-      <Link to="/lms/certificates/verify/"><PortalIcon name="shield" /><span><strong>Verify a certificate</strong><small>Check any Coding Hub certificate ID.</small></span></Link>
+    <h1>Certificates</h1>
+    <div className="lp-actions">
+      <Link to="/lms/certificates/apply#apply">Apply for a certificate</Link>
+      <Link to="/lms/certificates/verify/">Verify a certificate</Link>
     </div>
-    <h2 className="lp-subhead">Institute certificates</h2>
+    <h2>Institute certificates</h2>
     <RequestStatus {...institute} />
-    {error && <p role="alert" className="lp-field-error">{error}</p>}
+    {error && <p role="alert">{error}</p>}
     {institute.data && <>
-      {institute.data.certificates.length === 0 && <p className="lp-muted">No institute certificates issued yet.</p>}
-      <div className="lp-card-grid">{institute.data.certificates.map(record => <article className="lp-cert-card" key={record.code}>
-        <div className="lp-course-top"><span className="lp-course-icon"><PortalIcon name="award" /></span>
-          {record.status === 'valid' ? <Badge tone="success">Valid</Badge> : <Badge tone="danger">Revoked</Badge>}</div>
+      {institute.data.certificates.length === 0 && <p>No institute certificates issued yet.</p>}
+      <div className="lp-grid">{institute.data.certificates.map(record => <article className="lp-panel" key={record.code}>
         <h3>{record.course_name}</h3>
-        <dl className="lp-facts"><dt>Certificate ID</dt><dd>{record.code}</dd>
-          <dt>Issued on</dt><dd><time dateTime={record.issued_on}>{new Date(record.issued_on).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</time></dd></dl>
-        <div className="lp-card-actions">
-          {record.status === 'valid' && <button className="lp-enroll" disabled={!!downloading}
-            onClick={() => void download(record.code)}>{downloading === record.code ? 'Preparing PDF…' : 'Download PDF'}</button>}
-          <Link className="lp-ghost" to={`/lms/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Verification status</Link>
-        </div>
+        <p>Certificate ID {record.code}</p>
+        <p>Issued on <time dateTime={record.issued_on}>{record.issued_on}</time></p>
+        {record.status === 'valid' ? <button className="lp-button lp-secondary" disabled={!!downloading}
+          onClick={() => void download(record.code)}>{downloading === record.code ? 'Preparing PDF…' : 'Download PDF'}</button> : <p>Revoked</p>}
+        <Link to={`/lms/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Check verification status</Link>
       </article>)}</div>
-      {institute.data.applications.length > 0 && <>
-        <h2 className="lp-subhead">Applications</h2>
-        <ul className="lp-rows">{institute.data.applications.map(record => <li key={record.id}>
-          <span><strong>{record.course_name}</strong>{record.staff_note && <small>{record.staff_note}</small>}</span>
-          {record.status === 'pending' ? <Badge tone="warning">Awaiting review</Badge> : record.status === 'approved' ? <Badge tone="success">Approved</Badge> : <Badge tone="danger">Rejected</Badge>}
-        </li>)}</ul>
-      </>}
-    </>}
-    <h2 className="lp-subhead">Course completion certificates</h2>
-    <RequestStatus {...issued} />
-    {issued.data && (issued.data.length ? <div className="lp-card-grid">{issued.data.map(record =>
-      <article className="lp-cert-card" key={record.certificate_id}>
-        <div className="lp-course-top"><span className="lp-course-icon"><PortalIcon name="trophy" /></span><Badge tone="success">Earned</Badge></div>
+      <h2>Applications</h2>
+      {institute.data.applications.length === 0 && <p>No applications yet.</p>}
+      <div className="lp-grid">{institute.data.applications.map(record => <article className="lp-panel" key={record.id}>
         <h3>{record.course_name}</h3>
-        <dl className="lp-facts"><dt>Completed</dt><dd>{new Date(record.completed_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</dd>
-          <dt>Certificate ID</dt><dd>{record.certificate_id}</dd></dl>
-        <div className="lp-card-actions"><Link className="lp-enroll" to={`/lms/certificates/${record.course_slug}`}>View certificate</Link></div>
+        <p>{record.status === 'pending' ? 'Awaiting review' : record.status === 'approved' ? 'Approved' : 'Rejected'}</p>
+        {record.staff_note && <p>{record.staff_note}</p>}
+      </article>)}</div>
+    </>}
+    <h2>Online roadmap certificates</h2>
+    <RequestStatus {...issued} />
+    {issued.data && (issued.data.length ? <div className="lp-grid">{issued.data.map(record =>
+      <article className="lp-panel" key={record.certificate_id}>
+        <h2>{record.course_name}</h2>
+        <p>Completed {new Date(record.completed_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</p>
+        <p>Certificate ID {record.certificate_id}</p>
+        <Link className="lp-button lp-secondary" to={`/lms/certificates/${record.course_slug}`}>View certificate</Link>
       </article>
-    )}</div> : <EmptyState icon="trophy" title="No certificates yet" action={<Link className="lp-yellow" to="/lms/my-learning">Continue learning <PortalIcon name="arrow" /></Link>}>
-      Finish every video in a course series and your certificate is issued automatically.
-    </EmptyState>)}
+    )}</div> : <section className="lp-panel"><h2>No issued certificates yet</h2><p>Certificates will appear here once issued.</p></section>)}
   </div>
 }
 
@@ -288,23 +279,17 @@ function Profile({ user }: { user: User }) {
   }
 
   return <div className="lp-page">
-    <section className="lp-profile-hero ui-on-dark">
-      <LearnerAvatar user={user} />
-      <div><h1>{learnerName(user)}</h1><p>{user.email || user.username}</p></div>
-      <Link className="lp-ghost" to="/lms/forgot-password">Reset password</Link>
-    </section>
+    <h1>Profile</h1>
     <section className="lp-panel lp-profile">
-      <h2>Account</h2>
-      <dl className="lp-facts"><dt>Username</dt><dd>{user.username}</dd><dt>Email</dt><dd>{user.email || 'Not provided'}</dd>
+      <dl><dt>Username</dt><dd>{user.username}</dd><dt>Email</dt><dd>{user.email || 'Not provided'}</dd>
         <dt>Phone</dt><dd>{user.phone || 'Not provided'}</dd></dl>
       <form onSubmit={save}>
-        <div className="lp-entry-row">
-          <label>First name<input autoComplete="given-name" maxLength={150} value={first} onChange={event => setFirst(event.target.value)} /></label>
-          <label>Last name<input autoComplete="family-name" maxLength={150} value={last} onChange={event => setLast(event.target.value)} /></label>
-        </div>
-        {message && <p role={failed ? 'alert' : 'status'} className={failed ? 'lp-field-error' : 'lp-success'}>{message}</p>}
-        <button className="lp-enroll" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+        <label>First name<input autoComplete="given-name" maxLength={150} value={first} onChange={event => setFirst(event.target.value)} /></label>
+        <label>Last name<input autoComplete="family-name" maxLength={150} value={last} onChange={event => setLast(event.target.value)} /></label>
+        {message && <p role={failed ? 'alert' : 'status'}>{message}</p>}
+        <button className="lp-button" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
       </form>
+      <Link to="/lms/forgot-password">Reset password</Link>
     </section>
     <ProfileDetails />
   </div>
@@ -313,20 +298,30 @@ function Profile({ user }: { user: User }) {
 function ProfileScreen() {
   const profile = usePortalData<{ user: User }>('/auth/profile/')
   if (profile.data) return <Profile user={profile.data.user} />
-  return <div className="lp-page"><PageHeader icon="user" title="Profile" /><RequestStatus {...profile} /></div>
+  return <div className="lp-page"><h1>Profile</h1><RequestStatus {...profile} /></div>
 }
 
-const navigation: { label: string; to: string; icon: IconName }[] = [
-  { label: 'Dashboard', to: '/lms/', icon: 'home' },
-  { label: 'My Learning', to: '/lms/my-learning', icon: 'layers' },
-  { label: 'Courses', to: '/lms/catalog', icon: 'book' },
-  { label: 'Classes', to: '/lms/classes', icon: 'calendar' },
-  { label: 'Certificates', to: '/lms/certificates', icon: 'award' },
-  { label: 'Projects', to: '/lms/projects/', icon: 'code' },
-  { label: 'Interview Prep', to: '/lms/interview/', icon: 'user' },
-  { label: 'Jobs & Internships', to: '/lms/latest-jobs/', icon: 'jobs' },
-  // The discussion forum arrives in Phase 5; until then this opens the newsletter, so it is named for what it opens.
-  { label: 'Newsletter', to: '/lms/newsletter/', icon: 'community' },
+interface NavItem { label: string; to: string; icon: IconName }
+
+// Only modules that exist. Site pages open inside the portal at /lms/<path>.
+const navigation: { heading: string; items: NavItem[] }[] = [
+  { heading: 'Learn', items: [
+    { label: 'Dashboard', to: '/lms/', icon: 'home' },
+    { label: 'My courses', to: '/lms/my-learning', icon: 'book' },
+    { label: 'Explore courses', to: '/lms/catalog', icon: 'compass' },
+    { label: 'Live classes', to: '/lms/classes', icon: 'calendar' },
+  ] },
+  { heading: 'Career', items: [
+    { label: 'Certificates', to: '/lms/certificates', icon: 'award' },
+    { label: 'Interview prep', to: '/lms/interview/', icon: 'target' },
+    { label: 'Jobs & internships', to: '/lms/latest-jobs/', icon: 'jobs' },
+    { label: 'Projects', to: '/lms/projects/', icon: 'code' },
+  ] },
+  { heading: 'More', items: [
+    // The discussion forum arrives later; until then this opens the newsletter, so it is named for what it opens.
+    { label: 'Newsletter', to: '/lms/newsletter/', icon: 'newspaper' },
+    { label: 'Payments', to: '/lms/payments', icon: 'card' },
+  ] },
 ]
 
 function NotificationMenu({ unread }: { unread: number }) {
@@ -372,43 +367,42 @@ export function StudentPortal() {
     onClickCapture={event => portalLinkClick(event, navigate)}>
     <a className="lp-skip" href="#lp-main">Skip to content</a>
     <aside className="lp-sidebar" onKeyDown={event => { if (event.key === 'Escape') setDrawer(false) }}>
-      <Link to="/lms/" className="lp-sidebar-brand" aria-label="Coding Hub School of AI dashboard">
-        <span className="lp-brand-icon"><PortalIcon name="cap" /></span><span><strong>Coding Hub</strong>School of AI</span>
+      <Link to="/lms/" className="lp-sidebar-brand" aria-label="Coding Hubs School of AI dashboard">
+        <BrandMark />
       </Link>
       <button type="button" className="lp-mobile-toggle" aria-label={drawer ? 'Close menu' : 'Open menu'}
         aria-expanded={drawer} aria-controls="lp-sidebar-nav" onClick={() => setDrawer(!drawer)}><PortalIcon name="menu" /></button>
       <nav id="lp-sidebar-nav" aria-label="Student portal" className={drawer ? 'lp-drawer-open' : undefined}>
-        {navigation.map(item => <NavLink key={item.to} to={item.to} end={item.to === '/lms/'}
-          aria-label={item.label} title={item.label} onClick={() => setDrawer(false)}>
-          <PortalIcon name={item.icon} /><span>{item.label}</span>
-        </NavLink>)}
-        <NavLink className="lp-ai-nav" to="/lms/learn/ai-engineering/" aria-label="AI Engineering" title="AI Engineering"
-          onClick={() => setDrawer(false)}><PortalIcon name="rocket" /><span>AI Engineering</span></NavLink>
+        {navigation.map(group => <div className="lp-nav-group" key={group.heading}>
+          <p className="lp-nav-heading">{group.heading}</p>
+          {group.items.map(item => <NavLink key={item.to} to={item.to} end={item.to === '/lms/'}
+            title={collapsed ? item.label : undefined} onClick={() => setDrawer(false)}>
+            <PortalIcon name={item.icon} /><span>{item.label}</span>
+          </NavLink>)}
+        </div>)}
+        <div className="lp-nav-group lp-nav-bottom">
+          <NavLink to="/lms/profile" title={collapsed ? 'Profile' : undefined} onClick={() => setDrawer(false)}>
+            <PortalIcon name="user" /><span>Profile & settings</span></NavLink>
+        </div>
       </nav>
-      <section className="lp-program" aria-labelledby="lp-program-heading">
-        <h2 id="lp-program-heading"><PortalIcon name="trophy" /> Explore Programs</h2>
-        <ul><li>Live and recorded classes</li><li>Earn certificates</li><li>Hands-on projects</li><li>Interview preparation</li></ul>
-        <Link className="lp-yellow" to="/lms/courses/">View Programs <PortalIcon name="arrow" /></Link>
-      </section>
     </aside>
 
     <header className="lp-topbar">
       <form role="search" className="lp-top-search" onSubmit={findCourses}>
         <button aria-label="Search courses"><PortalIcon name="search" /></button>
-        <input aria-label="Search courses" type="search" placeholder="Search for courses..." value={search} onChange={event => setSearch(event.target.value)} />
+        <input aria-label="Search courses" type="search" placeholder="Search courses" value={search} onChange={event => setSearch(event.target.value)} />
       </form>
       <button type="button" className="lp-desktop-toggle" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!collapsed} aria-controls="lp-sidebar-nav" onClick={() => setCollapsed(!collapsed)}><PortalIcon name="menu" /></button>
       <div className="lp-top-actions">
-        <NavLink to="/lms/my-learning"><PortalIcon name="layers" /><span>My Learning</span></NavLink>
         <NotificationMenu key={`notices-${location.key}`} unread={unread} />
         <details className="lp-account" key={`account-${location.key}`}>
           <summary><LearnerAvatar user={user} /><span><strong>{learnerName(user)}</strong><small>Learner</small></span></summary>
           <div className="lp-account-menu">
-            <NavLink to="/lms/profile">Profile</NavLink>
-            <NavLink to="/lms/certificates">Certificates</NavLink>
-            <NavLink to="/lms/payments">Payments</NavLink>
-            <button type="button" onClick={logout}>Sign out</button>
+            <NavLink to="/lms/profile"><PortalIcon name="user" /> Profile & settings</NavLink>
+            <NavLink to="/lms/certificates"><PortalIcon name="award" /> Certificates</NavLink>
+            <NavLink to="/lms/payments"><PortalIcon name="card" /> Payments</NavLink>
+            <button type="button" onClick={logout}><PortalIcon name="logout" /> Sign out</button>
           </div>
         </details>
       </div>
@@ -417,16 +411,16 @@ export function StudentPortal() {
       <PortalEmbedContext.Provider value={true}>
       <Routes>
         <Route index element={<DashboardHome user={user} dashboard={dashboard} />} />
-        <Route path="my-learning" element={<main className="lp-main"><MyLearning dashboard={dashboard} /></main>} />
-        <Route path="catalog" element={<main className="lp-main"><CourseCatalog /></main>} />
-        <Route path="classes" element={<main className="lp-main"><LiveClasses /></main>} />
-        <Route path="payments" element={<main className="lp-main"><Payments /></main>} />
-        <Route path="certificates" element={<main className="lp-main"><Certificates /></main>} />
-        <Route path="profile" element={<main className="lp-main"><ProfileScreen /></main>} />
+        <Route path="my-learning" element={<main><MyLearning dashboard={dashboard} /></main>} />
+        <Route path="catalog" element={<main><CourseCatalog /></main>} />
+        <Route path="classes" element={<main><LiveClasses /></main>} />
+        <Route path="payments" element={<main><Payments /></main>} />
+        <Route path="certificates" element={<main><Certificates /></main>} />
+        <Route path="profile" element={<main><ProfileScreen /></main>} />
         <Route path="learn/:course/:slug?" element={<Learning portal />} />
-        <Route path="videos/:course" element={<main className="lp-main"><VideoSeries /></main>} />
+        <Route path="videos/:course" element={<main><VideoSeries /></main>} />
         <Route path="certificates/apply" element={<InstituteCertificates />} />
-        <Route path="*" element={<main className="lp-page lp-main"><EmptyState icon="search" title="Page unavailable" action={<Link className="lp-yellow" to="/lms/">Back to dashboard <PortalIcon name="arrow" /></Link>}>This page does not exist or has moved.</EmptyState></main>} />
+        <Route path="*" element={<main className="lp-page"><h1>Page unavailable</h1><Link to="/lms/">Back to dashboard</Link></main>} />
         {/* Site pages (courses, projects, interview prep, jobs…) open inside the portal at /lms/<path>. */}
         {siteRoutes(true)}
       </Routes>

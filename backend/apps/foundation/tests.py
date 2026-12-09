@@ -35,6 +35,7 @@ class FoundationTests(TestCase):
         for path in document['paths']:
             with self.subTest(path=path):
                 sample_path = path.replace('{submission_id}', '00000000-0000-0000-0000-000000000001')
+                sample_path = sample_path.replace('{doubt_id}', '00000000-0000-0000-0000-000000000001')
                 sample_path = re.sub(r'\{[^}]+\}', '1', sample_path)
                 self.assertIsNotNone(resolve(sample_path).url_name)
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { User } from '../../frontend/src/lib/types'
 
+// One line-icon set (24px grid, 1.8 stroke, round joins) for the whole learner portal.
 const shapes = {
   circle: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z',
   menu: 'M3 5h18M3 12h18M3 19h18',
@@ -23,14 +24,22 @@ const shapes = {
   arrow: 'M3 12h17m-6-6 6 6-6 6',
   lock: 'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',
   trophy: 'M7 3h10v8a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 5v5m-4 0h8',
-  calendar: 'M3 5h18v16H3zM3 10h18M8 2v5m8-5v5',
-  card: 'M2 6h20v13H2zM2 10h20M6 15h4',
-  award: 'M18 9A6 6 0 1 1 6 9a6 6 0 0 1 12 0zM8.5 14 7 22l5-3 5 3-1.5-8',
   mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
   map: 'M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-  video: 'M2 6h14v12H2zm14 4 6-4v12l-6-4',
-  file: 'M14 2H6v20h12V6zM14 2v4h4M9 13h6m-6 4h6',
   shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zm-3-10 2 2 4-4',
+  video: 'M15 10l6-4v12l-6-4zM3 6h12v12H3z',
+  calendar: 'M3 6h18v15H3zM3 10h18M8 3v4m8-4v4',
+  award: 'M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM8.2 13.9 7 22l5-3 5 3-1.2-8.1',
+  card: 'M2 6h20v13H2zM2 10h20M6 15h4',
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zm-5.8-4.2-2.1 6.3-6.3 2.1 2.1-6.3z',
+  newspaper: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
+  target: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+  file: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
+  grid: 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  external: 'M14 3h7v7m0-7L10 14M19 14v6H4V5h6',
+  chevron: 'M9 18l6-6-6-6',
+  logout: 'M9 21H4V3h5m7 14 5-5-5-5m5 5H9',
 } as const
 
 export type IconName = keyof typeof shapes
@@ -38,6 +47,39 @@ export type IconName = keyof typeof shapes
 export function PortalIcon({ name }: { name: IconName }) {
   return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={shapes[name]} /></svg>
+}
+
+/** Course covers use the matching artwork already shipped with the Coding Hubs site. */
+const courseImages: Array<[RegExp, string]> = [
+  [/data.?analytics|data.?science/i, 'data-analytics-using-python.webp'],
+  [/python/i, 'python-training-course.webp'],
+  [/frontend|react|javascript|web.?development/i, 'react-full-stack.webp'],
+  [/full.?stack|mern|mean.?stack/i, 'ai-integrated-full-stack.webp'],
+  [/artificial.?intelligence|ai.?engineering|agentic.?ai|generative.?ai/i, 'ai-engineering.webp'],
+  [/cloud|aws|azure|devops/i, 'cloud-devops.webp'],
+  [/security|cyber/i, 'cyber-security-gen-ai.webp'],
+]
+
+export function courseImage(slug: string | null | undefined, title: string, category = '') {
+  const identity = `${slug ?? ''} ${title} ${category}`
+  const file = courseImages.find(([pattern]) => pattern.test(identity))?.[1]
+  return file ? `/assets/courses/${file}` : '/assets/courses/track-development.webp'
+}
+
+export function CourseArtwork({ icon, eyebrow, badge, image }: { icon: IconName; eyebrow: string; badge: string; image?: string }) {
+  return <div className={`lp-course-artwork lp-course-artwork-${icon}${image ? ' lp-course-artwork-has-image' : ''}`} aria-hidden="true">
+    {image && <img className="lp-course-artwork-image" src={image} alt="" loading="lazy" />}
+    <span className="lp-course-artwork-eyebrow">{eyebrow}</span>
+    <span className="lp-course-artwork-badge">{badge}</span>
+    <span className="lp-course-artwork-glyph"><PortalIcon name={icon} /></span>
+    <span className="lp-course-artwork-orbit" />
+    <span className="lp-course-artwork-caption">CODING HUBS <i /> LEARN</span>
+  </div>
+}
+
+/** The Coding Hubs "hub" mark used on codinghubs.in. */
+export function BrandMark() {
+  return <img className="lp-brand-mark" src="/assets/coding-hubs-school-of-ai-logo-wide.png" alt="Coding Hubs School of AI" width={720} height={208} />
 }
 
 export function learnerName(user: User) {
@@ -50,19 +92,18 @@ export function LearnerAvatar({ user }: { user: User }) {
   </span>
 }
 
-export function PageHeader({ icon, title, children, actions }: { icon: IconName; title: string; children?: ReactNode; actions?: ReactNode }) {
-  return <header className="lp-page-head ui-on-dark">
-    <span className="lp-page-icon"><PortalIcon name={icon} /></span>
-    <div><h1>{title}</h1>{children && <p>{children}</p>}</div>
-    {actions && <div className="lp-page-actions">{actions}</div>}
-  </header>
+export function PageHeader({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
+  return <div className="lp-heading">
+    <div><h1>{title}</h1>{children && <p className="lp-muted">{children}</p>}</div>
+    {actions}
+  </div>
 }
 
 export function EmptyState({ icon, title, children, action }: { icon: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
   return <section className="lp-empty">
-    <span className="lp-page-icon"><PortalIcon name={icon} /></span>
+    <span className="lp-empty-icon"><PortalIcon name={icon} /></span>
     <h2>{title}</h2>
-    {children && <p>{children}</p>}
+    {children && <p className="lp-muted">{children}</p>}
     {action}
   </section>
 }

@@ -1,0 +1,44 @@
+import type { Course, Enrollment, Series, SeriesVideo } from './learning'
+
+export function courseContentLabel(course: Pick<Course, 'video_count' | 'published_count'>) {
+  const parts = []
+  if (course.video_count > 0) parts.push(`${course.video_count} video ${course.video_count === 1 ? 'lesson' : 'lessons'}`)
+  if (course.published_count > 0) parts.push(`${course.published_count} written ${course.published_count === 1 ? 'lesson' : 'lessons'}`)
+  return parts.join(' · ') || 'Curriculum in preparation'
+}
+
+export function readingTarget(course: Pick<Course, 'slug' | 'first_lesson_slug'>) {
+  return course.first_lesson_slug
+    ? { pathname: '/lesson/[course]/[lesson]' as const, params: { course: course.slug, lesson: course.first_lesson_slug } }
+    : { pathname: '/course/[course]' as const, params: { course: course.slug } }
+}
+
+export function studyTarget(course: Course) {
+  if (!(course.can_study ?? !course.requires_enrollment)) return null
+  return course.video_count > 0
+    ? { pathname: '/series/[course]' as const, params: { course: course.slug } }
+    : readingTarget(course)
+}
+
+export function enrollmentTarget(entry: Enrollment) {
+  if (entry.availability !== 'ready' || !entry.learning_course_slug) return null
+  if (entry.video_series && entry.video_series.published_videos > 0) {
+    return { pathname: '/series/[course]' as const, params: { course: entry.learning_course_slug } }
+  }
+  return entry.resume_lesson_slug
+    ? { pathname: '/lesson/[course]/[lesson]' as const, params: { course: entry.learning_course_slug, lesson: entry.resume_lesson_slug } }
+    : { pathname: '/course/[course]' as const, params: { course: entry.learning_course_slug } }
+}
+
+export function selectedVideo(series: Series, selected?: number): SeriesVideo | undefined {
+  return series.videos.find(video => video.id === selected && video.unlocked)
+    ?? series.videos.find(video => video.unlocked && !video.completed)
+    ?? series.videos.find(video => video.unlocked)
+}
+
+/** A late completion response must not move a learner who has already selected another episode. */
+export function selectionAfterReport(series: Series, selected: number | undefined, reported: number, ended: boolean) {
+  const video = series.videos.find(item => item.id === reported)
+  const next = video && series.videos.find(item => item.number === video.number + 1)
+  return ended && selected === reported && next?.unlocked ? next.id : selected
+}

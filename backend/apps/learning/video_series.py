@@ -2,6 +2,7 @@
 import re
 from urllib.parse import parse_qs, urlparse
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -69,6 +70,7 @@ def series_state(user, course):
         items.append({
             'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
             'duration_seconds': video.duration_seconds, 'watched_seconds': row.watched_seconds if row else 0,
+            'last_position': row.last_position if row else 0,
             'completed': done, 'unlocked': unlocked, 'youtube_id': video.youtube_id if unlocked else None,
         })
         unlocked = unlocked and done
@@ -103,6 +105,27 @@ class VideoSeriesView(PrivateLearningView):
         return Response(series_state(request.user, course))
 
 
+class PublicVideoSeriesView(PrivateLearningView):
+    """Read-only playback for explicitly public, active courses; no learner state."""
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def get(self, request, course):
+        course = get_object_or_404(LearningCourse, slug=course, is_active=True, requires_enrollment=False)
+        videos = published_videos(course)
+        return Response({
+            'public_playback': True,
+            'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary},
+            'videos': [{
+                'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
+                'duration_seconds': video.duration_seconds, 'youtube_id': video.youtube_id,
+                'watched_seconds': 0, 'last_position': 0, 'completed': False, 'unlocked': True,
+            } for number, video in enumerate(videos, 1)],
+            'progress': {'completed': 0, 'total': len(videos)},
+            'certificate': None,
+        })
+
+
 class VideoProgressInput(serializers.Serializer):
     position = serializers.FloatField(min_value=0, max_value=86400)
 
@@ -119,18 +142,22 @@ class VideoProgressView(PrivateLearningView):
         if VideoProgress.objects.filter(user=request.user, video_id__in=earlier, completed_at__isnull=False).count() != len(earlier):
             return Response({'detail': 'Finish the previous video to unlock this one.'}, status=403)
         with transaction.atomic():
+            # Serialize reports per learner, including first reports on different videos.
+            # This also keeps automatic course-certificate issuance single-writer.
+            get_user_model().objects.select_for_update().get(pk=request.user.pk)
             row, _ = VideoProgress.objects.get_or_create(user=request.user, video=video)
             row = VideoProgress.objects.select_for_update().get(pk=row.pk)
             now = timezone.now()
-            gap = min((now - row.reported_at).total_seconds(), MAX_GAP) if row.reported_at else 0
+            gap = max(0, min((now - row.reported_at).total_seconds(), MAX_GAP)) if row.reported_at else 0
             position = min(int(data.validated_data['position']), video.duration_seconds)
             watched_before = row.watched_seconds
             if position <= row.watched_seconds + gap * MAX_RATE + GRACE:
                 row.watched_seconds = max(row.watched_seconds, position)
+                row.last_position = position
             row.reported_at = now
             if not row.completed_at and row.watched_seconds >= video.duration_seconds * COMPLETE_RATIO:
                 row.completed_at = now
-            row.save(update_fields=['watched_seconds', 'reported_at', 'completed_at'])
+            row.save(update_fields=['watched_seconds', 'last_position', 'reported_at', 'completed_at'])
             if row.watched_seconds > watched_before:
                 record_learning(request.user)
             if row.completed_at:

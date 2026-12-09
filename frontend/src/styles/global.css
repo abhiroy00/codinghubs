@@ -5,12 +5,12 @@
   --color-line:#E4E9F2;--color-line-strong:#D2DAE8;--color-ink:#0B1220;--color-ink-deep:#0B1220;
   --color-muted:#363636;--color-faint:#64748b;--color-brand:#1D4ED8;--color-electric:#111B33;
   --color-success:#16a34a;--color-lime:#d6f24b;--color-lime-strong:#c6e42d;--color-lime-deep:#4d7c0f;
-  --font-sans:"Poppins","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-display:"Poppins","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
+  --font-sans:"Poppins";
+  --font-display:"Poppins";
   /* Type scale: main heading 32-40px, subheading 24-28px, body 16-18px. */
   --t-h1:clamp(2rem,1.6rem + 1.4vw,2.5rem);--t-h2:clamp(1.5rem,1.35rem + .6vw,1.75rem);--t-body:clamp(1rem,.96rem + .2vw,1.125rem);
-  --font-hand:"Caveat","Segoe Script","Bradley Hand",cursive;
-  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-hand:"Poppins";
+  --font-mono:"Poppins";
   --ease:cubic-bezier(.16,1,.3,1);
   /* Shared UI kit tokens (src/components/ui): brand blue + cyan accent from the existing palette. */
   --ui-primary:#0062fa;--ui-primary-strong:#004bd6;--ui-primary-soft:#e9f1ff;--ui-accent:#22d3ee;--ui-ink:#0b1220;--ui-text:#363636;--ui-line:#e1e7f0;

@@ -9,7 +9,7 @@ beforeEach(() => {
   document.head.innerHTML = '<title>Public page</title><meta name="robots" content="index, follow"><link rel="canonical" href="https://codinghubs.in/courses/"><script type="application/ld+json">{"@type":"Course"}</script>'
 })
 describe('route metadata transitions', () => {
-  for (const path of ['/forgot-password', '/reset-password']) {
+  for (const path of ['/forgot-password', '/reset-password', '/login', '/dashboard', '/lms/', '/learn/', '/learn/ai-engineering/published/']) {
     it(`marks ${path} private and removes inherited canonical/schema`, () => {
       const view = render(<MemoryRouter initialEntries={[path]}><PrivateRouteMeta /></MemoryRouter>)
       expect(document.querySelectorAll('meta[name="robots"]')).toHaveLength(1)

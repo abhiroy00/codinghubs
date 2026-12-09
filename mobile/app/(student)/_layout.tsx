@@ -1,14 +1,26 @@
 import { Stack } from 'expo-router'
+import { View } from 'react-native'
+import { DrawerProvider } from '../../src/drawer'
+import { colors, fonts } from '../../src/theme'
 
 export default function StudentLayout() {
-  return <Stack>
-    <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    <Stack.Screen name="course/[course]" options={{ title: 'Course overview' }} />
-    <Stack.Screen name="lesson/[course]/[lesson]" options={{ title: 'Lesson workspace' }} />
-    <Stack.Screen name="series/[course]" options={{ title: 'Video series' }} />
-    <Stack.Screen name="notifications" options={{ title: 'Classes & notifications' }} />
-    <Stack.Screen name="certificates" options={{ title: 'Certificates' }} />
-    <Stack.Screen name="payments" options={{ title: 'Payments' }} />
-    <Stack.Screen name="career-profile" options={{ title: 'Career profile' }} />
-  </Stack>
+  return <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+    <DrawerProvider>
+    <Stack screenOptions={{ contentStyle: { backgroundColor: colors.canvas }, headerStyle: { backgroundColor: colors.chrome }, headerShadowVisible: false, headerTintColor: colors.ink, headerTitleStyle: { fontFamily: fonts.sansSemiBold, fontSize: 17 } }}>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="downloads" options={{ title: 'Saved offline' }} />
+      <Stack.Screen name="projects" options={{ title: 'Projects' }} />
+      <Stack.Screen name="sample-class" options={{ title: 'Sample class' }} />
+      <Stack.Screen name="resources" options={{ title: 'Learning resources' }} />
+      <Stack.Screen name="progress" options={{ title: 'My progress' }} />
+      <Stack.Screen name="course/[course]" options={{ title: 'Course overview' }} />
+      <Stack.Screen name="lesson/[course]/[lesson]" options={{ title: 'Lesson workspace' }} />
+      <Stack.Screen name="series/[course]" options={{ title: 'Video series' }} />
+      <Stack.Screen name="notifications" options={{ title: 'Classes & notifications' }} />
+      <Stack.Screen name="certificates" options={{ title: 'Certificates' }} />
+      <Stack.Screen name="payments" options={{ title: 'Payments' }} />
+      <Stack.Screen name="career-profile" options={{ title: 'Career profile' }} />
+    </Stack>
+    </DrawerProvider>
+  </View>
 }

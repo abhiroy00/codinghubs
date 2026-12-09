@@ -4,13 +4,15 @@ import { useRef, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { ApiError, api, change, errorMessage, type Page } from './api'
 import type { Lesson, Progress, Submission } from './learning'
-import { Button, Field, Status, styles } from './ui'
+import { Button, Field, Status, colors, styles } from './ui'
 
 export function updateProgress(queryClient: ReturnType<typeof useQueryClient>, item: Progress) {
   queryClient.setQueryData<Progress[]>(['progress'], previous => [
     ...(previous ?? []).filter(row => row.slug !== item.slug), item,
   ])
   void queryClient.invalidateQueries({ queryKey: ['enrollments'] })
+  void queryClient.invalidateQueries({ queryKey: ['learning-summary'] })
+  void queryClient.invalidateQueries({ queryKey: ['dashboard'] })
 }
 
 type QuizResult = { score: number; progress: Progress; feedback: { correct: boolean; explanation: string }[] }
@@ -23,9 +25,10 @@ function Quiz({ lesson }: { lesson: Lesson }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [page, setPage] = useState(1)
+  const [showHistory, setShowHistory] = useState(false)
   const queries = useQueryClient()
   const historyKey = ['quiz-attempts', lesson.slug, lesson.version]
-  const history = useQuery({ queryKey: [...historyKey, page], enabled: items.length > 0,
+  const history = useQuery({ queryKey: [...historyKey, page], enabled: items.length > 0 && showHistory,
     queryFn: () => api<Page<QuizAttempt>>(`/learning/concepts/${lesson.slug}/quiz-attempts/?page=${page}`) })
   async function grade() {
     setBusy(true)
@@ -38,6 +41,7 @@ function Quiz({ lesson }: { lesson: Lesson }) {
       setResult(response)
       setPage(1)
       void queries.invalidateQueries({ queryKey: historyKey })
+      void queries.invalidateQueries({ queryKey: ['practice-history'] })
     } catch (failure) {
       setError(errorMessage(failure))
     } finally {
@@ -57,13 +61,18 @@ function Quiz({ lesson }: { lesson: Lesson }) {
         }}>
         <Text style={[styles.buttonLabel, answers[index] !== optionIndex && styles.secondaryLabel]}>{option}</Text>
       </Pressable>)}
-      {result?.feedback[index] && <Text style={styles.muted}>{result.feedback[index].explanation}</Text>}
+      {result?.feedback[index] && <View style={[styles.field, { padding: 12, borderRadius: 10, backgroundColor: result.feedback[index].correct ? colors.blueTint : colors.accentTint }]}>
+        <Text style={styles.heading}>{result.feedback[index].correct ? 'Correct' : 'Review this answer'}</Text>
+        <Text style={styles.text}>{result.feedback[index].explanation}</Text>
+      </View>}
     </View>)}
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {result && <Text accessibilityLiveRegion="polite" style={styles.heading}>Score: {result.score}%</Text>}
     <Button label={busy ? 'Submitting…' : 'Submit quiz'} disabled={busy || Object.keys(answers).length !== items.length}
       onPress={() => void grade()} />
-    <Text accessibilityRole="header" style={styles.heading}>Quiz history</Text>
+    {result && <Button label="Try again" secondary onPress={() => { setAnswers({}); setResult(undefined) }} />}
+    <Button label={showHistory ? 'Hide past attempts' : 'Past attempts'} secondary onPress={() => setShowHistory(value => !value)} />
+    {showHistory && <>
     <Status pending={history.isPending} error={history.error} retry={() => void history.refetch()} />
     {history.data?.count === 0 && <Text style={styles.muted}>No quiz attempts yet.</Text>}
     {history.data?.results.map(attempt => <View key={attempt.id} style={styles.field}>
@@ -71,6 +80,7 @@ function Quiz({ lesson }: { lesson: Lesson }) {
       <Text style={styles.muted}>{new Date(attempt.created_at).toLocaleDateString()}{attempt.is_current_version ? '' : ' · Earlier lesson version'}</Text>
     </View>)}
     <HistoryPages page={page} hasNext={!!history.data?.next} changePage={setPage} />
+    </>}
   </View>
 }
 
@@ -141,7 +151,7 @@ function Assignment({ lesson }: { lesson: Lesson }) {
     </>}
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {message && <Text accessibilityLiveRegion="polite" style={styles.text}>{message}</Text>}
-    {history.data && <Button label="Refresh review history" secondary onPress={() => void history.refetch()} disabled={history.isFetching} />}
+    {history.data && <Button label="Refresh review history" secondary onPress={() => { void history.refetch(); void queries.invalidateQueries({ queryKey: ['progress'] }); void queries.invalidateQueries({ queryKey: ['learning-summary'] }) }} disabled={history.isFetching} />}
   </View>
 }
 
@@ -153,6 +163,6 @@ function HistoryPages({ page, hasNext, changePage }: { page: number; hasNext: bo
   </View>
 }
 
-export function LessonAssessment({ lesson }: { lesson: Lesson }) {
-  return <><Quiz lesson={lesson} /><Assignment lesson={lesson} /></>
+export function LessonAssessment({ lesson, mode = 'all' }: { lesson: Lesson; mode?: 'all' | 'quiz' | 'assignment' }) {
+  return <>{mode !== 'assignment' && <Quiz lesson={lesson} />}{mode !== 'quiz' && <Assignment lesson={lesson} />}</>
 }

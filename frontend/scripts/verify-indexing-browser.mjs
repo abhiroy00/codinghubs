@@ -17,10 +17,10 @@ const read = () => page.evaluate(() => ({
   robots: [...document.querySelectorAll('head meta[name="robots"], head meta[name="googlebot"]')].map(e => ({ name: e.name, content: e.content })),
   headings: [...document.querySelectorAll('h1')].map(e => e.textContent),
 }))
-async function verify(path) {
-  await page.waitForFunction(expected => document.querySelector('head link[rel="canonical"]')?.href === expected, 'https://codinghubs.in' + path)
+async function verify(path, canonicalPath = path) {
+  await page.waitForFunction(expected => document.querySelector('head link[rel="canonical"]')?.href === expected, 'https://codinghubs.in' + canonicalPath)
   const row = await read()
-  assert.deepEqual(row.canonicals, ['https://codinghubs.in' + path])
+  assert.deepEqual(row.canonicals, ['https://codinghubs.in' + canonicalPath])
   assert.ok(row.robots.every(r => !/noindex|\bnone\b/i.test(r.content)))
   assert.equal(row.robots.filter(r => r.name === 'robots').length, 1)
   assert.equal(row.headings.length, 1)
@@ -29,11 +29,13 @@ async function verify(path) {
 try {
   await page.goto(base + '/interview/', { waitUntil: 'networkidle' })
   await verify('/interview/')
+  const offer = page.getByRole('button', { name: 'Dismiss offer' })
+  if (await offer.isVisible()) await offer.click()
   assert.equal(await page.locator('a[href="/interview/data-science-pro/"]').count(), 0)
   await page.locator('a[href="/interview/data-science/"]').first().click()
   await verify('/interview/data-science/')
   await page.getByRole('heading', { name: 'Topic-wise interview questions and practical examples' }).waitFor()
-  await page.getByRole('link', { name: 'Interview', exact: true }).first().click()
+  await page.goBack({ waitUntil: 'domcontentloaded' })
   await verify('/interview/')
   // API results are paginated; find the guide through the public search UI.
   await page.getByRole('searchbox', { name: 'Search topics, questions and explanations' }).fill('Sliding windows')
@@ -45,7 +47,24 @@ try {
     if (new URL(page.url()).pathname !== path) await page.goto(base + path, { waitUntil: 'networkidle' })
     await verify(path)
   }
-  for (const path of ['/login', '/interview/advanced-digital-marketing/']) {
+  for (const path of ['/', '/interview/ethical-hacker-ceh-v13/', '/courses/ethical-hacker-ceh-v13/', '/interview/cissp/levels/2/days/9/', '/blog']) {
+    await page.goto(base + path, { waitUntil: 'networkidle' })
+    await verify(path)
+  }
+  const category = await page.locator('a[href^="/blog?category="]').first().getAttribute('href')
+  assert.ok(category, 'The test database must contain a published blog category')
+  if (await offer.isVisible()) await offer.click()
+  await page.locator(`a[href="${category}"]`).first().click()
+  await page.waitForURL(url => url.searchParams.has('category'))
+  await verify(category, '/blog')
+  // A direct filtered request and a published article must agree with client navigation.
+  await page.reload({ waitUntil: 'networkidle' })
+  await verify(category, '/blog')
+  const post = await page.locator('a[href^="/blog/"]').first().getAttribute('href')
+  assert.ok(post, 'The test database must contain a published blog post')
+  await page.goto(base + post, { waitUntil: 'networkidle' })
+  await verify(post)
+  for (const path of ['/login', '/dashboard', '/lms/', '/learn/']) {
     await page.goto(base + path, { waitUntil: 'networkidle' })
     const row = await read()
     assert.ok(row.robots.some(r => r.content.includes('noindex')))

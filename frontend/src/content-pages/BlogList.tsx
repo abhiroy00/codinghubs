@@ -2,45 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getBlogCategories, getBlogs, PAGE_SIZE, takeInitial, type Card, type Paged } from './api'
 import { FeaturedInsight, HubPlan, HubSearch, InsightCard, NumberPager, PageFrame, useSeo } from './shared'
-import { LOGO_URL, SITE_ID } from '../seo/site'
-import { SITE_URL } from '../locations/registry'
-import type { Seo } from './api'
+import { listHref, listSeo } from './blog-seo'
 import './blog.css'
 
 type Cats = { name: string; slug: string; blog_count: number }[]
 const initial = typeof document === 'undefined' ? null : takeInitial()
 
-/** Canonical-style list URL: no empty parameters and no `page=1`, matching the server-rendered links and canonicals. */
-function listHref({ category, q, page = 1 }: { category: string; q: string; page?: number }) {
-  const next = new URLSearchParams()
-  if (category) next.set('category', category)
-  if (q) next.set('q', q)
-  if (page > 1) next.set('page', String(page))
-  const query = next.toString()
-  return query ? `/blog?${query}` : '/blog'
-}
-
-/** Mirrors listing_seo() in backend/apps/content/ssr.py so in-app filter and page changes keep the head consistent. */
-function listSeo(category: string, topic: string, q: string, page: number, count: number | null): Seo {
-  const suffix = page > 1 ? `, page ${page}` : ''
-  const title = topic ? `${topic} Articles${suffix} | Coding Hubs Blog` : `AI & Coding Blog${suffix} | Coding Hubs School of AI`
-  const description = topic
-    ? `${topic} guides, tutorials and career advice from Coding Hubs School of AI, Delhi.`
-    : 'Guides, tutorials and career advice on AI, programming and data from the team at Coding Hubs School of AI, Delhi.'
-  const canonical = SITE_URL + listHref({ category, q: '', page })
-  const indexable = !q && count !== 0
-  return {
-    title,
-    description,
-    canonical,
-    robots: indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow',
-    og: { type: 'website', title, description, image: LOGO_URL, url: canonical },
-    json_ld: {
-      '@context': 'https://schema.org',
-      '@graph': [{ '@type': 'CollectionPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'en-IN', isPartOf: { '@id': SITE_ID } }],
-    },
-  }
-}
 
 export function BlogList() {
   const [params, setParams] = useSearchParams()
@@ -92,7 +59,7 @@ export function BlogList() {
   }, [text]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const topic = cats.find((c) => c.slug === category)?.name ?? ''
-  const seo = useMemo(() => (category && !topic ? null : listSeo(category, topic, q, page, data ? data.count : null)), [category, topic, q, page, data])
+  const seo = useMemo(() => category && !topic ? null : listSeo(category, topic, q, page), [category, topic, q, page])
   useSeo(seo)
   // Page 1 without filters leads with the post marked "featured" in the admin, or else the newest one.
   const featured = useMemo(() => (page === 1 && !category && !q && data ? data.results.find((c) => c.is_featured) ?? data.results[0] : undefined), [data, page, category, q])

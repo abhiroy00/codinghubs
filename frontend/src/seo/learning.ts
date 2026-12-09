@@ -3,10 +3,10 @@ import { PREP_SOURCES } from '../learning/prep-content'
 import { LOGO_URL, ORG_ID, organizationNode } from './site'
 import { SITE_URL } from '../locations/registry'
 import type { Seo } from '../content-pages/api'
-import { GENAI_LEVELS, genaiPath, genaiHubStatus } from '../learning/genai-content'
+import { GENAI_LEVELS, genaiPath } from '../learning/genai-content'
 import { courseLevelPath } from '../learning/roadmap-paths'
 import roadmapSummary from './roadmap-summary.json'
-import { getRobotsDirective, hubStatus, type ContentStatus } from './robots'
+import { getRobotsDirective } from './robots'
 const COURSE_ROADMAPS: Record<string,{primary:string;completeLessons:number;levels:{level:number;title:string}[]}> = roadmapSummary
 const shortNames: Record<string, string> = {
   'java-full-stack-developer-gen-ai': 'Java Full Stack + Gen AI',
@@ -23,13 +23,9 @@ export function learningMeta(kind: 'courses' | 'interview', slug?: string): Seo 
   const path = '/' + kind + '/' + (course ? course.slug + '/' : '')
   const canonicalPath = prep && source ? '/interview/' + source.primary + '/' : path
   const canonical = SITE_URL + canonicalPath
-  // GenAI publishes its roadmap overviews independently of the full lesson word-count gate.
-  // Other interview hubs need a COMPLETE lesson; aliases point canonical at their primary course.
-  const completeLessons = !prep || !course ? 0 : course.slug === 'generative-ai'
-    ? GENAI_LEVELS.filter(l => genaiHubStatus(l) === 'COMPLETE').length
-    : COURSE_ROADMAPS[course.slug]?.completeLessons ?? 0
-  const status: ContentStatus = prep && source && source.primary !== slug ? 'THIN' : slug && !course ? 'PLACEHOLDER' : prep && course ? hubStatus(completeLessons) : 'COMPLETE'
-  const robots = getRobotsDirective({ kind: 'content', status })
+  // Existing public course pages are indexable regardless of lesson completeness.
+  // Duplicate aliases retain their preferred canonical; missing routes remain excluded.
+  const robots = getRobotsDirective({ kind: 'content', status: slug && !course ? 'PLACEHOLDER' : 'COMPLETE' })
   const description = course
     ? prep ? 'Prepare for ' + course.name + ' interviews with topic-wise answers, practical examples and ' + (source?.complete ? 'a 30-day study roadmap.' : 'available subject-specific lessons.')
       : 'Explore ' + course.name + ': learning topics, tools, project ideas and related interview preparation resources from Coding Hubs School of AI, Delhi.'

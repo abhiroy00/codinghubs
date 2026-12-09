@@ -4,7 +4,8 @@ Learners see published videos of a live course in the web portal and the mobile 
 """
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
-from django.db.models import Count, Max, Q
+from django.db.models import Count, IntegerField, Max, OuterRef, Q, Subquery, Sum
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from django.utils.text import slugify
 from rest_framework import permissions, serializers, status
@@ -66,20 +67,31 @@ def go_live_if_ready(course_id, user):
 def course_data(course, user=None):
     data = {
         'id': course.pk, 'slug': course.slug, 'title': course.title, 'category': course.category, 'summary': course.summary,
-        'level': course.level, 'is_active': course.is_active, 'requires_enrollment': course.requires_enrollment,
+        'level': course.level, 'is_active': course.is_active, 'is_archived': course.is_archived,
+        'requires_enrollment': course.requires_enrollment,
         'commerce_course': course.commerce_course.name if course.commerce_course_id else None,
         'videos_total': course.videos_total, 'videos_published': course.video_count,
         'lessons_total': course.lesson_count, 'lessons_published': course.published_count,
         'publish_blockers': blockers(course),
+        'cover_youtube_id': course.cover_youtube_id, 'runtime_seconds': course.runtime_seconds,
     }
     if user is not None:
         data['can_publish'] = can_publish_courses(user)
+        data['can_delete'] = user.has_perm('learning.delete_learningcourse')
+        data['can_restore'] = user.has_perm('learning.change_learningcourse')
     return data
 
 
 def courses():
+    # Subqueries, not joins, so these values are not multiplied by the lesson counts in with_readiness.
+    ordered = VideoLesson.objects.filter(course=OuterRef('pk')).order_by('position', 'pk')
+    visible = VideoLesson.objects.filter(course=OuterRef('pk'), is_published=True).order_by().values('course')
     return with_readiness(LearningCourse.objects.select_related('commerce_course')).annotate(
-        videos_total=Count('videos', distinct=True))
+        videos_total=Count('videos', distinct=True),
+        cover_youtube_id=Subquery(ordered.values('youtube_id')[:1]),
+        runtime_seconds=Coalesce(Subquery(visible.annotate(total=Sum('duration_seconds')).values('total')[:1],
+                                          output_field=IntegerField()), 0),
+    )
 
 
 class NewCourseInput(serializers.Serializer):
@@ -87,6 +99,11 @@ class NewCourseInput(serializers.Serializer):
     category = serializers.CharField(max_length=100)
     summary = serializers.CharField(max_length=2000)
     level = serializers.ChoiceField(choices=['beginner', 'intermediate', 'advanced'], default='beginner')
+
+    def validate_title(self, value):
+        if LearningCourse.objects.filter(title__iexact=value).exists():
+            raise serializers.ValidationError('A course with this name already exists.')
+        return value
 
 
 class SeriesListView(APIView):
@@ -97,10 +114,11 @@ class SeriesListView(APIView):
         return 'learningcourse'
 
     def get(self, request):
-        rows = courses().order_by('position', 'title', 'pk')
+        archived = request.query_params.get('archived') == '1'
+        rows = courses().filter(is_archived=archived).order_by('position', 'title', 'pk')
         if q := request.query_params.get('q', '').strip()[:100]:
             rows = rows.filter(Q(title__icontains=q) | Q(slug__icontains=q) | Q(category__icontains=q))
-        return Response([course_data(course) for course in rows])
+        return Response([course_data(course, request.user) for course in rows])
 
     def post(self, request):
         data = NewCourseInput(data=request.data)
@@ -113,6 +131,39 @@ class SeriesListView(APIView):
         course = LearningCourse.objects.create(slug=slug, is_active=False, requires_enrollment=False, **data.validated_data)
         AuditLog.record(request.user, 'learning.series_created', course, {'title': course.title})
         return Response(course_data(courses().get(pk=course.pk), request.user), status=status.HTTP_201_CREATED)
+
+
+class SeriesArchiveView(APIView):
+    """Hide a series from learners and the active admin list without deleting learner history."""
+    permission_classes = [SeriesPermission]
+    permission_model = 'learningcourse'
+    permission_action = 'delete'
+
+    def delete(self, request, pk):
+        with transaction.atomic():
+            course = get_object_or_404(LearningCourse.objects.select_for_update(), pk=pk)
+            if not course.is_archived:
+                course.is_archived = True
+                course.is_active = False
+                course.save(update_fields=['is_archived', 'is_active'])
+                AuditLog.record(request.user, 'learning.series_archived', course, {'title': course.title})
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class SeriesRestoreView(APIView):
+    """Restore an archived series offline; staff can explicitly publish it again."""
+    permission_classes = [SeriesPermission]
+    permission_model = 'learningcourse'
+    permission_action = 'change'
+
+    def post(self, request, pk):
+        with transaction.atomic():
+            course = get_object_or_404(LearningCourse.objects.select_for_update(), pk=pk, is_archived=True)
+            course.is_archived = False
+            course.is_active = False
+            course.save(update_fields=['is_archived', 'is_active'])
+            AuditLog.record(request.user, 'learning.series_restored', course, {'title': course.title})
+        return Response(course_data(courses().get(pk=pk), request.user))
 
 
 class VideoInput(serializers.Serializer):

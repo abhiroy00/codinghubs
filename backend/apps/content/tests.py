@@ -663,16 +663,17 @@ class SeoTests(ContentBase):
             self.api.post(f'/api/admin/blogs/{b["id"]}/publish/')
         anon = self.as_user(None)
         html = anon.get('/blog?category=python').content.decode()
-        self.assertIn('<meta name="robots" content="noindex, follow">', html)
-        self.assertNotIn('<link rel="canonical"', html)  # noindex filter results use no public canonical
+        self.assertIn('<meta name="robots" content="index, follow, max-image-preview:large">', html)
+        self.assertIn('<link rel="canonical" href="https://codinghubs.in/blog">', html)
         self.assertIn('<title>Python Articles | Coding Hubs Blog</title>', html)
         self.assertIn('<h1>Python <span>Articles</span></h1>', html)
         self.assertIn('href="/blog?category=python"', html)  # crawlable category link
         self.assertIn('href="/blog?category=python&amp;page=2"', html)
         page2 = anon.get('/blog?category=python&page=2').content.decode()
-        self.assertNotIn('<link rel="canonical"', page2)
+        self.assertIn('<link rel="canonical" href="https://codinghubs.in/blog">', page2)
         self.assertIn('rel="prev" href="/blog?category=python"', page2)  # page 1 has no page parameter
         self.assertEqual(anon.get('/blog?page=2').status_code, 200)
+        self.assertIn('<link rel="canonical" href="https://codinghubs.in/blog?page=2">', anon.get('/blog?page=2').content.decode())
         self.assertIn('rel="prev" href="/blog"', anon.get('/blog?page=2').content.decode())
         self.assertEqual(anon.get('/blog?page=99').status_code, 404)
         self.assertEqual(anon.get('/blog?category=no-such-topic').status_code, 404)
@@ -713,10 +714,11 @@ class SeoTests(ContentBase):
         self.api.post(f'/api/admin/blogs/{pub_b["id"]}/unpublish/')
         self.assertNotIn(pub_b['slug'], anon.get('/sitemap-content.xml').content.decode())  # unpublish removes it at once
 
-    def test_search_results_page_is_noindex(self):
+    def test_blog_search_uses_canonical_instead_of_noindex(self):
         self.published_blog()
         html = self.as_user(None).get('/blog?q=python').content.decode()
-        self.assertIn('content="noindex, follow"', html)
+        self.assertIn('content="index, follow, max-image-preview:large"', html)
+        self.assertIn('<link rel="canonical" href="https://codinghubs.in/blog">', html)
 
     def test_sitemap_excludes_pages_with_a_different_canonical(self):
         blog = self.published_blog()

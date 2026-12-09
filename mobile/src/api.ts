@@ -1,5 +1,7 @@
 import * as SecureStore from 'expo-secure-store'
 import { forgetPushDevice, storedPushDevice } from './push-device'
+import { DEMO_LOGIN_ENABLED } from './demo-mode'
+import { demoSession } from './demo-session'
 
 const base = (process.env.EXPO_PUBLIC_API_BASE_URL ?? 'https://codinghubs.in/api').replace(/\/+$/, '')
 const storageKey = 'coding-hub-learn.session.v1'
@@ -30,9 +32,10 @@ let tokens: Tokens | null = null
 let revision = 0
 let writeQueue: Promise<void> = Promise.resolve()
 let rotating: Promise<void> | undefined
-const ended = new Set<() => void>()
+export type SessionEndReason = 'signed-out' | 'expired'
+const ended = new Set<(reason: SessionEndReason) => void>()
 
-export function onSessionEnd(callback: () => void) {
+export function onSessionEnd(callback: (reason: SessionEndReason) => void) {
   ended.add(callback)
   return () => { ended.delete(callback) }
 }
@@ -73,11 +76,11 @@ function revoke(refresh: string, deviceToken?: string) {
   return send('/auth/logout/', json('POST', { refresh, device_token: deviceToken })).catch(() => undefined)
 }
 
-function clearSession() {
+function clearSession(reason: SessionEndReason = 'expired') {
   revision += 1
   tokens = null
   const cleared = persist(null)
-  ended.forEach(callback => callback())
+  ended.forEach(callback => callback(reason))
   return cleared
 }
 
@@ -103,6 +106,13 @@ function rotate() {
 }
 
 export async function api<T>(path: string, options?: ApiOptions): Promise<T> {
+  if (DEMO_LOGIN_ENABLED) {
+    if (!demoSession.active()) throw new ApiError(401)
+    let body: unknown
+    try { body = typeof options?.body === 'string' ? JSON.parse(options.body) : undefined } catch { throw new ApiError(400) }
+    try { return demoSession.request(path, options?.method ?? 'GET', body) as T }
+    catch (error) { throw new ApiError(400, { detail: error instanceof Error ? error.message : 'This demo action is unavailable.' }) }
+  }
   const before = tokens
   if (!before) throw new ApiError(401)
   const current = revision
@@ -134,6 +144,7 @@ export function remove(path: string) {
 
 /** An image source for a private API file. Use it after a successful API call so the access token is current. */
 export function privateImage(path: string) {
+  if (DEMO_LOGIN_ENABLED) return undefined
   return tokens ? { uri: base + path, headers: { Authorization: `Bearer ${tokens.access}` } } : undefined
 }
 
@@ -145,6 +156,7 @@ export function certificateDownloadUrl(path: string) {
 }
 
 export async function restore(): Promise<User | null> {
+  if (DEMO_LOGIN_ENABLED) return null
   const current = revision
   const stored = await SecureStore.getItemAsync(storageKey, storageOptions)
   if (!stored || current !== revision) return null
@@ -164,6 +176,7 @@ export async function restore(): Promise<User | null> {
 }
 
 export async function signIn(path: '/auth/login/' | '/auth/register/', fields: Registration | Pick<Registration, 'username' | 'password'>) {
+  if (DEMO_LOGIN_ENABLED) throw new Error('Use the demo login panel.')
   await writeQueue
   const { user, access, refresh } = await send<AuthResult>(path, json('POST', fields))
   if (!access || !refresh || !user) throw new Error('Expected a native login session.')
@@ -175,9 +188,15 @@ export async function signIn(path: '/auth/login/' | '/auth/register/', fields: R
 }
 
 export async function signOut() {
+  if (DEMO_LOGIN_ENABLED) {
+    demoSession.clear()
+    revision += 1
+    ended.forEach(callback => callback('signed-out'))
+    return
+  }
   const device = await storedPushDevice().catch(() => null)
   const refresh = tokens?.refresh
-  try { await clearSession() }
+  try { await clearSession('signed-out') }
   finally {
     if (refresh) void revoke(refresh, device ?? undefined)
     void forgetPushDevice().catch(() => undefined)
