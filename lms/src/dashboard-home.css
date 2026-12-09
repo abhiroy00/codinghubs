@@ -170,8 +170,9 @@
 .lp-course-artwork { position: relative; isolation: isolate; display: flex; align-items: flex-start; justify-content: space-between; min-width: 0; min-height: 142px; overflow: hidden; padding: 15px 16px; border-radius: 13px; background: linear-gradient(135deg, #17458d, #2563eb 58%, #769cff); color: #fff; }
 .lp-course-artwork-image { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .lp-course-artwork-has-image::before { display: none; }
-.lp-course-artwork-has-image::after { inset: 0; width: auto; height: auto; border: 0; border-radius: 0; background: linear-gradient(90deg, rgba(8, 20, 45, .66), rgba(8, 20, 45, .08) 84%), linear-gradient(0deg, rgba(8, 20, 45, .46), transparent 56%); transform: none; }
-.lp-course-artwork-has-image .lp-course-artwork-glyph { display: none; }
+.lp-course-artwork-has-image { min-height: 0; aspect-ratio: 16 / 9; padding: 0; background: #102b49; }
+.lp-course-artwork-has-image::after { display: none; }
+.lp-course-artwork-has-image :is(.lp-course-artwork-eyebrow, .lp-course-artwork-badge, .lp-course-artwork-glyph, .lp-course-artwork-orbit, .lp-course-artwork-caption) { display: none; }
 .lp-course-artwork::before { position: absolute; z-index: 0; top: -76px; right: -44px; width: 205px; height: 205px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; box-shadow: 0 0 0 20px rgba(255,255,255,.055), 0 0 0 44px rgba(255,255,255,.045); content: ""; }
 .lp-course-artwork::after { position: absolute; z-index: 0; right: 23px; bottom: 18px; width: 110px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; transform: rotate(-24deg); content: ""; }
 .lp-course-artwork-chip { background: linear-gradient(135deg, #4c2e9e, #6b4ee4 57%, #a690ff); }
@@ -222,6 +223,7 @@
 .lp-my-course .lp-button { justify-self: start; }
 .lp-my-list .lp-my-course { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: none; align-items: center; padding: var(--learn-space-4); }
 .lp-my-list .lp-course-artwork { width: 52px; min-width: 52px; min-height: 52px; height: 52px; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border-radius: 12px; }
+.lp-my-list .lp-course-artwork-has-image { aspect-ratio: 1; }
 .lp-my-list .lp-course-artwork :is(.lp-course-artwork-eyebrow, .lp-course-artwork-badge, .lp-course-artwork-orbit, .lp-course-artwork-caption) { display: none; }
 .lp-my-list .lp-course-artwork-glyph { position: static; width: 36px; height: 36px; transform: none; }
 .lp-my-list .lp-course-artwork-glyph svg { width: 24px; height: 24px; }
