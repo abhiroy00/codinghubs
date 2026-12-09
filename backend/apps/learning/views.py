@@ -40,21 +40,35 @@ class CurriculumView(PrivateLearningView):
 
     def get(self, request):
         modules = Module.objects.prefetch_related('chapters__concepts')
+        video_series = False
         if course := request.query_params.get('course'):
-            allowed = LearningCourse.objects.filter(slug=course, is_active=True)
+            allowed = LearningCourse.objects.filter(slug=course, is_active=True).annotate(video_count=published_video_count())
             if not (request.query_params.get('preview') == '1' and can_preview(request.user)):
                 allowed = allowed.filter(accessible_courses(request.user))
+                video_series = allowed.filter(video_count__gt=0).exists()
             modules = modules.filter(course__in=allowed)
+            if video_series:
+                modules = modules.annotate(ready_concepts=Count('chapters__concepts', filter=Q(chapters__concepts__version__gt=0))) \
+                    .filter(ready_concepts__gt=0)
         else:
             modules = modules.filter(course__isnull=True)
-        return Response([{
-            'number': index if request.query_params.get('course') else m.number, 'title': m.title, 'slug': m.slug, 'objectives': m.objectives,
-            'chapters': [{'title': ch.title, 'concepts': [{
-                'slug': c.slug, 'title': c.published.get('title', c.title),
-                'available': bool(c.version), 'status': 'published' if c.version else c.status,
-                'difficulty': c.published.get('difficulty', c.difficulty),
-            } for c in ch.concepts.all()]} for ch in m.chapters.all()],
-        } for index, m in enumerate(modules, 1)])
+        result = []
+        for index, module in enumerate(modules, 1):
+            chapters = []
+            for chapter in module.chapters.all():
+                concepts = [concept for concept in chapter.concepts.all() if not video_series or concept.version]
+                if video_series and not concepts:
+                    continue
+                chapters.append({'title': chapter.title, 'concepts': [{
+                    'slug': concept.slug, 'title': concept.published.get('title', concept.title),
+                    'available': bool(concept.version), 'status': 'published' if concept.version else concept.status,
+                    'difficulty': concept.published.get('difficulty', concept.difficulty),
+                } for concept in concepts]})
+            result.append({
+                'number': index if request.query_params.get('course') else module.number, 'title': module.title, 'slug': module.slug,
+                'objectives': module.objectives, 'chapters': chapters,
+            })
+        return Response(result)
 
 
 class CourseCatalogView(APIView):
@@ -68,8 +82,8 @@ class CourseCatalogView(APIView):
             if value := request.query_params.get(field, '').strip()[:100]:
                 courses = courses.filter(**{f'{field}__iexact': value})
         courses = courses.annotate(
-            module_count=Count('modules', distinct=True),
-            concept_count=Count('modules__chapters__concepts'),
+            module_count=Count('modules', filter=Q(modules__chapters__concepts__version__gt=0), distinct=True),
+            concept_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
             published_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
             video_count=published_video_count(),
         ).order_by('position', 'title', 'pk')

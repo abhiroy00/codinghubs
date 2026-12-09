@@ -399,6 +399,8 @@ export function VideoSeriesDetail() {
         {course.is_active && <a className="ad-btn" href={`${SITE_URL}/lms/videos/${course.slug}`} target="_blank" rel="noopener noreferrer">Learner view ↗</a>}
       </div>
     </div>
+    {course.videos_published > 0 && course.lessons_total > course.lessons_published &&
+      <p className="ad-notice" role="status">Published videos can go live now. Unpublished lessons stay hidden from learners until they are ready.</p>}
     {!course.is_active && course.publish_blockers.length > 0 && <p className="ad-notice" role="status">Before publishing: {course.publish_blockers.join(' ')}</p>}
     {!course.can_publish && <p className="ad-muted">Publishing a course needs the course change and lesson publication permissions.</p>}
     {message && <p className={message.error ? 'ad-error' : 'ad-notice ok'} role={message.error ? 'alert' : 'status'}>{message.text}</p>}

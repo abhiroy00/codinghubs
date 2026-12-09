@@ -7,7 +7,7 @@ A learning course can carry an ordered video series, such as a full AI Engineer 
 1. Upload the video to YouTube. **Unlisted** is fine; YouTube hosting keeps the bandwidth cost at zero.
 2. In the admin panel, open **Learning platform → Video series**. Create a series, or open a course with **Manage videos**.
 3. Paste the YouTube link under **Add a video**. The title and length fill in from YouTube; correct them if needed. Select **Add to series**.
-4. A free video-only course goes live as soon as it has its first visible video, so students see it straight away in the portal and the mobile app. Empty lesson-module shells do not block a video-only course. If the course has lesson content, every lesson and module must meet the normal publication rules. **Take offline** hides the whole course; staff can publish it again while its content remains ready.
+4. A course with at least one visible video can be published in the portal and mobile app while its written curriculum is still in progress. Students see only published lessons; draft lessons and empty modules remain hidden. A lesson-only course still needs every lesson and module to meet the normal publication rules. **Take offline** hides the whole course; staff can publish it again while its content remains ready.
 5. Use the arrows to change the episode order, **Edit** to correct a video, and **Hide from students** to remove one from view. A video that students have started cannot be deleted, so their progress and certificates stay intact.
 
 New series are free, and a case-insensitive duplicate course title is rejected. A course that requires enrollment keeps the explicit **Publish course** step and needs its commerce course mapped in Django admin first.

@@ -17,10 +17,14 @@ def with_readiness(queryset):
 
 
 def content_ready(course):
-    """Publish complete curricula, or a video series with no lesson content."""
+    """Publish complete curricula, or any course with at least one visible video."""
+    # A video series may be ready before its optional written curriculum. Unpublished
+    # concepts stay inaccessible and are filtered from the learner curriculum API.
+    if course.video_count:
+        return True
     if course.lesson_count:
         return course.published_count == course.lesson_count and not course.has_empty_module
-    return course.video_count > 0
+    return False
 
 
 def can_publish_courses(user):
