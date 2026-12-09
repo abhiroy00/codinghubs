@@ -45,9 +45,26 @@ export function PortalIcon({ name }: { name: IconName }) {
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={shapes[name]} /></svg>
 }
 
-/** A reusable, data-led course cover built from portal icons and brand colors. */
-export function CourseArtwork({ icon, eyebrow, badge }: { icon: IconName; eyebrow: string; badge: string }) {
-  return <div className={`lp-course-artwork lp-course-artwork-${icon}`} aria-hidden="true">
+/** Course covers use the matching artwork already shipped with the Coding Hubs site. */
+const courseImages: Array<[RegExp, string]> = [
+  [/data.?analytics|data.?science/i, 'data-analytics-using-python.webp'],
+  [/python/i, 'python-training-course.webp'],
+  [/frontend|react|javascript|web.?development/i, 'react-full-stack.webp'],
+  [/full.?stack|mern|mean.?stack/i, 'ai-integrated-full-stack.webp'],
+  [/artificial.?intelligence|ai.?engineering|agentic.?ai|generative.?ai/i, 'ai-engineering.webp'],
+  [/cloud|aws|azure|devops/i, 'cloud-devops.webp'],
+  [/security|cyber/i, 'cyber-security-gen-ai.webp'],
+]
+
+export function courseImage(slug: string | null | undefined, title: string, category = '') {
+  const identity = `${slug ?? ''} ${title} ${category}`
+  const file = courseImages.find(([pattern]) => pattern.test(identity))?.[1]
+  return file ? `/assets/courses/${file}` : '/assets/courses/track-development.webp'
+}
+
+export function CourseArtwork({ icon, eyebrow, badge, image }: { icon: IconName; eyebrow: string; badge: string; image?: string }) {
+  return <div className={`lp-course-artwork lp-course-artwork-${icon}${image ? ' lp-course-artwork-has-image' : ''}`} aria-hidden="true">
+    {image && <img className="lp-course-artwork-image" src={image} alt="" loading="lazy" />}
     <span className="lp-course-artwork-eyebrow">{eyebrow}</span>
     <span className="lp-course-artwork-badge">{badge}</span>
     <span className="lp-course-artwork-glyph"><PortalIcon name={icon} /></span>
@@ -58,7 +75,7 @@ export function CourseArtwork({ icon, eyebrow, badge }: { icon: IconName; eyebro
 
 /** The Coding Hubs "hub" mark used on codinghubs.in. */
 export function BrandMark() {
-  return <img className="lp-brand-mark" src="/assets/logo-mark.png" alt="" width={40} height={40} />
+  return <img className="lp-brand-mark" src="/assets/coding-hubs-school-of-ai-logo-wide.png" alt="Coding Hubs School of AI" width={720} height={208} />
 }
 
 export function learnerName(user: User) {
