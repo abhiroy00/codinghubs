@@ -45,6 +45,8 @@ export const styles = StyleSheet.create({
   statTile: { flexGrow: 1, flexBasis: '45%', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 18, padding: 14, gap: 6 },
   statTileIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   statTileValue: { fontFamily: fonts.sansMedium, fontSize: 22, letterSpacing: -0.6, color: colors.ink },
+  badge: { alignSelf: 'flex-start', paddingVertical: 3, paddingHorizontal: 10, borderRadius: 999 },
+  badgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11 },
   heroCardDark: { borderRadius: 24, backgroundColor: colors.deep, padding: 22, gap: 18,
     shadowColor: '#000', shadowOpacity: 0.32, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 8 },
   avatarGlow: { shadowColor: colors.accent, shadowOpacity: 0.65, shadowRadius: 16, shadowOffset: { width: 0, height: 0 }, elevation: 10 },
@@ -193,6 +195,20 @@ export function StatPill({ number, label }: { number: number; label: string }) {
     <Text style={styles.statNumber}>{number}</Text>
     <Text style={styles.statLabel}>{label}</Text>
   </View>
+}
+
+const badgeTones = {
+  neutral: { bg: colors.canvas, fg: colors.muted },
+  success: { bg: '#DCF5E9', fg: '#065F36' },
+  warning: { bg: '#FDF3D3', fg: '#7A4A00' },
+  danger: { bg: '#FDE2E2', fg: '#9B1C1C' },
+  info: { bg: colors.blueTint, fg: colors.blue },
+} as const
+export type BadgeTone = keyof typeof badgeTones
+
+export function Badge({ tone = 'neutral', children }: { tone?: BadgeTone; children: ReactNode }) {
+  const { bg, fg } = badgeTones[tone]
+  return <View style={[styles.badge, { backgroundColor: bg }]}><Text style={[styles.badgeText, { color: fg }]}>{children}</Text></View>
 }
 
 export function StatTile({ icon, value, label, tint }: { icon: IconName; value?: string | number; label: string; tint: string }) {

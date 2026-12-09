@@ -6,11 +6,20 @@ import { upcomingClasses, type ScheduledClass } from '../../src/learning'
 import { storedPushDevice } from '../../src/push-device'
 import { disablePush, enablePush, scheduleReminder } from '../../src/reminders'
 import { Reveal } from '../../src/reveal'
-import { Button, Screen, Status, styles } from '../../src/ui'
+import { Badge, Button, Screen, Status, styles, type BadgeTone } from '../../src/ui'
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
 interface Notice { id: number; label: string; title: string; starts_at: string; read_at: string | null }
 interface Settings { email_enabled: boolean; email_available: boolean; push_available: boolean }
+
+const joinStates: Record<string, { label: string; tone: BadgeTone }> = {
+  available: { label: 'Live now', tone: 'success' },
+  upcoming: { label: 'Upcoming', tone: 'info' },
+  ended: { label: 'Ended', tone: 'neutral' },
+  cancelled: { label: 'Cancelled', tone: 'danger' },
+  in_person: { label: 'In person', tone: 'info' },
+  no_link: { label: 'Link pending', tone: 'neutral' },
+}
 
 function ClassCard({ session }: { session: ScheduledClass }) {
   const [message, setMessage] = useState('')
@@ -36,12 +45,17 @@ function ClassCard({ session }: { session: ScheduledClass }) {
     } catch (error) { setMessage(errorMessage(error)) }
     finally { setBusy(false) }
   }
+  const state = joinStates[session.join_state] ?? joinStates.no_link
   return <View style={styles.card}>
-    <Text accessibilityRole="header" style={styles.heading}>{session.title}</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+      <Text accessibilityRole="header" style={[styles.heading, { flex: 1 }]}>{session.title}</Text>
+      <Badge tone={state.tone}>{state.label}</Badge>
+    </View>
     <Text style={styles.text}>{dateFormat.format(new Date(session.starts_at))} IST</Text>
     <Text style={styles.muted}>{session.batch} · {session.provider ?? session.mode}</Text>
     {session.classroom && <Text style={styles.text}>{session.classroom.name} · {session.classroom.address}</Text>}
-    {session.mode === 'online' && <Button label="Join class" secondary disabled={busy} onPress={() => void join()} />}
+    {session.mode === 'online' && session.join_state !== 'ended' && session.join_state !== 'cancelled' &&
+      <Button label="Join class" secondary disabled={busy} onPress={() => void join()} />}
     {Date.parse(session.starts_at) > Date.now() && <Button label={busy ? 'Setting reminder…' : 'Set reminder'} disabled={busy} onPress={() => void remind()} />}
     {message ? <Text style={styles.muted} accessibilityLiveRegion="polite">{message}</Text> : null}
   </View>
@@ -115,14 +129,22 @@ export default function NotificationsScreen() {
     {query.data && <Button label="Refresh timetable" secondary onPress={() => void query.refetch()} disabled={query.isFetching} />}
     <Reveal delay={120}><NotificationSettings /></Reveal>
     <Reveal delay={160}>
-      <Text style={styles.heading} accessibilityRole="header">Notifications</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={styles.heading} accessibilityRole="header">Notifications</Text>
+        {(inbox.data?.filter(item => !item.read_at).length ?? 0) > 0 &&
+          <Badge tone="warning">{inbox.data!.filter(item => !item.read_at).length} unread</Badge>}
+      </View>
     </Reveal>
     <Status pending={inbox.isPending} error={inbox.error} retry={() => void inbox.refetch()} />
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {inbox.data?.length === 0 && <Text style={styles.muted}>No class notifications yet.</Text>}
     {inbox.data?.map((item, index) => <Reveal key={item.id} delay={180 + Math.min(index, 6) * 50}>
       <View style={styles.card}>
-        <Text style={styles.heading}>{item.label}</Text><Text style={styles.text}>{item.title}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <Text style={[styles.heading, { flex: 1 }]}>{item.label}</Text>
+          {!item.read_at ? null : <Badge tone="neutral">Read</Badge>}
+        </View>
+        <Text style={styles.text}>{item.title}</Text>
         <Text style={styles.muted}>{dateFormat.format(new Date(item.starts_at))} IST</Text>
         {!item.read_at && <Button label="Mark as read" disabled={marking !== undefined} secondary onPress={() => void read(item.id)} />}
       </View>
