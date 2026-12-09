@@ -3,6 +3,8 @@ from .views import ConceptView, CourseCatalogView, CurriculumView, DeploymentSta
 from .assessments import LearningSummaryView, QuizHistoryView, SubmissionsView
 from .documents import DocumentsView, DocumentDetailView, DocumentDownloadView
 from .mentor import LessonMentorView
+from .banners import LearningBannerView
+from .doubts import DoubtDetailView, DoubtReviewQueueView, LessonDoubtsView
 from .video_series import VideoProgressView, VideoSeriesView
 from rest_framework.routers import SimpleRouter
 from .research import ClaimViewSet, SourceViewSet
@@ -12,7 +14,11 @@ router.register('research/sources', SourceViewSet)
 router.register('research/claims', ClaimViewSet)
 
 urlpatterns = [
-    path('release/', DeploymentStatusView.as_view()),
+    path('banners/', LearningBannerView.as_view(), name='learning-banners'),
+    path('doubts/review/', DoubtReviewQueueView.as_view(), name='lesson-doubt-review'),
+    path('doubts/<uuid:pk>/', DoubtDetailView.as_view(), name='lesson-doubt-detail'),
+    path('concepts/<slug:slug>/doubts/', LessonDoubtsView.as_view(), name='lesson-doubts'),
+    path('release/', DeploymentStatusView.as_view(), name='learning-release'),
     path('documents/', DocumentsView.as_view()),
     path('documents/download/', DocumentDownloadView.as_view()),
     path('documents/<int:pk>/', DocumentDetailView.as_view()),
@@ -25,7 +31,7 @@ urlpatterns = [
     path('curriculum/', CurriculumView.as_view()),
     path('progress/', ProgressView.as_view()),
     path('concepts/<slug:slug>/', ConceptView.as_view()),
-    path('concepts/<slug:slug>/progress/', ProgressView.as_view()),
+    path('concepts/<slug:slug>/progress/', ProgressView.as_view(), name='learning-progress-update'),
     path('concepts/<slug:slug>/quiz/', QuizView.as_view()),
     path('concepts/<slug:slug>/mentor/', LessonMentorView.as_view()),
 ]

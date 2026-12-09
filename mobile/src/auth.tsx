@@ -1,7 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { onSessionEnd, restore, signIn, signOut, type Registration, type User } from './api'
 import { clearReminders } from './reminders'
+import { clearOfflineData, suspendOfflineWrites } from './offline-store'
+import { DEMO_LOGIN_ENABLED } from './demo-mode'
+import { demoSession, type DemoChannel, type DemoMethod } from './demo-session'
 
 interface Auth {
   user: User | null
@@ -12,6 +15,7 @@ interface Auth {
   register: (input: Registration) => Promise<void>
   logout: () => Promise<void>
   updateUser: (user: User) => void
+  loginDemo: (channel: DemoChannel, identifier: string, method: DemoMethod, secret: string) => void
 }
 
 const Context = createContext<Auth | null>(null)
@@ -19,15 +23,20 @@ const Context = createContext<Auth | null>(null)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queries = useQueryClient()
   const [user, setUser] = useState<User | null>(null)
+  const currentUser = useRef<User | null>(null)
+  currentUser.current = user
   const [checking, setChecking] = useState(true)
   const [failed, setFailed] = useState(false)
   const [retry, setRetry] = useState(0)
 
-  useEffect(() => onSessionEnd(() => {
+  useEffect(() => onSessionEnd(reason => {
+    const endedUser = currentUser.current
     setUser(null)
     setFailed(false)
     queries.clear()
-    void clearReminders().catch(() => undefined)
+    if (reason === 'signed-out' && endedUser) clearOfflineData(endedUser)
+    else suspendOfflineWrites()
+    if (!DEMO_LOGIN_ENABLED) void clearReminders().catch(() => undefined)
   }), [queries])
 
   useEffect(() => {
@@ -41,8 +50,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value: Auth = {
     user, checking, failed, updateUser: setUser,
     retry: () => { setChecking(true); setFailed(false); setRetry(count => count + 1) },
-    login: async (username, password) => { setUser(await signIn('/auth/login/', { username, password })) },
-    register: async input => { setUser(await signIn('/auth/register/', input)) },
+    login: async (username, password) => {
+      const account = await signIn('/auth/login/', { username, password })
+      setUser(account)
+    },
+    register: async input => {
+      const account = await signIn('/auth/register/', input)
+      setUser(account)
+    },
+    loginDemo: (channel, identifier, method, secret) => {
+      if (!DEMO_LOGIN_ENABLED) throw new Error('Demo login is disabled.')
+      const account = demoSession.login(channel, identifier, method, secret)
+      queries.clear()
+      setUser(account)
+    },
     logout: signOut,
   }
   return <Context.Provider value={value}>{children}</Context.Provider>

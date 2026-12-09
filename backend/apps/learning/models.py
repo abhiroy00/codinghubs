@@ -359,11 +359,16 @@ class VideoProgress(models.Model):
     video = models.ForeignKey(VideoLesson, on_delete=models.PROTECT, related_name='progress')
     # Furthest point reached by continuous playback. Seeking ahead does not advance it.
     watched_seconds = models.PositiveIntegerField(default=0)
+    # Latest accepted playback position, including rewinds; independent of completion evidence.
+    last_position = models.PositiveIntegerField(default=0)
     reported_at = models.DateTimeField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['user', 'video'], name='learning_user_video')]
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'video'], name='learning_user_video'),
+            models.CheckConstraint(condition=models.Q(last_position__lte=models.F('watched_seconds')), name='learning_video_resume_watched'),
+        ]
 
 
 class VideoCourseCompletion(models.Model):
@@ -386,3 +391,106 @@ class LearningDay(models.Model):
     class Meta:
         ordering = ['-day']
         constraints = [models.UniqueConstraint(fields=['user', 'day'], name='learning_day_once')]
+
+
+class LessonDoubt(models.Model):
+    """A private learner question tied to the published lesson they actually studied."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='lesson_doubts')
+    concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts')
+    concept_version = models.PositiveIntegerField()
+    lesson_title = models.CharField(max_length=180)
+    request_key = models.UUIDField()
+    question = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    answer = models.TextField(max_length=4000, blank=True)
+    answered_at = models.DateTimeField(null=True, blank=True)
+    answered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    reply_version = models.PositiveIntegerField(default=0, editable=False)
+
+    class Meta:
+        ordering = ['-created_at', '-pk']
+        permissions = [('answer_lessondoubt', 'Can answer learner doubts')]
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'request_key'], name='learning_doubt_request_once'),
+            models.CheckConstraint(condition=models.Q(concept_version__gte=1), name='learning_doubt_published_version'),
+            models.CheckConstraint(
+                condition=(models.Q(reply_version=0, answer='', answered_at__isnull=True)
+                           | (models.Q(reply_version__gte=1, answered_at__isnull=False) & ~models.Q(answer=''))),
+                name='learning_doubt_answer_state',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.lesson_title}: {self.question[:60]}'
+
+
+class DoubtReply(models.Model):
+    """Append-only answer revisions; an edit never erases earlier educator guidance."""
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='replies')
+    version = models.PositiveIntegerField()
+    answer = models.TextField(max_length=4000)
+    reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering = ['version']
+        constraints = [
+            models.UniqueConstraint(fields=['doubt', 'version'], name='learning_doubt_reply_version'),
+            models.CheckConstraint(condition=models.Q(version__gte=1), name='learning_doubt_reply_positive'),
+        ]
+
+
+LEARNING_BANNER_DESTINATIONS = ('catalog', 'practice', 'my_learning', 'projects', 'certificates', 'course')
+
+
+class LearningBanner(models.Model):
+    """An administrator-published photo promotion with an approved in-app destination."""
+    headline = models.CharField(max_length=64)
+    photo_url = models.URLField(max_length=1000, help_text='HTTPS URL of a photograph you are licensed to use.')
+    photo_alt = models.CharField(max_length=160, help_text='Describe the photograph for learners using a screen reader.')
+    destination = models.CharField(max_length=20, choices=[(key, key.replace('_', ' ').title()) for key in LEARNING_BANNER_DESTINATIONS], default='catalog')
+    course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, null=True, blank=True, related_name='banners')
+    is_published = models.BooleanField(default=False)
+    display_order = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['display_order', 'pk']
+        constraints = [
+            models.CheckConstraint(condition=models.Q(destination__in=LEARNING_BANNER_DESTINATIONS), name='learning_banner_destination'),
+            models.CheckConstraint(
+                condition=models.Q(destination='course', course__isnull=False) | (~models.Q(destination='course') & models.Q(course__isnull=True)),
+                name='learning_banner_course_target',
+            ),
+        ]
+
+    def __str__(self):
+        return self.headline
+
+    def clean(self):
+        from urllib.parse import urlsplit
+        errors = {}
+        self.headline = (self.headline or '').strip()
+        self.photo_alt = (self.photo_alt or '').strip()
+        if not self.headline:
+            errors['headline'] = 'Add a short headline.'
+        if not self.photo_alt:
+            errors['photo_alt'] = 'Add a description of the photograph.'
+        try:
+            photo = urlsplit(self.photo_url)
+            safe_photo = photo.scheme == 'https' and bool(photo.hostname) and not photo.username and not photo.password
+        except ValueError:
+            safe_photo = False
+        if not safe_photo:
+            errors['photo_url'] = 'Use an HTTPS photo URL without embedded credentials.'
+        if self.destination == 'course':
+            if not self.course_id:
+                errors['course'] = 'Choose a course for this destination.'
+            elif self.is_published and not LearningCourse.objects.filter(pk=self.course_id, is_active=True).exists():
+                errors['course'] = 'Choose an active course before publishing.'
+        elif self.course_id:
+            errors['course'] = 'Only the course destination can select a course.'
+        if errors:
+            raise ValidationError(errors)

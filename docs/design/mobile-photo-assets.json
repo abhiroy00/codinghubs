@@ -1,0 +1,51 @@
+{
+  "checked_on": "2026-12-09",
+  "active_home_banners": true,
+  "decision": "Latest founder request: one compact class banner opening video. The licensed code-workspace photo is decorative; no generated or Coding Hubs classroom image is used.",
+  "assets": [
+    {
+      "asset": "mobile/assets/images/editorial/stock-learning-team.jpg",
+      "author": "John (Unsplash)",
+      "source_url": "https://unsplash.com/photos/three-person-pointing-the-silver-laptop-computer-2FPjlAyMQTA",
+      "download_url": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=960&h=480&q=82",
+      "license_url": "https://unsplash.com/license",
+      "license_checked": "2026-12-09",
+      "sha256": "01ef0ac67805da9ee9f3d654ca8f616080355f5c34022f24e620cc4380567755",
+      "bytes": 109757,
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "crop": {
+        "method": "provider-optimized source plus native cover",
+        "native_photo_panel": "45 percent card width; center crop; minimum112dp"
+      },
+      "alt": "Hands working together at a laptop, viewed from above",
+      "provenance": "Primary source: published 2018-01-19; Canon EOS 7D; downloaded licensed photo, not generated.",
+      "release_status": "No separate releases supplied by source. Selected crops show no recognizable faces; no endorsement or Coding Hubs student identity implied. Screens/logos are incidental, not used as brand marks.",
+      "status": "Retained candidate; not rendered on Home."
+    },
+    {
+      "asset": "mobile/assets/images/editorial/stock-code-workspace.jpg",
+      "author": "Markus Spiske",
+      "source_url": "https://www.pexels.com/photo/black-laptop-computer-turned-on-showing-computer-codes-177598/",
+      "download_url": "https://images.pexels.com/photos/177598/pexels-photo-177598.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "license_url": "https://www.pexels.com/license/",
+      "license_checked": "2026-12-09",
+      "sha256": "180aa689d19785624ed98592d95122aa830becde6e8f9842d2a10972266b1324",
+      "bytes": 199147,
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "crop": {
+        "method": "provider-optimized source plus native cover",
+        "native_photo_panel": "45 percent card width; center crop; minimum112dp"
+      },
+      "alt": "Laptop displaying programming code in a dark workspace",
+      "provenance": "Primary source: photographed 2016-08-01, published 2016-09-23; Canon EOS 5D Mark III; downloaded licensed photo, not generated.",
+      "release_status": "No separate releases supplied by source. Selected crops show no recognizable faces; no endorsement or Coding Hubs student identity implied. Screens/logos are incidental, not used as brand marks.",
+      "status": "Active decorative photo in HomeClassBanner; text is a separate native layer."
+    }
+  ]
+}

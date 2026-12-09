@@ -1,0 +1,194 @@
+import uuid
+from datetime import timedelta
+
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
+from django.core.cache import cache
+from django.test import TestCase
+from django.utils import timezone
+from rest_framework.test import APIClient
+
+from apps.accounts.roles import EDUCATORS_GROUP
+from apps.batches.models import Batch, BatchMembership
+from apps.courses.models import Course, CourseCategory
+from apps.enrollments.models import Enrollment
+from .models import Chapter, Concept, LearningCourse, LessonDoubt, DoubtReply, Module
+
+
+class LessonDoubtTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        User = get_user_model()
+        cls.learner = User.objects.create_user('doubt-learner')
+        cls.other = User.objects.create_user('doubt-other')
+        cls.staff = User.objects.create_user('doubt-staff', is_staff=True)
+        cls.reviewer = User.objects.create_user('doubt-reviewer', is_staff=True)
+        cls.viewer = User.objects.create_user('doubt-viewer', is_staff=True)
+        cls.teacher = User.objects.create_user('doubt-teacher')
+        cls.other_teacher = User.objects.create_user('doubt-other-teacher')
+        group, _ = Group.objects.get_or_create(name=EDUCATORS_GROUP)
+        group.user_set.add(cls.teacher, cls.other_teacher)
+        cls.reviewer.user_permissions.add(Permission.objects.get(content_type__app_label='learning', codename='answer_lessondoubt'))
+        cls.viewer.user_permissions.add(Permission.objects.get(content_type__app_label='learning', codename='view_lessondoubt'))
+        category = CourseCategory.objects.create(name='Doubt course', slug='doubt-course')
+        cls.sale = Course.objects.create(category=category, name='Doubt course', slug='doubt-course')
+        cls.course = LearningCourse.objects.create(slug='doubt-course', title='Doubt course', commerce_course=cls.sale)
+        module = Module.objects.create(number=9000, slug='doubt-module', title='Foundations', course=cls.course)
+        chapter = Chapter.objects.create(module=module, title='Basics', position=1)
+        cls.concept = Concept.objects.create(chapter=chapter, title='First program', slug='doubt-first', position=1,
+                                            version=1, published={'title': 'Published first program', 'content': {}})
+        cls.draft = Concept.objects.create(chapter=chapter, title='Draft', slug='doubt-draft', position=2)
+        cls.batch = Batch.objects.create(course=cls.sale, name='Doubt batch', mode='online', trainer=cls.teacher)
+        cls.enrollment = Enrollment.objects.create(user=cls.learner, course=cls.sale, granted_by=cls.reviewer)
+        cls.membership = BatchMembership.objects.create(batch=cls.batch, enrollment=cls.enrollment, starts_at=timezone.now() - timedelta(days=1))
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.api = APIClient()
+        self.path = '/api/learning/concepts/doubt-first/doubts/'
+
+    def ask(self, **changes):
+        payload = {'request_key': str(uuid.uuid4()), 'version': 1, 'question': 'Why does this program print the quoted message?'}
+        payload.update(changes)
+        return self.api.post(self.path, payload, format='json')
+
+    def auth(self, user=None):
+        self.api.force_authenticate(user or self.learner)
+
+    def answer(self, pk, **changes):
+        payload = {'reply_version': 0, 'answer': 'The print function displays the string argument you pass to it.'}
+        payload.update(changes)
+        return self.api.post(f'/api/learning/doubts/{pk}/', payload, format='json')
+
+    def test_login_publication_and_course_access_are_required(self):
+        self.assertEqual(self.ask().status_code, 401)
+        self.auth()
+        self.assertEqual(self.api.post('/api/learning/concepts/doubt-draft/doubts/', {'version': 1, 'request_key': str(uuid.uuid4()), 'question': 'A sufficiently long question'}, format='json').status_code, 404)
+        self.assertEqual(self.api.get('/api/learning/concepts/doubt-draft/doubts/').status_code, 404)
+        self.course.requires_enrollment = True
+        self.course.save()
+        self.auth(self.other)
+        self.assertEqual(self.ask().status_code, 404)
+        self.assertEqual(self.api.get(self.path).status_code, 404)
+
+    def test_question_is_learner_scoped_with_immutable_context(self):
+        self.auth()
+        response = self.ask()
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()['title'], 'Published first program')
+        self.assertEqual(response.json()['answer'], '')
+        self.assertEqual(response.json()['reply_version'], 0)
+        self.assertIn('no-store', response['Cache-Control'])
+        pk = response.json()['id']
+        self.auth(self.other)
+        self.assertEqual(self.api.get(self.path).json()['count'], 0)
+        self.assertEqual(self.api.get(f'/api/learning/doubts/{pk}/').status_code, 404)
+        self.auth()
+        self.assertEqual(self.api.get(f'/api/learning/doubts/{pk}/').status_code, 200)
+        self.assertEqual(self.answer(pk).status_code, 403)
+
+    def test_question_validation_stale_version_and_idempotency(self):
+        self.auth()
+        for changes in [{'question': 'short'}, {'question': 'x' * 2001}, {'answer': 'Cannot set an answer'}, {'user': self.other.pk}, {'request_key': 'invalid'}]:
+            self.assertEqual(self.ask(**changes).status_code, 400)
+        self.assertEqual(self.ask(version=2).status_code, 409)
+        key = str(uuid.uuid4())
+        created = self.ask(request_key=key)
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(self.ask(request_key=key).status_code, 200)
+        self.assertEqual(self.ask(request_key=key, question='A different question using the same request key').status_code, 409)
+        self.assertEqual(LessonDoubt.objects.count(), 1)
+
+    def test_staff_requires_explicit_permissions_and_replies_have_history(self):
+        self.auth()
+        pk = self.ask().json()['id']
+        self.auth(self.staff)
+        self.assertEqual(self.api.get('/api/learning/doubts/review/').status_code, 403)
+        self.assertEqual(self.answer(pk).status_code, 403)
+        self.auth(self.viewer)
+        self.assertEqual(self.api.get('/api/learning/doubts/review/').json()['count'], 1)
+        self.assertEqual(self.answer(pk).status_code, 403)
+        self.auth(self.reviewer)
+        first = self.answer(pk)
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(first.json()['reply_version'], 1)
+        self.assertEqual(self.answer(pk).status_code, 409)
+        self.assertEqual(self.answer(pk, reply_version=1, answer='Another example: print(2 + 3) displays the number five.').status_code, 200)
+        self.assertEqual(list(DoubtReply.objects.order_by('version').values_list('version', flat=True)), [1, 2])
+        self.auth()
+        detail = self.api.get(f'/api/learning/doubts/{pk}/').json()
+        self.assertEqual(detail['reply_version'], 2)
+        self.assertEqual(len(detail['replies']), 2)
+
+    def test_educator_queue_and_reply_require_assignment_at_question_time(self):
+        self.auth()
+        pk = self.ask().json()['id']
+        self.auth(self.other_teacher)
+        self.assertEqual(self.api.get('/api/learning/doubts/review/').json()['count'], 0)
+        self.assertEqual(self.answer(pk).status_code, 404)
+        self.auth(self.teacher)
+        self.assertEqual(self.api.get('/api/learning/doubts/review/').json()['results'][0]['id'], pk)
+        self.assertEqual(self.answer(pk).status_code, 200)
+        self.membership.starts_at = timezone.now() + timedelta(days=1)
+        self.membership.save()
+        self.assertEqual(self.api.get('/api/learning/doubts/review/').json()['count'], 0)
+        self.assertEqual(self.answer(pk, reply_version=1).status_code, 404)
+
+    def test_self_reply_and_invalid_reply_payload_are_rejected(self):
+        self.auth(self.reviewer)
+        pk = self.ask().json()['id']
+        self.assertEqual(self.answer(pk).status_code, 403)
+        self.auth()
+        pk = self.ask().json()['id']
+        self.auth(self.reviewer)
+        for changes in [{'answer': 'short'}, {'answer': 'x' * 4001}, {'answered_by': self.learner.pk}, {'reply_version': -1}]:
+            self.assertEqual(self.answer(pk, **changes).status_code, 400)
+        self.assertFalse(DoubtReply.objects.exists())
+
+    def test_old_lesson_question_and_all_question_pages_remain_available(self):
+        self.auth()
+        for index in range(11):
+            LessonDoubt.objects.create(user=self.learner, concept=self.concept, concept_version=1, lesson_title='Old title', question=f'Question number {index} about the code', request_key=uuid.uuid4())
+        self.concept.version = 2
+        self.concept.save()
+        first = self.api.get(self.path).json()
+        second = self.api.get(self.path + '?page=2').json()
+        self.assertEqual(first['count'], 11)
+        self.assertEqual(len(first['results']), 10)
+        self.assertEqual(len(second['results']), 1)
+        self.assertFalse(first['results'][0]['is_current_version'])
+
+    def test_replies_remain_private_after_enrollment_revocation(self):
+        self.auth()
+        pk = self.ask().json()['id']
+        self.course.requires_enrollment = True
+        self.course.save()
+        self.enrollment.revoked_at = timezone.now()
+        self.enrollment.save()
+        self.assertEqual(self.api.get(self.path).status_code, 404)
+        self.assertEqual(self.api.get(f'/api/learning/doubts/{pk}/').status_code, 404)
+
+    def test_staff_admin_uses_audited_answers_and_rejects_stale_forms(self):
+        from django.contrib.admin.models import LogEntry
+        from django.test import override_settings
+        self.auth()
+        pk = self.ask().json()['id']
+        self.client.force_login(self.reviewer)
+        route = f'/admin/learning/lessondoubt/{pk}/change/'
+        storage = {'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+                   'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'}}
+        with override_settings(STORAGES=storage):
+            form = self.client.get(route)
+            self.assertEqual(form.status_code, 200)
+            self.assertContains(form, 'expected_reply_version')
+            saved = self.client.post(route, {'answer': 'A staff explanation saved from the existing Django admin inbox.',
+                                            'expected_reply_version': 0, '_save': 'Save'})
+            self.assertEqual(saved.status_code, 302)
+            self.assertEqual(DoubtReply.objects.get().reviewer_id, self.reviewer.pk)
+            self.assertTrue(LogEntry.objects.filter(user=self.reviewer, object_id=str(pk)).exists())
+            stale = self.client.post(route, {'answer': 'A stale answer must not overwrite the newer explanation.',
+                                            'expected_reply_version': 0, '_save': 'Save'})
+            self.assertEqual(stale.status_code, 200)
+            self.assertContains(stale, 'another reviewer')
+            self.assertEqual(DoubtReply.objects.count(), 1)

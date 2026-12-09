@@ -103,7 +103,8 @@ class DeploymentStatusView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        response = Response({'release': settings.RELEASE_SHA, 'catalog_ready': LearningCourse.objects.filter(is_active=True).exists()})
+        response = Response({'release': settings.RELEASE_SHA, 'catalog_ready': LearningCourse.objects.filter(is_active=True).exists(),
+                             'notes_compare_and_set': True})
         response['Cache-Control'] = 'no-store'
         return response
 
@@ -141,6 +142,12 @@ class ProgressInput(serializers.Serializer):
     parts = serializers.ListField(child=serializers.ChoiceField(choices=PARTS), max_length=4, required=False)
     bookmark = serializers.BooleanField(required=False)
     notes = serializers.CharField(max_length=20000, allow_blank=True, required=False)
+    expected_notes = serializers.CharField(max_length=20000, allow_blank=True, required=False, trim_whitespace=False)
+
+    def validate(self, attrs):
+        if 'expected_notes' in attrs and 'notes' not in attrs:
+            raise serializers.ValidationError({'expected_notes': 'Include notes when supplying a comparison snapshot.'})
+        return attrs
 
 
 def progress_data(p, assignment_scores=None):
@@ -170,8 +177,14 @@ class ProgressView(PrivateLearningView):
         data = serializer.validated_data
         if data.pop('version') != concept.version:
             return Response({'detail': 'Lesson updated. Reload before saving progress.'}, status=409)
-        p, _ = Progress.objects.get_or_create(user=request.user, concept=concept)
+        expected_notes = data.pop('expected_notes', serializers.empty)
+        p, created = Progress.objects.get_or_create(user=request.user, concept=concept)
         p = Progress.objects.select_for_update().get(pk=p.pk)
+        if expected_notes is not serializers.empty and p.notes != expected_notes:
+            # A failed first-write comparison must not create an otherwise empty progress row.
+            if created:
+                transaction.set_rollback(True)
+            return Response({'detail': 'Account notes changed. Refresh before syncing this draft.'}, status=409)
         if p.version != concept.version:
             p.parts, p.best_score = [], 0
         p.version = concept.version

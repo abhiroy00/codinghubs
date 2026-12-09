@@ -5,6 +5,7 @@ import { api, change, errorMessage, list } from '../../src/api'
 import { upcomingClasses, type ScheduledClass } from '../../src/learning'
 import { storedPushDevice } from '../../src/push-device'
 import { disablePush, enablePush, scheduleReminder } from '../../src/reminders'
+import { Reveal } from '../../src/reveal'
 import { Button, Screen, Status, styles } from '../../src/ui'
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
@@ -100,21 +101,32 @@ export default function NotificationsScreen() {
     finally { setMarking(undefined) }
   }
   return <Screen>
-    <Text style={styles.title} accessibilityRole="header">Upcoming classes</Text>
+    <Reveal>
+      <View>
+        <Text style={styles.sectionHeading} accessibilityRole="header">Upcoming classes</Text>
+        <Text style={styles.sectionSubtitle}>Your live sessions, reminders and notices</Text>
+      </View>
+    </Reveal>
     <Status pending={query.isPending} error={query.error} retry={() => void query.refetch()} />
     {query.data?.length === 0 && <Text style={styles.text}>No upcoming classes are scheduled.</Text>}
-    {query.data?.map(session => <ClassCard key={session.id} session={session} />)}
+    {query.data?.map((session, index) => <Reveal key={session.id} delay={60 + Math.min(index, 6) * 50}>
+      <ClassCard session={session} />
+    </Reveal>)}
     {query.data && <Button label="Refresh timetable" secondary onPress={() => void query.refetch()} disabled={query.isFetching} />}
-    <NotificationSettings />
-    <Text style={styles.heading} accessibilityRole="header">Notifications</Text>
+    <Reveal delay={120}><NotificationSettings /></Reveal>
+    <Reveal delay={160}>
+      <Text style={styles.heading} accessibilityRole="header">Notifications</Text>
+    </Reveal>
     <Status pending={inbox.isPending} error={inbox.error} retry={() => void inbox.refetch()} />
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {inbox.data?.length === 0 && <Text style={styles.muted}>No class notifications yet.</Text>}
-    {inbox.data?.map(item => <View key={item.id} style={styles.card}>
-      <Text style={styles.heading}>{item.label}</Text><Text style={styles.text}>{item.title}</Text>
-      <Text style={styles.muted}>{dateFormat.format(new Date(item.starts_at))} IST</Text>
-      {!item.read_at && <Button label="Mark as read" disabled={marking !== undefined} secondary onPress={() => void read(item.id)} />}
-    </View>)}
+    {inbox.data?.map((item, index) => <Reveal key={item.id} delay={180 + Math.min(index, 6) * 50}>
+      <View style={styles.card}>
+        <Text style={styles.heading}>{item.label}</Text><Text style={styles.text}>{item.title}</Text>
+        <Text style={styles.muted}>{dateFormat.format(new Date(item.starts_at))} IST</Text>
+        {!item.read_at && <Button label="Mark as read" disabled={marking !== undefined} secondary onPress={() => void read(item.id)} />}
+      </View>
+    </Reveal>)}
     {inbox.data && <Button label="Refresh notifications" secondary disabled={inbox.isFetching} onPress={() => void inbox.refetch()} />}
   </Screen>
 }

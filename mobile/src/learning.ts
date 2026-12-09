@@ -1,4 +1,5 @@
 import { api, change, list } from './api'
+import type { Lesson as WebLesson, Part, Progress as WebProgress } from '../../frontend/src/learning/types'
 
 export type Enrollment = {
   enrollment_id: number
@@ -10,22 +11,26 @@ export type Enrollment = {
   video_series: { published_videos: number; completed_videos: number } | null
 }
 export type Course = {
-  slug: string; title: string; summary: string; category: string; level: string
-  requires_enrollment: boolean; published_count: number; video_count: number
+  slug: string; title: string; summary: string; category: string; level: string; skills: string[]
+  effort_hours: number; requires_enrollment: boolean; published_count: number; video_count: number
+  commerce_course_slug: string | null; can_study?: boolean; first_lesson_slug?: string | null
+  outcomes: string[]; prerequisites: string[]; projects: { name: string; brief: string; deliverables: string[] }[]
+  sources: Resource[]; module_count: number; concept_count: number
 }
-export type Outline = { slug: string; title: string; chapters: { title: string; concepts: { slug: string; title: string; available: boolean }[] }[] }
+export type { Block, Part, LessonPart, Question } from '../../frontend/src/learning/types'
+export type Outline = { number: number; slug: string; title: string; objectives: string[]; chapters: { title: string; concepts: { slug: string; title: string; available: boolean; status: string; difficulty: string }[] }[] }
 export type Resource = { title: string; url: string }
-export type Block = { type: 'text' | 'code' | 'diagram' | 'video'; title?: string; body: string; transcript?: string; expected_output?: string }
-export type Part = 'concept' | 'practice' | 'industry' | 'assessment'
 export const partLabels: Record<Part, string> = {
   concept: 'Concept', practice: 'Practice', industry: 'Application', assessment: 'Assessment',
 }
-export type Lesson = {
-  slug: string; title: string; version: number; seo_description: string
-  references: Resource[]
-  content: Record<Part, { blocks: Block[]; quiz?: { question: string; options: string[] }[]; assignment?: Record<string, string> }>
+export type Lesson = WebLesson
+export type Progress = WebProgress
+export type LearningSummary = {
+  total_concepts: number; published_concepts: number; mastered_concepts: number; percent_mastered: number
+  certificate_eligible: boolean; certificate_blockers: string[]
+  modules: { slug: string; title: string; number: number; total_concepts: number; published_concepts: number
+    reading_and_quiz_complete: number; assignments_passed: number; mastered_concepts: number }[]
 }
-export type Progress = { slug: string; version: number; parts: Part[]; best_score: number; completed: boolean }
 export type Submission = {
   id: string; title: string; status: 'submitted' | 'reviewed'; score: number | null; passed: boolean; feedback: string; is_current_version: boolean
 }
@@ -37,7 +42,7 @@ export interface ScheduledClass {
 
 export type SeriesVideo = {
   id: number; number: number; title: string; summary: string; duration_seconds: number
-  watched_seconds: number; completed: boolean; unlocked: boolean; youtube_id: string | null
+  watched_seconds: number; last_position?: number; completed: boolean; unlocked: boolean; youtube_id: string | null
 }
 export type Series = {
   course: { slug: string; title: string; summary: string }
@@ -46,9 +51,33 @@ export type Series = {
   certificate: { code: string; status: 'valid' | 'revoked' | 'replaced' } | null
 }
 
+export type LessonRef = { title: string; slug: string; course_slug: string | null }
+export type DashboardClass = {
+  id: number; title: string; starts_at: string; ends_at: string; batch: string
+  mode: 'online' | 'offline'; classroom: { name: string } | null
+}
+export type Dashboard = {
+  today: string
+  completed_courses?: number
+  watched_seconds?: number
+  streak: { current: number; longest: number; active_today: boolean }
+  goal: { days_per_week: number; active_days: number; week: { date: string; active: boolean }[] }
+  continue: (LessonRef & { parts_done: number; best_score: number })[]
+  awaiting_review: (LessonRef & { submitted_at: string })[]
+  resubmit: (LessonRef & { score: number; reviewed_at: string })[]
+  upcoming_classes: DashboardClass[]
+  recent_activity: { kind: string; title: string; detail: string; at: string }[]
+  certificates: number
+  unread_notifications: number
+}
+
 export const enrollments = () => list<Enrollment>('/lms/v1/my-learning/')
-export const catalog = () => api<Course[]>('/learning/courses/')
+export const catalog = () => api<Course[]>('/learning/courses/?student=1')
 export const progress = () => api<Progress[]>('/learning/progress/')
+export const curriculum = (course: string) => api<Outline[]>(`/learning/curriculum/?course=${encodeURIComponent(course)}`)
+export const learningSummary = (course: string) => api<LearningSummary>(`/learning/summary/?course=${encodeURIComponent(course)}`)
+export const dashboard = () => api<Dashboard>('/lms/v1/dashboard/')
+export const setWeeklyGoal = (days: number) => change('/auth/profile/student/', 'PATCH', { weekly_goal_days: days })
 
 export const upcomingClasses = () => list<ScheduledClass>('/lms/v1/classes/')
 

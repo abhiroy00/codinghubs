@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { KeyboardAvoidingView, Linking, Platform, Text, View } from 'react-native'
+import { Linking, Pressable, StyleSheet, Text } from 'react-native'
 import { ApiError, errorMessage } from '../src/api'
 import { useAuth } from '../src/auth'
-import { Button, Field, Screen, styles } from '../src/ui'
+import { LoginShell } from '../src/LoginShell'
+import { Button, Field, colors, fonts, styles } from '../src/ui'
+import { DemoLogin } from '../src/DemoLogin'
+import { DEMO_LOGIN_ENABLED } from '../src/demo-mode'
 
-export default function Login() {
+function AccountLogin() {
   const { login, register } = useAuth()
   const [isRegister, setIsRegister] = useState(false)
   const [username, setUsername] = useState('')
@@ -12,9 +15,10 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const valid = !!username.trim() && !!password && (!isRegister || !!email.trim())
 
   async function submit() {
-    if (busy) return
+    if (busy || !valid) return
     setError('')
     setBusy(true)
     try {
@@ -27,27 +31,33 @@ export default function Login() {
     }
   }
 
-  return <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <Screen>
-      <Text style={styles.title} accessibilityRole="header">{isRegister ? 'Create an account' : 'Welcome to Coding Hub Learn'}</Text>
-      <Text style={styles.muted}>{isRegister ? 'Create an account to keep your learning progress.' : 'Sign in with the account you use on Coding Hubs.'}</Text>
-      <View style={styles.card}>
-        <Field label="Username" autoCapitalize="none" autoComplete="username" autoCorrect={false}
-          value={username} onChangeText={setUsername} editable={!busy} />
-        {isRegister && <Field label="Email" keyboardType="email-address" autoComplete="email" autoCapitalize="none"
-          value={email} onChangeText={setEmail} editable={!busy} />}
-        <Field label="Password" autoComplete={isRegister ? 'new-password' : 'current-password'}
-          secureTextEntry value={password} onChangeText={setPassword} editable={!busy} />
-        {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-        <Button label={busy ? 'Please wait…' : isRegister ? 'Create account' : 'Sign in'}
-          disabled={busy || !username.trim() || !password || (isRegister && !email.trim())}
-          onPress={() => void submit()} />
-      </View>
-      <Button label={isRegister ? 'Back to sign in' : 'Create an account'} disabled={busy} secondary
-        onPress={() => { setError(''); setIsRegister(!isRegister) }} />
-      {!isRegister && <Button label="Reset password on the website" secondary disabled={busy} onPress={() => {
-        void Linking.openURL('https://codinghubs.in/forgot-password').catch(() => setError('The recovery page could not be opened.'))
-      }} />}
-    </Screen>
-  </KeyboardAvoidingView>
+  return <LoginShell register={isRegister}>
+    <Field label="Username" autoCapitalize="none" autoComplete="username" autoCorrect={false}
+      value={username} onChangeText={setUsername} editable={!busy} />
+    {isRegister && <Field label="Email" keyboardType="email-address" autoComplete="email" autoCapitalize="none"
+      value={email} onChangeText={setEmail} editable={!busy} />}
+    <Field label="Password" autoComplete={isRegister ? 'new-password' : 'current-password'}
+      secureTextEntry value={password} onChangeText={setPassword} editable={!busy} returnKeyType="go" onSubmitEditing={() => void submit()} />
+    {!isRegister && <Pressable accessibilityRole="link" disabled={busy} accessibilityState={{ disabled: busy }} style={s.recovery} onPress={() => {
+      void Linking.openURL('https://codinghubs.in/forgot-password').catch(() => setError('The recovery page could not be opened.'))
+    }}><Text style={s.link}>Forgot password?</Text></Pressable>}
+    {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+    <Button label={busy ? 'Please wait…' : isRegister ? 'Create account' : 'Sign in'}
+      disabled={busy || !valid} onPress={() => void submit()} />
+    <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }} style={s.switchAccount}
+      onPress={() => { setError(''); setIsRegister(!isRegister) }}>
+      <Text style={s.prompt}>{isRegister ? 'Already registered? ' : 'New here? '}<Text style={s.link}>{isRegister ? 'Sign in' : 'Create account'}</Text></Text>
+    </Pressable>
+  </LoginShell>
 }
+
+export default function Login() {
+  return DEMO_LOGIN_ENABLED ? <DemoLogin /> : <AccountLogin />
+}
+
+const s = StyleSheet.create({
+  recovery: { minHeight: 48, justifyContent: 'center', alignSelf: 'flex-end', marginTop: -12, marginBottom: -8 },
+  switchAccount: { minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingTop: 4, borderTopWidth: 1, borderColor: colors.line },
+  prompt: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 21, color: colors.muted, textAlign: 'center' },
+  link: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.blue },
+})

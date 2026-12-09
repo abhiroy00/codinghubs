@@ -10,8 +10,14 @@
     ],
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F9FC",
+    "icon": "./assets/images/icon.png",
     "android": {
-      "package": "in.codinghubs.learn"
+      "package": "in.codinghubs.learn",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#153B73"
+      }
     },
     "ios": {
       "bundleIdentifier": "in.codinghubs.learn",
@@ -30,7 +36,17 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
-      ]
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo-wide.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#F7F9FC"
+        }
+      ],
+      "expo-font"
     ]
   }
 }

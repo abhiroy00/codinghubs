@@ -1,30 +1,92 @@
 import { useQuery } from '@tanstack/react-query'
-import { useRouter } from 'expo-router'
-import { Text, View } from 'react-native'
+import { useRouter, type Href } from 'expo-router'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { AppHeader } from '../../../src/app-header'
 import { useAuth } from '../../../src/auth'
-import { EnrollmentCard } from '../../../src/EnrollmentCard'
-import { enrollments } from '../../../src/learning'
-import { Button, Screen, Status, styles } from '../../../src/ui'
+import { enrollmentTarget } from '../../../src/course-navigation'
+import { DEMO_LOGIN_ENABLED } from '../../../src/demo-mode'
+import { demoClass, homeClass } from '../../../src/home-class'
+import { HomeClassBanner } from '../../../src/HomeClassBanner'
+import { Icon } from '../../../src/icons'
+import { catalog, enrollments } from '../../../src/learning'
+import type { IconName } from '../../../src/theme'
+import { useLearningRefresh } from '../../../src/use-learning-refresh'
+import { colors, fonts, Screen, Status } from '../../../src/ui'
+
+const shortcuts: { label: string; icon: IconName; href: Href; tint: string }[] = [
+  { label: 'Practice', icon: 'bolt', href: '/practice', tint: colors.accentTint },
+  { label: 'Projects', icon: 'code', href: '/projects', tint: colors.blueTint },
+  { label: 'Downloads', icon: 'download', href: '/downloads', tint: '#EAF6EF' },
+]
 
 export default function Home() {
-  const { user } = useAuth()
   const router = useRouter()
+  const { user } = useAuth()
+  useLearningRefresh()
   const learning = useQuery({ queryKey: ['enrollments'], queryFn: enrollments })
-  const resume = learning.data?.find(entry => entry.availability === 'ready')
-  return <Screen>
-    <Text style={styles.title} accessibilityRole="header">Hi, {user?.first_name || user?.username}</Text>
-    <Button label="Classes & notifications" secondary onPress={() => router.push('/notifications')} />
-    <Button label="Certificates" secondary onPress={() => router.push('/certificates')} />
-    <Button label="Payments" secondary onPress={() => router.push('/payments')} />
-    <Status pending={learning.isPending} error={learning.error} retry={() => void learning.refetch()} />
-    {resume ? <>
-      <Text style={styles.heading} accessibilityRole="header">Continue learning</Text>
-      <EnrollmentCard entry={resume} />
-    </> : learning.data && <View style={styles.card}>
-      <Text style={styles.heading}>Start learning</Text>
-      <Text style={styles.text}>{learning.data.length ? 'Published lessons will appear here when your course is ready.' : 'Find a learning path in the catalog.'}</Text>
-      <Button label="Browse catalog" onPress={() => router.push('/catalog')} />
-    </View>}
-    <Button label="View my courses" secondary onPress={() => router.push('/courses')} />
+  const courses = useQuery({ queryKey: ['catalog'], queryFn: catalog })
+  const featured = homeClass(courses.data ?? [], learning.data ?? [])
+  const demo = DEMO_LOGIN_ENABLED && !!user && user.id < 0
+  const resume = learning.data?.find(entry => enrollmentTarget(entry))
+  const target = resume && enrollmentTarget(resume)
+  const refreshing = [courses, learning].some(query => query.isFetching && !query.isPending)
+  const openClass = () => {
+    if (demo) router.push('/sample-class')
+    else if (featured) router.push({ pathname: '/series/[course]', params: { course: featured.slug } })
+  }
+  return <Screen topInset bottomInset={false} refreshing={refreshing} onRefresh={() => { void courses.refetch(); void learning.refetch() }}>
+    <AppHeader compact />
+    <View style={s.greeting}>
+      <View style={s.greetingText}><Text style={s.hello}>Hi, {user?.first_name || 'learner'}</Text><Text accessibilityRole="header" style={s.title}>Ready to learn?</Text></View>
+      <Pressable accessibilityRole="button" accessibilityLabel="Search courses" onPress={() => router.push('/catalog')} style={s.search}><Icon name="search" size={23} color={colors.brand} /></Pressable>
+    </View>
+    {(demo || featured) && <HomeClassBanner title={demo ? demoClass.title : featured!.title} demo={demo} onPress={openClass} />}
+    <Status pending={!demo && courses.isPending} error={courses.error} retry={() => { void courses.refetch() }} />
+    {resume && target && <Pressable accessibilityRole="button" accessibilityLabel={`Continue learning ${resume.course_title}`} onPress={() => router.push(target)} style={s.resume}>
+      <View style={s.resumeIcon}><Icon name="auto_stories" size={23} color={colors.blue} /></View>
+      <View style={s.resumeBody}><Text style={s.resumeLabel}>Continue learning</Text><Text style={s.resumeTitle} numberOfLines={1}>{resume.course_title}</Text></View>
+      <Icon name="arrow_forward" size={20} color={colors.blue} />
+    </Pressable>}
+    <Status error={learning.error} retry={() => { void learning.refetch() }} />
+    <View style={s.shortcuts}>{shortcuts.map(item => <Pressable key={item.label} accessibilityRole="button" onPress={() => router.push(item.href)} style={s.shortcut}>
+      <View style={[s.shortcutIcon, { backgroundColor: item.tint }]}><Icon name={item.icon} color={colors.brand} size={23} /></View>
+      <Text style={s.shortcutLabel}>{item.label}</Text>
+    </Pressable>)}</View>
+    <View style={s.section}>
+      <View style={s.sectionHeading}><Text accessibilityRole="header" style={s.heading}>Explore courses</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="View all courses" onPress={() => router.push('/catalog')} style={s.viewAll}><Text style={s.link}>View all</Text><Icon name="arrow_forward" color={colors.blue} size={17} /></Pressable>
+      </View>
+      {(courses.data ?? []).slice(0, 3).map((course, index) => <Pressable key={course.slug} accessibilityRole="button" accessibilityLabel={`View ${course.title}`} onPress={() => router.push({ pathname: '/course/[course]', params: { course: course.slug } })} style={s.course}>
+        <View style={[s.courseArt, { backgroundColor: index % 2 ? colors.blueTint : colors.accentTint }]}><Icon name={course.video_count ? 'play_circle' : 'code'} size={27} color={colors.brand} /></View>
+        <View style={s.resumeBody}><Text style={s.courseTitle} numberOfLines={2}>{course.title}</Text><Text style={s.courseMeta}>{course.category || 'Course'}{course.video_count > 0 ? ` · ${course.video_count} videos` : ''}</Text></View>
+        <Icon name="chevron_right" size={22} color={colors.muted} />
+      </Pressable>)}
+      {courses.data?.length === 0 && <Text style={s.hello}>Courses are on their way. Pull down to refresh.</Text>}
+    </View>
   </Screen>
 }
+const s = StyleSheet.create({
+  greeting: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 },
+  greetingText: { flex: 1, gap: 4 },
+  hello: { color: colors.muted, fontFamily: fonts.sans, fontSize: 13, lineHeight: 20 },
+  title: { color: colors.ink, fontFamily: fonts.sansSemiBold, fontSize: 25, lineHeight: 32, letterSpacing: -.6 },
+  search: { width: 48, height: 48, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  resume: { minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+  resumeIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
+  resumeBody: { flex: 1, gap: 4 },
+  resumeLabel: { color: colors.blue, fontFamily: fonts.sansSemiBold, fontSize: 11, lineHeight: 16 },
+  resumeTitle: { color: colors.ink, fontFamily: fonts.sansMedium, fontSize: 13, lineHeight: 20 },
+  shortcuts: { flexDirection: 'row', gap: 12, paddingVertical: 4 },
+  shortcut: { flex: 1, alignItems: 'center', gap: 8, paddingVertical: 8 },
+  shortcutIcon: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  shortcutLabel: { color: colors.ink, fontFamily: fonts.sansMedium, fontSize: 12, lineHeight: 18 },
+  section: { gap: 10 },
+  sectionHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  heading: { color: colors.ink, fontFamily: fonts.sansSemiBold, fontSize: 19, lineHeight: 26, letterSpacing: -.4 },
+  viewAll: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  link: { color: colors.blue, fontFamily: fonts.sansMedium, fontSize: 12 },
+  course: { minHeight: 84, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 14 },
+  courseArt: { width: 54, height: 58, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  courseTitle: { color: colors.ink, fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20 },
+  courseMeta: { color: colors.muted, fontFamily: fonts.sans, fontSize: 11, lineHeight: 17 },
+})
