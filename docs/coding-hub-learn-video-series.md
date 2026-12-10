@@ -25,8 +25,9 @@ The Android and iOS app has the same series screen, opened from the catalog or a
 ## Rules the server enforces
 
 - `GET /api/learning/courses/{slug}/videos/` returns the series. It requires sign-in and course access. A locked video's YouTube ID is not returned.
-- `POST /api/learning/videos/{id}/progress/` records `{"position": seconds}`. It rejects a locked video. Watched time advances only through continuous playback: each report may add at most twice the wall time since the previous report, capped at 30 seconds, plus 5 seconds. Seeking ahead does not count, and the player returns the learner to the furthest watched point.
+- `POST /api/learning/videos/{id}/progress/` records `{"position": seconds}`. It rejects a locked video. Watched time advances only through continuous playback: each report may add at most twice the wall time since the previous report, capped at 30 seconds, plus 5 seconds. Seeking ahead does not count. The player resumes at the last accepted position while the server keeps the furthest watched point as the skip guard.
 - A video is complete at 90 percent watched. Completing every published video issues one certificate with the learner's account name and the course title. It appears under **Certificates** with PDF download and public verification.
+- The LMS video player retains YouTube's available keyboard, fullscreen and playback-speed controls, and offers explicit Previous/Next lesson actions. Next stays disabled until the API unlocks that episode; previous episodes remain available for review.
 - Staff can revoke or reissue the certificate through the existing certificate admin. Revocation does not trigger another automatic issue. Ask learners to set their full name on the Profile page before they finish a series, because it appears on the certificate.
 
 ## Limits

@@ -1,6 +1,6 @@
 # Coding Hub platform — project status
 
-Last updated: 6 December 2026.
+Last updated: 10 December 2026.
 
 ## Current phase
 
@@ -53,6 +53,7 @@ Streaks count local days (Asia/Kolkata) with a lesson part, quiz, assignment sub
 | --- | --- |
 | Phase 16 pilot readiness in Django admin, pilot rehearsal test, post-launch guide | Focused pilot test and PostgreSQL CI passed. Merged in PR #29. |
 | Video series: ordered YouTube videos, sequential unlock, server-checked watch progress, automatic certificate (backend, web, mobile) | Focused tests and Android and iOS bundle exports passed. Merged in PR #29. Real-device check pending. |
+| My Courses and LMS video-player refinement | Local implementation: learner-scoped saved activity and course metadata in the existing My Learning API; recent-activity cards, status/search filters, grid/list layout, saved-position resume, and Previous/Next video navigation. No new model, endpoint or migration. Post-change verification: 693 backend tests pass (10 skipped), 85 frontend tests pass, TypeScript/build pass, no migration drift, and local Chrome sign-in/My Courses smoke passes. Native device check pending. Google sign-in is not authorized for the local origin; password sign-in works. |
 
 ## Open decisions
 

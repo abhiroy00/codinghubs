@@ -26,6 +26,9 @@ export interface Enrollment {
   course_title: string
   course_slug?: string
   learning_course_slug: string | null
+  category?: string
+  effort_hours?: number | null
+  last_activity_at?: string | null
   availability: 'ready' | 'materials_pending' | 'access_unavailable'
   resume_lesson_slug: string | null
   progress: { published_lessons: number; completed_lessons: number } | null
@@ -73,18 +76,29 @@ const STATUS_LABEL: Record<CourseStatus, string> = {
   'not-started': 'Not started', 'in-progress': 'In progress', completed: 'Completed', unavailable: 'Not available yet',
 }
 
+export function formatActivityDate(value: string) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'medium', timeStyle: 'short',
+  }).format(date)
+}
+
 function MyCourseCard({ entry }: { entry: Enrollment }) {
   const destination = enrollmentStudyLink(entry)
   const status = courseStatus(entry)
   const { done, total, percent } = enrollmentProgress(entry)
   const videos = !!entry.video_series?.published_videos
   return <article className="lp-my-course">
-    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title)} />
+    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} />
     <div className="lp-my-course-body">
       <span className={`lp-status lp-status-${status}`}>{STATUS_LABEL[status]}</span>
       <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
       {entry.availability === 'ready' ? <>
-        <p className="lp-muted">{videos ? 'Video course' : 'Lessons'} · {done} of {plural(total, videos ? 'item' : 'lesson')} complete</p>
+        <p className="lp-course-facts">
+          {entry.category && <span>{entry.category}</span>}
+          {entry.effort_hours ? <span>About {entry.effort_hours} hours</span> : null}
+          <span>{done} of {plural(total, videos ? 'item' : 'lesson')} complete</span>
+        </p>
         <progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} />
       </> : <p className="lp-muted">{entry.availability === 'access_unavailable' ? 'Your access to this course is not active.' : 'Course materials are being prepared.'}</p>}
     </div>
@@ -93,7 +107,7 @@ function MyCourseCard({ entry }: { entry: Enrollment }) {
   </article>
 }
 
-function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<Dashboard>> }) {
+export function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<Dashboard>> }) {
   const [page, setPage] = useState(1)
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<CourseStatus | ''>('')
@@ -101,6 +115,8 @@ function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<
   const courses = usePortalData<Page<Enrollment>>(`/lms/v1/my-learning/?page=${page}`)
   const rows = (courses.data?.results ?? []).filter(entry => (!status || courseStatus(entry) === status)
     && entry.course_title.toLowerCase().includes(query.trim().toLowerCase()))
+  const recentlyActive = rows.filter(entry => entry.last_activity_at && enrollmentStudyLink(entry))
+    .sort((a, b) => Date.parse(b.last_activity_at!) - Date.parse(a.last_activity_at!)).slice(0, 3)
   return <div className="lp-page">
     <div className="lp-heading">
       <div><h1>My courses</h1><p className="lp-muted">Everything you are enrolled in, with your progress.</p></div>
@@ -123,6 +139,24 @@ function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<
           <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} title="List"><PortalIcon name="list" /><span className="sr-only">List view</span></button>
         </div>
       </div>
+      {recentlyActive.length > 0 && <section className="lp-recent-learning" aria-labelledby="lp-recent-heading">
+        <div className="lp-recent-heading"><div><h2 id="lp-recent-heading">Recently accessed</h2><p className="lp-muted">Pick up from your latest saved learning activity.</p></div></div>
+        <div className="lp-recent-grid">{recentlyActive.map(entry => {
+          const destination = enrollmentStudyLink(entry)!
+          const { done, total, percent } = enrollmentProgress(entry)
+          const videos = !!entry.video_series?.published_videos
+          return <article className="lp-recent-course" key={entry.enrollment_id}>
+            <img src={courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} alt="" loading="lazy" />
+            <div className="lp-recent-course-body">
+              <span className="lp-status">{STATUS_LABEL[courseStatus(entry)]}</span>
+              <h3><Link to={destination}>{entry.course_title}</Link></h3>
+              <p className="lp-muted">Last activity · <time dateTime={entry.last_activity_at!}>{formatActivityDate(entry.last_activity_at!)}</time></p>
+              <div className="lp-recent-progress"><span>{done} of {plural(total, videos ? 'video' : 'lesson')} · {percent}%</span><progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} /></div>
+              <Link className="lp-course-cta" to={destination}>{done ? 'Continue learning' : 'Start learning'} <PortalIcon name="arrow" /></Link>
+            </div>
+          </article>
+        })}</div>
+      </section>}
       {rows.length ? <div className={view === 'grid' ? 'lp-my-grid' : 'lp-my-list'}>{rows.map(entry => <MyCourseCard key={entry.enrollment_id} entry={entry} />)}</div>
         : <p className="lp-empty-line">No courses match these filters.</p>}
       {(courses.data.previous || courses.data.next) && <nav className="lp-actions" aria-label="Course pages">

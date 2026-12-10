@@ -4,13 +4,14 @@ import { api } from '../../frontend/src/lib/api'
 import { RequestStatus, usePortalData } from './portal-data'
 import { PortalIcon } from './portal-visuals'
 
-interface Video {
+export interface Video {
   id: number
   number: number
   title: string
   summary: string
   duration_seconds: number
   watched_seconds: number
+  last_position: number
   completed: boolean
   unlocked: boolean
   youtube_id: string | null
@@ -118,11 +119,11 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
         videoId: video.youtube_id!,
         width: '100%',
         height: '100%',
-        playerVars: { autoplay: Number(autoPlay), rel: 0, playsinline: 1, modestbranding: 1, origin: window.location.origin },
+        playerVars: { autoplay: Number(autoPlay), controls: 1, fs: 1, disablekb: 0, rel: 0, playsinline: 1, modestbranding: 1, origin: window.location.origin },
         events: {
           onReady: ({ target }) => {
             setReady(true)
-            if (!completed.current && furthest.current > 0) target.seekTo(furthest.current, true)
+            if (!completed.current && video.last_position > 0) target.seekTo(video.last_position, true)
           },
           onError: () => { stop(); setUnavailable(true) },
           onStateChange: ({ data }) => {
@@ -177,6 +178,9 @@ export function useSeriesPlayback(initial: Series, episode = 0) {
 function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }) {
   const { series, current, select, error, report } = useSeriesPlayback(initial, episode)
   const { completed, total } = series.progress
+  const currentIndex = current ? series.videos.findIndex(video => video.id === current.id) : -1
+  const previous = series.videos[currentIndex - 1]
+  const next = series.videos[currentIndex + 1]
 
   return <div className="lp-page lp-watch-page">
     <div className="lp-heading">
@@ -195,6 +199,14 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
             </label>
             <progress id="video-progress" max={current.duration_seconds} value={current.watched_seconds} />
             {current.summary && <p>{current.summary}</p>}
+            <nav className="lp-player-nav" aria-label="Lesson navigation">
+              <button className="lp-button lp-secondary" type="button" disabled={!previous?.unlocked} onClick={() => previous && select(previous.id)}>
+                <PortalIcon name="chevron" /> Previous lesson
+              </button>
+              <button className="lp-button" type="button" disabled={!next?.unlocked} onClick={() => next && select(next.id)}>
+                Next lesson <PortalIcon name="arrow" />
+              </button>
+            </nav>
           </> : <p className="lp-panel">Finish the previous video to unlock this one.</p>}
         </section>
         <nav className="lp-panel lp-playlist" aria-label="Videos in this series">

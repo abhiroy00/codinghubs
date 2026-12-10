@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from django.db.models import F
+from django.db.models import F, Max
 from rest_framework import permissions
 from rest_framework.pagination import PageNumberPagination
 
@@ -16,7 +16,7 @@ class MyLearningView(PrivateLearningView):
 
     def get(self, request):
         enrollments = list(Enrollment.objects.filter(user=request.user).select_related(
-            'course__learning_course',
+            'course__learning_course', 'course__category',
         ).order_by('-enrolled_at', '-pk'))
         pagination = PageNumberPagination()
         pagination.page_size = 25
@@ -33,10 +33,13 @@ class MyLearningView(PrivateLearningView):
                 'course_slug': enrollment.course.slug,
                 'course_title': enrollment.course.name,
                 'learning_course_slug': learning.slug if learning else None,
+                'category': learning.category if learning else enrollment.course.category.name,
+                'effort_hours': learning.effort_hours if learning else None,
                 'availability': 'materials_pending',
                 'resume_lesson_slug': None,
                 'progress': None,
                 'video_series': None,
+                'last_activity_at': None,
             }
             payload.append(item)
             if enrollment.pk not in eligible:
@@ -66,9 +69,22 @@ class MyLearningView(PrivateLearningView):
             ).values_list('video__course_id', flat=True):
                 watched[course_id] += 1
             for course_id, item in ready.items():
+                history = current_progress[course_id]
+                if history:
+                    item['last_activity_at'] = history[0].updated_at
                 if videos[course_id]:
                     item.update(availability='ready', video_series={
                         'published_videos': videos[course_id], 'completed_videos': watched[course_id]})
+            video_activity = VideoProgress.objects.filter(
+                user=request.user, video__course_id__in=ready, video__is_published=True,
+            ).values('video__course_id').annotate(last_activity=Max('reported_at'))
+            for row in video_activity:
+                course_id = row['video__course_id']
+                last_activity = row['last_activity']
+                if last_activity and (not ready[course_id]['last_activity_at'] or last_activity > ready[course_id]['last_activity_at']):
+                    ready[course_id]['last_activity_at'] = last_activity
+
+            for course_id, item in ready.items():
                 if not lessons[course_id]:
                     continue
                 history = current_progress[course_id]
@@ -102,12 +118,17 @@ class MyLearningView(PrivateLearningView):
                 video__is_published=True, completed_at__isnull=False,
             ).values_list('video__course_id', flat=True):
                 completed_counts[course_id] += 1
+            last_activity = dict(VideoProgress.objects.filter(
+                user=request.user, video__course__in=started_courses, video__is_published=True,
+            ).values('video__course_id').annotate(last_activity=Max('reported_at')).values_list('video__course_id', 'last_activity'))
             for course in started_courses:
                 payload.append({
                     'enrollment_id': -course.pk,
                     'course_slug': course.slug,
                     'course_title': course.title,
                     'learning_course_slug': course.slug,
+                    'category': course.category,
+                    'effort_hours': course.effort_hours,
                     'availability': 'ready',
                     'resume_lesson_slug': None,
                     'progress': None,
@@ -115,6 +136,7 @@ class MyLearningView(PrivateLearningView):
                         'published_videos': published_counts[course.pk],
                         'completed_videos': completed_counts[course.pk],
                     },
+                    'last_activity_at': last_activity.get(course.pk),
                 })
 
         page = pagination.paginate_queryset(payload, request)

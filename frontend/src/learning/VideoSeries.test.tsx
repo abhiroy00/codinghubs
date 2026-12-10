@@ -1,0 +1,44 @@
+import { render, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Player, type Video } from '../../../lms/src/VideoSeries'
+
+describe('LMS video player', () => {
+  afterEach(() => {
+    delete window.YT
+    delete window.onYouTubeIframeAPIReady
+  })
+
+  it('resumes from the last saved position while retaining native YouTube controls', async () => {
+    const player = {
+      getCurrentTime: vi.fn(() => 40),
+      seekTo: vi.fn(),
+      destroy: vi.fn(),
+    }
+    const construct = vi.fn(function (_element: HTMLElement, options: ConstructorParameters<NonNullable<typeof window.YT>['Player']>[1]) {
+      options.events.onReady({ target: player })
+      return player
+    })
+    window.YT = { Player: construct as unknown as NonNullable<typeof window.YT>['Player'] }
+
+    const video: Video = {
+      id: 1,
+      number: 1,
+      title: 'Introduction',
+      summary: '',
+      duration_seconds: 300,
+      watched_seconds: 80,
+      last_position: 40,
+      completed: false,
+      unlocked: true,
+      youtube_id: 'abcdefghijk',
+    }
+    const { unmount } = render(<Player video={video} onReport={vi.fn().mockResolvedValue(undefined)} />)
+
+    await waitFor(() => expect(player.seekTo).toHaveBeenCalledWith(40, true))
+    const playerVars = construct.mock.calls[0][1].playerVars
+    expect(playerVars.controls).toBe(1)
+    expect(playerVars.fs).toBe(1)
+    expect(playerVars.disablekb).toBe(0)
+    unmount()
+  })
+})

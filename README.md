@@ -17,25 +17,31 @@ details and what's left before going live with real payments.
 
 The engineering academy adds `/learn/`, course-scoped lesson workspaces and `/visual-lab/` while preserving existing interview-preparation and commerce pages. Research/PDF tools are available under the custom admin's Learning platform section. See [academy implementation and setup](docs/academy-implementation.md) for migrations, non-publishing seeds, worker configuration, validation and remaining release requirements. Roadmap entries are not claims that every lesson is already authored or reviewed.
 
-**Backend** (Django, port 8000):
+**Backend** (Django, port 8000; run from the repository root in PowerShell):
 
-```bash
-cd backend
-.venv/Scripts/activate        # already created; or: python -m venv .venv
-pip install -r requirements.txt
-cp .env.example .env          # fill in Razorpay keys (see below)
-python manage.py migrate
-python manage.py seed_courses # seeds categories/courses with PLACEHOLDER prices
-python manage.py createsuperuser
-python manage.py runserver 127.0.0.1:8000
+```powershell
+# First-time setup only. Use the Python version configured for this repository.
+py -3.14 -m venv backend/.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+
+# Start the isolated development PostgreSQL service (Docker required).
+docker compose -p codinghubs-dev -f docker-compose.dev.yml up -d --wait
+$env:DATABASE_URL = 'postgresql://codinghubs_dev:codinghubs_local@127.0.0.1:5433/codinghubs_dev'
+$env:DEBUG = 'true'
+Set-Location backend
+.venv\Scripts\python.exe manage.py migrate
+.venv\Scripts\python.exe manage.py seed_courses # optional; seeds placeholder priced catalog courses
+.venv\Scripts\python.exe manage.py createsuperuser # optional; staff access only
+.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
+
+The PostgreSQL service binds to loopback and uses a separate development volume. Its credentials above are local-only. To use SQLite instead, omit `DATABASE_URL`; review pending migrations before applying them to any database with existing data. LMS sign-in and learning do not need Razorpay credentials; configure test keys only when specifically testing checkout. See [the backend setup guide](docs/coding-hub-learn-backend.md) for details.
 
 **Frontend** (Vite, port 5173, proxies `/api` to the backend):
 
 ```bash
 cd frontend
-npm install
-cp .env.example .env
+npm ci
 npm run dev
 ```
 

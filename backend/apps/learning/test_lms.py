@@ -1,3 +1,4 @@
+from datetime import timedelta
 from uuid import uuid4
 
 from django.contrib.auth import get_user_model
@@ -115,6 +116,15 @@ class CoreLMSTests(TestCase):
         self.assertIsNone(unmapped['progress'])
         self.assertEqual(published['resume_lesson_slug'], self.first.slug)
         self.assertEqual(published['progress'], {'published_lessons': 2, 'completed_lessons': 0})
+        self.assertEqual(published['effort_hours'], self.course.effort_hours)
+        activity_progress = Progress.objects.create(user=self.student, concept=self.first, version=1, best_score=100)
+        published = self.api.get(path).json()['results'][1]
+        self.assertIsNotNone(published['last_activity_at'])
+        student_activity = published['last_activity_at']
+        Progress.objects.create(user=self.other, concept=self.second, version=2, best_score=100)
+        Progress.objects.filter(user=self.other, concept=self.second).update(updated_at=timezone.now() + timedelta(days=1))
+        self.assertEqual(self.api.get(path).json()['results'][1]['last_activity_at'], student_activity)
+        activity_progress.delete()
         Progress.objects.filter(user=self.student, concept=self.second).update(
             version=2, parts=list(empty_content()), best_score=80,
         )
@@ -126,6 +136,7 @@ class CoreLMSTests(TestCase):
         published = self.api.get(path).json()['results'][1]
         self.assertEqual(published['availability'], 'access_unavailable')
         self.assertIsNone(published['resume_lesson_slug'])
+        self.assertIsNone(published['last_activity_at'])
 
     def test_staff_can_publish_a_complete_course_and_search_catalog(self):
         self.course.is_active = False

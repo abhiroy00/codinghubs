@@ -91,6 +91,7 @@ class VideoSeriesTests(TestCase):
         self.assertIsNone(data['certificate'])
         learning = self.api.get(reverse('my-learning')).json()['results'][0]
         self.assertEqual((learning['availability'], learning['video_series']), ('ready', {'published_videos': 2, 'completed_videos': 1}))
+        self.assertIsNotNone(learning['last_activity_at'])
 
         data = self.watch(self.second).json()
         self.assertEqual(data['progress'], {'completed': 2, 'total': 2})
