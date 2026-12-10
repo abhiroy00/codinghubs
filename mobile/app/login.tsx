@@ -56,7 +56,7 @@ function AccountLogin({ onDemo }: { onDemo?: () => void }) {
 
   return <LoginShell register={isRegister}>
     {!isRegister && <GoogleSignIn disabled={busy} onCredential={credential => void signInWithGoogle(credential)} />}
-    <Field label="Username" autoCapitalize="none" autoComplete="username" autoCorrect={false}
+    <Field label="Email or username" keyboardType="email-address" autoCapitalize="none" autoComplete="username" autoCorrect={false}
       value={username} onChangeText={setUsername} editable={!busy} />
     {isRegister && <Field label="Email" keyboardType="email-address" autoComplete="email" autoCapitalize="none"
       value={email} onChangeText={setEmail} editable={!busy} />}
