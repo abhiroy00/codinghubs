@@ -7,6 +7,7 @@ const user = {
   email: "asha@gmail.com",
   phone: "",
   date_joined: "",
+  has_password: false,
   avatar_url: "https://lh3.googleusercontent.com/a/test-photo",
 };
 test.beforeEach(async ({ page, context }) => {
@@ -38,6 +39,24 @@ test.beforeEach(async ({ page, context }) => {
     route.fulfill({ json: [] }),
   );
 });
+
+test("Google-only learner can create and save a password in Security", async ({ page }) => {
+  let saved: Record<string, string> | undefined;
+  await page.route("**/api/auth/password/", async (route) => {
+    saved = route.request().postDataJSON();
+    await route.fulfill({ json: { detail: "Your password has been saved." } });
+  });
+  await page.goto("/my-account?section=security");
+  await expect(page.getByRole("heading", { name: "Security" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Create a password" })).toBeVisible();
+  await expect(page.getByLabel("Current password")).toHaveCount(0);
+  await page.getByLabel("New password", { exact: true }).fill("SafePassphrase729!");
+  await page.getByLabel("Confirm new password", { exact: true }).fill("SafePassphrase729!");
+  await page.getByRole("button", { name: "Save password" }).click();
+  await expect(page.getByRole("status")).toHaveText("Your password has been saved.");
+  expect(saved).toEqual({ current_password: "", new_password: "SafePassphrase729!", confirm_password: "SafePassphrase729!" });
+});
+
 test("photo replaces Login and account disclosure navigates and closes with keyboard", async ({
   page,
 }) => {

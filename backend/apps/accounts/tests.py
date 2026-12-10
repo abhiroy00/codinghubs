@@ -8,6 +8,8 @@ from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
 from apps.accounts import views
+from apps.accounts.models import LoginSession
+from apps.accounts.sessions import digest
 
 User = get_user_model()
 
@@ -119,6 +121,59 @@ class PasswordResetTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.user.refresh_from_db()
         self.assertTrue(self.user.check_password('OldStrongPass123'))
+
+
+class PasswordChangeTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(username='google-learner', email='learner@example.com')
+        self.client.force_authenticate(self.user)
+
+    def test_google_only_account_can_create_a_password_and_keeps_current_session(self):
+        current_session = LoginSession.objects.create(user=self.user, token_hash=digest('current-session-secret'))
+        other_session = LoginSession.objects.create(user=self.user, token_hash=digest('other-session-secret'))
+        self.client.cookies['ch_session'] = 'current-session-secret'
+        response = self.client.post('/api/auth/password/', {
+            'new_password': 'NewStrongPass456', 'confirm_password': 'NewStrongPass456',
+        }, format='json')
+        self.assertEqual(response.status_code, 200, response.content)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password('NewStrongPass456'))
+        self.assertTrue(self.client.get('/api/auth/me/').data['has_password'])
+        self.assertTrue(LoginSession.objects.filter(pk=current_session.pk).exists())
+        self.assertFalse(LoginSession.objects.filter(pk=other_session.pk).exists())
+
+    def test_existing_password_requires_correct_current_password(self):
+        self.user.set_password('OldStrongPass123')
+        self.user.save(update_fields=['password'])
+        response = self.client.post('/api/auth/password/', {
+            'current_password': 'wrong', 'new_password': 'NewStrongPass456',
+            'confirm_password': 'NewStrongPass456',
+        }, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password('OldStrongPass123'))
+
+    def test_existing_password_can_be_changed_with_the_correct_current_password(self):
+        self.user.set_password('OldStrongPass123')
+        self.user.save(update_fields=['password'])
+        response = self.client.post('/api/auth/password/', {
+            'current_password': 'OldStrongPass123', 'new_password': 'NewStrongPass456',
+            'confirm_password': 'NewStrongPass456',
+        }, format='json')
+        self.assertEqual(response.status_code, 200, response.content)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password('NewStrongPass456'))
+
+    def test_password_must_match_confirmation_and_pass_django_validators(self):
+        for payload in [
+            {'new_password': 'NewStrongPass456', 'confirm_password': 'DifferentStrongPass789'},
+            {'new_password': '123', 'confirm_password': '123'},
+        ]:
+            response = self.client.post('/api/auth/password/', payload, format='json')
+            self.assertEqual(response.status_code, 400)
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.has_usable_password())
 
 
 class AccountDataTests(TestCase):

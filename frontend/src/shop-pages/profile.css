@@ -71,6 +71,9 @@
 .pf-btn-danger:hover:not(:disabled) { background: #fef2f2; border-color: #991b1b; }
 
 .pf-card { display: grid; gap: 0.6rem; justify-items: start; padding: 1.3rem 1.4rem; border: 1px solid var(--pf-line); border-radius: 12px; }
+.pf-password-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 1rem; width: 100%; margin-top: 0.5rem; }
+.pf-password-form .pf-btn { justify-self: start; }
+.pf-password-form .pf-btn-primary { min-height: 54px; }
 .pf-card h3 { margin: 0; color: var(--pf-text); font: 600 1.08rem var(--f-head); }
 .pf-card p { margin: 0; color: var(--pf-muted); line-height: 1.6; }
 .pf-danger { border-color: #fecaca; }
@@ -93,6 +96,8 @@
 }
 @media (max-width: 600px) {
   .pf-grid { grid-template-columns: 1fr; }
+  .pf-password-form { grid-template-columns: 1fr; }
+  .pf-password-form .pf-btn-primary { width: 100%; }
   .pf-head { flex-direction: column; }
   .pf-actions .pf-btn-primary { width: 100%; }
 }

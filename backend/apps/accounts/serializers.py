@@ -8,10 +8,15 @@ User = get_user_model()
 
 
 class UserSerializer(serializers.ModelSerializer):
+    has_password = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'phone', 'first_name', 'last_name', 'date_joined', 'avatar_url')
+        fields = ('id', 'username', 'email', 'phone', 'first_name', 'last_name', 'date_joined', 'avatar_url', 'has_password')
         read_only_fields = fields
+
+    def get_has_password(self, user):
+        return user.has_usable_password()
 
 
 PHONE_RE = re.compile(r'^\+?[0-9][0-9 ()-]{6,18}$')

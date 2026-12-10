@@ -815,6 +815,29 @@
         }
       }
     },
+    "/api/auth/password/": {
+      "post": {
+        "operationId": "setOrChangePassword",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["new_password", "confirm_password"],
+            "properties": {
+              "current_password": { "type": "string", "format": "password", "writeOnly": true },
+              "new_password": { "type": "string", "format": "password", "writeOnly": true },
+              "confirm_password": { "type": "string", "format": "password", "writeOnly": true }
+            }
+          } } }
+        },
+        "responses": {
+          "200": { "description": "Password saved; other sign-in sessions are revoked." },
+          "400": { "description": "Current password is incorrect or password validation failed." },
+          "401": { "description": "A valid access token is required." }
+        }
+      }
+    },
     "/api/auth/password-reset/": {
       "post": {
         "operationId": "requestPasswordReset",
@@ -1385,7 +1408,7 @@
       },
       "User": {
         "type": "object",
-        "required": ["id", "username", "email", "phone", "first_name", "last_name", "date_joined"],
+        "required": ["id", "username", "email", "phone", "first_name", "last_name", "date_joined", "has_password"],
         "properties": {
           "id": { "type": "integer" },
           "username": { "type": "string" },
@@ -1393,7 +1416,8 @@
           "phone": { "type": "string" },
           "first_name": { "type": "string" },
           "last_name": { "type": "string" },
-          "date_joined": { "type": "string", "format": "date-time" }
+          "date_joined": { "type": "string", "format": "date-time" },
+          "has_password": { "type": "boolean", "description": "Whether this account has a usable password credential." }
         }
       }
     }

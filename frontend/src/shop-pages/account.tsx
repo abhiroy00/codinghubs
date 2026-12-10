@@ -12,12 +12,10 @@ import { errorText } from './api'
 import './profile.css'
 
 const LearningDashboard = lazy(() => import('../pages/Dashboard').then(m=>({default:m.Dashboard})))
-const StudioPreferences = lazy(() => import('../studio/pages').then(m=>({default:m.Profile})))
-type Section = 'personal' | 'security' | 'data' | 'learning' | 'interview' | 'studio'
+type Section = 'personal' | 'security' | 'data' | 'learning' | 'interview'
 const SECTIONS: { id: Section; label: string; icon: string }[] = [
   {id:'learning',label:'Courses & progress',icon:'M3 3h18v18H3z'},
   {id:'interview',label:'Interview activity',icon:'M6 3h12v18l-6-4-6 4V3z'},
-  {id:'studio',label:'Studio preferences',icon:'M4 4h16v16H4z'},
   { id: 'personal', label: 'Personal Info', icon: 'M20 21v-2a7 7 0 0 0-14 0v2M17 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0' },
   { id: 'security', label: 'Security', icon: 'M6 11V8a6 6 0 1 1 12 0v3M5 11h14v10H5zM12 15v2' },
   { id: 'data', label: 'Your Data', icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
@@ -131,9 +129,29 @@ function PersonalInfo({ user, onSaved }: { user: User; onSaved: (u: User) => voi
   )
 }
 
-function Security({ user, onSignOut }: { user: User; onSignOut: () => void }) {
+function Security({ user, onSignOut, onPasswordSaved }: { user: User; onSignOut: () => void; onPasswordSaved: () => void }) {
   const [sending, setSending] = useState(false)
+  const [savingPassword, setSavingPassword] = useState(false)
+  const [passwordForm, setPasswordForm] = useState({ current_password: '', new_password: '', confirm_password: '' })
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
+  const [passwordMessage, setPasswordMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
+
+  async function savePassword(event: FormEvent) {
+    event.preventDefault()
+    if (savingPassword) return
+    setSavingPassword(true)
+    setPasswordMessage(null)
+    try {
+      await api.post('/auth/password/', passwordForm)
+      setPasswordForm({ current_password: '', new_password: '', confirm_password: '' })
+      setPasswordMessage({ kind: 'ok', text: 'Your password has been saved.' })
+      onPasswordSaved()
+    } catch (error) {
+      setPasswordMessage({ kind: 'error', text: errorText(error, 'Could not save your password. Please try again.') })
+    } finally {
+      setSavingPassword(false)
+    }
+  }
   async function sendReset() {
     if (!user.email) return
     setSending(true)
@@ -156,13 +174,28 @@ function Security({ user, onSignOut }: { user: User; onSignOut: () => void }) {
         </div>
       </header>
       <section className="pf-card">
-        <h3>Password</h3>
-        <p>We’ll email you a secure link to set a new password.</p>
-        {user.email ? (
+        <h3>{user.has_password ? 'Change password' : 'Create a password'}</h3>
+        <p>{user.has_password ? 'Enter your current password and choose a new one.' : `Create a password so you can also sign in with your ${user.email ? 'email or ' : ''}username.`}</p>
+        <form className="pf-password-form" onSubmit={savePassword}>
+          {user.has_password && <div className="pf-field">
+            <label htmlFor="pf-current-password">Current password</label>
+            <input id="pf-current-password" type="password" autoComplete="current-password" required value={passwordForm.current_password} onChange={event => setPasswordForm(current => ({ ...current, current_password: event.target.value }))} />
+          </div>}
+          <div className="pf-field">
+            <label htmlFor="pf-new-password">New password</label>
+            <input id="pf-new-password" type="password" autoComplete="new-password" minLength={8} required value={passwordForm.new_password} onChange={event => setPasswordForm(current => ({ ...current, new_password: event.target.value }))} />
+          </div>
+          <div className="pf-field">
+            <label htmlFor="pf-confirm-password">Confirm new password</label>
+            <input id="pf-confirm-password" type="password" autoComplete="new-password" minLength={8} required value={passwordForm.confirm_password} onChange={event => setPasswordForm(current => ({ ...current, confirm_password: event.target.value }))} />
+          </div>
+          <button type="submit" className="pf-btn pf-btn-primary" disabled={savingPassword || !passwordForm.new_password || !passwordForm.confirm_password || (user.has_password && !passwordForm.current_password)}>{savingPassword ? 'Saving…' : 'Save password'}</button>
+        </form>
+        {passwordMessage && <p className={`pf-status ${passwordMessage.kind}`} role={passwordMessage.kind === 'error' ? 'alert' : 'status'}>{passwordMessage.text}</p>}
+        {user.has_password && user.email ? <>
+          <p className="pf-note">Forgot your current password?</p>
           <button type="button" className="pf-btn pf-btn-ghost" disabled={sending} onClick={() => void sendReset()}>{sending ? 'Sending…' : 'Email me a reset link'}</button>
-        ) : (
-          <p className="pf-note">This account has no email address, so a reset link can’t be sent. <Link to="/#contact">Contact support</Link>.</p>
-        )}
+        </> : user.has_password && <p className="pf-note">To reset a forgotten password, <Link to="/#contact">contact support</Link>.</p>}
         {message && <p className={`pf-status ${message.kind}`} role={message.kind === 'error' ? 'alert' : 'status'}>{message.text}</p>}
       </section>
       <section className="pf-card">
@@ -275,9 +308,8 @@ export function MyAccount() {
           {section === 'learning' && <GuestProgressImport/>}
           {section === 'learning' && <Suspense fallback={<p role="status">Loading learning dashboard…</p>}><LearningDashboard embedded/></Suspense>}
           {section === 'interview' && <InterviewActivity/>}
-          {section === 'studio' && <Suspense fallback={<p role="status">Loading preferences…</p>}><StudioPreferences embedded/></Suspense>}
           {section === 'personal' && <PersonalInfo user={user} onSaved={updateUser} />}
-          {section === 'security' && <Security user={user} onSignOut={() => { void logout().then(() => navigate('/', { replace: true })) }} />}
+          {section === 'security' && <Security user={user} onPasswordSaved={() => updateUser({ ...user, has_password: true })} onSignOut={() => { void logout().then(() => navigate('/', { replace: true })) }} />}
           {section === 'data' && <YourData onDeleted={async () => { await logout(); navigate('/', { replace: true }) }} />}
         </section>
       </div>

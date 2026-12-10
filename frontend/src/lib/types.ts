@@ -7,6 +7,7 @@ export interface User {
   first_name: string
   last_name: string
   date_joined: string
+  has_password?: boolean
 }
 
 export interface Course {

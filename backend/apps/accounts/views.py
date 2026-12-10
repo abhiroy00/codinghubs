@@ -20,7 +20,7 @@ from rest_framework_simplejwt.settings import api_settings
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.serializers import TokenObtainSerializer
 from apps.batches.models import ExpoDevice
-from .sessions import browser_request, login_response, restore_session, end_session
+from .sessions import browser_request, digest, login_response, restore_session, end_session
 
 from .emails import send_password_reset
 from .google import GoogleTokenError, GoogleUnavailableError, verify_google_token
@@ -101,6 +101,40 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
     uid = serializers.CharField()
     token = serializers.CharField()
     password = serializers.CharField(write_only=True)
+
+
+class PasswordChangeSerializer(serializers.Serializer):
+    current_password = serializers.CharField(required=False, allow_blank=True, write_only=True, trim_whitespace=False)
+    new_password = serializers.CharField(write_only=True, trim_whitespace=False)
+    confirm_password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate(self, data):
+        user = self.context['request'].user
+        if user.has_usable_password():
+            if not data.get('current_password'):
+                raise serializers.ValidationError({'current_password': ['Enter your current password.']})
+            if not user.check_password(data['current_password']):
+                raise serializers.ValidationError({'current_password': ['Your current password is not correct.']})
+        if data['new_password'] != data['confirm_password']:
+            raise serializers.ValidationError({'confirm_password': ['The passwords do not match.']})
+        try:
+            validate_password(data['new_password'], user)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError({'new_password': list(exc.messages)}) from exc
+        return data
+
+
+class PasswordChangeView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        serializer = PasswordChangeSerializer(data=request.data, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        request.user.set_password(serializer.validated_data['new_password'])
+        request.user.save(update_fields=['password'])
+        session_secret = request.COOKIES.get('ch_session', '')
+        revoke_all_tokens(request.user, digest(session_secret) if session_secret else None)
+        return Response({'detail': 'Your password has been saved.'})
 
 
 class PasswordResetRequestView(APIView):
