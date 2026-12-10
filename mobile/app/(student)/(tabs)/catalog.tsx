@@ -11,7 +11,7 @@ import { adminCourseCatalog, catalog, type AdminCoursePage } from '../../../src/
 import { useAuth } from '../../../src/auth'
 import { discoveryCourses } from '../../../src/public-library'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
-import { Button, Screen, Status, colors, fonts, styles } from '../../../src/ui'
+import { Button, Screen, Status, colors, fonts } from '../../../src/ui'
 
 const collections: { value: ExploreCollection; label: string }[] = [
   { value: 'all', label: 'All' }, { value: 'video', label: 'Video' },

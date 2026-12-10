@@ -1,8 +1,30 @@
-import { useCallback, useRef } from 'react'
-import { ActivityIndicator, BackHandler, Linking, Text, View } from 'react-native'
+import { useCallback, useRef, type ComponentType, type ReactElement, type RefObject } from 'react'
+import { ActivityIndicator, BackHandler, Linking, Text, View, type StyleProp, type ViewStyle } from 'react-native'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
-import { WebView } from 'react-native-webview'
+import { WebView as NativeWebView } from 'react-native-webview'
 import { Button, colors, styles } from '../../src/ui'
+
+type WebViewHandle = InstanceType<typeof NativeWebView>
+type WebViewAdapterProps = {
+  ref: RefObject<WebViewHandle | null>
+  source: { uri: string }
+  style: StyleProp<ViewStyle>
+  originWhitelist: string[]
+  sharedCookiesEnabled: boolean
+  cacheEnabled: boolean
+  javaScriptEnabled: boolean
+  domStorageEnabled: boolean
+  startInLoadingState: boolean
+  renderLoading: () => ReactElement
+  renderError: (domain: string | undefined, code: number, description: string) => ReactElement
+  onNavigationStateChange: (state: { canGoBack: boolean }) => void
+  onShouldStartLoadWithRequest: (request: { url: string; isTopFrame: boolean }) => boolean
+  onOpenWindow: (event: { nativeEvent: { targetUrl: string } }) => void
+}
+
+// WebView 14's declaration currently resolves to `never` with this React Native type set.
+// Keep the adapter limited to the props this screen uses and preserve runtime behavior.
+const WebView = NativeWebView as unknown as ComponentType<WebViewAdapterProps>
 
 function codingHubsUrl(value?: string) {
   if (!value) return null
@@ -35,7 +57,7 @@ function Failed({ onRetry, label = 'Try again' }: { onRetry: () => void; label?:
 export default function WebContentScreen() {
   const { url: requestedUrl } = useLocalSearchParams<{ url?: string }>()
   const router = useRouter()
-  const web = useRef<WebView>(null)
+  const web = useRef<WebViewHandle>(null)
   const canGoBack = useRef(false)
   const source = codingHubsUrl(requestedUrl)
 
