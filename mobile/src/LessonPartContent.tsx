@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useRouter } from 'expo-router'
 import { Linking, Pressable, Text, TextInput, View } from 'react-native'
 import { useEvent } from 'expo'
 import { useVideoPlayer, VideoView } from 'expo-video'
@@ -11,10 +12,23 @@ import { SaveOfflineResource } from './offline-resource'
 import { Button, colors, styles } from './ui'
 
 export function ResourceLink({ title, url }: { title: string; url: string }) {
+  const router = useRouter()
   const [failed, setFailed] = useState(false)
   if (!/^https:\/\//i.test(url)) return null
   return <View style={styles.field}>
-    <Button label={title} secondary onPress={() => { setFailed(false); void Linking.openURL(url).catch(() => setFailed(true)) }} />
+    <Button label={title} secondary onPress={() => {
+      setFailed(false)
+      try {
+        const target = new URL(url)
+        if (['codinghubs.in', 'www.codinghubs.in'].includes(target.hostname.toLowerCase())) {
+          router.push({ pathname: '/web', params: { url: target.href } })
+        } else {
+          void Linking.openURL(url).catch(() => setFailed(true))
+        }
+      } catch {
+        setFailed(true)
+      }
+    }} />
     <SaveOfflineResource title={title} url={url} />
     {failed && <Text accessibilityRole="alert" style={styles.error}>The resource could not be opened.</Text>}
   </View>

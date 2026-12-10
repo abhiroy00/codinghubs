@@ -45,6 +45,7 @@
 .lp-playlist { justify-items: stretch; padding: var(--learn-space-4); }
 .lp-playlist ol { display: grid; gap: var(--learn-space-1); margin: 0; padding: 0; list-style: none; }
 .lp-playlist button { display: flex; gap: var(--learn-space-3); align-items: flex-start; width: 100%; min-height: var(--learn-target); padding: 10px; border: 1px solid transparent; border-radius: var(--learn-radius); background: none; color: var(--learn-ink); text-align: start; cursor: pointer; font: inherit; }
+.lp-video-thumbnail { flex: none; width: 96px; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; background: var(--learn-canvas); }
 .lp-playlist button:hover:not(:disabled), .lp-playlist button[aria-current='true'] { border-color: var(--learn-divider); background: var(--learn-canvas); }
 .lp-playlist button[aria-current='true'] { box-shadow: inset 3px 0 var(--learn-accent); }
 .lp-playlist button:disabled { color: var(--learn-muted); cursor: not-allowed; }

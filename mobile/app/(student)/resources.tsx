@@ -4,7 +4,7 @@ import { ResourceLink } from '../../src/LessonPartContent'
 import type { IconName } from '../../src/theme'
 import { Screen, colors, styles } from '../../src/ui'
 
-// The same website destinations linked from the web LMS. They open in the browser.
+// The same live website destinations linked from the web LMS. Coding Hubs pages open inside the app.
 const resources: { title: string; url: string; icon: IconName }[] = [
   { title: 'Interactive visual lab', url: 'https://codinghubs.in/visual-lab/', icon: 'auto_awesome' },
   { title: 'Interview preparation', url: 'https://codinghubs.in/interview/', icon: 'school' },
@@ -16,7 +16,7 @@ const resources: { title: string; url: string; icon: IconName }[] = [
 export default function LearningResourcesScreen() {
   return <Screen>
     <Text accessibilityRole="header" style={styles.title}>Learning resources</Text>
-    <Text style={styles.muted}>More from your LMS. These resources open on codinghubs.in.</Text>
+    <Text style={styles.muted}>More from your LMS. These pages stay current with codinghubs.in.</Text>
     {resources.map(resource => <View key={resource.url} style={styles.card}>
       <Icon name={resource.icon} color={colors.blue} size={24} />
       <ResourceLink title={`${resource.title} ↗`} url={resource.url} />

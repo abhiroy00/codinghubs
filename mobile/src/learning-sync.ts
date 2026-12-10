@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query'
 
 /** Keep published discovery data current without polling lesson editors or video progress. */
 export function configureLearningSync(client: QueryClient) {
-  for (const key of ['catalog', 'curriculum', 'enrollments', 'banners']) {
+  for (const key of ['catalog', 'admin-courses', 'curriculum', 'enrollments', 'banners']) {
     client.setQueryDefaults([key], {
       refetchOnMount: 'always',
       refetchOnWindowFocus: 'always',

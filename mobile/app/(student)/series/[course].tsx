@@ -1,8 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
-import { errorMessage } from '../../../src/api'
+import { Image, Pressable, Text, View } from 'react-native'
+import { errorMessage, publicAssetUrl } from '../../../src/api'
 import { catalog, reportVideo, videoSeries, type Series, type SeriesVideo } from '../../../src/learning'
 import { Icon } from '../../../src/icons'
 import { clock } from '../../../src/video-player'
@@ -64,7 +64,9 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
         accessibilityState={{ disabled: !video.unlocked, selected: video.id === current?.id }} disabled={!video.unlocked} onPress={() => setSelected(video.id)}
         style={{ flexDirection: 'row', gap: 12, padding: 16, minHeight: 72, borderRadius: 12, borderWidth: 1,
           borderColor: video.id === current?.id ? colors.blue : colors.line, backgroundColor: video.id === current?.id ? colors.blueTint : colors.surface }}>
-        <Icon name={video.completed ? 'check_circle' : video.unlocked ? 'play_circle' : 'lock'} size={25} color={video.unlocked ? colors.blue : colors.muted} />
+        {video.thumbnail_url
+          ? <Image source={{ uri: publicAssetUrl(video.thumbnail_url)! }} style={{ width: 96, height: 60, borderRadius: 8, backgroundColor: colors.line }} resizeMode="cover" accessibilityLabel={`${video.title} thumbnail`} />
+          : <Icon name={video.completed ? 'check_circle' : video.unlocked ? 'play_circle' : 'lock'} size={25} color={video.unlocked ? colors.blue : colors.muted} />}
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={[styles.text, { fontWeight: '600' }, !video.unlocked && { color: colors.muted }]}>{video.number}. {video.title}</Text>
           <Text style={styles.muted}>{clock(video.duration_seconds)} · {video.completed ? 'Completed' : video.unlocked ? 'Ready' : 'Locked'}</Text>

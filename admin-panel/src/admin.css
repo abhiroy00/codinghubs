@@ -675,6 +675,7 @@ select.cx-input{cursor:pointer}
 .vs-series-cell{display:flex;align-items:center;gap:12px}.vs-series-cell .vs-thumb{width:96px;height:54px;flex:none;border-radius:8px}
 .vs-course-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
 .vs-course-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.vs-cover-editor{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}.vs-cover-editor label{position:relative;overflow:hidden;cursor:pointer}.vs-cover-editor input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.vs-cover-editor small{flex-basis:100%}
 .vs-videos{display:grid;gap:.75rem;margin:0;padding:0;list-style:none}
 .vs-video{display:grid;gap:.6rem;padding:.75rem;border:1px solid var(--line);border-radius:14px;background:#fff}
 .vs-video-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}

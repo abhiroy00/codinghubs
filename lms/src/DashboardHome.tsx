@@ -150,7 +150,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
         const to = courseStudyLink(course) || (course.commerce_course_slug ? `/lms/enroll/${course.commerce_course_slug}` : `/lms/learn/${course.slug}/`)
         const content = course.video_count ? plural(course.video_count, 'video') : course.published_count ? plural(course.published_count, 'lesson') : 'Curriculum preview'
         return <Link key={course.slug} className="lp-course-card" to={to}>
-          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={courseImage(course.slug, course.title, course.category)} />
+          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={course.cover_url || courseImage(course.slug, course.title, course.category)} />
           <span className="lp-course-meta">Learning path</span>
           <strong>{course.title}</strong>
           <span className="lp-course-facts">{course.effort_hours ? `${course.effort_hours} h · ` : ''}{content}</span>

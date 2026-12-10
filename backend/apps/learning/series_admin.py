@@ -3,6 +3,7 @@
 Learners see published videos of a live course in the web portal and the mobile app through the same series API.
 """
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Count, IntegerField, Max, OuterRef, Q, Subquery, Sum
 from django.db.models.functions import Coalesce
@@ -72,6 +73,8 @@ def course_data(course, user=None):
         'level': course.level, 'is_active': course.is_active, 'is_archived': course.is_archived,
         'requires_enrollment': course.requires_enrollment,
         'commerce_course': course.commerce_course.name if course.commerce_course_id else None,
+        'cover_url': f'{settings.MEDIA_URL}{course.cover_key}' if course.cover_key else None,
+        'cover_small_url': f'{settings.MEDIA_URL}{course.cover_small_key}' if course.cover_small_key else None,
         'videos_total': course.videos_total, 'videos_published': course.video_count,
         'lessons_total': course.lesson_count, 'lessons_published': course.published_count,
         'publish_blockers': blockers(course),

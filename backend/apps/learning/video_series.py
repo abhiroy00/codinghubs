@@ -1,5 +1,6 @@
 """Ordered video series: sequential unlock, server-checked watch progress and an automatic completion certificate."""
 import re
+from django.conf import settings
 from urllib.parse import parse_qs, urlparse
 
 from django.contrib.auth import get_user_model
@@ -60,6 +61,19 @@ def published_videos(course):
     return list(course.videos.filter(is_published=True).select_related('module').order_by('position', 'pk'))
 
 
+def course_cover_urls(course, videos):
+    first_youtube = videos[0].youtube_id if videos else None
+    large = f'{settings.MEDIA_URL}{course.cover_key}' if course.cover_key else (f'https://i.ytimg.com/vi/{first_youtube}/hqdefault.jpg' if first_youtube else None)
+    small = f'{settings.MEDIA_URL}{course.cover_small_key}' if course.cover_small_key else (f'https://i.ytimg.com/vi/{first_youtube}/mqdefault.jpg' if first_youtube else large)
+    return large, small
+
+
+def video_thumbnail_url(course, video):
+    if course.cover_small_key or course.cover_key:
+        return f'{settings.MEDIA_URL}{course.cover_small_key or course.cover_key}'
+    return f'https://i.ytimg.com/vi/{video.youtube_id}/mqdefault.jpg'
+
+
 def series_state(user, course):
     videos = published_videos(course)
     progress = {p.video_id: p for p in VideoProgress.objects.filter(user=user, video__in=videos)}
@@ -72,6 +86,7 @@ def series_state(user, course):
             'module': None if not video.module_id else {
                 'id': video.module_id, 'number': video.module.number, 'title': video.module.title,
             },
+            'thumbnail_url': video_thumbnail_url(course, video),
             'duration_seconds': video.duration_seconds, 'watched_seconds': row.watched_seconds if row else 0,
             'last_position': row.last_position if row else 0,
             'completed': done, 'unlocked': unlocked, 'youtube_id': video.youtube_id if unlocked else None,
@@ -79,8 +94,10 @@ def series_state(user, course):
         unlocked = unlocked and done
     completion = VideoCourseCompletion.objects.filter(user=user, course=course).select_related('certificate').first()
     certificate = completion.certificate if completion else None
+    cover_url, cover_small_url = course_cover_urls(course, videos)
     return {
-        'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary},
+        'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary,
+                   'cover_url': cover_url, 'cover_small_url': cover_small_url},
         'videos': items,
         'progress': {'completed': sum(item['completed'] for item in items), 'total': len(items)},
         'certificate': {'code': certificate.code, 'status': certificate.status} if certificate else None,
@@ -116,11 +133,17 @@ class PublicVideoSeriesView(PrivateLearningView):
     def get(self, request, course):
         course = get_object_or_404(LearningCourse, slug=course, is_active=True, requires_enrollment=False)
         videos = published_videos(course)
+        cover_url, cover_small_url = course_cover_urls(course, videos)
         return Response({
             'public_playback': True,
-            'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary},
+            'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary,
+                       'cover_url': cover_url, 'cover_small_url': cover_small_url},
             'videos': [{
                 'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
+                'module': None if not video.module_id else {
+                    'id': video.module_id, 'number': video.module.number, 'title': video.module.title,
+                },
+                'thumbnail_url': video_thumbnail_url(course, video),
                 'duration_seconds': video.duration_seconds, 'youtube_id': video.youtube_id,
                 'watched_seconds': 0, 'last_position': 0, 'completed': False, 'unlocked': True,
             } for number, video in enumerate(videos, 1)],

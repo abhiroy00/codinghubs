@@ -11,6 +11,7 @@ export interface Video {
   title: string
   summary: string
   module: { id: number; number: number; title: string } | null
+  thumbnail_url?: string | null
   duration_seconds: number
   watched_seconds: number
   last_position: number
@@ -20,7 +21,7 @@ export interface Video {
 }
 
 export interface Series {
-  course: { slug: string; title: string; summary: string }
+  course: { slug: string; title: string; summary: string; cover_url?: string | null; cover_small_url?: string | null }
   videos: Video[]
   progress: { completed: number; total: number }
   certificate: { code: string; status: 'valid' | 'revoked' | 'replaced' } | null
@@ -248,6 +249,7 @@ function SeriesPlayer({ initial, episode, startAt = 0 }: { initial: Series; epis
           <ol>{series.videos.map(video => <li key={video.id}>
             <button type="button" disabled={!video.unlocked} aria-current={video.id === current?.id ? 'true' : undefined}
               onClick={() => select(video.id)}>
+              {video.thumbnail_url && <img className="lp-video-thumbnail" src={video.thumbnail_url} alt="" loading="lazy" />}
               <PortalIcon name={video.completed ? 'check' : video.unlocked ? 'play' : 'lock'} />
               <span><strong>{video.number}. {video.title}</strong>
                 <small>{clock(video.duration_seconds)} {'·'} {video.completed ? 'Completed' : video.unlocked ? 'Unlocked' : 'Locked'}</small></span>

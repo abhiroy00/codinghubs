@@ -1,4 +1,4 @@
-import { api, change, list, publicCourseCatalog, publicVideoSeries, usingDemoSession } from './api'
+import { api, change, list, publicAdminCourseCatalog, publicCourseCatalog, publicVideoSeries, usingDemoSession } from './api'
 import { course as sampleCourse } from './demo-content'
 import { demoPublicLibrary } from './public-library'
 import type { Lesson as WebLesson, Part, Progress as WebProgress } from '../../frontend/src/learning/types'
@@ -14,12 +14,14 @@ export type Enrollment = {
 }
 export type Course = {
   catalog_source?: 'public' | 'demo'
+  cover_url?: string | null; cover_small_url?: string | null
   slug: string; title: string; summary: string; category: string; level: string; skills: string[]
   effort_hours: number; requires_enrollment: boolean; published_count: number; video_count: number
   commerce_course_slug: string | null; can_study?: boolean; first_lesson_slug?: string | null
   outcomes: string[]; prerequisites: string[]; projects: { name: string; brief: string; deliverables: string[] }[]
   sources: Resource[]; module_count: number; concept_count: number
 }
+export type AdminCoursePage = { slug: string; name: string; category: string; level: string; summary: string; duration: string; module_count: number }
 export type { Block, Part, LessonPart, Question } from '../../frontend/src/learning/types'
 export type Outline = { number: number; slug: string; title: string; objectives: string[]; chapters: { title: string; concepts: { slug: string; title: string; available: boolean; status: string; difficulty: string }[] }[] }
 export type Resource = { title: string; url: string }
@@ -45,11 +47,12 @@ export interface ScheduledClass {
 
 export type SeriesVideo = {
   id: number; number: number; title: string; summary: string; duration_seconds: number
+  thumbnail_url?: string | null
   watched_seconds: number; last_position?: number; completed: boolean; unlocked: boolean; youtube_id: string | null
 }
 export type Series = {
   public_playback?: boolean
-  course: { slug: string; title: string; summary: string }
+  course: { slug: string; title: string; summary: string; cover_url?: string | null; cover_small_url?: string | null }
   videos: SeriesVideo[]
   progress: { completed: number; total: number }
   certificate: { code: string; status: 'valid' | 'revoked' | 'replaced' } | null
@@ -79,6 +82,7 @@ export const enrollments = () => list<Enrollment>('/lms/v1/my-learning/')
 export const catalog = async (): Promise<Course[]> => usingDemoSession()
   ? demoPublicLibrary(await publicCourseCatalog(), sampleCourse)
   : api<Course[]>('/learning/courses/?student=1')
+export const adminCourseCatalog = () => publicAdminCourseCatalog<AdminCoursePage[]>()
 export const progress = () => api<Progress[]>('/learning/progress/')
 export const curriculum = (course: string) => api<Outline[]>(`/learning/curriculum/?course=${encodeURIComponent(course)}`)
 export const learningSummary = (course: string) => api<LearningSummary>(`/learning/summary/?course=${encodeURIComponent(course)}`)

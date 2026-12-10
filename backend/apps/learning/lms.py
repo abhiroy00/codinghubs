@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+from django.conf import settings
 from django.db.models import F, Max
 from rest_framework import permissions
 from rest_framework.pagination import PageNumberPagination
@@ -35,6 +36,8 @@ class MyLearningView(PrivateLearningView):
                 'learning_course_slug': learning.slug if learning else None,
                 'category': learning.category if learning else enrollment.course.category.name,
                 'effort_hours': learning.effort_hours if learning else None,
+                'cover_url': f'{settings.MEDIA_URL}{learning.cover_key}' if learning and learning.cover_key else None,
+                'cover_small_url': f'{settings.MEDIA_URL}{learning.cover_small_key}' if learning and learning.cover_small_key else None,
                 'availability': 'materials_pending',
                 'resume_lesson_slug': None,
                 'progress': None,
@@ -109,10 +112,12 @@ class MyLearningView(PrivateLearningView):
             ).distinct().order_by('title', 'pk')
             published_counts = defaultdict(int)
             completed_counts = defaultdict(int)
-            for course_id in VideoLesson.objects.filter(
+            first_video = {}
+            for course_id, youtube_id in VideoLesson.objects.filter(
                 course__in=started_courses, is_published=True,
-            ).values_list('course_id', flat=True):
+            ).order_by('position', 'pk').values_list('course_id', 'youtube_id'):
                 published_counts[course_id] += 1
+                first_video.setdefault(course_id, youtube_id)
             for course_id in VideoProgress.objects.filter(
                 user=request.user, video__course__in=started_courses,
                 video__is_published=True, completed_at__isnull=False,
@@ -126,6 +131,8 @@ class MyLearningView(PrivateLearningView):
                     'enrollment_id': -course.pk,
                     'course_slug': course.slug,
                     'course_title': course.title,
+                    'cover_url': f'{settings.MEDIA_URL}{course.cover_key}' if course.cover_key else (f'https://i.ytimg.com/vi/{first_video[course.pk]}/hqdefault.jpg' if first_video.get(course.pk) else None),
+                    'cover_small_url': f'{settings.MEDIA_URL}{course.cover_small_key}' if course.cover_small_key else (f'https://i.ytimg.com/vi/{first_video[course.pk]}/mqdefault.jpg' if first_video.get(course.pk) else None),
                     'learning_course_slug': course.slug,
                     'category': course.category,
                     'effort_hours': course.effort_hours,

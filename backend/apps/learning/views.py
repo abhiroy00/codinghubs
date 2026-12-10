@@ -86,6 +86,7 @@ class CourseCatalogView(APIView):
             concept_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
             published_count=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0)),
             video_count=published_video_count(),
+            cover_youtube_id=Subquery(VideoLesson.objects.filter(course=OuterRef('pk'), is_published=True).order_by('position', 'pk').values('youtube_id')[:1]),
         ).order_by('position', 'title', 'pk')
         student_catalog = request.query_params.get('student') == '1'
         if student_catalog:
@@ -98,6 +99,8 @@ class CourseCatalogView(APIView):
         for course in courses:
             result.append({
                 **{key: getattr(course, key) for key in ('slug', 'title', 'category', 'summary', 'level', 'effort_hours', 'prerequisites', 'outcomes', 'skills', 'projects', 'sources')},
+                'cover_url': f'{settings.MEDIA_URL}{course.cover_key}' if course.cover_key else (f'https://i.ytimg.com/vi/{course.cover_youtube_id}/hqdefault.jpg' if course.cover_youtube_id else None),
+                'cover_small_url': f'{settings.MEDIA_URL}{course.cover_small_key}' if course.cover_small_key else (f'https://i.ytimg.com/vi/{course.cover_youtube_id}/mqdefault.jpg' if course.cover_youtube_id else None),
                 'requires_enrollment': course.requires_enrollment,
                 'commerce_course_slug': course.commerce_course.slug if course.commerce_course and course.commerce_course.is_active else None,
                 'module_count': course.module_count, 'concept_count': course.concept_count,

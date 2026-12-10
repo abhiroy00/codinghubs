@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { useRouter } from 'expo-router'
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { AppHeader } from '../../../src/app-header'
 import { ExploreChip, ExploreLoading } from '../../../src/ExploreControls'
 import { ExploreCourseCard } from '../../../src/ExploreCourseCard'
 import { defaultExploreFilters, exploreCategories, exploreCourses, type ExploreCollection, type ExploreSort } from '../../../src/explore-model'
 import { Icon } from '../../../src/icons'
-import { catalog } from '../../../src/learning'
+import { adminCourseCatalog, catalog, type AdminCoursePage } from '../../../src/learning'
 import { useAuth } from '../../../src/auth'
 import { discoveryCourses } from '../../../src/public-library'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
@@ -21,22 +22,35 @@ const sorts: { value: ExploreSort; label: string }[] = [
 ]
 
 export default function Catalog() {
+  const router = useRouter()
   const { user } = useAuth()
   useLearningRefresh()
   const [filters, setFilters] = useState(defaultExploreFilters)
   const [showFilters, setShowFilters] = useState(false)
-  const [externalError, setExternalError] = useState('')
   const query = useQuery({ queryKey: ['catalog'], queryFn: catalog })
+  const adminCourses = useQuery({ queryKey: ['admin-courses'], queryFn: adminCourseCatalog })
   const courses = discoveryCourses(query.data ?? [])
-  const categories = exploreCategories(courses)
-  const levels = [...new Set(courses.map(course => course.level).filter(Boolean))].sort()
+  const customPages = (adminCourses.data ?? []).filter(row => !courses.some(course => course.slug === row.slug))
+  const categories = [...exploreCategories(courses), ...[...new Set(customPages.map(course => course.category).filter(Boolean))]
+    .filter(name => !courses.some(course => course.category === name)).map(name => ({ name, count: customPages.filter(course => course.category === name).length }))]
+    .sort((a, b) => a.name.localeCompare(b.name, 'en-IN'))
+  const levels = [...new Set([...courses.map(course => course.level), ...customPages.map(course => course.level)].filter(Boolean))].sort()
   const results = exploreCourses(courses, filters)
+  const catalogRefreshing = query.isFetching || adminCourses.isFetching
+  const search = filters.search.trim().toLocaleLowerCase('en-IN')
+  const adminPageCourses = customPages.filter(course => filters.collection === 'all'
+    && (!filters.category || course.category === filters.category)
+    && (!filters.level || course.level === filters.level)
+    && [course.name, course.summary, course.category, course.level].some(value => value.toLocaleLowerCase('en-IN').includes(search)))
+    .sort((a, b) => filters.sort === 'lessons'
+      ? b.module_count - a.module_count || a.name.localeCompare(b.name, 'en-IN')
+      : a.name.localeCompare(b.name, 'en-IN'))
   const filterCount = [filters.category, filters.level, filters.collection !== 'all', filters.sort !== 'suggested'].filter(Boolean).length
   const canReset = !!(filters.search || filterCount)
   const reset = () => setFilters({ ...defaultExploreFilters })
-  const refresh = () => { void query.refetch() }
+  const refresh = () => { void Promise.all([query.refetch(), adminCourses.refetch()]) }
 
-  return <Screen compact topInset bottomInset={false} refreshing={query.isFetching && !query.isPending} onRefresh={refresh}>
+  return <Screen compact topInset bottomInset={false} refreshing={catalogRefreshing && !query.isPending && !adminCourses.isPending} onRefresh={refresh}>
     <AppHeader compact />
     <Text accessibilityRole="header" style={s.title}>Explore courses</Text>
     {user && user.id < 0 && <Text style={s.resultsCount}>Live LMS library · Demo login</Text>}
@@ -80,24 +94,44 @@ export default function Catalog() {
       <View style={s.resultsHeader}>
         <Text accessibilityLiveRegion="polite" style={s.resultsCount}>{results.length} {results.length === 1 ? 'course' : 'courses'} · {sorts.find(item => item.value === filters.sort)?.label}{filters.level ? ` · ${filters.level}` : ''}{filters.collection !== 'all' ? ` · ${collections.find(item => item.value === filters.collection)?.label}` : ''}</Text>
         {canReset && <Pressable accessibilityRole="button" onPress={reset} style={s.textButton}><Text style={s.link}>Clear</Text></Pressable>}
-        <Pressable accessibilityRole="button" accessibilityLabel="Refresh course catalog" disabled={query.isFetching} accessibilityState={{ disabled: query.isFetching }} onPress={refresh} style={s.iconButton}>
-          {query.isFetching ? <ActivityIndicator size="small" color={colors.blue} /> : <Icon name="download" size={18} />}
+        <Pressable accessibilityRole="button" accessibilityLabel="Refresh course catalog" disabled={catalogRefreshing} accessibilityState={{ disabled: catalogRefreshing }} onPress={refresh} style={s.iconButton}>
+          {catalogRefreshing ? <ActivityIndicator size="small" color={colors.blue} /> : <Icon name="download" size={18} />}
         </Pressable>
       </View>
-      {results.length === 0 && <View style={s.empty}>
+      {results.length === 0 && adminPageCourses.length === 0 && <View style={s.empty}>
         <Text style={s.label}>{courses.length ? 'No matching courses' : 'Courses are on their way'}</Text>
         <Text style={s.emptyText}>{courses.length ? 'Try another skill or clear your filters.' : 'Pull down to check for new courses.'}</Text>
-        <Button label={courses.length ? 'Clear filters' : 'Check again'} secondary onPress={courses.length ? reset : refresh} disabled={query.isFetching} />
+        <Button label={courses.length ? 'Clear filters' : 'Check again'} secondary onPress={courses.length ? reset : refresh} disabled={catalogRefreshing} />
       </View>}
       {results.map(course => <ExploreCourseCard key={course.slug} course={course} />)}
     </>}
 
+    <View style={s.adminCourses}>
+      <Text accessibilityRole="header" style={s.adminCoursesTitle}>More Coding Hubs courses</Text>
+      <Status pending={adminCourses.isPending} error={adminCourses.error} retry={() => void adminCourses.refetch()} />
+      {adminPageCourses.map(course => <AdminCourseCard key={course.slug} course={course} onOpen={() => router.push({
+        pathname: '/web', params: { url: `https://codinghubs.in/courses/${encodeURIComponent(course.slug)}/` },
+      })} />)}
+      {adminCourses.data && customPages.length === 0 && <Text style={s.emptyText}>New course pages published by the team will appear here.</Text>}
+      {adminCourses.data && customPages.length > 0 && adminPageCourses.length === 0 && <Text style={s.emptyText}>No admin course pages match these filters.</Text>}
+    </View>
+
     <Pressable accessibilityRole="link" style={s.programLink} onPress={() => {
-      setExternalError('')
-      void Linking.openURL('https://codinghubs.in/courses/').catch(() => setExternalError('The programs page could not be opened. Please try again.'))
+      router.push({ pathname: '/web', params: { url: 'https://codinghubs.in/courses/' } })
     }}><Text style={s.link}>Programs & pricing</Text><Icon name="north_east" size={16} color={colors.blue} /></Pressable>
-    {externalError ? <Text accessibilityRole="alert" style={styles.error}>{externalError}</Text> : null}
   </Screen>
+}
+
+function AdminCourseCard({ course, onOpen }: { course: AdminCoursePage; onOpen: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={`View ${course.name} course page`} onPress={onOpen}
+    style={({ pressed }) => [s.adminCourseCard, pressed && { opacity: 0.82 }]}>
+    <View style={{ flex: 1, gap: 5 }}>
+      <Text style={s.adminCourseName}>{course.name}</Text>
+      <Text style={s.adminCourseMeta}>{[course.category, course.level, course.duration].filter(Boolean).join(' · ')}</Text>
+      {!!course.summary && <Text numberOfLines={3} style={s.emptyText}>{course.summary}</Text>}
+    </View>
+    <Icon name="north_east" size={19} color={colors.blue} />
+  </Pressable>
 }
 
 const s = StyleSheet.create({
@@ -119,4 +153,10 @@ const s = StyleSheet.create({
   empty: { padding: 16, gap: 10, borderRadius: 12, backgroundColor: colors.surface },
   emptyText: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 20, color: colors.muted },
   programLink: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, alignSelf: 'flex-start', marginTop: 4 },
+  adminCourses: { gap: 10, marginTop: 10 },
+  adminCoursesTitle: { fontFamily: fonts.sansSemiBold, color: colors.brand, fontSize: 16, lineHeight: 22 },
+  adminCourseCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, minHeight: 76, borderRadius: 12,
+    borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+  adminCourseName: { fontFamily: fonts.sansSemiBold, color: colors.ink, fontSize: 14, lineHeight: 20 },
+  adminCourseMeta: { fontFamily: fonts.sansMedium, color: colors.blue, fontSize: 11, lineHeight: 16 },
 })

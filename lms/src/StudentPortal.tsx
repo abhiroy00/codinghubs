@@ -25,6 +25,8 @@ const InstituteCertificates = lazy(() => import('../../frontend/src/pages/Certif
 export interface Enrollment {
   enrollment_id: number
   course_title: string
+  cover_url?: string | null
+  cover_small_url?: string | null
   course_slug?: string
   learning_course_slug: string | null
   category?: string
@@ -41,6 +43,8 @@ export interface CatalogCourse {
   slug: string
   title: string
   summary: string
+  cover_url?: string | null
+  cover_small_url?: string | null
   category: string
   level: string
   skills: string[]
@@ -90,7 +94,7 @@ function MyCourseCard({ entry }: { entry: Enrollment }) {
   const { done, total, percent } = enrollmentProgress(entry)
   const videos = !!entry.video_series?.published_videos
   return <article className="lp-my-course">
-    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} />
+    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} />
     <div className="lp-my-course-body">
       <span className={`lp-status lp-status-${status}`}>{STATUS_LABEL[status]}</span>
       <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
@@ -147,7 +151,7 @@ export function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePort
           const { done, total, percent } = enrollmentProgress(entry)
           const videos = !!entry.video_series?.published_videos
           return <article className="lp-recent-course" key={entry.enrollment_id}>
-            <img src={courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} alt="" loading="lazy" />
+            <img src={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} alt="" loading="lazy" />
             <div className="lp-recent-course-body">
               <span className="lp-status">{STATUS_LABEL[courseStatus(entry)]}</span>
               <h3><Link to={destination}>{entry.course_title}</Link></h3>
@@ -207,7 +211,7 @@ function CourseCatalog() {
         const enroll = !study && course.commerce_course_slug ? `/enroll/${course.commerce_course_slug}` : null
         const destination = study || enroll
         return <article className="lp-catalog-card" key={course.slug}>
-          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={courseImage(course.slug, course.title, course.category)} />
+          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={course.cover_url || courseImage(course.slug, course.title, course.category)} />
           <p className="lp-course-meta">{course.category} · {course.level}{course.effort_hours ? ` · ${course.effort_hours} h` : ''}</p>
           <h2>{destination ? <Link to={destination}>{course.title}</Link> : course.title}</h2>
           <p className="lp-muted">{course.summary}</p>

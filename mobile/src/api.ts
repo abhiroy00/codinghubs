@@ -4,6 +4,11 @@ import { DEMO_LOGIN_ENABLED } from './demo-mode'
 import { demoSession } from './demo-session'
 
 const base = (process.env.EXPO_PUBLIC_API_BASE_URL ?? 'https://codinghubs.in/api').replace(/\/+$/, '')
+export function publicAssetUrl(path?: string | null) {
+  if (!path) return undefined
+  if (/^https:\/\//i.test(path)) return path
+  return `${new URL(base).origin}${path.startsWith('/') ? path : `/${path}`}`
+}
 const storageKey = 'coding-hub-learn.session.v1'
 const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY }
 type Tokens = { access: string; refresh: string }
@@ -77,6 +82,11 @@ async function send<T>(path: string, { timeoutMs = 12000, ...options }: ApiOptio
 /** Fixed anonymous read: no demo identifiers, stored tokens, cookies or mutations. */
 export function publicCourseCatalog() {
   return send<unknown>('/learning/courses/?student=1')
+}
+
+/** Active courses created in the admin panel; their live pages are rendered from codinghubs.in. */
+export function publicAdminCourseCatalog<T>() {
+  return send<T>('/courses/custom/')
 }
 
 /** No account credentials or progress writes: the server exposes only public course videos. */

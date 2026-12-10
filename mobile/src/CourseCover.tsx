@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { Image, StyleSheet, Text, View } from 'react-native'
+import { publicAssetUrl } from './api'
 import { courseTheme } from './course-showcase-model'
 import type { Course } from './learning'
 import { fonts } from './theme'
@@ -12,9 +13,12 @@ const marks = [
 ]
 
 /** Native typesetting and code motifs, not generated stock illustration. */
-export function CourseCover({ course, small = false }: { course: Pick<Course, 'title' | 'category' | 'skills'>; small?: boolean }) {
+export function CourseCover({ course, small = false }: { course: Pick<Course, 'title' | 'category' | 'skills'> & Partial<Pick<Course, 'cover_url' | 'cover_small_url'>>; small?: boolean }) {
   const theme = courseTheme(course)
   const mark = marks[theme.art]!
+  const artwork = publicAssetUrl(small ? course.cover_small_url || course.cover_url : course.cover_url || course.cover_small_url)
+  if (artwork) return <Image source={{ uri: artwork }} accessibilityLabel={`${course.title} course thumbnail`} resizeMode="cover"
+    style={[s.cover, small && s.small, { backgroundColor: theme.panel }]} />
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     style={[s.cover, { backgroundColor: theme.panel }, small && s.small]}>
     <View style={s.top}><Text style={[s.brand, { color: theme.on }]}>CH / LEARN</Text><View style={[s.square, { backgroundColor: theme.accent }]} /></View>

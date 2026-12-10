@@ -21,6 +21,7 @@ export default function StudentLayout() {
       <Stack.Screen name="certificates" options={{ title: 'Certificates' }} />
       <Stack.Screen name="payments" options={{ title: 'Payments' }} />
       <Stack.Screen name="career-profile" options={{ title: 'Career profile' }} />
+      <Stack.Screen name="web" options={{ title: 'Coding Hubs' }} />
     </Stack>
     </DrawerProvider>
   </View>

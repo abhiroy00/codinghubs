@@ -22,6 +22,8 @@ class LearningCourse(models.Model):
     title = models.CharField(max_length=180)
     category = models.CharField(max_length=100)
     summary = models.TextField()
+    cover_key = models.CharField(max_length=200, blank=True)
+    cover_small_key = models.CharField(max_length=200, blank=True)
     level = models.CharField(max_length=16, default='beginner')
     effort_hours = models.PositiveSmallIntegerField(default=0)
     prerequisites = models.JSONField(default=list, blank=True)

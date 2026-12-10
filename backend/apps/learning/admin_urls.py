@@ -4,10 +4,12 @@ from .assessments import ReviewDetailView, ReviewQueueView
 from .documents import DocumentsView, DocumentDetailView
 from .research import SourceViewSet, ClaimViewSet
 from .series_admin import SeriesArchiveView, SeriesDetailView, SeriesListView, SeriesOrderView, SeriesPublishView, SeriesRestoreView, VideoDetailView
+from .covers_admin import CourseCoverView
 
 urlpatterns = [
     path('learning/series/', SeriesListView.as_view(), name='admin-series'),
     path('learning/series/<int:pk>/', SeriesDetailView.as_view(), name='admin-series-detail'),
+    path('learning/series/<int:pk>/cover/', CourseCoverView.as_view(), name='admin-series-cover'),
     path('learning/series/<int:pk>/order/', SeriesOrderView.as_view(), name='admin-series-order'),
     path('learning/series/<int:pk>/publish/', SeriesPublishView.as_view(), name='admin-series-publish'),
     path('learning/series/<int:pk>/archive/', SeriesArchiveView.as_view(), name='admin-series-archive'),

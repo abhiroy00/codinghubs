@@ -16,6 +16,8 @@ interface Course {
   videos_total: number
   videos_published: number
   cover_youtube_id?: string | null
+  cover_url?: string | null
+  cover_small_url?: string | null
   runtime_seconds?: number
   lessons_total: number
   lessons_published: number
@@ -165,7 +167,9 @@ export function VideoSeriesList() {
         <tbody>
           {rows?.map(course => <tr key={course.id}>
             <td><div className="vs-series-cell">
-              <Thumbnail id={course.cover_youtube_id ?? ''} title={course.title} />
+              {course.cover_small_url || course.cover_url
+                ? <img className="vs-thumb" src={course.cover_small_url || course.cover_url!} alt={`Course thumbnail: ${course.title}`} width={160} height={90} loading="lazy" />
+                : <Thumbnail id={course.cover_youtube_id ?? ''} title={course.title} />}
               <span><Link to={`${ROOT}/${course.id}`}>{course.title}</Link><br /><small className="ad-muted">{course.category}</small></span>
             </div></td>
             <td><span className={`ad-badge ${course.is_active ? 'st-paid' : 'st-pending'}`}>{course.is_active ? 'Live' : 'Offline'}</span></td>
@@ -437,6 +441,37 @@ export function VideoSeriesDetail() {
     }
   }
 
+  async function uploadCover(file?: File) {
+    if (!file) return
+    setBusy(true)
+    setMessage(undefined)
+    try {
+      const data = new FormData()
+      data.append('file', file)
+      const result = await adminApi.put<Course>(`/learning/series/${id}/cover/`, data)
+      setCourse(result.data)
+      setMessage({ text: 'Course thumbnail saved. It now appears on the LMS and mobile app course and video cards.' })
+    } catch (failure) {
+      setMessage({ text: problem(failure, 'The thumbnail was not uploaded.'), error: true })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function removeCover() {
+    setBusy(true)
+    setMessage(undefined)
+    try {
+      await adminApi.delete(`/learning/series/${id}/cover/`)
+      setCourse(current => current && { ...current, cover_url: null, cover_small_url: null })
+      setMessage({ text: 'Course thumbnail removed.' })
+    } catch (failure) {
+      setMessage({ text: problem(failure, 'The thumbnail could not be removed.'), error: true })
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function archiveSeries() {
     if (!course || !window.confirm(`Delete “${course.title}” from the active list and hide it from students? Learner progress and certificates are preserved, and you can restore it later.`)) return
     setBusy(true)
@@ -459,6 +494,16 @@ export function VideoSeriesDetail() {
       <div>
         <h1 className="ad-h1">{course.title}</h1>
         <p className="ad-muted">{course.category} · {published} of {videos.length} videos published · {course.requires_enrollment ? `Paid${course.commerce_course ? ` (${course.commerce_course})` : ' (commerce course not mapped)'}` : 'Free'}</p>
+        <div className="vs-cover-editor">
+          {course.cover_small_url || course.cover_url
+            ? <img className="vs-thumb" src={course.cover_small_url || course.cover_url!} alt={`Course thumbnail: ${course.title}`} width={160} height={90} />
+            : <span className="vs-thumb vs-thumb-empty">No course thumbnail</span>}
+          <label className="ad-btn">{course.cover_url ? 'Replace thumbnail' : 'Upload thumbnail'}
+            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={event => { void uploadCover(event.currentTarget.files?.[0]); event.currentTarget.value = '' }} />
+          </label>
+          {(course.cover_url || course.cover_small_url) && <button type="button" className="ad-btn" disabled={busy} onClick={() => void removeCover()}>Remove thumbnail</button>}
+          <small className="ad-muted">JPEG, PNG or WebP · up to 5 MB · shown on the LMS and mobile app</small>
+        </div>
       </div>
       <div className="vs-course-actions">
         <span className={`ad-badge ${course.is_active ? 'st-paid' : 'st-pending'}`}>{course.is_active ? 'Live' : 'Offline'}</span>
