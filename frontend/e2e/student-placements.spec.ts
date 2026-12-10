@@ -4,65 +4,70 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/leads/campaigns/active/**', route => route.fulfill({ json: { campaign: null } }))
 })
 
-test('student placements replace the demo ticket and continuously scroll in opposite directions', async ({ page }) => {
+test('placement section presents the recruitment steps, animated certificates and career support', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByText('Your free pass to a 2-hour live class')).toHaveCount(0)
-  const section = page.getByRole('region', { name: 'Our placed students' })
+
+  const section = page.locator('#career-support')
   await section.scrollIntoViewIfNeeded()
-  await page.mouse.move(0, 0)
-  await expect(section).toHaveAttribute('data-active', 'true')
-  await expect(section.locator('.placements-rows').getByRole('listitem')).toHaveCount(12)
-  await expect(section.getByText('Ankit Kumar', { exact: true }).first()).toBeAttached()
-  const rows = section.locator('.placements-track')
-  await expect(rows.first()).toHaveCSS('animation-direction', 'normal')
-  await expect(rows.last()).toHaveCSS('animation-direction', 'reverse')
-  const initial = await rows.first().evaluate(element => getComputedStyle(element).transform)
-  await expect.poll(() => rows.first().evaluate(element => getComputedStyle(element).transform)).not.toBe(initial)
-  for (const image of await section.locator('.placements-group:not([aria-hidden]) img').all()) {
-    // Offscreen copies are lazy-loaded; verify every original asset without forcing them into view.
-    const response = await page.request.get((await image.getAttribute('src'))!)
+  await expect(section.getByRole('heading', { name: 'Recruitment Process' })).toBeVisible()
+  await expect(section.locator('.placement-steps > ol > li')).toHaveCount(3)
+  await expect(section.locator('.placement-support > ul > li')).toHaveCount(6)
+  const images = section.locator('.placement-stage img')
+  await expect(images).toHaveCount(4)
+
+  for (let index = 1; index <= 4; index++) {
+    const response = await page.request.get(`/assets/placement-certificates/placement-${index}.jpeg`)
     expect(response.ok()).toBe(true)
     expect(response.headers()['content-type']).toMatch(/^image\//)
   }
-  await section.getByRole('button', { name: 'Pause scrolling' }).click()
-  await expect(rows.first()).toHaveCSS('animation-play-state', 'paused')
-  await expect(rows.last()).toHaveCSS('animation-play-state', 'paused')
-  await section.getByRole('button', { name: 'Resume scrolling' }).click()
-  await page.mouse.move(0, 0)
-  await expect(rows.first()).toHaveCSS('animation-play-state', 'running')
-  const viewport = section.getByRole('region', { name: 'Student placements, first row' })
-  await viewport.focus()
-  await expect(rows.first()).toHaveCSS('animation-play-state', 'paused')
+
+  const thirdDot = section.getByRole('button', { name: 'Show placement certificate 3' })
+  await thirdDot.click()
+  await expect(thirdDot).toHaveAttribute('aria-pressed', 'true')
+  await expect(section.locator('.placement-story-active img')).toHaveAttribute('src', '/assets/placement-certificates/placement-3.jpeg')
+
+  const activeBefore = await section.locator('.placement-story-active img').getAttribute('src')
+  await expect.poll(async () => section.locator('.placement-story-active img').getAttribute('src'), { timeout: 5000 }).not.toBe(activeBefore)
 })
 
-test('reduced motion shows all students in manually scrollable rows', async ({ page }) => {
+test('reduced motion stops automatic certificate changes while dots stay usable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  const section = page.getByRole('region', { name: 'Our placed students' })
+  const section = page.locator('#career-support')
   await section.scrollIntoViewIfNeeded()
-  await expect(section.locator('.placements-track').first()).toHaveCSS('animation-name', 'none')
-  await expect(section.locator('.placements-viewport').first()).toHaveCSS('overflow-x', 'auto')
-  await expect(section.locator('.placements-group[aria-hidden]').first()).toBeHidden()
-  await expect(section.locator('.placements-rows').getByRole('listitem')).toHaveCount(12)
+  const activeBefore = await section.locator('.placement-story-active img').getAttribute('src')
+  await expect(section.locator('.placement-story')).toHaveCSS('transition-duration', '0s')
+  await page.waitForTimeout(3200)
+  await expect(section.locator('.placement-story-active img')).toHaveAttribute('src', activeBefore!)
+  const secondDot = section.getByRole('button', { name: 'Show placement certificate 2' })
+  await secondDot.click()
+  await expect(secondDot).toHaveAttribute('aria-pressed', 'true')
 })
 
 for (const width of [320, 768, 1024, 1440]) {
-  test(`placements fit the ${width}px viewport`, async ({ page }) => {
+  test(`placement content stays clear at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/')
-    const section = page.getByRole('region', { name: 'Our placed students' })
+    const section = page.locator('#career-support')
     await section.scrollIntoViewIfNeeded()
-    await expect(section.getByRole('heading', { name: 'Our placed students' })).toBeVisible()
+    await expect(section.getByRole('heading', { name: 'Recruitment Process' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    await page.screenshot({ path: `../artifacts/student-placements/placements-${width}.png` })
-    const brands = page.getByRole('region', { name: 'Explore US Technology Companies' })
-    await brands.scrollIntoViewIfNeeded()
-    await expect(brands.getByRole('img')).toHaveCount(5)
-    for (const image of await brands.getByRole('img').all()) {
-      await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
+
+    const steps = (await section.locator('.placement-steps').boundingBox())!
+    const showcase = (await section.locator('.placement-showcase').boundingBox())!
+    const support = (await section.locator('.placement-support').boundingBox())!
+    if (width <= 700) {
+      expect(steps.y).toBeLessThan(showcase.y)
+      expect(showcase.y).toBeLessThan(support.y)
+    } else if (width <= 1100) {
+      expect(steps.y).toBeLessThan(showcase.y)
+      expect(support.y).toBeLessThan(showcase.y)
+    } else {
+      expect(steps.x + steps.width).toBeLessThanOrEqual(showcase.x + 20)
+      expect(showcase.x + showcase.width).toBeLessThanOrEqual(support.x + 20)
     }
-    await expect(brands.getByRole('link', { name: /Microsoft/ })).toHaveAttribute('href', 'https://www.microsoft.com/')
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    await brands.screenshot({ path: `../artifacts/student-placements/us-brands-${width}.png` })
+
+    await page.screenshot({ path: `../artifacts/student-placements/placements-${width}.png` })
   })
 }

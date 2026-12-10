@@ -15,6 +15,8 @@ const SORTS = [
   ['title', 'Title A–Z'],
   ['status', 'Status'],
   ['-views', 'Most viewed'],
+  ['-clicks', 'Most Google search clicks'],
+  ['-impressions', 'Most Google search impressions'],
 ] as const
 
 export function ContentList({ kind }: { kind: Kind }) {
@@ -159,7 +161,7 @@ export function ContentList({ kind }: { kind: Kind }) {
           <h1><span className="cx-head-ico"><Icon name="posts" /></span>All {kind === 'blogs' ? 'Blog Posts' : 'Case Studies'}</h1>
           <div className="cx-head-actions">
             {gsc?.configured && (
-              <button type="button" className="cx-btn-outline" disabled={gscBusy} onClick={() => void refreshGoogle()}>{gscBusy ? 'Checking Google…' : 'Refresh Google status'}</button>
+              <button type="button" className="cx-btn-outline" disabled={gscBusy} onClick={() => void refreshGoogle()}>{gscBusy ? 'Refreshing Google metrics…' : 'Refresh Google metrics'}</button>
             )}
             <Link className="cx-btn-primary" to={`/${kind}/create`}><Icon name="plus" />{kind === 'blogs' ? 'Write New Post' : 'Add New Study'}</Link>
           </div>
@@ -204,7 +206,8 @@ export function ContentList({ kind }: { kind: Kind }) {
                   <th>Status</th>
                   <th>Featured</th>
                   <th>Views</th>
-                  {kind !== 'blogs' && <th title="Google Search impressions (28-day), from Search Console">Impressions</th>}
+                  <th title="Clicks from Google Search results in the last 28 days. Refresh Google metrics to update.">Search clicks (28d)</th>
+                  <th title="Impressions in Google Search results in the last 28 days. Refresh Google metrics to update.">Search impressions (28d)</th>
                   <th>Date</th>
                   <th>Actions</th>
                 </tr>
@@ -226,7 +229,8 @@ export function ContentList({ kind }: { kind: Kind }) {
                       <td><span className={`cx-status st-${r.status}`}>{r.status === 'published' ? '✅ ' : r.status === 'scheduled' ? '🕒 ' : r.status === 'draft' ? '📝 ' : ''}{r.status[0].toUpperCase() + r.status.slice(1)}</span></td>
                       <td>{r.is_featured ? <span className="cx-star" title="Featured">⭐</span> : <span className="cx-muted">—</span>}</td>
                       <td className="cx-views" title="Article page views: one per visitor per post every 30 minutes (refreshes and bots excluded)">{(r.view_count ?? 0).toLocaleString('en-IN')}</td>
-                      {kind !== 'blogs' && <td className="cx-views" title="Google Search impressions in the last 28 days (last refreshed via 'Refresh Google status')">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>}
+                      <td className="cx-views" title="Clicks from Google Search results in the last 28 days">{(r.gsc_clicks ?? 0).toLocaleString('en-IN')}</td>
+                      <td className="cx-views" title="Impressions in Google Search results in the last 28 days">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>
                       <td className="cx-date">{fmtDate(r.published_at || r.updated_at)}</td>
                       <td>
                         <div className="cx-acts">

@@ -150,16 +150,26 @@
 }
 
 .placement-pagination button {
-  width: 10px;
-  height: 10px;
+  display: grid;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
+  place-items: center;
   border-radius: 50%;
-  background: rgb(255 255 255 / 50%);
+  background: transparent;
   cursor: pointer;
 }
 
-.placement-pagination button[aria-pressed='true'] { background: #fff; }
+.placement-pagination button::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 55%);
+  content: '';
+}
+
+.placement-pagination button[aria-pressed='true']::before { background: #fff; }
 .placement-pagination button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .placement-support > h2 { margin-bottom: 0; }

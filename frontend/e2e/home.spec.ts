@@ -36,10 +36,8 @@ test("home content and layout fit phone, tablet and desktop screens", async ({
         .getByRole("link", { name: /Book free demo class/ }),
     ).toBeVisible();
     await expect(
-      page
-        .getByRole("navigation", { name: "Explore Coding Hubs" })
-        .getByRole("link"),
-    ).toHaveCount(4);
+      page.getByRole("navigation", { name: "Explore Coding Hubs" }),
+    ).toHaveCount(0);
   }
   const broken = await page
     .locator("img")
@@ -297,20 +295,19 @@ test("hero slider supports touch swipe on phones", async ({ browser }) => {
   await context.close();
 });
 
-test("all four learning and career pathways open their working pages", async ({
+test("learning and career pages remain available from the primary menus", async ({
   page,
 }) => {
   const paths = [
-    ["Courses", "/courses/"],
-    ["Interview", "/interview/"],
-    ["Book a Tutor", "/book-a-tutor/"],
-    ["Latest Jobs", "/latest-jobs/"],
+    ["Courses", "All Courses", "/courses/"],
+    ["Careers", "Interview Prep", "/interview/"],
+    ["Courses", "Book a Tutor", "/book-a-tutor/"],
+    ["Careers", "Latest Jobs", "/latest-jobs/"],
   ];
-  for (const [name, path] of paths) {
-    await page
-      .getByRole("navigation", { name: "Explore Coding Hubs" })
-      .getByRole("link", { name: new RegExp(name) })
-      .click();
+  const primary = page.getByRole("navigation", { name: "Primary" });
+  for (const [menu, name, path] of paths) {
+    await primary.getByRole("button", { name: menu, exact: true }).click();
+    await primary.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
