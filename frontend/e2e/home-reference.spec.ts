@@ -18,13 +18,17 @@ test('homepage replaces newsletter signup with the original Campus Connect banne
   await expect.poll(() => campus.getByRole('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
 })
 
-test('online tools showcase uses a white background and readable cards', async ({ page }) => {
+test('online tools showcase uses a white background and navy Poppins cards', async ({ page }) => {
   await page.route('**/api/leads/campaigns/active/**', route => route.fulfill({ json: { campaign: null } }))
   await page.goto('/ai-tools')
   const tools = page.locator('#innovative-tools')
   await expect(tools).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await expect(tools).toHaveCSS('background-image', 'none')
-  await expect(tools.locator('.itk-cat').first()).toHaveCSS('color', 'rgb(11, 18, 32)')
+  const card = tools.locator('.itk-cat').first()
+  await expect(card).toHaveCSS('color', 'rgb(11, 31, 58)')
+  await expect(card).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(card.locator('strong')).toHaveCSS('color', 'rgb(11, 31, 58)')
+  await expect(card.locator('strong')).toHaveCSS('font-family', /Poppins/)
 })
 
 test('offer popup validates contacts, retries failed saves, and records the selected campaign', async ({ page }) => {
