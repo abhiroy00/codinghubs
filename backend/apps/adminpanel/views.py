@@ -19,6 +19,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from django.contrib.auth.models import Group
 from django.db import transaction
+from django.db.models.deletion import ProtectedError
 
 from apps.accounts.models import AuditLog
 from apps.accounts.roles import ASSIGNABLE_ROLES, GROUP_ROLES, workspace_roles
@@ -330,6 +331,31 @@ class UserRolesView(APIView):
             if before != after:
                 AuditLog.record(request.user, 'user.roles_changed', user, {'before': before, 'after': after})
         return Response(UserRowSerializer(user).data)
+
+
+class UserDeleteView(APIView):
+    """Permanently delete non-admin accounts; protect staff and the active super admin."""
+
+    permission_classes = [IsSuperAdmin]
+
+    def delete(self, request, pk):
+        with transaction.atomic():
+            user = User.objects.select_for_update().filter(pk=pk).first()
+            if user is None:
+                return Response({'detail': 'User not found.'}, status=status.HTTP_404_NOT_FOUND)
+            if user.is_staff or user.is_superuser or user.pk == request.user.pk:
+                return Response({'detail': 'Admin accounts cannot be deleted here.'}, status=status.HTTP_400_BAD_REQUEST)
+            try:
+                # A savepoint keeps both the deletion and audit entry atomic if protected records block it.
+                with transaction.atomic():
+                    AuditLog.record(request.user, 'user.deleted', user)
+                    user.delete()
+            except ProtectedError:
+                return Response(
+                    {'detail': 'This account is linked to protected records and cannot be deleted.'},
+                    status=status.HTTP_409_CONFLICT,
+                )
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class AuditLogRowSerializer(serializers.ModelSerializer):

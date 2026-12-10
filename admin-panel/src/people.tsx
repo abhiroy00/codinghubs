@@ -24,6 +24,7 @@ interface UserRow {
   first_name: string
   last_name: string
   is_active: boolean
+  is_staff: boolean
   date_joined: string
   roles: Role[]
 }
@@ -94,9 +95,28 @@ export function UsersPage({ canManageRoles, currentUserId }: { canManageRoles: b
   const [editing, setEditing] = useState<number>()
   const [reload, setReload] = useState(0)
   const [saved, setSaved] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const [deleting, setDeleting] = useState<number>()
   const dq = useDebounced(q)
   const { data, error } = useList<UserRow>('/users/', { q: dq || undefined, role: role || undefined, page }, reload)
   useEffect(() => setPage(1), [dq, role])
+
+  async function deleteUser(user: UserRow) {
+    if (!window.confirm(`Delete ${user.username} permanently? This removes the account and its learning data. Admin accounts are protected.`)) return
+    setDeleting(user.id)
+    setDeleteError('')
+    setSaved('')
+    try {
+      await adminApi.delete(`/users/${user.id}/`)
+      setSaved(`User ${user.username} was deleted.`)
+      setReload((n) => n + 1)
+    } catch (err) {
+      const detail = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail
+      setDeleteError(detail ?? `Could not delete ${user.username}. Try again.`)
+    } finally {
+      setDeleting(undefined)
+    }
+  }
 
   return <>
     <h1 className="ad-h1">Users</h1>
@@ -108,6 +128,7 @@ export function UsersPage({ canManageRoles, currentUserId }: { canManageRoles: b
       </select>
     </div>
     {error && <p className="ad-error" role="alert">{error}</p>}
+    {deleteError && <p className="ad-error" role="alert">{deleteError}</p>}
     {saved && <p className="ad-notice ok" role="status">{saved}</p>}
     <div className="ad-tablewrap">
       <table className="ad-table">
@@ -123,8 +144,13 @@ export function UsersPage({ canManageRoles, currentUserId }: { canManageRoles: b
               {canManageRoles && <td className="nowrap">
                 {user.roles.includes('super_admin') || user.id === currentUserId
                   ? <span className="ad-muted">Managed in Django admin</span>
-                  : <button type="button" className="ad-btn" aria-expanded={editing === user.id}
-                      onClick={() => { setSaved(''); setEditing(editing === user.id ? undefined : user.id) }}>Edit roles</button>}
+                  : <>
+                    <button type="button" className="ad-btn" aria-expanded={editing === user.id}
+                      onClick={() => { setSaved(''); setEditing(editing === user.id ? undefined : user.id) }}>Edit roles</button>{' '}
+                    {user.is_staff
+                      ? <span className="ad-muted">Admin protected</span>
+                      : <button type="button" className="ad-btn ad-btn-danger" disabled={deleting === user.id} onClick={() => void deleteUser(user)}>{deleting === user.id ? 'Deleting…' : 'Delete'}</button>}
+                  </>}
               </td>}
             </tr>
             {canManageRoles && editing === user.id && <tr>
@@ -152,13 +178,14 @@ interface AuditRow {
   changes: Record<string, unknown>
 }
 
-const ACTION_LABELS: Record<string, string> = { 'user.roles_changed': 'Roles changed' }
+const ACTION_LABELS: Record<string, string> = { 'user.roles_changed': 'Roles changed', 'user.deleted': 'User deleted' }
 
 function describe(row: AuditRow) {
   if (row.action === 'user.roles_changed') {
     const list = (value: unknown) => (Array.isArray(value) && value.length ? value.map((r) => ROLE_LABELS[r as Role] ?? String(r)).join(', ') : 'Student')
     return `${list(row.changes.before)} → ${list(row.changes.after)}`
   }
+  if (row.action === 'user.deleted') return 'Account removed'
   return JSON.stringify(row.changes)
 }
 

@@ -19,6 +19,7 @@ urlpatterns = [
     path('leads/<int:pk>/', views.LeadDetailView.as_view(), name='admin-lead'),
     path('users/', views.UserListView.as_view(), name='admin-users'),
     path('users/<int:pk>/roles/', views.UserRolesView.as_view(), name='admin-user-roles'),
+    path('users/<int:pk>/', views.UserDeleteView.as_view(), name='admin-user-delete'),
     path('audit-log/', views.AuditLogListView.as_view(), name='admin-audit-log'),
     path('seo/report/', SeoReportView.as_view(), name='admin-seo-report'),
     path('enrollments/', views.EnrollmentListView.as_view(), name='admin-enrollments'),
