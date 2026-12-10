@@ -1,7 +1,6 @@
 import { CampusConnect } from './free-session/CampusConnect'
 import { CampusExplore } from './free-session/CampusExplore'
 import { HomeTeam } from './free-session/HomeTeam'
-import { StudentPlacements } from './free-session/StudentPlacements'
 import { USCompanyLogos } from './free-session/USCompanyLogos'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
@@ -14,8 +13,8 @@ import { INSTITUTE, SESSION } from './free-session/data'
 import { FsIcon } from './free-session/icons'
 import { Header } from '../components/Header'
 import { BatchAnnouncement, JoinHero } from './free-session/JoinHero'
-import { HomePathways } from './free-session/HomePathways'
 import { HomeProjects } from './free-session/HomeProjects'
+import { StudentPlacements } from './free-session/StudentPlacements'
 import { CareerLaunch } from './free-session/CareerLaunch'
 import { InnovativeToolkit } from '../components/InnovativeToolkit'
 import { ContactHub } from './free-session/ContactHub'
@@ -130,15 +129,15 @@ export function FreeSession() {
   const showSticky = pastHero
 
   return (
-    <div ref={rootRef} className="fs-page ch-home" onClick={handleRootClick}>
+    <div ref={rootRef} className="fs-page ch-home ch-homepage" onClick={handleRootClick}>
       <BatchAnnouncement />
       <Header />
 
       <main id="main">
         <JoinHero />
         <CareerLaunch />
-        <HomePathways />
         <HomeProjects />
+        <StudentPlacements />
 
         <InnovativeToolkit />
         <LogoWall />
@@ -247,7 +246,6 @@ export function FreeSession() {
           </div>
         </section>
 
-        <StudentPlacements />
         <USCompanyLogos />
 
         <section className="sec" id="about" aria-labelledby="about-title">
