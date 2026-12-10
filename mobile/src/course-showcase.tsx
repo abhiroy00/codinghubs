@@ -92,7 +92,7 @@ export function CourseShowcase({ courses }: { courses: Course[] }) {
         onPress={() => state.toggleDetails(!state.expanded)} style={s.pillHitArea}>
         <Animated.View style={[s.plus, { backgroundColor: theme.accent,
           left: mix((width + pillWidth) / 2 - 58, width - 68), top: mix(306 * scale, 244 * scale), opacity: state.fade }]}>
-          <Text style={[s.plusText, { color: theme.accent === '#F4C542' ? colors.ink : '#FFFFFF' }]}>{state.expanded ? '−' : '+'}</Text>
+          <Text style={[s.plusText, { color: theme.on }]}>{state.expanded ? '−' : '+'}</Text>
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -129,7 +129,7 @@ export function CourseShowcase({ courses }: { courses: Course[] }) {
 }
 
 const s = StyleSheet.create({
-  showcase: { backgroundColor: '#EFF2F6', borderRadius: 28, overflow: 'hidden' },
+  showcase: { backgroundColor: colors.subtle, borderRadius: 28, overflow: 'hidden' },
   eyebrowRow: { paddingHorizontal: 20, paddingTop: 22, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   eyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 10, letterSpacing: 1.5, color: colors.muted },
   smallMark: { fontFamily: fonts.sansBold, fontSize: 14, color: colors.brand },

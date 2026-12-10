@@ -36,9 +36,17 @@ export function studyTarget(course: Course) {
 }
 
 export function enrollmentProgress(entry: Enrollment) {
-  const total = (entry.progress?.published_lessons ?? 0) + (entry.video_series?.published_videos ?? 0)
-  const done = (entry.progress?.completed_lessons ?? 0) + (entry.video_series?.completed_videos ?? 0)
+  const hasVideoSeries = (entry.video_series?.published_videos ?? 0) > 0
+  const total = hasVideoSeries ? entry.video_series!.published_videos : entry.progress?.published_lessons ?? 0
+  const done = hasVideoSeries ? entry.video_series!.completed_videos : entry.progress?.completed_lessons ?? 0
   return { total, done, percent: total ? Math.round(done / total * 100) : 0 }
+}
+
+export type EnrollmentStatus = 'not-started' | 'in-progress' | 'completed' | 'unavailable'
+export function enrollmentStatus(entry: Enrollment): EnrollmentStatus {
+  if (entry.availability !== 'ready') return 'unavailable'
+  const { done, total } = enrollmentProgress(entry)
+  return !done ? 'not-started' : total && done >= total ? 'completed' : 'in-progress'
 }
 
 /** The course the learner should resume: an unfinished one they have started, then any unfinished, then any ready one. */

@@ -20,6 +20,7 @@ const menu: { icon: IconName; label: string; href: Href }[] = [
   { icon: 'home', label: 'Home', href: '/' },
   { icon: 'auto_stories', label: 'Explore courses', href: '/catalog' },
   { icon: 'school', label: 'My learning', href: '/courses' },
+  { icon: 'auto_stories', label: 'Learning notebook', href: '/notebook' },
   { icon: 'bolt', label: 'Practice', href: '/practice' },
   { icon: 'code', label: 'Projects', href: '/projects' },
   { icon: 'download', label: 'Saved offline', href: '/downloads' },

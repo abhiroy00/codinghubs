@@ -53,10 +53,10 @@ export function playerResumePosition(video: Pick<PlayerVideo, 'watched_seconds' 
 }
 
 // The iframe checkpoints every 10 seconds/on pause; position messages keep the host's final checkpoint recent.
-export function playerPage(video: PlayerVideo, tracked = true) {
+export function playerPage(video: PlayerVideo, tracked = true, startAt?: number) {
   if (!video.youtube_id || !/^[A-Za-z0-9_-]{11}$/.test(video.youtube_id)) throw new Error('Invalid YouTube video ID.')
   const furthest = Number.isFinite(video.watched_seconds) ? Math.max(0, Math.floor(video.watched_seconds)) : 0
-  const resume = playerResumePosition(video)
+  const resume = Number.isFinite(startAt) && startAt! > 0 ? Math.max(0, Math.floor(startAt!)) : playerResumePosition(video)
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body,#player{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head>
 <body><div id="player"></div><script>
@@ -79,6 +79,13 @@ function guard() {
   position(now);
   return false;
 }
+window.__codingHubSeek = function (seconds) {
+  if (!player || typeof player.seekTo !== 'function' || !isFinite(seconds) || seconds < 0) return;
+  var duration = player.getDuration();
+  var target = Math.min(Math.floor(seconds), isFinite(duration) && duration > 0 ? duration : seconds);
+  player.seekTo(target, true);
+  position(target);
+};
 window.__codingHubPauseAndReport = function () {
   suspended = true; stop();
   if (!player || typeof player.getCurrentTime !== 'function') return;

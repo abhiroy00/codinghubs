@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   avatarGlow: { shadowColor: colors.accent, shadowOpacity: 0.65, shadowRadius: 16, shadowOffset: { width: 0, height: 0 }, elevation: 10 },
   heroGreeting: { fontFamily: fonts.sansMedium, fontSize: 14, color: 'rgba(255,255,255,0.68)' },
   heroName: { fontFamily: fonts.serifItalic, fontSize: 32, lineHeight: 38, color: colors.white,
-    textShadowColor: 'rgba(244,197,66,0.55)', textShadowRadius: 18, textShadowOffset: { width: 0, height: 0 } },
+    textShadowColor: 'rgba(244,197,66,0.35)', textShadowRadius: 18, textShadowOffset: { width: 0, height: 0 } },
   statPillDark: { flexGrow: 1, flexBasis: '45%', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 12,
     paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center', gap: 2, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
   statNumberDark: { fontSize: 20, fontWeight: '800', color: colors.white },

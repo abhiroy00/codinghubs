@@ -1,32 +1,46 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Image, Pressable, Text, View } from 'react-native'
 import { errorMessage, publicAssetUrl } from '../../../src/api'
 import { catalog, reportVideo, videoSeries, type Series, type SeriesVideo } from '../../../src/learning'
 import { Icon } from '../../../src/icons'
 import { clock } from '../../../src/video-player'
 import { YouTubePlayer } from '../../../src/YouTubePlayer'
-import { ResourceLink } from '../../../src/LessonPartContent'
 import { selectedVideo, selectionAfterReport } from '../../../src/course-navigation'
 import { WorkspaceTabs } from '../../../src/WorkspaceTabs'
+import { VideoWorkspace } from '../../../src/VideoWorkspace'
+import type { YouTubePlayerHandle } from '../../../src/YouTubePlayer'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { Button, colors, ProgressBar, Screen, Status, styles } from '../../../src/ui'
 
-const tabs = [{ value: 'playlist' as const, label: 'Lessons' }, { value: 'resources' as const, label: 'Resources' }, { value: 'about' as const, label: 'About' }]
+const tabs = [
+  { value: 'playlist' as const, label: 'Lessons' }, { value: 'notes' as const, label: 'Notes' },
+  { value: 'bookmarks' as const, label: 'Bookmarks' }, { value: 'resources' as const, label: 'Resources' },
+  { value: 'about' as const, label: 'About' },
+]
+type SeriesTab = typeof tabs[number]['value']
 
-function SeriesPlayer({ course, series }: { course: string; series: Series }) {
+function SeriesPlayer({ course, series, episode, startAt }: { course: string; series: Series; episode?: number; startAt?: number }) {
   const queries = useQueryClient()
   const router = useRouter()
-  const [selected, setSelected] = useState(() => selectedVideo(series)?.id)
-  const [tab, setTab] = useState<'playlist' | 'resources' | 'about'>('playlist')
+  const [selected, setSelected] = useState(() => selectedVideo(series, episode)?.id)
+  const [tab, setTab] = useState<SeriesTab>('playlist')
+  const [currentTime, setCurrentTime] = useState(startAt ?? 0)
+  const player = useRef<YouTubePlayerHandle | null>(null)
   const reports = useRef<Promise<void>>(Promise.resolve())
   const [notice, setNotice] = useState('')
   const details = useQuery({ queryKey: ['catalog'], queryFn: catalog })
   const current = selectedVideo(series, selected)
   const publicPlayback = series.public_playback === true
   const { completed, total } = series.progress
+  const currentIndex = current ? series.videos.findIndex(video => video.id === current.id) : -1
+  const previous = series.videos[currentIndex - 1]
+  const next = series.videos[currentIndex + 1]
   const sources = details.data?.find(item => item.slug === course)?.sources ?? []
+
+  const seekTo = (seconds: number) => { setCurrentTime(seconds); player.current?.seekTo(seconds) }
+  useEffect(() => { setCurrentTime(current?.id === episode && startAt ? startAt : current?.last_position ?? current?.watched_seconds ?? 0) }, [current?.id, episode, startAt])
 
   function report(video: SeriesVideo, position: number, ended: boolean) {
     if (publicPlayback) return
@@ -43,12 +57,18 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
 
   return <>
     <Text style={[styles.title, { fontSize: 25, lineHeight: 32 }]} accessibilityRole="header">{series.course.title}</Text>
-    {current?.youtube_id && <YouTubePlayer key={current.id} id={current.youtube_id} title={current.title} watched={current.watched_seconds} lastPosition={current.last_position}
-      completed={current.completed} tracked={!publicPlayback} onReport={publicPlayback ? undefined : (position, ended) => report(current, position, ended)}
+    {current?.youtube_id && <YouTubePlayer ref={player} key={current.id} id={current.youtube_id} title={current.title} watched={current.watched_seconds} lastPosition={current.last_position}
+      startAt={current.id === episode ? startAt : undefined}
+      completed={current.completed} tracked={!publicPlayback} onTimeUpdate={position => setCurrentTime(value => Math.floor(value) === Math.floor(position) ? value : position)}
+      onReport={publicPlayback ? undefined : (position, ended) => report(current, position, ended)}
       onSkip={() => setNotice('Finish this part before skipping ahead.')} />}
     {current && <>
       <Text style={styles.heading} accessibilityRole="header">{current.number}. {current.title}</Text>
       <Text style={styles.muted}>{publicPlayback ? clock(current.duration_seconds) : current.completed ? 'Completed' : `${clock(current.watched_seconds)} / ${clock(current.duration_seconds)}`}</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button compact secondary disabled={!previous?.unlocked} label="Previous lesson" onPress={() => previous?.unlocked && setSelected(previous.id)} />
+        <Button compact disabled={!next?.unlocked} label="Next lesson" onPress={() => next?.unlocked && setSelected(next.id)} />
+      </View>
     </>}
     {publicPlayback ? <Text style={styles.muted}>Public videos · Progress is not saved in demo mode.</Text> : <View style={{ gap: 8 }}><Text style={styles.muted}>{completed}/{total} videos complete</Text>
       <ProgressBar completed={completed} total={total} label={`${completed} of ${total} videos complete`} /></View>}
@@ -56,7 +76,7 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
     {series.certificate && <View style={styles.card}>
       <Text style={styles.heading}>Course complete</Text><Button label="View certificate" onPress={() => router.push('/certificates')} />
     </View>}
-    <WorkspaceTabs items={tabs} value={tab} onChange={setTab} />
+    <WorkspaceTabs items={publicPlayback ? tabs.filter(item => item.value !== 'notes' && item.value !== 'bookmarks') : tabs} value={tab} onChange={setTab} />
     {tab === 'playlist' && <>
       {total === 0 && <View style={styles.card}><Text style={styles.muted}>Videos are in preparation.</Text></View>}
       {series.videos.map(video => <Pressable key={video.id} accessibilityRole="button"
@@ -73,12 +93,9 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
         </View>
       </Pressable>)}
     </>}
-    {tab === 'resources' && <>
-      <Status pending={details.isPending} error={details.error} retry={() => void details.refetch()} />
-      {sources.map(source => <ResourceLink key={source.url} {...source} />)}
-      {details.data && !sources.length && <Text style={styles.muted}>No extra resources for this course yet.</Text>}
-      <Button label="Saved downloads" secondary onPress={() => router.push('/downloads')} />
-    </>}
+    {(tab === 'notes' || tab === 'bookmarks' || tab === 'resources') && current && <VideoWorkspace key={`${current.id}:${tab}`}
+      tab={tab} courseSlug={course} video={current} currentTime={currentTime} onSeek={seekTo}
+      publicPlayback={publicPlayback} publicResources={sources} />}
     {tab === 'about' && <View style={styles.card}>
       <Text style={styles.text}>{series.course.summary}</Text>
       {!!current?.summary && <Text style={styles.muted}>{current.summary}</Text>}
@@ -89,11 +106,13 @@ function SeriesPlayer({ course, series }: { course: string; series: Series }) {
 }
 
 export default function VideoSeriesScreen() {
-  const { course } = useLocalSearchParams<{ course: string }>()
+  const { course, episode: episodeParam, t: timeParam } = useLocalSearchParams<{ course: string; episode?: string; t?: string }>()
+  const episode = Number(episodeParam) || undefined
+  const startAt = Number(timeParam) || undefined
   useLearningRefresh()
   const query = useQuery({ queryKey: ['series', course], queryFn: () => videoSeries(course), enabled: !!course })
   return <Screen>
     <Status pending={query.isPending} error={query.error} retry={() => void query.refetch()} />
-    {query.data && <SeriesPlayer key={course} course={course} series={query.data} />}
+    {query.data && <SeriesPlayer key={`${course}:${episode ?? ''}:${startAt ?? ''}`} course={course} series={query.data} episode={episode} startAt={startAt} />}
   </Screen>
 }

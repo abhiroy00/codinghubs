@@ -9,7 +9,8 @@ import { Icon } from '../../../src/icons'
 import { useAuth } from '../../../src/auth'
 import { dashboard, enrollments } from '../../../src/learning'
 import { Reveal } from '../../../src/reveal'
-import { Avatar, Button, Field, ProgressBar, Screen, Status, colors, fonts, styles } from '../../../src/ui'
+import { CredButton, CredProgress, cred } from '../../../src/cred-theme'
+import { Avatar, Field, Screen, Status, colors, fonts, styles } from '../../../src/ui'
 
 type Certificates = { certificates: { code: string; course_name: string; issued_on: string; status: string }[] }
 type Education = { institution: string; degree: string; field: string; start_year: number | null; end_year: number | null }
@@ -85,38 +86,54 @@ export default function Profile() {
     <Reveal><AppHeader compact /></Reveal>
 
     <Reveal delay={60}>
-      <View style={s.card}>
+      <View style={s.hero}>
+        <View style={s.heroOrb} /><View style={s.heroOrbSmall} />
+        <Text style={s.heroEyebrow}>CODING HUB · YOUR SPACE</Text>
         <View style={s.identity}>
-          {photo ? <Image source={photo} accessibilityLabel="Your profile photo" style={s.photo} />
-            : <Avatar size={48} label={initials(fullName || user?.username || '', user?.username || '')} />}
+          <View style={s.avatarWrap}>{photo ? <Image source={photo} accessibilityLabel="Your profile photo" style={s.photo} />
+            : <Avatar size={58} label={initials(fullName || user?.username || '', user?.username || '')} />}</View>
           <View style={{ flex: 1, gap: 4 }}>
             <Text style={s.name} accessibilityRole="header">{fullName || user?.username}</Text>
-            <Text style={s.text}>{career.data?.headline || 'Add a headline to stand out'}</Text>
-            {career.data?.location ? <Text style={s.muted}>{career.data.location}</Text> : null}
+            <Text style={s.heroHeadline}>{career.data?.headline || 'Your next chapter starts with what you learn.'}</Text>
+            {career.data?.location ? <Text style={s.heroLocation}>{career.data.location}</Text> : null}
           </View>
         </View>
         <View style={s.stats}>
-          <View style={s.stat}><Text style={s.statNumber}>{myCourses.data?.length ?? 0}</Text><Text style={s.statLabel}>Enrolled</Text></View>
+          <View style={s.stat}><Text style={s.statNumber}>{myCourses.data?.length ?? 0}</Text><Text style={s.statLabel}>Courses</Text></View>
           <View style={s.stat}><Text style={s.statNumber}>{home.data?.completed_courses ?? 0}</Text><Text style={s.statLabel}>Completed</Text></View>
           <View style={s.stat}><Text style={s.statNumber}>{certificates.data?.certificates.length ?? 0}</Text><Text style={s.statLabel}>Certificates</Text></View>
           <View style={s.stat}><Text style={s.statNumber}>{home.data?.streak.current ?? 0}</Text><Text style={s.statLabel}>Day streak</Text></View>
         </View>
-        <Pressable accessibilityRole="button" onPress={() => router.push('/career-profile')} style={s.action}>
-          <Text style={s.link}>Edit career profile</Text><Icon name="chevron_right" size={18} color={colors.blue} />
+        <Pressable accessibilityRole="button" onPress={() => router.push('/career-profile')} style={s.heroAction}>
+          <Text style={s.heroActionText}>Shape your career profile</Text><Icon name="arrow_forward" size={17} color={colors.brand} />
         </Pressable>
       </View>
     </Reveal>
+
+    <View style={s.quickLinks}>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={s.quickLink}>
+        <View style={[s.quickIcon, { backgroundColor: cred.accentSoft }]}><Icon name="school" size={19} color={cred.plum} /></View>
+        <View style={{ flex: 1 }}><Text style={s.quickTitle}>My learning</Text><Text style={s.quickCaption}>Pick up a course</Text></View>
+        <Icon name="chevron_right" size={18} color={cred.muted} />
+      </Pressable>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/notebook')} style={s.quickLink}>
+        <View style={[s.quickIcon, { backgroundColor: colors.brandTint }]}><Icon name="auto_stories" size={19} color={cred.plum} /></View>
+        <View style={{ flex: 1 }}><Text style={s.quickTitle}>Learning notebook</Text><Text style={s.quickCaption}>Your notes & saved moments</Text></View>
+        <Icon name="chevron_right" size={18} color={cred.muted} />
+      </Pressable>
+    </View>
 
     {career.data && strengthFields.length ? <Reveal delay={90}>
       <View style={s.card}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text style={s.heading} accessibilityRole="header">Profile strength</Text>
-          <Text style={[s.heading, { color: colors.blue }]}>{strengthPercent}%</Text>
+          <Text style={[s.heading, { color: cred.plum }]}>{strengthPercent}%</Text>
         </View>
-        <ProgressBar completed={strengthDone} total={strengthFields.length} label={`Profile ${strengthPercent}% complete`} />
+        <CredProgress completed={strengthDone} total={strengthFields.length} label={`Profile ${strengthPercent}% complete`} />
         <Text style={s.muted}>
-          {strengthPercent === 100 ? 'Your career profile is complete. Great work!' : 'Add a headline, photo, skills and links so educators and recruiters see a complete profile.'}
+          {strengthPercent === 100 ? 'All set. Your profile is ready to represent you.' : 'A little more detail helps mentors and future teams understand what you can do.'}
         </Text>
+        {strengthPercent < 100 && <CredButton compact label="Add to my profile" onPress={() => router.push('/career-profile')} />}
       </View>
     </Reveal> : null}
 
@@ -181,18 +198,17 @@ export default function Profile() {
           <Field label="Last name" autoComplete="family-name" maxLength={150} value={last} onChangeText={setLast} editable={!busy} />
           {notice && <Text accessibilityLiveRegion="polite" style={notice.error ? styles.error : s.text}>{notice.text}</Text>}
           <View style={styles.row}>
-            <Button label={busy ? 'Saving…' : 'Save'} onPress={() => void save()} disabled={busy} />
-            <Button label="Cancel" secondary disabled={busy} onPress={() => setEditingName(false)} />
+            <CredButton label={busy ? 'Saving…' : 'Save'} onPress={() => void save()} disabled={busy} />
+            <CredButton label="Cancel" secondary disabled={busy} onPress={() => setEditingName(false)} />
           </View>
-        </> : <Pressable accessibilityRole="button" onPress={() => setEditingName(true)} style={s.action}><Text style={s.link}>Edit name</Text><Icon name="chevron_right" size={18} color={colors.blue} /></Pressable>}
+        </> : <Pressable accessibilityRole="button" onPress={() => setEditingName(true)} style={s.action}><Text style={s.link}>Edit name</Text><Icon name="chevron_right" size={18} color={cred.steel} /></Pressable>}
       </View>
     </Reveal>
 
-    <Reveal delay={350}>
-      <View>
-        <Text style={s.heading}>Institute certificates</Text>
-      </View>
-    </Reveal>
+    <Reveal delay={350}><View style={{ gap: 3 }}>
+      <Text accessibilityRole="header" style={s.heading}>Certificates</Text>
+      <Text style={s.muted}>Milestones you can carry with you.</Text>
+    </View></Reveal>
     <Status pending={certificates.isPending} error={certificates.error} retry={() => void certificates.refetch()} />
     {certificates.data?.certificates.length === 0 && <Text style={s.muted}>No institute certificates yet.</Text>}
     {certificates.data?.certificates.map((certificate, index) => <Reveal key={certificate.code} delay={390 + Math.min(index, 6) * 40}>
@@ -202,7 +218,7 @@ export default function Profile() {
         <Text style={s.muted}>{certificate.status} · Issued {certificate.issued_on}</Text>
       </View>
     </Reveal>)}
-    <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }} style={[s.action, busy && { opacity: 0.5 }]} onPress={() => { void logout().catch(() => undefined) }}><Icon name="logout" size={18} /><Text style={s.link}>Sign out</Text></Pressable>
+    <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }} style={[s.signOut, busy && { opacity: 0.5 }]} onPress={() => { void logout().catch(() => undefined) }}><Icon name="logout" size={18} color={colors.error} /><Text style={s.signOutText}>Sign out</Text></Pressable>
     <View style={s.card}>
       <Text accessibilityRole="header" style={s.heading}>Help & privacy</Text>
       <ResourceLink title="Contact support" url="https://codinghubs.in/#contact" />
@@ -212,22 +228,42 @@ export default function Profile() {
 }
 
 const s = StyleSheet.create({
-  card: { padding: 12, gap: 8, borderRadius: 12, backgroundColor: colors.surface,
-    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  card: { padding: 16, gap: 10, borderRadius: 16, backgroundColor: cred.surface, borderWidth: 1, borderColor: cred.border,
+    shadowColor: cred.plum, shadowOpacity: 0.035, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 1 },
+  hero: { position: 'relative', overflow: 'hidden', padding: 18, gap: 14, borderRadius: 22, backgroundColor: cred.plum },
+  heroOrb: { position: 'absolute', width: 190, height: 190, borderRadius: 100, top: -118, right: -35, borderWidth: 1, borderColor: 'rgba(255,255,255,.13)', backgroundColor: 'rgba(255,255,255,.035)' },
+  heroOrbSmall: { position: 'absolute', width: 100, height: 100, borderRadius: 55, bottom: 70, right: -58, borderWidth: 1, borderColor: 'rgba(244,197,66,.36)' },
+  heroEyebrow: { color: 'rgba(255,255,255,.68)', fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 1.7 },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  photo: { width: 48, height: 48, borderRadius: 24, borderWidth: 2, borderColor: colors.surface },
-  name: { fontFamily: fonts.sansSemiBold, fontSize: 20, lineHeight: 26, color: colors.brand },
-  heading: { fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20, color: colors.brand },
-  text: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 20, color: colors.ink },
-  muted: { fontFamily: fonts.sans, fontSize: 12, lineHeight: 18, color: colors.muted },
-  stats: { flexDirection: 'row', gap: 6 },
-  stat: { flex: 1, paddingVertical: 8, paddingHorizontal: 4, gap: 2, borderRadius: 8, backgroundColor: colors.canvas, alignItems: 'center' },
-  statNumber: { fontFamily: fonts.sansSemiBold, fontSize: 18, lineHeight: 24, color: colors.brand },
-  statLabel: { fontFamily: fonts.sans, fontSize: 11, lineHeight: 16, color: colors.muted, textAlign: 'center' },
+  avatarWrap: { borderRadius: 34, borderWidth: 2, borderColor: 'rgba(255,255,255,.6)' },
+  photo: { width: 58, height: 58, borderRadius: 29 },
+  name: { fontFamily: fonts.sansSemiBold, fontSize: 20, lineHeight: 26, color: colors.white },
+  heroHeadline: { color: 'rgba(255,255,255,.78)', fontFamily: fonts.sans, fontSize: 11, lineHeight: 16 },
+  heroLocation: { color: 'rgba(255,255,255,.62)', fontFamily: fonts.sans, fontSize: 10, lineHeight: 15 },
+  heroAction: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 13,
+    borderRadius: 12, backgroundColor: cred.text },
+  heroActionText: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 12 },
+  quickLinks: { gap: 8 },
+  quickLink: { minHeight: 66, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 8,
+    borderRadius: 14, borderWidth: 1, borderColor: cred.border, backgroundColor: cred.surface },
+  quickIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  quickTitle: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 12, lineHeight: 17 },
+  quickCaption: { color: cred.muted, fontFamily: fonts.sans, fontSize: 10, lineHeight: 15 },
+  heading: { fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20, color: cred.plum },
+  text: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 20, color: cred.ink },
+  muted: { fontFamily: fonts.sans, fontSize: 12, lineHeight: 18, color: cred.muted },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  stat: { flexGrow: 1, flexBasis: '46%', paddingVertical: 8, paddingHorizontal: 6, gap: 2, borderRadius: 11,
+    borderWidth: 1, borderColor: 'rgba(255,255,255,.14)', backgroundColor: 'rgba(255,255,255,.08)', alignItems: 'center' },
+  statNumber: { fontFamily: fonts.sansSemiBold, fontSize: 17, lineHeight: 22, color: cred.text },
+  statLabel: { fontFamily: fonts.sans, fontSize: 9, lineHeight: 14, color: cred.muted, textAlign: 'center' },
   action: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  link: { fontFamily: fonts.sansMedium, fontSize: 13, lineHeight: 19, color: colors.blue },
-  tag: { alignSelf: 'flex-start', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 6, backgroundColor: colors.blueTint },
-  tagWarning: { backgroundColor: colors.accentTint },
-  tagText: { fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 16, color: colors.brand },
-  listRow: { gap: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: colors.line },
+  link: { fontFamily: fonts.sansMedium, fontSize: 13, lineHeight: 19, color: cred.steel },
+  tag: { alignSelf: 'flex-start', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 6, backgroundColor: cred.accentSoft },
+  tagWarning: { backgroundColor: colors.brandTint },
+  tagText: { fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 16, color: cred.plum },
+  listRow: { gap: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: cred.border },
+  signOut: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
+    borderRadius: 13, borderWidth: 1, borderColor: '#F2D7D7', backgroundColor: '#FFF7F7' },
+  signOutText: { color: '#B73525', fontFamily: fonts.sansSemiBold, fontSize: 13 },
 })

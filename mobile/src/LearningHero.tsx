@@ -19,7 +19,7 @@ const s = StyleSheet.create({
   badge: { backgroundColor: colors.accent, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 6, flexShrink: 1 },
   badgeText: { fontFamily: fonts.sansBold, color: colors.ink, fontSize: 9, letterSpacing: .5 },
   title: { fontFamily: fonts.sansBold, fontSize: 27, lineHeight: 34, color: colors.white, letterSpacing: -.6, maxWidth: 290 },
-  subtitle: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 21, color: '#E4EDFF', maxWidth: 300 },
+  subtitle: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 21, color: 'rgba(255,255,255,.82)', maxWidth: 300 },
   button: { flexDirection: 'row', gap: 16, minHeight: 48, paddingVertical: 12, paddingHorizontal: 16, backgroundColor: colors.white, borderRadius: 10, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
   buttonText: { fontFamily: fonts.sansSemiBold, color: colors.brand, fontSize: 13, flexShrink: 1 },
 })

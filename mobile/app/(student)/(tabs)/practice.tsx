@@ -1,7 +1,7 @@
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useState } from 'react'
-import { Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { api, type Page } from '../../../src/api'
 import { AppHeader } from '../../../src/app-header'
 import { Icon } from '../../../src/icons'
@@ -9,10 +9,15 @@ import { catalog, curriculum, progress } from '../../../src/learning'
 import { nextPractice, publishedLessons, revisionAttempt, type PracticeAttempt } from '../../../src/learning-workspace'
 import { WorkspaceTabs } from '../../../src/WorkspaceTabs'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
-import { Button, Screen, Status, colors, styles } from '../../../src/ui'
+import { CredButton, cred } from '../../../src/cred-theme'
+import { Screen, Status, colors, fonts, styles } from '../../../src/ui'
 
 type PublishedLesson = ReturnType<typeof publishedLessons>[number]
-const modes = [{ value: 'daily' as const, label: 'Daily practice' }, { value: 'revision' as const, label: 'Revision' }]
+const modes = [
+  { value: 'daily' as const, label: 'Daily practice' },
+  { value: 'revision' as const, label: 'Revision' },
+  { value: 'lab' as const, label: 'Coding lab' },
+]
 
 function RevisionQueue({ course, lessons }: { course: string; lessons: PublishedLesson[] }) {
   const [page, setPage] = useState(0)
@@ -32,17 +37,17 @@ function RevisionQueue({ course, lessons }: { course: string; lessons: Published
     return attempt ? [{ lesson, attempt }] : []
   })
   return <View style={{ gap: 12 }}>
-    <Text style={styles.muted}>Retake a quiz to review its explanations.</Text>
+    <Text style={s.bodyCopy}>Retake a quiz to review its explanations.</Text>
     <Status pending={pending} error={error} retry={() => { history.forEach(query => { void query.refetch() }) }} />
-    {revisions.map(({ lesson, attempt }) => <View key={lesson.slug} style={styles.card}>
-      <Text style={styles.muted}>Last quiz · {attempt.score}%</Text><Text style={styles.heading}>{lesson.title}</Text>
-      <Button label="Review & retry" onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course, lesson: lesson.slug, part: 'assessment', tab: 'learn' } })} />
+    {revisions.map(({ lesson, attempt }) => <View key={lesson.slug} style={s.revisionCard}>
+      <Text style={s.bodyCopy}>Last quiz · {attempt.score}%</Text><Text style={s.sectionHeading}>{lesson.title}</Text>
+      <CredButton label="Review & retry" onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course, lesson: lesson.slug, part: 'assessment', tab: 'learn' } })} />
     </View>)}
-    {!pending && !error && !revisions.length && <View style={styles.card}><Icon name="check_circle" color={colors.blue} size={28} />
-      <Text style={styles.heading}>Nothing to revise here</Text><Text style={styles.muted}>Attempt a lesson quiz to build your revision list.</Text></View>}
+    {!pending && !error && !revisions.length && <View style={s.revisionCard}><Icon name="check_circle" color={cred.success} size={28} />
+      <Text style={s.sectionHeading}>Nothing to revise here</Text><Text style={s.bodyCopy}>Attempt a lesson quiz to build your revision list.</Text></View>}
     {lessons.length > 8 && <View style={styles.row}>
-      <Button label="Previous" secondary disabled={page === 0} onPress={() => setPage(value => value - 1)} />
-      <Button label="Next lessons" secondary disabled={(page + 1) * 8 >= lessons.length} onPress={() => setPage(value => value + 1)} />
+      <CredButton label="Previous" secondary disabled={page === 0} onPress={() => setPage(value => value - 1)} />
+      <CredButton label="Next lessons" secondary disabled={(page + 1) * 8 >= lessons.length} onPress={() => setPage(value => value + 1)} />
     </View>}
   </View>
 }
@@ -51,7 +56,7 @@ export default function PracticeScreen() {
   const router = useRouter()
   const params = useLocalSearchParams<{ course?: string }>()
   const [courseSlug, setCourseSlug] = useState(params.course ?? '')
-  const [mode, setMode] = useState<'daily' | 'revision'>('daily')
+  const [mode, setMode] = useState<'daily' | 'revision' | 'lab'>('daily')
   useLearningRefresh()
   const courses = useQuery({ queryKey: ['catalog'], queryFn: catalog })
   const saved = useQuery({ queryKey: ['progress'], queryFn: progress })
@@ -63,32 +68,119 @@ export default function PracticeScreen() {
   const open = (lesson: string, part: 'practice' | 'assessment') => current && router.push({ pathname: '/lesson/[course]/[lesson]', params: { course: current.slug, lesson, part, tab: 'learn' } })
   return <Screen topInset bottomInset={false}>
     <AppHeader compact />
-    <Text accessibilityRole="header" style={styles.title}>Practice</Text>
-    <WorkspaceTabs items={modes} value={mode} onChange={setMode} />
-    <Status pending={courses.isPending} error={courses.error} retry={() => void courses.refetch()} />
-    {ready.length > 0 && <WorkspaceTabs items={ready.map(course => ({ value: course.slug, label: course.title }))} value={current?.slug ?? ''} onChange={setCourseSlug} />}
-    {!courses.isPending && !courses.error && ready.length === 0 && <View style={styles.card}>
-      <Icon name="code" color={colors.blue} size={32} /><Text style={styles.heading}>Practice is on its way</Text>
-      <Text style={styles.muted}>Published written lessons bring code practice and quizzes here.</Text>
-      <Button label="Explore courses" onPress={() => router.push('/catalog')} />
+    <View style={s.headingBlock}>
+      <Text style={s.eyebrow}>YOUR SKILL GYM</Text>
+      <Text accessibilityRole="header" style={s.title}>Practice</Text>
+      <Text style={s.subtitle}>Small reps today. Stronger skills tomorrow.</Text>
+    </View>
+    <View style={s.hero}>
+      <View style={s.heroTop}><View style={s.heroIcon}><Icon name="bolt" color={colors.brand} size={23} /></View>
+      <Text style={s.heroEyebrow}>{mode === 'daily' ? 'DAILY SKILL BUILDER' : mode === 'revision' ? 'SMART REVISION' : 'CODING HUB PRACTICE LAB'}</Text></View>
+      <Text style={s.heroTitle}>{mode === 'daily' ? 'Learn it. Try it. Make it yours.' : mode === 'revision' ? 'Bring the tricky bits back.' : 'Write code. Test ideas. Learn by doing.'}</Text>
+      <Text style={s.heroCopy}>{mode === 'daily' ? 'Pick one lesson, solve a quick challenge and lock in what you learned.' : mode === 'revision' ? 'Revisit quiz questions you missed and learn from the explanations.' : 'Practice questions and the editor from Coding Hubs, right inside the app.'}</Text>
+      <View style={s.heroFooter}><View style={s.heroDot} /><Text style={s.heroFooterText}>{mode === 'daily' ? 'A little practice goes a long way' : mode === 'revision' ? 'Your review queue updates with each quiz' : 'Fresh content from codinghubs.in'}</Text></View>
+    </View>
+    <WorkspaceTabs items={modes} value={mode} onChange={setMode} tone="cred" />
+    {mode !== 'lab' && <Status pending={courses.isPending} error={courses.error} retry={() => void courses.refetch()} />}
+    {mode !== 'lab' && ready.length > 0 && <WorkspaceTabs items={ready.map(course => ({ value: course.slug, label: course.title }))} value={current?.slug ?? ''} onChange={setCourseSlug} tone="cred" />}
+    {mode === 'lab' && <View style={s.labCard}>
+      <View style={s.labIcon}><Icon name="code" color={colors.brand} size={23} /></View>
+      <Text style={s.labEyebrow}>FROM THE CODING HUBS WEBSITE</Text>
+      <Text style={s.labTitle}>Coding practice, all in one place</Text>
+      <Text style={s.bodyCopy}>Work through JavaScript problems, try your code against test cases, reveal hints and compare with a reference solution. The lab opens inside the app and always loads the latest website content.</Text>
+      <View style={s.labFeatures}>
+        <Text style={s.labFeature}>01  Practice questions</Text><Text style={s.labFeature}>02  Code editor + tests</Text>
+        <Text style={s.labFeature}>03  Hints & solutions</Text>
+      </View>
+      <CredButton label="Open coding practice" onPress={() => router.push({ pathname: '/web', params: { url: 'https://codinghubs.in/visual-lab/?tab=practice' } })} />
     </View>}
-    {current && <>
+    {mode !== 'lab' && !courses.isPending && !courses.error && ready.length === 0 && <View style={s.emptyCard}>
+      <Icon name="code" color={cred.steel} size={32} /><Text style={s.sectionHeading}>Practice is on its way</Text>
+      <Text style={s.bodyCopy}>Published written lessons bring code practice and quizzes here.</Text>
+      <CredButton label="Explore courses" onPress={() => router.push('/catalog')} />
+    </View>}
+    {mode !== 'lab' && current && <>
       <Status pending={outline.isPending} error={outline.error} retry={() => void outline.refetch()} />
       {outline.data && (mode === 'revision' ? <RevisionQueue key={current.slug} course={current.slug} lessons={lessons} /> : <>
         <Status error={saved.error} retry={() => void saved.refetch()} />
-        {next && <View style={[styles.card, { borderLeftWidth: 4, borderLeftColor: colors.blue }]}>
-          <Text style={styles.muted}>Your next session</Text><Text style={styles.heading}>{next.title}</Text>
-          <Text style={styles.muted}>{next.module}</Text>
-          <Button label="Start practice" onPress={() => open(next.slug, 'practice')} />
-          <Button label="Take lesson quiz" secondary onPress={() => open(next.slug, 'assessment')} />
+        {next && <View style={s.nextCard}>
+          <View style={s.nextTop}><View style={s.nextBadge}><Icon name="auto_awesome" color={cred.plum} size={16} /><Text style={s.nextBadgeText}>UP NEXT</Text></View>
+            <Text style={s.nextModule}>{next.module}</Text></View>
+          <Text style={s.nextTitle}>{next.title}</Text>
+          <Text style={s.nextCopy}>One focused lesson, then a quick challenge to check your understanding.</Text>
+          <CredButton label="Start this practice" onPress={() => open(next.slug, 'practice')} />
+          <CredButton label="Take the lesson quiz" secondary compact onPress={() => open(next.slug, 'assessment')} />
         </View>}
-        {lessons.map((lesson, index) => <View key={lesson.slug} style={styles.card}>
-          <Text style={styles.muted}>{String(index + 1).padStart(2, '0')} · {lesson.module}</Text>
-          <Text style={styles.heading}>{lesson.title}</Text>
-          <Button label="Open practice" secondary compact onPress={() => open(lesson.slug, 'practice')} />
-        </View>)}
+        <View style={s.sectionTitle}><View><Text style={s.sectionHeading}>Practice playlist</Text><Text style={s.sectionCopy}>{lessons.length} lessons ready to explore</Text></View>
+          <View style={s.countBadge}><Text style={s.countText}>{lessons.length}</Text></View></View>
+        {lessons.map((lesson, index) => {
+          const done = !!saved.data?.find(row => row.slug === lesson.slug)?.completed
+          return <View key={lesson.slug} style={s.lessonCard}>
+            <View style={[s.lessonNumber, done && s.lessonDone]}><Text style={[s.lessonNumberText, done && s.lessonNumberDone]}>{done ? '✓' : String(index + 1).padStart(2, '0')}</Text></View>
+            <View style={s.lessonBody}><Text style={s.lessonModule}>{lesson.module}</Text><Text style={s.lessonTitle} numberOfLines={2}>{lesson.title}</Text>
+              <Text style={[s.lessonState, done && s.lessonStateDone]}>{done ? 'Practised · revisit anytime' : lesson.slug === next?.slug ? 'Ready when you are' : 'Practice available'}</Text>
+            </View>
+            <CredButton compact secondary label="Open" onPress={() => open(lesson.slug, 'practice')} />
+          </View>
+        })}
+        {!lessons.length && <View style={s.emptyCard}><Icon name="auto_stories" color={cred.steel} size={26} /><Text style={s.emptyTitle}>Your practice list is warming up</Text><Text style={s.bodyCopy}>Published lesson challenges will show up here as soon as they are ready.</Text></View>}
       </>)}
     </>}
-    <Button label="Projects & submissions" secondary onPress={() => router.push('/projects')} />
+    <View style={s.projectLink}><View style={s.projectIcon}><Icon name="code" color={colors.brand} size={20} /></View>
+      <View style={{ flex: 1, gap: 2 }}><Text style={s.projectTitle}>Build beyond the lesson</Text><Text style={s.sectionCopy}>Try a project and show what you can make.</Text></View>
+      <CredButton compact secondary label="Projects" onPress={() => router.push('/projects')} />
+    </View>
   </Screen>
 }
+
+const s = StyleSheet.create({
+  headingBlock: { gap: 3 },
+  eyebrow: { color: cred.steel, fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 1.7 },
+  title: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 29, lineHeight: 36, letterSpacing: -.8 },
+  subtitle: { color: cred.muted, fontFamily: fonts.sans, fontSize: 13, lineHeight: 19 },
+  hero: { overflow: 'hidden', padding: 20, gap: 10, borderRadius: 20, backgroundColor: cred.plum,
+    borderWidth: 1, borderColor: cred.elevated },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  heroIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: cred.accent },
+  heroEyebrow: { color: 'rgba(255,255,255,.76)', fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 1.45 },
+  heroTitle: { maxWidth: 290, color: colors.white, fontFamily: fonts.sansSemiBold, fontSize: 21, lineHeight: 27, letterSpacing: -.4 },
+  heroCopy: { maxWidth: 300, color: 'rgba(255,255,255,.78)', fontFamily: fonts.sans, fontSize: 12, lineHeight: 19 },
+  heroFooter: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 2 },
+  heroDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: cred.accent },
+  heroFooterText: { color: cred.text, fontFamily: fonts.sansMedium, fontSize: 10, lineHeight: 15 },
+  nextCard: { padding: 16, gap: 10, borderWidth: 1, borderColor: cred.border, borderRadius: 18, backgroundColor: cred.surface },
+  nextTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  nextBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 9, paddingVertical: 5, borderRadius: 999, backgroundColor: cred.accentSoft },
+  nextBadgeText: { color: cred.plum, fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 1 },
+  nextModule: { flex: 1, color: cred.muted, fontFamily: fonts.sansMedium, fontSize: 10, textAlign: 'right' },
+  nextTitle: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 19, lineHeight: 25 },
+  nextCopy: { color: cred.muted, fontFamily: fonts.sans, fontSize: 12, lineHeight: 18 },
+  sectionTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 4 },
+  sectionHeading: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 17, lineHeight: 23 },
+  sectionCopy: { color: cred.muted, fontFamily: fonts.sans, fontSize: 11, lineHeight: 17 },
+  countBadge: { minWidth: 30, height: 30, paddingHorizontal: 7, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: cred.accentSoft },
+  countText: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 12 },
+  lessonCard: { flexDirection: 'row', alignItems: 'center', gap: 11, padding: 12, borderWidth: 1, borderColor: cred.border, borderRadius: 15, backgroundColor: cred.surface },
+  lessonNumber: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: cred.canvas },
+  lessonDone: { backgroundColor: '#E8F1ED' },
+  lessonNumberText: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 11 },
+  lessonNumberDone: { color: cred.success, fontSize: 17 },
+  lessonBody: { flex: 1, minWidth: 0, gap: 2 },
+  lessonModule: { color: cred.steel, fontFamily: fonts.sansMedium, fontSize: 9, lineHeight: 14 },
+  lessonTitle: { color: cred.ink, fontFamily: fonts.sansSemiBold, fontSize: 12, lineHeight: 17 },
+  lessonState: { color: cred.muted, fontFamily: fonts.sans, fontSize: 9, lineHeight: 14 },
+  lessonStateDone: { color: cred.success },
+  emptyCard: { alignItems: 'flex-start', gap: 8, padding: 16, borderRadius: 16, backgroundColor: cred.surface, borderWidth: 1, borderColor: cred.border },
+  emptyTitle: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 15 },
+  bodyCopy: { color: cred.muted, fontFamily: fonts.sans, fontSize: 12, lineHeight: 18 },
+  revisionCard: { padding: 16, gap: 10, borderRadius: 16, borderWidth: 1, borderColor: cred.border, backgroundColor: cred.surface },
+  projectLink: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 15, backgroundColor: cred.accentSoft, borderWidth: 1, borderColor: '#F1D97E' },
+  projectIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: cred.surface, alignItems: 'center', justifyContent: 'center' },
+  projectTitle: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 12 },
+  labCard: { alignItems: 'flex-start', gap: 10, padding: 18, borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  labIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: cred.accentSoft },
+  labEyebrow: { color: cred.plum, fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 1.3 },
+  labTitle: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 19, lineHeight: 25 },
+  labFeatures: { alignSelf: 'stretch', gap: 7, padding: 12, borderRadius: 12, backgroundColor: cred.canvas },
+  labFeature: { color: cred.ink, fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 17 },
+})

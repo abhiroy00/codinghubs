@@ -1,11 +1,17 @@
-import { api, change, list, publicAdminCourseCatalog, publicCourseCatalog, publicVideoSeries, usingDemoSession } from './api'
+import { api, change, list, publicAdminCourseCatalog, publicCourseCatalog, publicVideoSeries, remove, usingDemoSession } from './api'
 import { course as sampleCourse } from './demo-content'
 import { demoPublicLibrary } from './public-library'
 import type { Lesson as WebLesson, Part, Progress as WebProgress } from '../../frontend/src/learning/types'
 
 export type Enrollment = {
   enrollment_id: number
+  course_slug?: string
   course_title: string
+  category?: string
+  effort_hours?: number | null
+  cover_url?: string | null
+  cover_small_url?: string | null
+  last_activity_at?: string | null
   availability: 'ready' | 'materials_pending' | 'access_unavailable'
   learning_course_slug: string | null
   resume_lesson_slug: string | null
@@ -57,6 +63,22 @@ export type Series = {
   progress: { completed: number; total: number }
   certificate: { code: string; status: 'valid' | 'revoked' | 'replaced' } | null
 }
+export type VideoLocation = { id: number; title: string; duration_seconds: number; position: number }
+export type VideoNote = {
+  id: number; timestamp_seconds: number; content: string; created_at: string; updated_at: string
+  video: VideoLocation; course: { slug: string; title: string }
+  module: { id: number; number: number; title: string } | null
+}
+export type VideoBookmark = {
+  id: number; timestamp_seconds: number; title: string; description: string; created_at: string; updated_at: string
+  video: VideoLocation; course: { slug: string; title: string }
+  module: { id: number; number: number; title: string } | null
+}
+export type VideoResource = {
+  kind: string; title: string; url?: string; body?: string
+  module: { id: number; number: number; title: string } | null
+  lesson: { slug: string; title: string } | null
+}
 
 export type LessonRef = { title: string; slug: string; course_slug: string | null }
 export type DashboardClass = {
@@ -96,3 +118,18 @@ export const videoSeries = (course: string) => usingDemoSession()
   : api<Series>(`/learning/courses/${encodeURIComponent(course)}/videos/`)
 export const reportVideo = (video: number, position: number) =>
   change<Series>(`/learning/videos/${video}/progress/`, 'POST', { position })
+export const videoNotes = (video: number) => api<VideoNote[]>(`/learning/videos/${video}/notes/`)
+export const allVideoNotes = () => list<VideoNote>('/learning/video-notes/')
+export const createVideoNote = (video: number, body: Pick<VideoNote, 'timestamp_seconds' | 'content'>) =>
+  change<VideoNote>(`/learning/videos/${video}/notes/`, 'POST', body)
+export const updateVideoNote = (id: number, body: Pick<VideoNote, 'timestamp_seconds' | 'content'>) =>
+  change<VideoNote>(`/learning/video-notes/${id}/`, 'PATCH', body)
+export const deleteVideoNote = (id: number) => remove(`/learning/video-notes/${id}/`)
+export const videoBookmarks = (video: number) => api<VideoBookmark[]>(`/learning/videos/${video}/bookmarks/`)
+export const allVideoBookmarks = () => list<VideoBookmark>('/learning/video-bookmarks/')
+export const createVideoBookmark = (video: number, body: Pick<VideoBookmark, 'timestamp_seconds' | 'title' | 'description'>) =>
+  change<VideoBookmark>(`/learning/videos/${video}/bookmarks/`, 'POST', body)
+export const updateVideoBookmark = (id: number, body: Pick<VideoBookmark, 'timestamp_seconds' | 'title' | 'description'>) =>
+  change<VideoBookmark>(`/learning/video-bookmarks/${id}/`, 'PATCH', body)
+export const deleteVideoBookmark = (id: number) => remove(`/learning/video-bookmarks/${id}/`)
+export const videoResources = (course: string) => api<VideoResource[]>(`/learning/courses/${encodeURIComponent(course)}/video-resources/`)
