@@ -1,11 +1,9 @@
-import { useState } from 'react'
 import campuses from './campuses.json'
 import './campus-explore.css'
 
 export function CampusExplore() {
-  const [paused, setPaused] = useState(false)
   return (
-    <section className="campus-explore" id="campus-explore" aria-labelledby="campus-explore-title" data-paused={paused}>
+    <section className="campus-explore" id="campus-explore" aria-labelledby="campus-explore-title">
       <header className="campus-explore-heading">
         <h2 id="campus-explore-title">Explore Our <span>Campus Connect</span></h2>
         <p>Experience industry-oriented learning with live classes, expert mentorship, practical labs, real-world projects, and collaborative student activities.</p>
@@ -24,7 +22,6 @@ export function CampusExplore() {
           ))}
         </div>
       </div>
-      <button className="campus-explore-pause" type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Resume campus scrolling' : 'Pause campus scrolling'}</button>
     </section>
   )
 }

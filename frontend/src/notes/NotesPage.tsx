@@ -7,6 +7,7 @@ import { NotFound } from '../pages/NotFound'
 import { NOTE_COUNT, NOTE_SUBJECTS, notesMeta, type NoteArticle, type NoteSubject, type NoteTopic } from './catalog'
 import './notes.css'
 import { HeroVideo } from '../components/HeroVideo'
+import { RobotAnimation } from '../components/RobotAnimation'
 import '../learning/course-showcase.css'
 
 const GLYPHS: Record<string, string> = { python: 'Py', sql: 'SQL', 'machine-learning': 'ML', dl: 'DL', 'agentic-ai': 'AI', html: '</>', 'generative-ai': 'Gen' }
@@ -50,7 +51,7 @@ function NotesBanner({ kicker, title, accent, lead, action, highlights }: { kick
     <header className="csx-hero csx-hero-robot hv-host"><HeroVideo clip="courses" />
       <div className="csx-hero-copy">
         <p className="csx-kicker">{kicker}</p>
-        <h1 id="nt-title"><span>{title}</span> <span><em>{accent}</em></span></h1>
+        <h1 id="nt-title">{title} <span>{accent}</span></h1>
         <p className="csx-lead">{lead}</p>
         <div className="csx-hero-actions">
           <a className="ui-btn ui-btn-primary" href={action.href}>{action.label} <span aria-hidden="true">→</span></a>
@@ -58,7 +59,7 @@ function NotesBanner({ kicker, title, accent, lead, action, highlights }: { kick
         </div>
         <ul className="csx-strip" aria-label="Highlights">{highlights.map(item => <li key={item}>{item}</li>)}</ul>
       </div>
-      <img className="csx-robot" src="/assets/coding-hubs-ai-courses.gif" alt="Animated Coding Hubs AI robot" width={760} height={800} decoding="async" />
+      <RobotAnimation className="csx-robot" />
     </header>
   )
 }

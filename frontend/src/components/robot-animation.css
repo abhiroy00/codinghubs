@@ -2,5 +2,6 @@
 .robot-frame picture{display:contents}
 .robot-pause,.banner-robot-pause{position:absolute;right:.5rem;bottom:.5rem;z-index:3;min-height:44px;padding:.5rem .75rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;font:600 .75rem/1.4 var(--f-body,Inter,sans-serif);cursor:pointer}
 .robot-pause:hover,.banner-robot-pause:hover{background:#eff6ff}
+.robot-pause.animation-toggle,.banner-robot-pause.animation-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#0b1f3a;border-radius:10px}
 .robot-pause:focus-visible,.banner-robot-pause:focus-visible{outline:3px solid #1554d6;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.robot-pause,.banner-robot-pause{display:none}}
+@media(prefers-reduced-motion:reduce){.robot-pause,.banner-robot-pause,.robot-pause.animation-toggle,.banner-robot-pause.animation-toggle{display:none}}

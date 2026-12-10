@@ -1,0 +1,52 @@
+/*
+ * Central website type scale.
+ * Edit these variables to change type sizes across the public site, including inner pages.
+ * LMS, staff tools and code editors retain their own typography.
+ */
+:root {
+  --site-h1-size: 31.068px;
+  --site-h2-size: 28px;
+  --site-h3-size: 21px;
+  --site-h4-size: 18px;
+  --site-h5-size: 16px;
+  --site-h6-size: 14px;
+  --site-body-size: 15px;
+  --site-small-size: 13px;
+  --site-caption-size: 12px;
+  --site-typeface: 'Poppins', 'Poppins Fallback', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Public website routes live under the shared site header/footer shell. */
+html body #root > main#main :is(h1,h2,h3,h4,h5,h6,p,small,figcaption,legend,summary,label,blockquote,li,dt,dd):not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) {
+  font-family: var(--site-typeface) !important;
+}
+html body #root > main#main h1:not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-h1-size) !important; }
+html body #root > main#main h2:not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-h2-size) !important; }
+html body #root > main#main h3:not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-h3-size) !important; }
+html body #root > main#main h4:not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-h4-size) !important; }
+html body #root > main#main h5:not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-h5-size) !important; }
+html body #root > main#main h6:not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-h6-size) !important; }
+html body #root > main#main :is(p,blockquote,li,dt,dd):not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-body-size) !important; }
+html body #root > main#main :is(small,figcaption,legend,summary,label):not(.keep-type-size,#lp-main *, .learning *, .studio-app *, .diagram-editor *) { font-size: var(--site-small-size) !important; }
+
+/* Every public hero follows the same left-copy / right-robot composition. */
+html body #root > main#main :is(.csx-hero-robot,.hv-host:has(> .hv-light),.cert-hero,.hub-head,.ins-art-hero,.bl-head):not(.keep-hero-layout,#lp-main *) {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(220px,380px) !important;
+  align-items: center !important;
+  gap: clamp(16px,3vw,40px) !important;
+  text-align: left !important;
+}
+html body #root > main#main :is(.csx-hero-robot,.hv-host:has(> .hv-light),.cert-hero,.hub-head,.ins-art-hero,.bl-head) :is(.csx-hero-copy,.learn-hero-in,.bl-hero-in,.pj-hero-in,.tutors-hero-inner,.ow-hero,.at-head):not(#_) {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 100%;
+  max-width: 100% !important;
+  text-align: left !important;
+}
+html body #root > main#main .csx-hero-robot .robot-frame { grid-column: 2 !important; grid-row: 1 !important; }
+html body #root > main#main :is(.csx-hero-robot,.hv-host:has(> .hv-light),.cert-hero,.hub-head,.ins-art-hero,.bl-head) h1 { margin-inline: 0 !important; text-align: left !important; }
+@media(max-width:800px){
+  html body #root > main#main :is(.csx-hero-robot,.hv-host:has(> .hv-light),.cert-hero,.hub-head,.ins-art-hero,.bl-head):not(.keep-hero-layout,#lp-main *) { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+  html body #root > main#main .csx-hero-robot .robot-frame { grid-column:1 !important; grid-row:2 !important; width:min(55vw,260px); justify-self:center; }
+}

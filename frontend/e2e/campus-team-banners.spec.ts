@@ -19,7 +19,7 @@ test('homepage adds the four original team profiles and their LinkedIn links', a
   }
 })
 
-test('Campus Connect has seven original colleges and a seamless, pausable scrolling row', async ({ page }) => {
+test('Campus Connect has seven original colleges and a seamless scrolling row', async ({ page }) => {
   await page.goto('/')
   const campus = page.getByRole('region', { name: 'Explore Our Campus Connect', exact: true })
   await campus.scrollIntoViewIfNeeded()
@@ -28,11 +28,7 @@ test('Campus Connect has seven original colleges and a seamless, pausable scroll
   const track = campus.locator('.campus-explore-track')
   const before = await track.evaluate(element => getComputedStyle(element).transform)
   await expect.poll(() => track.evaluate(element => getComputedStyle(element).transform)).not.toBe(before)
-  await campus.getByRole('button', { name: 'Pause campus scrolling' }).click()
-  await expect(track).toHaveCSS('animation-play-state', 'paused')
-  await campus.getByRole('button', { name: 'Resume campus scrolling' }).click()
-  await page.mouse.move(0, 0)
-  await expect(track).toHaveCSS('animation-play-state', 'running')
+  await expect(campus.getByRole('button', { name: /\b(?:pause|resume)\b/i })).toHaveCount(0)
   for (const image of await campus.locator('ul:not([aria-hidden]) img').all()) {
     const response = await page.request.get((await image.getAttribute('src'))!)
     expect(response.ok()).toBe(true)

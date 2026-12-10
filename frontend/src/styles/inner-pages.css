@@ -1,6 +1,11 @@
 /* The homepage owns its existing design. This DOM-based scope also follows client-side
    navigation and prerendered pages without changing route wrappers or page content. */
-html:not(:has(.fs-page.ch-home)) body {
+html:not(:has(.ch-homepage)) body {
+  --ui-ink: #0b1f3a;
+  --ui-primary: #2563eb;
+  --ui-primary-strong: #2563eb;
+  --ui-primary-soft: #f4f7ff;
+  --ui-text: #363636;
   --ui-line: #e2e8f0;
   --ui-radius: 16px;
   --ui-shadow: 0 2px 8px -4px #0b1f3a18;
@@ -8,76 +13,113 @@ html:not(:has(.fs-page.ch-home)) body {
   background: #fff;
 }
 
-html:not(:has(.fs-page.ch-home)) :is(h1, h2, h3, h4, h5, h6, .h2, .display-xl, .display-lg, .display-md, .font-display) {
+html:not(:has(.ch-homepage)) :is(h1, h2, h3, h4, h5, h6, .h2, .display-xl, .display-lg, .display-md, .font-display) {
   font-weight: 700 !important;
   text-wrap: pretty;
 }
 
-html:not(:has(.fs-page.ch-home)) :is(h1, main h2, .display-xl, .display-lg) {
+html:not(:has(.ch-homepage)) :is(h1, main h2, .display-xl, .display-lg) {
   letter-spacing: -.035em !important;
 }
 
 /* Quiet, consistent banners keep the brand blue and leave the content in focus. */
-html:not(:has(.fs-page.ch-home)) .hv-host.hv-host.hv-host:has(> .hv-light) {
+html:not(:has(.ch-homepage)) :is(.hv-host.hv-host.hv-host:has(> .hv-light), .hub-head, .ins-art-hero, .bl-head, .cert-hero) {
   background: linear-gradient(135deg, #f8fafc, #eef4ff) !important;
   border-bottom-color: #e2e8f0 !important;
 }
-html:not(:has(.fs-page.ch-home)) .csx-aurora {
+html:not(:has(.ch-homepage)) .csx-aurora {
   display: none;
 }
-html:not(:has(.fs-page.ch-home)) .csx-hero::before,
-html:not(:has(.fs-page.ch-home)) .csx-hero::after {
+html:not(:has(.ch-homepage)) .csx-hero::before,
+html:not(:has(.ch-homepage)) .csx-hero::after {
   display: none;
 }
-html:not(:has(.fs-page.ch-home)) main :is(.csx-kicker, .learn-kicker, .bl-eyebrow, .pj-eyebrow, .ow-eyebrow) {
+html:not(:has(.ch-homepage)) body main .hv-host:has(> .hv-light)::before {
+  display: none !important;
+}
+html:not(:has(.ch-homepage)) main :is(.csx-kicker, .learn-kicker, .bl-eyebrow, .pj-eyebrow, .ow-eyebrow) {
   letter-spacing: .12em;
   line-height: 1.5;
 }
 
 /* Shared catalogue/editorial surfaces; specialised lesson and studio panels keep
    their own layout and interaction styles. */
-html:not(:has(.fs-page.ch-home)) main :is(.bl-card, .pj-card, .csx-card, .brochure-card, .community-card, .lx-card) {
+html:not(:has(.ch-homepage)) main :is(.bl-card, .pj-card, .csx-card, .brochure-card, .community-card, .lx-card) {
   border-color: var(--ui-line);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-shadow);
 }
-html:not(:has(.fs-page.ch-home)) body main .ui-card.ui-card:is(:hover, :focus-within) {
+html:not(:has(.ch-homepage)) body main .ui-card.ui-card:is(:hover, :focus-within) {
   border-color: #b6c8e3;
   box-shadow: var(--ui-shadow-hover);
   transform: translateY(-3px) !important;
 }
-html:not(:has(.fs-page.ch-home)) main .ui-card::before {
+html:not(:has(.ch-homepage)) main .ui-card::before {
   display: none;
 }
-html:not(:has(.fs-page.ch-home)) main .csx-feature h3 {
+html:not(:has(.ch-homepage)) main .csx-feature h3 {
   background: none;
   color: var(--ui-ink);
   -webkit-text-fill-color: currentColor;
 }
 
 /* Solid, readable actions and visible keyboard focus across the inner pages. */
-html:not(:has(.fs-page.ch-home)) body main :is(.btn, .ui-btn, .csx-pill) {
-  border-radius: 10px;
+html:not(:has(.ch-homepage)) body main :is(.btn, .ui-btn, .csx-pill):not(#_) {
+  border-radius: 10px !important;
 }
-html:not(:has(.fs-page.ch-home)) body main :is(.btn.btn-yellow, .ui-btn-primary):not(.ui-tone-dark *, .ui-on-dark *, .csx-cta *, .pj-cta-band *) {
-  background: var(--ui-primary-strong);
-  color: #fff;
+html:not(:has(.ch-homepage)) body main :is(.btn.btn-yellow, .btn.btn-lime, .ui-btn-primary):not(.ui-tone-dark *, .ui-on-dark *, .csx-cta *, .pj-cta-band *, #_) {
+  background: #2563eb !important;
+  color: #fff !important;
   box-shadow: 0 2px 4px #0b1f3a12;
 }
-html:not(:has(.fs-page.ch-home)) body main :is(.btn.btn-yellow, .ui-btn-primary)::after {
+html:not(:has(.ch-homepage)) body main :is(.btn.btn-yellow, .ui-btn-primary)::after {
   display: none;
 }
-html:not(:has(.fs-page.ch-home)) main :is(a, button, input, select, textarea):focus-visible {
+html:not(:has(.ch-homepage)) main :is(a, button, input, select, textarea):focus-visible {
   outline: 3px solid #2563eb;
   outline-offset: 3px;
 }
-html:not(:has(.fs-page.ch-home)) main .breadcrumb {
+html:not(:has(.ch-homepage)) main .breadcrumb {
   font-size: .8125rem;
   line-height: 1.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(:has(.fs-page.ch-home)) body main .ui-card.ui-card:is(:hover, :focus-within, :active) {
+  html:not(:has(.ch-homepage)) body main .ui-card.ui-card:is(:hover, :focus-within, :active) {
     transform: none !important;
   }
 }
+
+/* Match the Courses typography across public pages, including nested detail routes.
+   Dark callouts and learning canvases keep their contrasting text. */
+html:not(:has(.ch-homepage)) body main:not(.lp-home, #lp-main main) h1:not(#_) {
+  font-size: 31.068px !important;
+  line-height: 1.25;
+}
+html:not(:has(.ch-homepage)) body main :is(h1, h2, h3):not(:is(.ui-tone-dark, .ui-on-dark, .sec-navy, .session-card, .csx-cta, .pj-cta, .pj-cta-band, .ow-cta, .learn-cta, .academy-lab-banner, .bl-cta, .lx-cta, .st-closing, .expert-banner, .ch-band, .join, .hs-cap, .lw, .campus-explore, .form-head, .st-principle-strip, .auth-visual, footer, #lp-main) *, #_) {
+  color: #0b1f3a !important;
+  font-style: normal;
+}
+html:not(:has(.ch-homepage)) body main :is(h1, h2, h3) > a:not(#_) { color: inherit; }
+html:not(:has(.ch-homepage)) body main :is(.hv-host, .hub-head, .ins-art-hero, .bl-head, .cert-hero) h1 :is(span, em, b, i, strong):not(#_) {
+  color: #2563eb !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  font-style: normal;
+  font-weight: inherit;
+}
+html:not(:has(.ch-homepage)) body main .auth-page {
+  --ink: #0b1f3a;
+  --navy: #0b1f3a;
+  --blue: #2563eb;
+  --blue-2: #2563eb;
+  --line: #e2e8f0;
+  --bg-2: #f4f7ff;
+  background: linear-gradient(135deg, #f8fafc, #eef4ff);
+}
+html:not(:has(.ch-homepage)) body main .auth-card {
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow-hover);
+}
+html:not(:has(.ch-homepage)) body main .auth-field input { background: #f7f9fc; }

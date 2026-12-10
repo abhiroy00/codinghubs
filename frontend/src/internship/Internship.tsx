@@ -7,7 +7,7 @@ import { useSeo } from "../seo/useSeo";
 import { HEAD_OFFICE } from "../locations/registry";
 import { useRegisterPopup } from "../lib/register-popup";
 import { PROGRAMS, FAQS } from "./data";
-import { ApplyLink, Breadcrumb } from "./shared";
+import { ApplyLink } from "./shared";
 import { INTERNSHIP_META } from "./seo";
 import { INSTITUTE } from "../pages/free-session/data";
 import { Reveal } from "../components/ui";
@@ -36,7 +36,6 @@ export function Internship() {
   return (
     <PageFrame wide>
       <div className="ip">
-        <Breadcrumb />
         <InternshipHero program={program} duration={duration} />
         <SectionNav />
         <ProgramExplorer selected={selected} onSelect={setSelected} onApply={choose} />

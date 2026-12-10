@@ -65,7 +65,7 @@ export function CareerLaunch() {
           </nav>
         </Reveal>
         <div className="cl-stage">
-          <RobotAnimation className="cl-animation" />
+          <RobotAnimation className="cl-animation" compact={false} />
         </div>
       </div>
     </section>

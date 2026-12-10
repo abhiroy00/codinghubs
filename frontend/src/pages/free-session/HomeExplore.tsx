@@ -25,9 +25,8 @@ function LogoTile({ name, icon, color }: { name: string; icon: string; color: st
 
 /** Two rows of tool logos drifting in opposite directions (paused for reduced motion). */
 export function LogoWall() {
-  const [paused, setPaused] = useState(false)
   return (
-    <section className="lw" aria-labelledby="lw-title" data-paused={paused}>
+    <section className="lw" aria-labelledby="lw-title">
       <div className="lw-glow" aria-hidden="true" />
       <div className="lw-head">
         <span className="lw-star" aria-hidden="true">★</span>
@@ -50,7 +49,6 @@ export function LogoWall() {
           </div>
         ))}
       </div>
-      <button className="lw-pause" type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Resume tool scrolling' : 'Pause tool scrolling'}</button>
       <p className="lw-note"><a href="/ai-tools">See all {AI_TOOLS.length} tools <span aria-hidden="true">→</span></a></p>
     </section>
   )

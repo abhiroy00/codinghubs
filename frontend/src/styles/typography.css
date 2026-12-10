@@ -22,6 +22,6 @@ html body main:not(.lp-home,#lp-main main) :is(aside h2,.form-head h2):not(#_){f
 html body main:not(.lp-home,#lp-main main) h3:not(#_){font-size:21px!important;line-height:1.35}
 
 /* Paragraphs. Small uppercase labels above headings (kickers / eyebrows) keep their own style. */
-html body p:not([class*='kicker'],[class*='eyebrow'],#lp-main *,#_){font-size:14px!important;line-height:1.7}
+html body p:not([class*='kicker'],[class*='eyebrow'],#lp-main *,#_){font-size:clamp(14px,13.5px + .12vw,16px)!important;line-height:1.65}
 /* #363636 on light backgrounds only: dark panels, banners and the footer keep their light text. */
 html body main p:not([class*='kicker'],[class*='eyebrow'],:is(.ui-tone-dark,.ui-on-dark,.sec-navy,.session-card,.csx-cta,.pj-cta,.ow-cta,.learn-cta,.academy-lab-banner,.bl-cta,.lx-cta,.st-closing,.expert-banner,.ch-band,.join,.hs-cap,.lw,.campus-explore,.form-head,.st-principle-strip,footer) *,#lp-main *,.err,.form-status,#_){color:#363636!important}

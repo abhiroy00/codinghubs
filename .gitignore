@@ -13,5 +13,12 @@
 /artifacts/
 **/test-results/
 
+# Local tool metadata and regenerable caches.
+/.freebuff/
+.DS_Store
+**/.ruff_cache/
+**/.pytest_cache/
+**/.mypy_cache/
+
 # Never publish remnants of the permanently retired private workspace.
 /seo-growth-ai/

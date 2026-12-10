@@ -1,239 +1,359 @@
 {
  "/": {
-  "hash": "0478cf14fcc34bb4",
+  "hash": "f93f2f0d877f2eea",
   "date": "2026-12-10"
  },
  "/ai-tools": {
-  "hash": "12299953b4f808d9",
-  "date": "2026-11-30"
+  "hash": "86563a4cff426e87",
+  "date": "2026-12-10"
  },
  "/book-a-tutor/": {
-  "hash": "7a251dad8e2f9ae5",
-  "date": "2026-11-30"
+  "hash": "79463a1f80abcc5b",
+  "date": "2026-12-10"
  },
  "/certificates/": {
-  "hash": "d718a6a296684218",
-  "date": "2026-11-30"
+  "hash": "148a8eecebcec271",
+  "date": "2026-12-10"
  },
  "/courses/": {
-  "hash": "7e50a254cc649467",
-  "date": "2026-11-30"
+  "hash": "aad509d1b8fa3870",
+  "date": "2026-12-10"
  },
  "/courses/advanced-digital-marketing/": {
-  "hash": "0ddbed349b4ebde0",
-  "date": "2026-12-08"
+  "hash": "0406332fa939b68e",
+  "date": "2026-12-10"
  },
  "/courses/agentic-ai/": {
-  "hash": "1eb8c87f82a15f59",
-  "date": "2026-12-08"
+  "hash": "a2793edfc2791b8b",
+  "date": "2026-12-10"
  },
  "/courses/ai-engineering-diploma/": {
-  "hash": "628a457cc8624336",
-  "date": "2026-12-08"
+  "hash": "89b6ea811e9a11b7",
+  "date": "2026-12-10"
  },
  "/courses/ai-engineering/": {
-  "hash": "934d8b7949f25968",
-  "date": "2026-11-30"
+  "hash": "7bf3198f29c260a9",
+  "date": "2026-12-10"
  },
  "/courses/ai-genai-for-cybersecurity/": {
-  "hash": "a9c9f94fc0f1b920",
-  "date": "2026-12-08"
+  "hash": "b88378c6600e0eef",
+  "date": "2026-12-10"
  },
  "/courses/ai-integrated-full-stack/": {
-  "hash": "4421097f38e04433",
-  "date": "2026-12-08"
+  "hash": "c774a131a18a6b84",
+  "date": "2026-12-10"
  },
  "/courses/ai-ml-cloud-engineering/": {
-  "hash": "73f4e01ae241dab8",
-  "date": "2026-12-08"
+  "hash": "936eb80cc1486516",
+  "date": "2026-12-10"
  },
  "/courses/aws-certified-solutions-architect/": {
-  "hash": "b63f4fcfc89a101c",
-  "date": "2026-12-08"
+  "hash": "5552d50d1707c848",
+  "date": "2026-12-10"
  },
  "/courses/aws-developer-associate/": {
-  "hash": "30fd8aa11a963f41",
-  "date": "2026-12-08"
+  "hash": "2790e823c77fbe48",
+  "date": "2026-12-10"
  },
  "/courses/aws-solutions-architect/": {
-  "hash": "a060ddb1f9806d5f",
-  "date": "2026-11-30"
+  "hash": "8f654a537f151540",
+  "date": "2026-12-10"
  },
  "/courses/azure-administrator-az-104/": {
-  "hash": "fdfbfe517a857d40",
-  "date": "2026-12-08"
+  "hash": "da9efbee11c94732",
+  "date": "2026-12-10"
  },
  "/courses/azure-az-104/": {
-  "hash": "0c0751be64a4f70a",
-  "date": "2026-11-30"
+  "hash": "ac3d02a1d66f2ce9",
+  "date": "2026-12-10"
  },
  "/courses/azure-az-305/": {
-  "hash": "748abe5f0f0d6169",
-  "date": "2026-12-08"
+  "hash": "d8edd8632df628ab",
+  "date": "2026-12-10"
  },
  "/courses/azure-solutions-architect-expert-az-305/": {
-  "hash": "a9af67e929593753",
-  "date": "2026-12-08"
+  "hash": "10512c21e2467c7b",
+  "date": "2026-12-10"
  },
  "/courses/cissp/": {
-  "hash": "cd5f4355932952e8",
-  "date": "2026-12-08"
+  "hash": "6046941df1d53321",
+  "date": "2026-12-10"
  },
  "/courses/cloud-devops-automation/": {
-  "hash": "c9a783b81522d423",
-  "date": "2026-12-08"
+  "hash": "7a2e7668fb365bd0",
+  "date": "2026-12-10"
  },
  "/courses/cloud-devops/": {
-  "hash": "bf8c599e9a9928b5",
-  "date": "2026-12-08"
+  "hash": "dc2dc402668d3503",
+  "date": "2026-12-10"
  },
  "/courses/cloud-security-compliance/": {
-  "hash": "c7f98a45e0db21d5",
-  "date": "2026-12-08"
+  "hash": "dc3bd414c7056dc0",
+  "date": "2026-12-10"
  },
  "/courses/cloud-security/": {
-  "hash": "70ae255aca4de22e",
-  "date": "2026-12-08"
+  "hash": "73267971a32f3d21",
+  "date": "2026-12-10"
  },
  "/courses/cyber-law-grc/": {
-  "hash": "3e9d5efc4875fca2",
-  "date": "2026-12-08"
+  "hash": "7a906ffe1273c9e0",
+  "date": "2026-12-10"
  },
  "/courses/cyber-security-gen-ai/": {
-  "hash": "0de12ec3336a4f69",
-  "date": "2026-12-08"
+  "hash": "f6e5ff93abbafd23",
+  "date": "2026-12-10"
  },
  "/courses/data-analytics-using-python/": {
-  "hash": "851f8c659a91f82b",
-  "date": "2026-12-08"
+  "hash": "e12c12d1fe44275f",
+  "date": "2026-12-10"
  },
  "/courses/data-analytics/": {
-  "hash": "03ffaadd5e5d32b9",
-  "date": "2026-12-08"
+  "hash": "725082abd1a98c1e",
+  "date": "2026-12-10"
  },
  "/courses/data-science-pro/": {
-  "hash": "4abb139b44699972",
-  "date": "2026-11-30"
+  "hash": "9262c534d1a2d8e4",
+  "date": "2026-12-10"
  },
  "/courses/data-science/": {
-  "hash": "0a91e9224d6fbc5d",
-  "date": "2026-12-08"
+  "hash": "104c90e43132c6a1",
+  "date": "2026-12-10"
  },
  "/courses/ethical-hacker-ceh-v13/": {
-  "hash": "13fdb656cc3aaf32",
-  "date": "2026-12-08"
+  "hash": "f63195cd55ec9446",
+  "date": "2026-12-10"
  },
  "/courses/ethical-hacker-ceh/": {
-  "hash": "044dccd47be76484",
-  "date": "2026-12-08"
+  "hash": "bfe06c5580505d68",
+  "date": "2026-12-10"
  },
  "/courses/generative-ai/": {
-  "hash": "0040d65a112986c4",
-  "date": "2026-11-30"
+  "hash": "c4837f76bad0a3cc",
+  "date": "2026-12-10"
  },
  "/courses/google-cloud/": {
-  "hash": "ff375034e5679aff",
-  "date": "2026-12-08"
+  "hash": "1d2160c393b7efac",
+  "date": "2026-12-10"
  },
  "/courses/internship/": {
-  "hash": "92869bf7ec9656ce",
-  "date": "2026-12-08"
+  "hash": "a8a87c1bc80d1036",
+  "date": "2026-12-10"
  },
  "/courses/java-full-stack-developer-gen-ai/": {
-  "hash": "f9ffae78b163c67a",
-  "date": "2026-12-08"
+  "hash": "48a3c4c4b4032a13",
+  "date": "2026-12-10"
  },
  "/courses/mean-stack/": {
-  "hash": "a5870ed0daa7658e",
-  "date": "2026-12-08"
+  "hash": "a5e539c6a7ad9a06",
+  "date": "2026-12-10"
  },
  "/courses/mern-stack-gen-ai/": {
-  "hash": "1d650c37e7d7deb3",
-  "date": "2026-12-08"
+  "hash": "887bfb01030bf356",
+  "date": "2026-12-10"
  },
  "/courses/mern-stack/": {
-  "hash": "eca5372d9656cfb5",
-  "date": "2026-12-08"
+  "hash": "c3ed8047b6af425f",
+  "date": "2026-12-10"
  },
  "/courses/net-full-stack/": {
-  "hash": "bbea6a80dc1e950e",
-  "date": "2026-12-08"
+  "hash": "c84adcc54f2e58cf",
+  "date": "2026-12-10"
  },
  "/courses/projects/": {
-  "hash": "5b7f7d024b6df359",
-  "date": "2026-12-08"
+  "hash": "a863d98f52b562c4",
+  "date": "2026-12-10"
  },
  "/courses/prompt-engineering/": {
-  "hash": "c08e1fed1594e4f9",
-  "date": "2026-12-08"
+  "hash": "e8858a5c71d6e09b",
+  "date": "2026-12-10"
  },
  "/courses/python-full-stack/": {
-  "hash": "4b686b574e4beb98",
-  "date": "2026-12-08"
+  "hash": "140a496f92d40174",
+  "date": "2026-12-10"
  },
  "/courses/python-training-course/": {
-  "hash": "708d2974ae676415",
-  "date": "2026-12-08"
+  "hash": "4ffb9e56bc20fc09",
+  "date": "2026-12-10"
  },
  "/courses/react-full-stack/": {
-  "hash": "6abb60ead73b1012",
-  "date": "2026-12-08"
+  "hash": "3ff2429838633c0c",
+  "date": "2026-12-10"
  },
  "/courses/ui-ux-designing/": {
-  "hash": "b348e87889938fed",
-  "date": "2026-12-08"
+  "hash": "273620810cabfc96",
+  "date": "2026-12-10"
  },
  "/courses/vibe-coding-with-ai/": {
-  "hash": "a0b459dc6d549c07",
-  "date": "2026-12-08"
+  "hash": "493daabb5961c639",
+  "date": "2026-12-10"
  },
  "/courses/vibe-coding/": {
-  "hash": "2fcff47310b156d4",
-  "date": "2026-11-30"
+  "hash": "abf5ff4c391e7659",
+  "date": "2026-12-10"
  },
  "/demo-videos": {
-  "hash": "ce58a242d77ac010",
-  "date": "2026-11-30"
+  "hash": "0ffc9c437ebc71ca",
+  "date": "2026-12-10"
  },
  "/faq": {
-  "hash": "2b425c8892b26579",
-  "date": "2026-11-30"
+  "hash": "398b354f2a1519d4",
+  "date": "2026-12-10"
  },
  "/internship/": {
-  "hash": "f81dfc1144ceb2f5",
-  "date": "2026-12-01"
+  "hash": "8c2fbca77946f2b9",
+  "date": "2026-12-10"
  },
  "/interview-studio": {
-  "hash": "86dc52a78d5fdf5d",
-  "date": "2026-11-30"
+  "hash": "00e8ba0b879d4655",
+  "date": "2026-12-10"
  },
  "/interview/": {
-  "hash": "a45f1ee2c733f478",
-  "date": "2026-11-30"
+  "hash": "cc3c536ee92456b3",
+  "date": "2026-12-10"
  },
  "/interview/advanced-digital-marketing/": {
-  "hash": "1d7aad2a02db71c6",
-  "date": null
+  "hash": "df22f2f6b7707662",
+  "date": "2026-12-10"
  },
  "/interview/advanced-digital-marketing/levels/1/": {
   "hash": "e463edf7268ed369",
   "date": null
  },
+ "/interview/advanced-digital-marketing/levels/1/days/1/": {
+  "hash": "5fee3da798f29552",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/1/days/2/": {
+  "hash": "f327ba2351a31206",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/1/days/3/": {
+  "hash": "496de4897e87e9a1",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/1/days/4/": {
+  "hash": "a1d0620a9d70bf81",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/1/days/5/": {
+  "hash": "a64b704bb1adb911",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/1/days/6/": {
+  "hash": "99d9dd7c115a6ae0",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/1/days/7/": {
+  "hash": "16d4d0ac48ecd60b",
+  "date": "2026-12-10"
+ },
  "/interview/advanced-digital-marketing/levels/2/": {
   "hash": "653c3754cae7227e",
   "date": null
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/10/": {
+  "hash": "67f1f3af950d623f",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/11/": {
+  "hash": "dc037140195142c2",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/12/": {
+  "hash": "c7276eeefc5e3535",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/13/": {
+  "hash": "65b1b9f3a27ae0e8",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/14/": {
+  "hash": "3a26de411d48dbe1",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/8/": {
+  "hash": "15a23ffacd1a0f30",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/2/days/9/": {
+  "hash": "3f1501558fa7bed3",
+  "date": "2026-12-10"
  },
  "/interview/advanced-digital-marketing/levels/3/": {
   "hash": "3f750fb956acb0b2",
   "date": null
  },
+ "/interview/advanced-digital-marketing/levels/3/days/15/": {
+  "hash": "8f2d42dde4c205c1",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/16/": {
+  "hash": "fab4ec78b43aff7c",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/17/": {
+  "hash": "3af59b60c1fa93cb",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/18/": {
+  "hash": "206a07a56c0bb82f",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/19/": {
+  "hash": "d4651518c0028d6c",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/20/": {
+  "hash": "bc3684ad77d22fbc",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/21/": {
+  "hash": "4f36902a00b171e6",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/3/days/22/": {
+  "hash": "42a77de79d4cb8b2",
+  "date": "2026-12-10"
+ },
  "/interview/advanced-digital-marketing/levels/4/": {
   "hash": "a62343665a2b45d0",
   "date": null
  },
+ "/interview/advanced-digital-marketing/levels/4/days/23/": {
+  "hash": "a459333893cb936d",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/24/": {
+  "hash": "af55dad419933751",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/25/": {
+  "hash": "2e181b3e66534c9e",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/26/": {
+  "hash": "e03a3a27809ad949",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/27/": {
+  "hash": "0d5d38cef6b01840",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/28/": {
+  "hash": "6df0ee0a326372d6",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/29/": {
+  "hash": "531dd8f6e1d9bac2",
+  "date": "2026-12-10"
+ },
+ "/interview/advanced-digital-marketing/levels/4/days/30/": {
+  "hash": "663b6d34ac093e45",
+  "date": "2026-12-10"
+ },
  "/interview/agentic-ai/": {
-  "hash": "59afc0cee8e005e4",
-  "date": "2026-12-08"
+  "hash": "49807111fdbe1857",
+  "date": "2026-12-10"
  },
  "/interview/agentic-ai/levels/1/": {
   "hash": "e830a98e62f5c6be",
@@ -275,17 +395,105 @@
   "hash": "1b3572a5585b370d",
   "date": "2026-12-08"
  },
+ "/interview/agentic-ai/levels/2/days/10/": {
+  "hash": "5e442916209eebab",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/2/days/11/": {
+  "hash": "d932bbe29034c847",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/2/days/12/": {
+  "hash": "af46d7804c1e6e77",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/2/days/13/": {
+  "hash": "f80993325f6154f5",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/2/days/14/": {
+  "hash": "90a728f7b0f2b874",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/2/days/9/": {
+  "hash": "cae086d0ba3bfdac",
+  "date": "2026-12-10"
+ },
  "/interview/agentic-ai/levels/3/": {
   "hash": "54cf1c8e41fa649b",
   "date": null
+ },
+ "/interview/agentic-ai/levels/3/days/15/": {
+  "hash": "20e7d813e51d3843",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/16/": {
+  "hash": "c6507024cb4c255b",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/17/": {
+  "hash": "3dc9e6aa2aa42edf",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/18/": {
+  "hash": "c2c10706c751cd29",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/19/": {
+  "hash": "508f9142a982c950",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/20/": {
+  "hash": "08c59e7ac1bddec8",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/21/": {
+  "hash": "21b57cc2fc707cec",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/3/days/22/": {
+  "hash": "e264a1a88d4ee211",
+  "date": "2026-12-10"
  },
  "/interview/agentic-ai/levels/4/": {
   "hash": "0ea55b42d6d5bc5a",
   "date": null
  },
+ "/interview/agentic-ai/levels/4/days/23/": {
+  "hash": "6cc399ae8cc73096",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/24/": {
+  "hash": "384b4bac1e561f5d",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/25/": {
+  "hash": "637525216f646337",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/26/": {
+  "hash": "e41e70a9c32c111e",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/27/": {
+  "hash": "5fe3decdb626931e",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/28/": {
+  "hash": "37ce7f3978d1418a",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/29/": {
+  "hash": "9d8acf20e9099034",
+  "date": "2026-12-10"
+ },
+ "/interview/agentic-ai/levels/4/days/30/": {
+  "hash": "397959537b9e9b0e",
+  "date": "2026-12-10"
+ },
  "/interview/ai-engineering-diploma/": {
-  "hash": "6de1c96f54920b45",
-  "date": "2026-12-08"
+  "hash": "26dcf471cc8d8941",
+  "date": "2026-12-10"
  },
  "/interview/ai-engineering-diploma/levels/1/": {
   "hash": "de4ee694dcfacce4",
@@ -307,41 +515,265 @@
   "hash": "e3165c26b6cdde05",
   "date": "2026-12-08"
  },
+ "/interview/ai-engineering-diploma/levels/1/days/5/": {
+  "hash": "a2f5b608849949ec",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/1/days/6/": {
+  "hash": "6692e66e4052603e",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/1/days/7/": {
+  "hash": "578a9188af316f59",
+  "date": "2026-12-10"
+ },
  "/interview/ai-engineering-diploma/levels/2/": {
   "hash": "70285851a5a45b6b",
   "date": null
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/10/": {
+  "hash": "c2b4872af93b3f84",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/11/": {
+  "hash": "31f6f2045c765e25",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/12/": {
+  "hash": "3bcc5f9d1e40d79d",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/13/": {
+  "hash": "218fb98556027cf2",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/14/": {
+  "hash": "cae7b8416e6a99cf",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/8/": {
+  "hash": "d5a971aa78463a27",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/2/days/9/": {
+  "hash": "18b93dd452c0fbb1",
+  "date": "2026-12-10"
  },
  "/interview/ai-engineering-diploma/levels/3/": {
   "hash": "1cdd045daf3d6955",
   "date": null
  },
+ "/interview/ai-engineering-diploma/levels/3/days/15/": {
+  "hash": "e6c08d8f521c13fd",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/16/": {
+  "hash": "92208ab479da509f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/17/": {
+  "hash": "b65d9426fa4a40a5",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/18/": {
+  "hash": "7cbd4afe2c5e23bf",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/19/": {
+  "hash": "24967f2a2b2ed02f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/20/": {
+  "hash": "8aa1e031b13c6ddb",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/21/": {
+  "hash": "8749d33e03891bca",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/3/days/22/": {
+  "hash": "01994b95b15ccbbd",
+  "date": "2026-12-10"
+ },
  "/interview/ai-engineering-diploma/levels/4/": {
   "hash": "8c7f7e06868f2f45",
   "date": null
  },
+ "/interview/ai-engineering-diploma/levels/4/days/23/": {
+  "hash": "66ca8c7ffeee2a86",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/24/": {
+  "hash": "7eb0a69bce86cf7b",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/25/": {
+  "hash": "fde3c220d508c612",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/26/": {
+  "hash": "55fe5078667dc390",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/27/": {
+  "hash": "8568057aef9a8b51",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/28/": {
+  "hash": "7e699f1a467680b8",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/29/": {
+  "hash": "2113497842086585",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-engineering-diploma/levels/4/days/30/": {
+  "hash": "47bc8c6600acd8a5",
+  "date": "2026-12-10"
+ },
  "/interview/ai-genai-for-cybersecurity/": {
-  "hash": "778c80026c768cd3",
-  "date": null
+  "hash": "d0ec96dfc20228ae",
+  "date": "2026-12-10"
  },
  "/interview/ai-genai-for-cybersecurity/levels/1/": {
   "hash": "330a158cd12bf5e6",
   "date": null
  },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/1/": {
+  "hash": "951f6d0970643f7f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/2/": {
+  "hash": "602b33e168238ad7",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/3/": {
+  "hash": "d446df32e45beb3c",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/4/": {
+  "hash": "2c2b592c9e6878b5",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/5/": {
+  "hash": "3ad327df3f1e1f51",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/6/": {
+  "hash": "69af7816cabfd3ca",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/1/days/7/": {
+  "hash": "40b522abfe2e0c77",
+  "date": "2026-12-10"
+ },
  "/interview/ai-genai-for-cybersecurity/levels/2/": {
   "hash": "adc4ed22f46ac535",
   "date": null
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/10/": {
+  "hash": "fdc4f8f019427853",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/11/": {
+  "hash": "6d46aa8b51241c9f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/12/": {
+  "hash": "d0c3d3460a7c1c39",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/13/": {
+  "hash": "fd356d1af8c0a6e6",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/14/": {
+  "hash": "2d062df3bf89eeaf",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/8/": {
+  "hash": "69e066b4a14cadbd",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/2/days/9/": {
+  "hash": "e1618748e2fb4283",
+  "date": "2026-12-10"
  },
  "/interview/ai-genai-for-cybersecurity/levels/3/": {
   "hash": "856a2ff84227bdae",
   "date": null
  },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/15/": {
+  "hash": "34ba358714689cc8",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/16/": {
+  "hash": "e7b0e2e516c471dd",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/17/": {
+  "hash": "daaaf91eaa902e9c",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/18/": {
+  "hash": "76f056ef6788ab21",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/19/": {
+  "hash": "65011bd5ccb51146",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/20/": {
+  "hash": "097dda97a219b063",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/21/": {
+  "hash": "a5c1c014a134f1c7",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/3/days/22/": {
+  "hash": "bb9c0941d8f8cdef",
+  "date": "2026-12-10"
+ },
  "/interview/ai-genai-for-cybersecurity/levels/4/": {
   "hash": "21b5d5595843cc0b",
   "date": null
  },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/23/": {
+  "hash": "7254fd037220987c",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/24/": {
+  "hash": "8cdf9fb962975978",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/25/": {
+  "hash": "494fe26f0004ae08",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/26/": {
+  "hash": "1c837bd0f6eb5674",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/27/": {
+  "hash": "01d47cf1cb73aed2",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/28/": {
+  "hash": "34dfb87be0c25896",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/29/": {
+  "hash": "edaef8d7589409b3",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-genai-for-cybersecurity/levels/4/days/30/": {
+  "hash": "d6073c832905fec9",
+  "date": "2026-12-10"
+ },
  "/interview/ai-integrated-full-stack/": {
-  "hash": "f614dedf40b0e00a",
-  "date": "2026-12-08"
+  "hash": "747ea9ac9faf1750",
+  "date": "2026-12-10"
  },
  "/interview/ai-integrated-full-stack/levels/1/": {
   "hash": "bddcdadfcca57077",
@@ -359,41 +791,269 @@
   "hash": "fede9ec80c447252",
   "date": "2026-12-08"
  },
+ "/interview/ai-integrated-full-stack/levels/1/days/4/": {
+  "hash": "9c42078faece09c1",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/days/5/": {
+  "hash": "4f163ea8e9731c17",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/days/6/": {
+  "hash": "fde84e54ed1244f5",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/1/days/7/": {
+  "hash": "12a8705c8367d9a1",
+  "date": "2026-12-10"
+ },
  "/interview/ai-integrated-full-stack/levels/2/": {
   "hash": "35498cde652b4a61",
   "date": null
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/10/": {
+  "hash": "ce6235776f74b5ee",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/11/": {
+  "hash": "da775bf64b6767da",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/12/": {
+  "hash": "eddfdd5a737947cd",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/13/": {
+  "hash": "d7aadd2297749b4f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/14/": {
+  "hash": "34ca0f004874895d",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/8/": {
+  "hash": "691cac6bd9c7752e",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/2/days/9/": {
+  "hash": "dc6ab2ff18177c3b",
+  "date": "2026-12-10"
  },
  "/interview/ai-integrated-full-stack/levels/3/": {
   "hash": "da62ecf663f11ca4",
   "date": null
  },
+ "/interview/ai-integrated-full-stack/levels/3/days/15/": {
+  "hash": "05eba847ed620c4e",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/16/": {
+  "hash": "c5ac4cf9d625958b",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/17/": {
+  "hash": "4a011fc1b7ee026a",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/18/": {
+  "hash": "4e2ed618792136aa",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/19/": {
+  "hash": "5511042d5d5e63aa",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/20/": {
+  "hash": "0195d794d0803907",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/21/": {
+  "hash": "e2c3f0efe4b6330a",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/3/days/22/": {
+  "hash": "64d681bed87c74b3",
+  "date": "2026-12-10"
+ },
  "/interview/ai-integrated-full-stack/levels/4/": {
   "hash": "08c3396a8c976537",
   "date": null
  },
+ "/interview/ai-integrated-full-stack/levels/4/days/23/": {
+  "hash": "d54fa4e2e0bb273f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/24/": {
+  "hash": "15705d1c5fc037f3",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/25/": {
+  "hash": "10a24673771c0d20",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/26/": {
+  "hash": "fd1b6791944c3661",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/27/": {
+  "hash": "5620c5ec398f442a",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/28/": {
+  "hash": "20acfdf705c942e3",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/29/": {
+  "hash": "edfa43a467497e44",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-integrated-full-stack/levels/4/days/30/": {
+  "hash": "0ae49110e2c3b8e9",
+  "date": "2026-12-10"
+ },
  "/interview/ai-ml-cloud-engineering/": {
-  "hash": "2e719bf7a035d7f4",
-  "date": null
+  "hash": "e6259619cbec873b",
+  "date": "2026-12-10"
  },
  "/interview/ai-ml-cloud-engineering/levels/1/": {
   "hash": "53790a56a1cd7bc6",
   "date": null
  },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/1/": {
+  "hash": "e6795ecde7a175b2",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/2/": {
+  "hash": "0bc98f5be5579309",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/3/": {
+  "hash": "5cf882a3329941ef",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/4/": {
+  "hash": "0f109d0ea8c490fe",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/5/": {
+  "hash": "eb3e1294651d726c",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/6/": {
+  "hash": "05a1b1df1bfb5048",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/1/days/7/": {
+  "hash": "6c42ec9525388ccd",
+  "date": "2026-12-10"
+ },
  "/interview/ai-ml-cloud-engineering/levels/2/": {
   "hash": "af99ee34eceb139d",
   "date": null
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/10/": {
+  "hash": "52846cba7883e02e",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/11/": {
+  "hash": "e4025ce0cb77e699",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/12/": {
+  "hash": "754600e72eeccb43",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/13/": {
+  "hash": "5626fd374a15fdce",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/14/": {
+  "hash": "a9280d694387487e",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/8/": {
+  "hash": "a26afb1df220952f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/2/days/9/": {
+  "hash": "79d86c02ad513bfd",
+  "date": "2026-12-10"
  },
  "/interview/ai-ml-cloud-engineering/levels/3/": {
   "hash": "6af6989220876e7b",
   "date": null
  },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/15/": {
+  "hash": "c1e4be5204cf2b2b",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/16/": {
+  "hash": "c06f1fdfdce6bb93",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/17/": {
+  "hash": "28d5793f4272098a",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/18/": {
+  "hash": "dfe5c3d5f6a53b20",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/19/": {
+  "hash": "0028ca5e96cc5d0f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/20/": {
+  "hash": "e4f1947919a8aaba",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/21/": {
+  "hash": "28d79a00ccae61c5",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/3/days/22/": {
+  "hash": "c328b33396175b42",
+  "date": "2026-12-10"
+ },
  "/interview/ai-ml-cloud-engineering/levels/4/": {
   "hash": "edaa17f7e6b53041",
   "date": null
  },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/23/": {
+  "hash": "0c05c78fe9e5e4a4",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/24/": {
+  "hash": "14c7dd15acd2502f",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/25/": {
+  "hash": "41f21bab8f5830d8",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/26/": {
+  "hash": "7bdc0f82b666c320",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/27/": {
+  "hash": "e77583afd235b66b",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/28/": {
+  "hash": "7e227faea0925b23",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/29/": {
+  "hash": "268f8695f6319435",
+  "date": "2026-12-10"
+ },
+ "/interview/ai-ml-cloud-engineering/levels/4/days/30/": {
+  "hash": "69a5d5715c942d90",
+  "date": "2026-12-10"
+ },
  "/interview/aws-certified-solutions-architect/": {
-  "hash": "ba4d90a6ce620908",
-  "date": "2026-12-08"
+  "hash": "eb96c0ca7d4f3e80",
+  "date": "2026-12-10"
  },
  "/interview/aws-certified-solutions-architect/levels/1/": {
   "hash": "5381aed4c236f912",
@@ -407,21 +1067,133 @@
   "hash": "cf412f24e95f92d7",
   "date": "2026-12-08"
  },
+ "/interview/aws-certified-solutions-architect/levels/1/days/3/": {
+  "hash": "34b16d9096a29efe",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/days/4/": {
+  "hash": "bc53bd95baaa6fac",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/days/5/": {
+  "hash": "a5998474b8777d46",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/days/6/": {
+  "hash": "4790870e52e40e1f",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/1/days/7/": {
+  "hash": "6a41eb3a38886dbb",
+  "date": "2026-12-10"
+ },
  "/interview/aws-certified-solutions-architect/levels/2/": {
   "hash": "439ff5a5fecfdc5a",
   "date": null
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/10/": {
+  "hash": "7882fdb3e8be5d53",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/11/": {
+  "hash": "de14244a282e2b3c",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/12/": {
+  "hash": "82de3d1336a49000",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/13/": {
+  "hash": "0c8cc5b73777ab80",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/14/": {
+  "hash": "27cfe792eb3f68aa",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/8/": {
+  "hash": "792cb24554b20655",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/2/days/9/": {
+  "hash": "c90fae38a12de584",
+  "date": "2026-12-10"
  },
  "/interview/aws-certified-solutions-architect/levels/3/": {
   "hash": "431359e7ac856c79",
   "date": null
  },
+ "/interview/aws-certified-solutions-architect/levels/3/days/15/": {
+  "hash": "ab312b69778a9341",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/16/": {
+  "hash": "ca8bc2605ac1a3ce",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/17/": {
+  "hash": "35b59af998b2cb2b",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/18/": {
+  "hash": "0300e23efcdcad0b",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/19/": {
+  "hash": "16e73feb90880350",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/20/": {
+  "hash": "bc65647e9d192db3",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/21/": {
+  "hash": "94cef8392bafc8f6",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/3/days/22/": {
+  "hash": "e70b769932017b1a",
+  "date": "2026-12-10"
+ },
  "/interview/aws-certified-solutions-architect/levels/4/": {
   "hash": "c8d5d22458a45ecc",
   "date": null
  },
+ "/interview/aws-certified-solutions-architect/levels/4/days/23/": {
+  "hash": "c416c5c6dc7096d8",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/24/": {
+  "hash": "7f6d5e764c20182c",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/25/": {
+  "hash": "76679da7b1ddafa0",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/26/": {
+  "hash": "56c79cc78aeee189",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/27/": {
+  "hash": "2dbfed8d6dd1d9c6",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/28/": {
+  "hash": "a4fe528164166889",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/29/": {
+  "hash": "b448fc9226de51dc",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-certified-solutions-architect/levels/4/days/30/": {
+  "hash": "e33520bab5a75966",
+  "date": "2026-12-10"
+ },
  "/interview/aws-developer-associate/": {
-  "hash": "432bc7ae7d756e67",
-  "date": "2026-12-08"
+  "hash": "b0304279a9620a5a",
+  "date": "2026-12-10"
  },
  "/interview/aws-developer-associate/levels/1/": {
   "hash": "04fc92d4e2dd0d23",
@@ -435,21 +1207,133 @@
   "hash": "6a90babb603cda57",
   "date": "2026-12-08"
  },
+ "/interview/aws-developer-associate/levels/1/days/3/": {
+  "hash": "044ce47b2829efd1",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/1/days/4/": {
+  "hash": "bacbf5bf1ea5037d",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/1/days/5/": {
+  "hash": "821b44c1cb5d7862",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/1/days/6/": {
+  "hash": "3202edb8f87589cf",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/1/days/7/": {
+  "hash": "9ce75f8d5d5a7f74",
+  "date": "2026-12-10"
+ },
  "/interview/aws-developer-associate/levels/2/": {
   "hash": "9aa261d772c429c0",
   "date": null
+ },
+ "/interview/aws-developer-associate/levels/2/days/10/": {
+  "hash": "7f76b96fe4e47251",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/2/days/11/": {
+  "hash": "e9ff7a0bf7af4d67",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/2/days/12/": {
+  "hash": "230ffcb8eda98545",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/2/days/13/": {
+  "hash": "27bc2440b60c8126",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/2/days/14/": {
+  "hash": "c4d060be8e24a306",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/2/days/8/": {
+  "hash": "f3ac0ef0bee455a1",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/2/days/9/": {
+  "hash": "dcf68d5a4b5b750a",
+  "date": "2026-12-10"
  },
  "/interview/aws-developer-associate/levels/3/": {
   "hash": "572f0c016d5c255f",
   "date": null
  },
+ "/interview/aws-developer-associate/levels/3/days/15/": {
+  "hash": "4642622864fee3f2",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/16/": {
+  "hash": "24d9e641e69308ce",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/17/": {
+  "hash": "777b86cb1f8179b0",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/18/": {
+  "hash": "8562e7823771893a",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/19/": {
+  "hash": "8315ec920ebf8265",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/20/": {
+  "hash": "a0a52159937b1b99",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/21/": {
+  "hash": "72ea61f62461f520",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/3/days/22/": {
+  "hash": "e5fa747fe8363a94",
+  "date": "2026-12-10"
+ },
  "/interview/aws-developer-associate/levels/4/": {
   "hash": "ab21b66786c73612",
   "date": null
  },
+ "/interview/aws-developer-associate/levels/4/days/23/": {
+  "hash": "c3b6efef5ea026bd",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/24/": {
+  "hash": "362b4bdd18a3f311",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/25/": {
+  "hash": "2b4a76644930f1c5",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/26/": {
+  "hash": "1a22f9470c46cc6c",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/27/": {
+  "hash": "484144adf58b3b4e",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/28/": {
+  "hash": "c093ab60304cb0fb",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/29/": {
+  "hash": "1f58aec9e594bdaa",
+  "date": "2026-12-10"
+ },
+ "/interview/aws-developer-associate/levels/4/days/30/": {
+  "hash": "39482d8e0ab49f75",
+  "date": "2026-12-10"
+ },
  "/interview/azure-administrator-az-104/": {
-  "hash": "c34e0550de131e4e",
-  "date": "2026-12-08"
+  "hash": "38718c339b75f090",
+  "date": "2026-12-10"
  },
  "/interview/azure-administrator-az-104/levels/1/": {
   "hash": "55bf2ce023641cbe",
@@ -471,201 +1355,1385 @@
   "hash": "5aaddbd012a390d2",
   "date": "2026-12-08"
  },
+ "/interview/azure-administrator-az-104/levels/1/days/5/": {
+  "hash": "4e881dee149957c8",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/1/days/6/": {
+  "hash": "f4116ff67548a550",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/1/days/7/": {
+  "hash": "fee9b07ee39a21d2",
+  "date": "2026-12-10"
+ },
  "/interview/azure-administrator-az-104/levels/2/": {
   "hash": "7c8a23ae440ab37d",
   "date": null
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/10/": {
+  "hash": "66cfdc88d81b7096",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/11/": {
+  "hash": "42c1f315184a69d9",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/12/": {
+  "hash": "e7c288b532c7919b",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/13/": {
+  "hash": "00aba3d08dcf4891",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/14/": {
+  "hash": "b9a10b92f07b6a40",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/8/": {
+  "hash": "14755d4616ef63fe",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/2/days/9/": {
+  "hash": "cfaede7c6d619e4a",
+  "date": "2026-12-10"
  },
  "/interview/azure-administrator-az-104/levels/3/": {
   "hash": "925b65ca331ee2a0",
   "date": null
  },
+ "/interview/azure-administrator-az-104/levels/3/days/15/": {
+  "hash": "fe5ae61f68ff9047",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/16/": {
+  "hash": "9c98add93745c96e",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/17/": {
+  "hash": "5ffa98b700591ea4",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/18/": {
+  "hash": "46136c847457b57f",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/19/": {
+  "hash": "4b3c2bfa55cdb667",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/20/": {
+  "hash": "084340ae1f4183f4",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/21/": {
+  "hash": "19da82de28eeafae",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/3/days/22/": {
+  "hash": "1b25510eac7a31dd",
+  "date": "2026-12-10"
+ },
  "/interview/azure-administrator-az-104/levels/4/": {
   "hash": "1aad486836045d7a",
   "date": null
  },
+ "/interview/azure-administrator-az-104/levels/4/days/23/": {
+  "hash": "1bc011a45e3233e4",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/24/": {
+  "hash": "4c4cb8a04626ae6a",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/25/": {
+  "hash": "6de92cd74496a868",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/26/": {
+  "hash": "7650242159290504",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/27/": {
+  "hash": "3ba1e1c343c8dc5e",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/28/": {
+  "hash": "10d4e614d2801732",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/29/": {
+  "hash": "c20215341a126342",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-administrator-az-104/levels/4/days/30/": {
+  "hash": "55c23a62f24750da",
+  "date": "2026-12-10"
+ },
  "/interview/azure-az-305/": {
-  "hash": "840f7e2a4679dc58",
-  "date": null
+  "hash": "a4b81734f539ce84",
+  "date": "2026-12-10"
  },
  "/interview/azure-az-305/levels/1/": {
   "hash": "382fe384459e3e6c",
   "date": null
  },
+ "/interview/azure-az-305/levels/1/days/1/": {
+  "hash": "fa8cc85c08b4eb7a",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/1/days/2/": {
+  "hash": "252312fdd5ff4e67",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/1/days/3/": {
+  "hash": "19330299f08d3cdd",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/1/days/4/": {
+  "hash": "48585d5a3286ed0e",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/1/days/5/": {
+  "hash": "6486d584f196b23f",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/1/days/6/": {
+  "hash": "45274d5224f72626",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/1/days/7/": {
+  "hash": "a9ed33b5682f9be7",
+  "date": "2026-12-10"
+ },
  "/interview/azure-az-305/levels/2/": {
   "hash": "69e002a02cb7e1b6",
   "date": null
+ },
+ "/interview/azure-az-305/levels/2/days/10/": {
+  "hash": "2a5df590a2ef26c1",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/2/days/11/": {
+  "hash": "efa02580b1288fc8",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/2/days/12/": {
+  "hash": "ec48afe495388a10",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/2/days/13/": {
+  "hash": "fead7c34273cf780",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/2/days/14/": {
+  "hash": "8dc7f76c01506f5c",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/2/days/8/": {
+  "hash": "7d435bb63b878744",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/2/days/9/": {
+  "hash": "f7b3c6e6aa9c7b9a",
+  "date": "2026-12-10"
  },
  "/interview/azure-az-305/levels/3/": {
   "hash": "bf0fee60e99787f0",
   "date": null
  },
+ "/interview/azure-az-305/levels/3/days/15/": {
+  "hash": "2ee562b4faf54ff0",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/16/": {
+  "hash": "c1b93757bd799881",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/17/": {
+  "hash": "afaba45be3db246a",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/18/": {
+  "hash": "f4ab5f4b20114640",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/19/": {
+  "hash": "e2c3dbb6500ff558",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/20/": {
+  "hash": "895fff99d1ad63a6",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/21/": {
+  "hash": "5f4b737aa15ccd19",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/3/days/22/": {
+  "hash": "607d7f06a8130da6",
+  "date": "2026-12-10"
+ },
  "/interview/azure-az-305/levels/4/": {
   "hash": "f30c066f9cd7fb32",
   "date": null
  },
+ "/interview/azure-az-305/levels/4/days/23/": {
+  "hash": "8650aac6c3fdd331",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/24/": {
+  "hash": "aa72c0acf6894401",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/25/": {
+  "hash": "367416888973eb02",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/26/": {
+  "hash": "cae208bc7dff4e63",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/27/": {
+  "hash": "b39edae5b5e02d75",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/28/": {
+  "hash": "c09796ff18006c54",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/29/": {
+  "hash": "c07030f7aa11a90e",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-az-305/levels/4/days/30/": {
+  "hash": "73a5d489ad13fa64",
+  "date": "2026-12-10"
+ },
  "/interview/azure-solutions-architect-expert-az-305/": {
-  "hash": "80463d2e44edbd3e",
-  "date": null
+  "hash": "324e286e1ec82ec7",
+  "date": "2026-12-10"
  },
  "/interview/azure-solutions-architect-expert-az-305/levels/1/": {
   "hash": "0cd0aa680a67fc19",
   "date": null
  },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/1/": {
+  "hash": "031dbf60ab65d056",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/2/": {
+  "hash": "0cc501ffe0b3b48b",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/3/": {
+  "hash": "b3164b65889bbf16",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/4/": {
+  "hash": "4d41ec90256bb5bb",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/5/": {
+  "hash": "995f6f29d876ec24",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/6/": {
+  "hash": "8d1169dca42ec096",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/1/days/7/": {
+  "hash": "5ad7f0e4c1274328",
+  "date": "2026-12-10"
+ },
  "/interview/azure-solutions-architect-expert-az-305/levels/2/": {
   "hash": "99590fe1b14d207d",
   "date": null
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/10/": {
+  "hash": "c1c611eada38f8e5",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/11/": {
+  "hash": "83a6d366daa70315",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/12/": {
+  "hash": "cc4289a9cece528a",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/13/": {
+  "hash": "44eaec0a401e9479",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/14/": {
+  "hash": "f698ffa68ca39638",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/8/": {
+  "hash": "05d112f8cf4948e2",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/2/days/9/": {
+  "hash": "6a6165e50cad1282",
+  "date": "2026-12-10"
  },
  "/interview/azure-solutions-architect-expert-az-305/levels/3/": {
   "hash": "0990de9fb211c3a6",
   "date": null
  },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/15/": {
+  "hash": "14b515ee737ddc42",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/16/": {
+  "hash": "023853759c6b7b92",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/17/": {
+  "hash": "b7b9bb02bace06b5",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/18/": {
+  "hash": "5cd47f5f7fa20661",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/19/": {
+  "hash": "5d6b2a6a6b423ce2",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/20/": {
+  "hash": "4d0fd66174c54aea",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/21/": {
+  "hash": "5db7869e81fa265a",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/3/days/22/": {
+  "hash": "4ba9db280e544c37",
+  "date": "2026-12-10"
+ },
  "/interview/azure-solutions-architect-expert-az-305/levels/4/": {
   "hash": "ae6f35e81214a0af",
   "date": null
  },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/23/": {
+  "hash": "e2561aebaaf707fc",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/24/": {
+  "hash": "ed11dcc6b81bf8ab",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/25/": {
+  "hash": "94eeba83f289beca",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/26/": {
+  "hash": "58b3b50f25cdcdbb",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/27/": {
+  "hash": "cf8e797e78bb4a4f",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/28/": {
+  "hash": "421d54f4f26d7b91",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/29/": {
+  "hash": "a71ed46c5fe6568c",
+  "date": "2026-12-10"
+ },
+ "/interview/azure-solutions-architect-expert-az-305/levels/4/days/30/": {
+  "hash": "bbedad523ce06962",
+  "date": "2026-12-10"
+ },
  "/interview/cissp/": {
-  "hash": "160b4b8e2232f742",
-  "date": null
+  "hash": "cd9004e4e00f2886",
+  "date": "2026-12-10"
  },
  "/interview/cissp/levels/1/": {
   "hash": "7748ff12a54fe520",
   "date": null
  },
+ "/interview/cissp/levels/1/days/1/": {
+  "hash": "a54bf8ec5f2a87a9",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/1/days/2/": {
+  "hash": "75e26f7afbd5ef77",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/1/days/3/": {
+  "hash": "d1ce5b8610399dca",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/1/days/4/": {
+  "hash": "825c49e1cfeef925",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/1/days/5/": {
+  "hash": "1e98ed4da2d74dd2",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/1/days/6/": {
+  "hash": "b7a27a1820a57519",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/1/days/7/": {
+  "hash": "9518e379e48df22d",
+  "date": "2026-12-10"
+ },
  "/interview/cissp/levels/2/": {
   "hash": "ffa74c224a81c5f3",
   "date": null
+ },
+ "/interview/cissp/levels/2/days/10/": {
+  "hash": "e78ab64de1219de3",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/2/days/11/": {
+  "hash": "6a1a3bc99c1f5040",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/2/days/12/": {
+  "hash": "b18968bd51534ffe",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/2/days/13/": {
+  "hash": "c7057bf09f616fc9",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/2/days/14/": {
+  "hash": "acdf3cc17fb0cb22",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/2/days/8/": {
+  "hash": "9ed73daa3c64c0d5",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/2/days/9/": {
+  "hash": "e2b52c09751ef490",
+  "date": "2026-12-10"
  },
  "/interview/cissp/levels/3/": {
   "hash": "5e7f3cdcc3551f15",
   "date": null
  },
+ "/interview/cissp/levels/3/days/15/": {
+  "hash": "f7e733f344815e8e",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/16/": {
+  "hash": "9e62524051877684",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/17/": {
+  "hash": "5e6e3adca1ca6e49",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/18/": {
+  "hash": "37f5d945cb307004",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/19/": {
+  "hash": "dac206167915874a",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/20/": {
+  "hash": "a621088eff7f78ad",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/21/": {
+  "hash": "85c8c08d054ebae3",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/3/days/22/": {
+  "hash": "f9b4d8265ab294be",
+  "date": "2026-12-10"
+ },
  "/interview/cissp/levels/4/": {
   "hash": "a12f79105c82f82b",
   "date": null
  },
+ "/interview/cissp/levels/4/days/23/": {
+  "hash": "7662a9ff9ea7fb39",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/24/": {
+  "hash": "e9be2c906c89d7f9",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/25/": {
+  "hash": "6580f74ec5010e69",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/26/": {
+  "hash": "65065b02d4a40582",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/27/": {
+  "hash": "4161e10ffe7cdba6",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/28/": {
+  "hash": "d99c60efc7478da9",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/29/": {
+  "hash": "ec758926f77e7a4f",
+  "date": "2026-12-10"
+ },
+ "/interview/cissp/levels/4/days/30/": {
+  "hash": "111c25bd66fae2b7",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-devops-automation/": {
-  "hash": "22c19fc66f15aade",
-  "date": null
+  "hash": "abe0e247a52d629d",
+  "date": "2026-12-10"
  },
  "/interview/cloud-devops-automation/levels/1/": {
   "hash": "dd5a80238f8412f2",
   "date": null
  },
+ "/interview/cloud-devops-automation/levels/1/days/1/": {
+  "hash": "d133e2713a262099",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/1/days/2/": {
+  "hash": "854316a85ee9d294",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/1/days/3/": {
+  "hash": "01c2d7f080390411",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/1/days/4/": {
+  "hash": "cffbca49130bcee2",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/1/days/5/": {
+  "hash": "f16e44a5fdd2c026",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/1/days/6/": {
+  "hash": "363d511055aa4480",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/1/days/7/": {
+  "hash": "85d60c8fdb25bb3f",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-devops-automation/levels/2/": {
   "hash": "598a516ec312f046",
   "date": null
+ },
+ "/interview/cloud-devops-automation/levels/2/days/10/": {
+  "hash": "e20ed0e35f879118",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/2/days/11/": {
+  "hash": "0bbd620e3363547a",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/2/days/12/": {
+  "hash": "6c9ae382a9330f09",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/2/days/13/": {
+  "hash": "07a26dd75933f19c",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/2/days/14/": {
+  "hash": "e252025e9d97e301",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/2/days/8/": {
+  "hash": "ccf272bb0cbcb863",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/2/days/9/": {
+  "hash": "737d918f573c77ef",
+  "date": "2026-12-10"
  },
  "/interview/cloud-devops-automation/levels/3/": {
   "hash": "776192fd00c18293",
   "date": null
  },
+ "/interview/cloud-devops-automation/levels/3/days/15/": {
+  "hash": "fe6791ea890d0411",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/16/": {
+  "hash": "2d0eb0651b58e0a4",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/17/": {
+  "hash": "4c75536ee7792206",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/18/": {
+  "hash": "3469f7dc1f37d0e8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/19/": {
+  "hash": "33cba8ce0059ba3c",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/20/": {
+  "hash": "92b500b5b0aa8843",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/21/": {
+  "hash": "4d870953a72e7cb2",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/3/days/22/": {
+  "hash": "7790b14de892e9c0",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-devops-automation/levels/4/": {
   "hash": "a5f7c639031e97a0",
   "date": null
  },
+ "/interview/cloud-devops-automation/levels/4/days/23/": {
+  "hash": "2981b54800be266b",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/24/": {
+  "hash": "a2058dee1223acb5",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/25/": {
+  "hash": "c6fff502238bf79f",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/26/": {
+  "hash": "4afeead6d84148ab",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/27/": {
+  "hash": "e690aceb4d25d839",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/28/": {
+  "hash": "1e0e4baf31439514",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/29/": {
+  "hash": "9396063eb0949b35",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops-automation/levels/4/days/30/": {
+  "hash": "93f7707d6d86f833",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-devops/": {
-  "hash": "90f0d20c2bfd288c",
-  "date": null
+  "hash": "5647f80bcfbf74ea",
+  "date": "2026-12-10"
  },
  "/interview/cloud-devops/levels/1/": {
   "hash": "39091ae26be0dde9",
   "date": null
  },
+ "/interview/cloud-devops/levels/1/days/1/": {
+  "hash": "3ae7add099013746",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/1/days/2/": {
+  "hash": "caa3b02b2a653cf9",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/1/days/3/": {
+  "hash": "4b10ad9c50118da3",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/1/days/4/": {
+  "hash": "14574fd97deb5c92",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/1/days/5/": {
+  "hash": "af082da68684a9ef",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/1/days/6/": {
+  "hash": "3ae4dba005824b17",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/1/days/7/": {
+  "hash": "b6790103be0a2d06",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-devops/levels/2/": {
   "hash": "347c94b10f4eac55",
   "date": null
+ },
+ "/interview/cloud-devops/levels/2/days/10/": {
+  "hash": "156f7cd110de1a50",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/2/days/11/": {
+  "hash": "e81f5eedb51fa73a",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/2/days/12/": {
+  "hash": "6b4a3a3ccc89b187",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/2/days/13/": {
+  "hash": "6ba0e11fe609848a",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/2/days/14/": {
+  "hash": "4f535fec0af78c5f",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/2/days/8/": {
+  "hash": "c1a2552446595f1c",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/2/days/9/": {
+  "hash": "4adc91c342c3196e",
+  "date": "2026-12-10"
  },
  "/interview/cloud-devops/levels/3/": {
   "hash": "ccc6b0219fc99ee7",
   "date": null
  },
+ "/interview/cloud-devops/levels/3/days/15/": {
+  "hash": "169354ad17b044ad",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/16/": {
+  "hash": "23ef81c87334abc8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/17/": {
+  "hash": "e89ef3a59a0ef685",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/18/": {
+  "hash": "baf743afd16a3230",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/19/": {
+  "hash": "98fad2f88f4b2512",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/20/": {
+  "hash": "a4ec97f4191535b7",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/21/": {
+  "hash": "e34e0be5588dad61",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/3/days/22/": {
+  "hash": "c2f1a6b68eb54a42",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-devops/levels/4/": {
   "hash": "8b2f16977d488900",
   "date": null
  },
+ "/interview/cloud-devops/levels/4/days/23/": {
+  "hash": "0014b9fe815c3d1f",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/24/": {
+  "hash": "f8cfb2c76cd894cf",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/25/": {
+  "hash": "130a4ae9c7f4cc16",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/26/": {
+  "hash": "94e59bfa7f6324c3",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/27/": {
+  "hash": "93f428744b115b8a",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/28/": {
+  "hash": "f2cc3b20834a2b90",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/29/": {
+  "hash": "fcbb5e4b34c22830",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-devops/levels/4/days/30/": {
+  "hash": "a9f6cf6cd89d5f8a",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-security-compliance/": {
-  "hash": "65a078771e6e7662",
-  "date": null
+  "hash": "87b810f5f91439df",
+  "date": "2026-12-10"
  },
  "/interview/cloud-security-compliance/levels/1/": {
   "hash": "4fab1e5ac94e7bc2",
   "date": null
  },
+ "/interview/cloud-security-compliance/levels/1/days/1/": {
+  "hash": "02c53aa28d242762",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/1/days/2/": {
+  "hash": "29e59f876c900ac8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/1/days/3/": {
+  "hash": "af56a2aa7b7b34e8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/1/days/4/": {
+  "hash": "e0bacd06fd4a973d",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/1/days/5/": {
+  "hash": "4c51851b39a928a3",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/1/days/6/": {
+  "hash": "74aa38b31e31e6d8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/1/days/7/": {
+  "hash": "b2d9aa045d76403e",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-security-compliance/levels/2/": {
   "hash": "b5784926b0970abb",
   "date": null
+ },
+ "/interview/cloud-security-compliance/levels/2/days/10/": {
+  "hash": "b3c9ff35729719dc",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/2/days/11/": {
+  "hash": "8b227b49200c0cad",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/2/days/12/": {
+  "hash": "d196e41321f37701",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/2/days/13/": {
+  "hash": "16f169a542be9ce2",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/2/days/14/": {
+  "hash": "7835a13456d82173",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/2/days/8/": {
+  "hash": "1d91c9191dae4f2b",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/2/days/9/": {
+  "hash": "69da1355ff191176",
+  "date": "2026-12-10"
  },
  "/interview/cloud-security-compliance/levels/3/": {
   "hash": "215073bb72d2b572",
   "date": null
  },
+ "/interview/cloud-security-compliance/levels/3/days/15/": {
+  "hash": "6a2f18e154b13d89",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/16/": {
+  "hash": "0694d07fb05d2775",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/17/": {
+  "hash": "b4f5faa794544042",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/18/": {
+  "hash": "8710b1c0620f9673",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/19/": {
+  "hash": "51dde2993b9c16ef",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/20/": {
+  "hash": "68ef5a337c416ba3",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/21/": {
+  "hash": "f1591b3ff05beab8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/3/days/22/": {
+  "hash": "ef8a0ce0c1eeeccd",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-security-compliance/levels/4/": {
   "hash": "7ba29ad6fa3445ec",
   "date": null
  },
+ "/interview/cloud-security-compliance/levels/4/days/23/": {
+  "hash": "2d709f9e03cda735",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/24/": {
+  "hash": "efc400a872766455",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/25/": {
+  "hash": "6fa2c921f67e8fc7",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/26/": {
+  "hash": "2408c0c49d844a20",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/27/": {
+  "hash": "b09f447cd8137a3d",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/28/": {
+  "hash": "02dbd9d4434b3071",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/29/": {
+  "hash": "82f448a8dae99f3c",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security-compliance/levels/4/days/30/": {
+  "hash": "473481fb816800c3",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-security/": {
-  "hash": "4dda228ee186fe89",
-  "date": null
+  "hash": "4932abd7b03827e3",
+  "date": "2026-12-10"
  },
  "/interview/cloud-security/levels/1/": {
   "hash": "7edd745a94b747b2",
   "date": null
  },
+ "/interview/cloud-security/levels/1/days/1/": {
+  "hash": "1080929756e64186",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/1/days/2/": {
+  "hash": "33fa8d0da2c79d43",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/1/days/3/": {
+  "hash": "9f174ae79c608887",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/1/days/4/": {
+  "hash": "6713beaec7dcfed8",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/1/days/5/": {
+  "hash": "73e5dd71fbf15085",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/1/days/6/": {
+  "hash": "d96585cb5de0b92c",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/1/days/7/": {
+  "hash": "733bb636de39b081",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-security/levels/2/": {
   "hash": "6ef2542c09ab7b61",
   "date": null
+ },
+ "/interview/cloud-security/levels/2/days/10/": {
+  "hash": "0e7a74255562b400",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/2/days/11/": {
+  "hash": "17f4e7a3c5617e15",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/2/days/12/": {
+  "hash": "a916c79257da71fe",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/2/days/13/": {
+  "hash": "78f10de690398c85",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/2/days/14/": {
+  "hash": "24b17a1080fb9029",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/2/days/8/": {
+  "hash": "e1fb3bb4e8a91fff",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/2/days/9/": {
+  "hash": "ae87c0214b9cf6f3",
+  "date": "2026-12-10"
  },
  "/interview/cloud-security/levels/3/": {
   "hash": "c1fc7ce6183059d5",
   "date": null
  },
+ "/interview/cloud-security/levels/3/days/15/": {
+  "hash": "409ad0d61983a58b",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/16/": {
+  "hash": "b93ef265c3ef2cf9",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/17/": {
+  "hash": "a3d8094347ec46f4",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/18/": {
+  "hash": "5035cce65f73a05e",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/19/": {
+  "hash": "9f1e1b1a1ca85297",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/20/": {
+  "hash": "ef384a158c869467",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/21/": {
+  "hash": "add801954b38ec80",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/3/days/22/": {
+  "hash": "d8eb527e195e185c",
+  "date": "2026-12-10"
+ },
  "/interview/cloud-security/levels/4/": {
   "hash": "debff1c90def0178",
   "date": null
  },
+ "/interview/cloud-security/levels/4/days/23/": {
+  "hash": "64ac38a19b02b07a",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/24/": {
+  "hash": "383c1a80a2b1f3d9",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/25/": {
+  "hash": "d290de99e176f3c2",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/26/": {
+  "hash": "60a84338ceeba119",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/27/": {
+  "hash": "e06c4ff36b9f81e7",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/28/": {
+  "hash": "9f860260904724da",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/29/": {
+  "hash": "e6dbfd0bd2be3b07",
+  "date": "2026-12-10"
+ },
+ "/interview/cloud-security/levels/4/days/30/": {
+  "hash": "fdf4f57b1f4e8255",
+  "date": "2026-12-10"
+ },
  "/interview/cyber-law-grc/": {
-  "hash": "1edf01f8e1b49285",
-  "date": null
+  "hash": "4a24dc118b904083",
+  "date": "2026-12-10"
  },
  "/interview/cyber-law-grc/levels/1/": {
   "hash": "8a71a6689b4e811f",
   "date": null
  },
+ "/interview/cyber-law-grc/levels/1/days/1/": {
+  "hash": "a6f60c25142e648a",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/1/days/2/": {
+  "hash": "ad544404fd46bc44",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/1/days/3/": {
+  "hash": "3d59c84c393d556a",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/1/days/4/": {
+  "hash": "8d9be6dff20bf365",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/1/days/5/": {
+  "hash": "773d36f20129da63",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/1/days/6/": {
+  "hash": "c5e27a19db6be874",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/1/days/7/": {
+  "hash": "42e4a0b7713e41c4",
+  "date": "2026-12-10"
+ },
  "/interview/cyber-law-grc/levels/2/": {
   "hash": "6989a062fbecd476",
   "date": null
+ },
+ "/interview/cyber-law-grc/levels/2/days/10/": {
+  "hash": "59cc339266619e01",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/2/days/11/": {
+  "hash": "29f8cbb26f8d8ff0",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/2/days/12/": {
+  "hash": "5bf206f6e8c9bef3",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/2/days/13/": {
+  "hash": "bf7a2675bf9ba6c6",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/2/days/14/": {
+  "hash": "57bf10e3fbed4522",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/2/days/8/": {
+  "hash": "097e2a62c621d9bd",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/2/days/9/": {
+  "hash": "00135d0d7b6588a0",
+  "date": "2026-12-10"
  },
  "/interview/cyber-law-grc/levels/3/": {
   "hash": "04c242668c723409",
   "date": null
  },
+ "/interview/cyber-law-grc/levels/3/days/15/": {
+  "hash": "e04b6f482f8a9087",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/16/": {
+  "hash": "8449f3c6e3845688",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/17/": {
+  "hash": "f25e73097730c36f",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/18/": {
+  "hash": "4cce5ac55707ce47",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/19/": {
+  "hash": "1af357f36c5933c3",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/20/": {
+  "hash": "fe1e5d4ded91a690",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/21/": {
+  "hash": "f026553482aabace",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/3/days/22/": {
+  "hash": "b069a807073f1425",
+  "date": "2026-12-10"
+ },
  "/interview/cyber-law-grc/levels/4/": {
   "hash": "5ec5bf58f33f1a0d",
   "date": null
  },
+ "/interview/cyber-law-grc/levels/4/days/23/": {
+  "hash": "26e0492122a7c7e9",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/24/": {
+  "hash": "ca474ac376ed3501",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/25/": {
+  "hash": "9b1bd4d5ce4cc621",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/26/": {
+  "hash": "d4b8fcbcab3d9f60",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/27/": {
+  "hash": "6472b4107c172711",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/28/": {
+  "hash": "bea1590da99f3a75",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/29/": {
+  "hash": "bbbfcda3441a9f01",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-law-grc/levels/4/days/30/": {
+  "hash": "6d60d9981d53b85d",
+  "date": "2026-12-10"
+ },
  "/interview/cyber-security-gen-ai/": {
-  "hash": "d61f8e99d7dbf94e",
-  "date": null
+  "hash": "a70ee94848f7cae1",
+  "date": "2026-12-10"
  },
  "/interview/cyber-security-gen-ai/levels/1/": {
   "hash": "ad15766d23afbc3f",
   "date": null
  },
+ "/interview/cyber-security-gen-ai/levels/1/days/1/": {
+  "hash": "5f5c101e4a4368f4",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/1/days/2/": {
+  "hash": "fbd0d1afa5997f0f",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/1/days/3/": {
+  "hash": "f1a852a0cb07dd07",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/1/days/4/": {
+  "hash": "161a60e4961d69aa",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/1/days/5/": {
+  "hash": "41bdb761a15b2866",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/1/days/6/": {
+  "hash": "7015ba5d1683673f",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/1/days/7/": {
+  "hash": "dd480e3cac346bc3",
+  "date": "2026-12-10"
+ },
  "/interview/cyber-security-gen-ai/levels/2/": {
   "hash": "9c5690e69a8b6869",
   "date": null
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/10/": {
+  "hash": "a298e4c2504978b9",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/11/": {
+  "hash": "6acfb489063a93fc",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/12/": {
+  "hash": "01e6482ff84ae6ca",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/13/": {
+  "hash": "4bf2a817e39d1abf",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/14/": {
+  "hash": "e3db653c0394bac5",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/8/": {
+  "hash": "2a40c06e4b631f53",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/2/days/9/": {
+  "hash": "0918fbc04422ee46",
+  "date": "2026-12-10"
  },
  "/interview/cyber-security-gen-ai/levels/3/": {
   "hash": "3b2c386216081849",
   "date": null
  },
+ "/interview/cyber-security-gen-ai/levels/3/days/15/": {
+  "hash": "31f353ba9ec1aad8",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/16/": {
+  "hash": "1a5a54b7e12dc736",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/17/": {
+  "hash": "f78d9891240a2384",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/18/": {
+  "hash": "25dc4d63e4ab5fe7",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/19/": {
+  "hash": "6213e20480522729",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/20/": {
+  "hash": "7cb07f048b80884f",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/21/": {
+  "hash": "c674f24af0cd51a2",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/3/days/22/": {
+  "hash": "6528fde8bc2fb8b4",
+  "date": "2026-12-10"
+ },
  "/interview/cyber-security-gen-ai/levels/4/": {
   "hash": "f3dec45314f1cabf",
   "date": null
  },
+ "/interview/cyber-security-gen-ai/levels/4/days/23/": {
+  "hash": "b595a50aa70135ce",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/24/": {
+  "hash": "05214f4013c5c5de",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/25/": {
+  "hash": "ae5559a4b07d5b17",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/26/": {
+  "hash": "fab188bc7d452055",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/27/": {
+  "hash": "a5335df55e3304ef",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/28/": {
+  "hash": "477bc6bac7bbaa65",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/29/": {
+  "hash": "0b46c37f6d692b45",
+  "date": "2026-12-10"
+ },
+ "/interview/cyber-security-gen-ai/levels/4/days/30/": {
+  "hash": "30b40f0f31bef13d",
+  "date": "2026-12-10"
+ },
  "/interview/data-analytics-using-python/": {
-  "hash": "22068d0f113b62ef",
-  "date": "2026-12-08"
+  "hash": "62cb83863e61e492",
+  "date": "2026-12-10"
  },
  "/interview/data-analytics-using-python/levels/1/": {
   "hash": "5b93f700dbdce86d",
@@ -687,21 +2755,125 @@
   "hash": "d0232f88bba98536",
   "date": "2026-12-08"
  },
+ "/interview/data-analytics-using-python/levels/1/days/5/": {
+  "hash": "4c31aabecff74dec",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/1/days/6/": {
+  "hash": "4e4a12555f27fb5c",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/1/days/7/": {
+  "hash": "c24db05288802dcf",
+  "date": "2026-12-10"
+ },
  "/interview/data-analytics-using-python/levels/2/": {
   "hash": "a51d99e8b942278c",
   "date": null
+ },
+ "/interview/data-analytics-using-python/levels/2/days/10/": {
+  "hash": "ec9001fda028bc74",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/2/days/11/": {
+  "hash": "31db1d3c2268e3b9",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/2/days/12/": {
+  "hash": "facbe6457e397e05",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/2/days/13/": {
+  "hash": "3ada7ce902024019",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/2/days/14/": {
+  "hash": "f4b10bc1501c39f9",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/2/days/8/": {
+  "hash": "02f6bbc05e159c5c",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/2/days/9/": {
+  "hash": "3fd1b07592320511",
+  "date": "2026-12-10"
  },
  "/interview/data-analytics-using-python/levels/3/": {
   "hash": "9a45eb7bdb6977db",
   "date": null
  },
+ "/interview/data-analytics-using-python/levels/3/days/15/": {
+  "hash": "82677e63685e052a",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/16/": {
+  "hash": "851dc8954fb30617",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/17/": {
+  "hash": "543b36b17d367fa5",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/18/": {
+  "hash": "02f861781dd370fd",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/19/": {
+  "hash": "76457285846988a6",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/20/": {
+  "hash": "d120e07f1f4e2659",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/21/": {
+  "hash": "b07b9fd052944d1a",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/3/days/22/": {
+  "hash": "2b94b68ae7c8c37d",
+  "date": "2026-12-10"
+ },
  "/interview/data-analytics-using-python/levels/4/": {
   "hash": "962c35db0666cc42",
   "date": null
  },
+ "/interview/data-analytics-using-python/levels/4/days/23/": {
+  "hash": "b4bb2d710ee4e379",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/24/": {
+  "hash": "59f756aa67b7c2c8",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/25/": {
+  "hash": "c53b414dadcd1576",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/26/": {
+  "hash": "008947dac4bb1b6d",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/27/": {
+  "hash": "339885336810bccb",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/28/": {
+  "hash": "790c07c3fc62b1d9",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/29/": {
+  "hash": "4eaa70bf41a444f3",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics-using-python/levels/4/days/30/": {
+  "hash": "01e959e098845cbc",
+  "date": "2026-12-10"
+ },
  "/interview/data-analytics/": {
-  "hash": "c47cf0d42fd780e5",
-  "date": "2026-12-08"
+  "hash": "07e96ac96b80b7e4",
+  "date": "2026-12-10"
  },
  "/interview/data-analytics/levels/1/": {
   "hash": "db65e2c4c79ed7c7",
@@ -719,21 +2891,129 @@
   "hash": "b5578c021fd133cf",
   "date": "2026-12-08"
  },
+ "/interview/data-analytics/levels/1/days/4/": {
+  "hash": "36f24dd6c2b824d7",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/1/days/5/": {
+  "hash": "34a391fcb04a0273",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/1/days/6/": {
+  "hash": "cc1bb21b97fef2cf",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/1/days/7/": {
+  "hash": "88ee13480f8e08ee",
+  "date": "2026-12-10"
+ },
  "/interview/data-analytics/levels/2/": {
   "hash": "ee5214444d25a3dd",
   "date": null
+ },
+ "/interview/data-analytics/levels/2/days/10/": {
+  "hash": "ad963e1b30a36e09",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/2/days/11/": {
+  "hash": "44ad8dfd6c295440",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/2/days/12/": {
+  "hash": "e674d25a69bf0c7b",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/2/days/13/": {
+  "hash": "0ff167ed33360d59",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/2/days/14/": {
+  "hash": "84ea28596942d7ed",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/2/days/8/": {
+  "hash": "f680f984edf7cab1",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/2/days/9/": {
+  "hash": "bb1b6dfff940a6fe",
+  "date": "2026-12-10"
  },
  "/interview/data-analytics/levels/3/": {
   "hash": "ff5bdb9228336145",
   "date": null
  },
+ "/interview/data-analytics/levels/3/days/15/": {
+  "hash": "0ccce71624a26817",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/16/": {
+  "hash": "361c2d923a3f52a1",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/17/": {
+  "hash": "dc9e97244d576505",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/18/": {
+  "hash": "573d4a8966dc1437",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/19/": {
+  "hash": "f09982c2241b8688",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/20/": {
+  "hash": "60a0ce0bbdd2e760",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/21/": {
+  "hash": "941dd85a170e5ce1",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/3/days/22/": {
+  "hash": "880a753e9bc40c69",
+  "date": "2026-12-10"
+ },
  "/interview/data-analytics/levels/4/": {
   "hash": "326f988919312a71",
   "date": null
  },
+ "/interview/data-analytics/levels/4/days/23/": {
+  "hash": "32c483f5daf81d49",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/24/": {
+  "hash": "3c4eb912b2eae1e9",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/25/": {
+  "hash": "68c7dd7a9fd0af1c",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/26/": {
+  "hash": "ef31ebf17fc521d1",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/27/": {
+  "hash": "1a3b2ea97fe7be7f",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/28/": {
+  "hash": "c67c54ca458d1c08",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/29/": {
+  "hash": "95811b29023e2d8e",
+  "date": "2026-12-10"
+ },
+ "/interview/data-analytics/levels/4/days/30/": {
+  "hash": "e8928c2c8b5ab291",
+  "date": "2026-12-10"
+ },
  "/interview/data-science/": {
-  "hash": "9eb9ded5cdf043c4",
-  "date": "2026-12-08"
+  "hash": "5c9e3f4a790d52e7",
+  "date": "2026-12-10"
  },
  "/interview/data-science/levels/1/": {
   "hash": "6ed95cb2312431ad",
@@ -747,97 +3027,729 @@
   "hash": "869212efbd6346d2",
   "date": "2026-12-08"
  },
+ "/interview/data-science/levels/1/days/3/": {
+  "hash": "b35b133ddf8d819a",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/1/days/4/": {
+  "hash": "d28265dc51ad5d1a",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/1/days/5/": {
+  "hash": "3f930e07bd6f0046",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/1/days/6/": {
+  "hash": "9433e8f11bb5f1b2",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/1/days/7/": {
+  "hash": "939fa6bf5981a1bf",
+  "date": "2026-12-10"
+ },
  "/interview/data-science/levels/2/": {
   "hash": "548f111c68248fad",
   "date": null
+ },
+ "/interview/data-science/levels/2/days/10/": {
+  "hash": "4d76c2037326070f",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/2/days/11/": {
+  "hash": "1d5d5d640a169d6b",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/2/days/12/": {
+  "hash": "0b95564648024cfb",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/2/days/13/": {
+  "hash": "6249dbe9b3e1c337",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/2/days/14/": {
+  "hash": "824f420d0e8110d3",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/2/days/8/": {
+  "hash": "3b12483a7eebae42",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/2/days/9/": {
+  "hash": "6acf26b03d849903",
+  "date": "2026-12-10"
  },
  "/interview/data-science/levels/3/": {
   "hash": "63e5592359ec70e9",
   "date": null
  },
+ "/interview/data-science/levels/3/days/15/": {
+  "hash": "dcdb8184ea25f312",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/16/": {
+  "hash": "ab84162f12df81d4",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/17/": {
+  "hash": "92ceffc0fc9021bb",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/18/": {
+  "hash": "b727d0427066d6b1",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/19/": {
+  "hash": "537aacfc1b8f9884",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/20/": {
+  "hash": "8dcbfee875d71939",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/21/": {
+  "hash": "387378cff1659d09",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/3/days/22/": {
+  "hash": "c70e2b13ef3addc6",
+  "date": "2026-12-10"
+ },
  "/interview/data-science/levels/4/": {
   "hash": "cd4022ff7a3b2f0f",
   "date": null
  },
+ "/interview/data-science/levels/4/days/23/": {
+  "hash": "c11bc37abbdf044c",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/24/": {
+  "hash": "60364ca3604259a5",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/25/": {
+  "hash": "8b75862582aec89e",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/26/": {
+  "hash": "8e9f736130f4c59a",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/27/": {
+  "hash": "4a592a6c75dc59cc",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/28/": {
+  "hash": "5ce626c36e936401",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/29/": {
+  "hash": "ac33a57f218c3ee7",
+  "date": "2026-12-10"
+ },
+ "/interview/data-science/levels/4/days/30/": {
+  "hash": "93b87ae32963c3ad",
+  "date": "2026-12-10"
+ },
  "/interview/ethical-hacker-ceh-v13/": {
-  "hash": "ca1804c0e1d9ef04",
-  "date": null
+  "hash": "cfddb327a93e3db9",
+  "date": "2026-12-10"
  },
  "/interview/ethical-hacker-ceh-v13/levels/1/": {
   "hash": "403897eb2fd27aa7",
   "date": null
  },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/1/": {
+  "hash": "e5d615e9e1bcd2f8",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/2/": {
+  "hash": "2c1feba321f8769c",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/3/": {
+  "hash": "19c1672a5c1502b6",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/4/": {
+  "hash": "f8aeccbb789086f8",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/5/": {
+  "hash": "06552a8ab8c544d5",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/6/": {
+  "hash": "9a5fca38eb661a57",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/1/days/7/": {
+  "hash": "65d0563d4a8e4fb6",
+  "date": "2026-12-10"
+ },
  "/interview/ethical-hacker-ceh-v13/levels/2/": {
   "hash": "a89b6586f86b2621",
   "date": null
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/10/": {
+  "hash": "10e3c8c4b07163d4",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/11/": {
+  "hash": "6b41a533289a10a7",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/12/": {
+  "hash": "a4f2518f17be20e4",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/13/": {
+  "hash": "dea817886740a03f",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/14/": {
+  "hash": "c0c75e12bafd5741",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/8/": {
+  "hash": "3ecb75d36817a7bc",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/2/days/9/": {
+  "hash": "8d34774f93fa44c2",
+  "date": "2026-12-10"
  },
  "/interview/ethical-hacker-ceh-v13/levels/3/": {
   "hash": "34dc5a7591e61ee5",
   "date": null
  },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/15/": {
+  "hash": "33684ec8e4edd5af",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/16/": {
+  "hash": "6ec12eb70e406280",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/17/": {
+  "hash": "276c5aec021baa63",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/18/": {
+  "hash": "aad4b892a61f189c",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/19/": {
+  "hash": "ece84a31fc52d470",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/20/": {
+  "hash": "eacdbb5ce2a4db42",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/21/": {
+  "hash": "f1c3a9356d0e9c92",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/3/days/22/": {
+  "hash": "89debfd3449f4e8d",
+  "date": "2026-12-10"
+ },
  "/interview/ethical-hacker-ceh-v13/levels/4/": {
   "hash": "432dd318f23f6a4c",
   "date": null
  },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/23/": {
+  "hash": "d6dab39f914c3485",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/24/": {
+  "hash": "086b1f40437b8a7f",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/25/": {
+  "hash": "e9f14c4e9989a328",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/26/": {
+  "hash": "af2e09b43b304419",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/27/": {
+  "hash": "2c91f89d8a643229",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/28/": {
+  "hash": "6bfaae3c90b5e5a0",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/29/": {
+  "hash": "42066a409d8fc1f1",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh-v13/levels/4/days/30/": {
+  "hash": "0bdaedff21bead33",
+  "date": "2026-12-10"
+ },
  "/interview/ethical-hacker-ceh/": {
-  "hash": "c8414b64cc9f458f",
-  "date": null
+  "hash": "0078ba01786753b3",
+  "date": "2026-12-10"
  },
  "/interview/ethical-hacker-ceh/levels/1/": {
   "hash": "65194b56c2bf1ff1",
   "date": null
  },
+ "/interview/ethical-hacker-ceh/levels/1/days/1/": {
+  "hash": "b9b771ffdcc57ab5",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/1/days/2/": {
+  "hash": "003c8d9aed3c7f8b",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/1/days/3/": {
+  "hash": "369535a83f42afae",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/1/days/4/": {
+  "hash": "ec1f9f59e12153fd",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/1/days/5/": {
+  "hash": "eaaa1e3f9b1da7ef",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/1/days/6/": {
+  "hash": "c7ee903fb96472be",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/1/days/7/": {
+  "hash": "6c15757b43b2ee58",
+  "date": "2026-12-10"
+ },
  "/interview/ethical-hacker-ceh/levels/2/": {
   "hash": "c984c439bf006e5f",
   "date": null
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/10/": {
+  "hash": "0547ddc47dd47953",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/11/": {
+  "hash": "32c06b80e6a14bce",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/12/": {
+  "hash": "2d1814205ff777bf",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/13/": {
+  "hash": "c803df3bf55f478c",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/14/": {
+  "hash": "8e1b8d1d9113f226",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/8/": {
+  "hash": "878cb9e90aa31240",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/2/days/9/": {
+  "hash": "1a8b9b894026de47",
+  "date": "2026-12-10"
  },
  "/interview/ethical-hacker-ceh/levels/3/": {
   "hash": "6f046812c744f02b",
   "date": null
  },
+ "/interview/ethical-hacker-ceh/levels/3/days/15/": {
+  "hash": "ac1bf05e3e66e29f",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/16/": {
+  "hash": "248adb6ed5efea8d",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/17/": {
+  "hash": "b01e848823d65560",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/18/": {
+  "hash": "40fe12bef7427127",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/19/": {
+  "hash": "e93fa94ce99cad1d",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/20/": {
+  "hash": "b732d5993863c176",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/21/": {
+  "hash": "22c9df3d8bf22a89",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/3/days/22/": {
+  "hash": "0fadd74ae5febf6b",
+  "date": "2026-12-10"
+ },
  "/interview/ethical-hacker-ceh/levels/4/": {
   "hash": "6182cf5a98c29427",
   "date": null
  },
+ "/interview/ethical-hacker-ceh/levels/4/days/23/": {
+  "hash": "b6536bf42a6277b6",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/24/": {
+  "hash": "911588873190a853",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/25/": {
+  "hash": "bf8e2f9ba027db65",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/26/": {
+  "hash": "7280653be5fc837d",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/27/": {
+  "hash": "3fed70d3fa993c17",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/28/": {
+  "hash": "49d3332be5445b85",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/29/": {
+  "hash": "91d3fb0f381ded1f",
+  "date": "2026-12-10"
+ },
+ "/interview/ethical-hacker-ceh/levels/4/days/30/": {
+  "hash": "f09ab08958d7dbd8",
+  "date": "2026-12-10"
+ },
  "/interview/generative-ai/": {
-  "hash": "026f005b7cc5d00d",
-  "date": "2026-11-30"
+  "hash": "9d037d76e7ee603e",
+  "date": "2026-12-10"
  },
  "/interview/generative-ai/levels/1/": {
   "hash": "eebd9b3ef225390a",
   "date": null
  },
+ "/interview/generative-ai/levels/1/articles/activation-functions/": {
+  "hash": "080918d436e4d02d",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/ai-ml-deep-learning/": {
+  "hash": "1a8719498113606a",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/data-splits-leakage/": {
+  "hash": "4cdcd44538d572b6",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/embeddings-vectors/": {
+  "hash": "4ecbe8eeba43331e",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/generative-discriminative/": {
+  "hash": "7d36355eff243e76",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/gradients-backprop/": {
+  "hash": "c9aeaf1ee00bd791",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/hallucinations-and-limits/": {
+  "hash": "b5f9e373622d8761",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/neurons-and-mlp/": {
+  "hash": "74a8c585fffb2d9a",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/nlp-tokenization/": {
+  "hash": "b22779027f54c565",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/1/articles/probability-next-token/": {
+  "hash": "910bcfd10313b7a0",
+  "date": "2026-12-10"
+ },
  "/interview/generative-ai/levels/2/": {
   "hash": "5e3b952d3b183eae",
   "date": "2026-11-30"
+ },
+ "/interview/generative-ai/levels/2/articles/context-prefill-decode/": {
+  "hash": "ca05fe6783cc3472",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/encoder-decoder-families/": {
+  "hash": "88afc3bce09e166b",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/heads-masks-kv/": {
+  "hash": "f881b96d7f8dab97",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/model-comparison/": {
+  "hash": "519aa744e8972a10",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/positions-rope/": {
+  "hash": "d88ffdc5bea145dd",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/prompting-reasoning/": {
+  "hash": "19306c78279bf585",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/qkv-attention/": {
+  "hash": "6ec2c746e70235b7",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/sampling-temperature/": {
+  "hash": "b71ed1ba44be3258",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/structured-tools/": {
+  "hash": "fa6ace286c092436",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/2/articles/transformer-blocks/": {
+  "hash": "49c070c9eec07338",
+  "date": "2026-12-10"
  },
  "/interview/generative-ai/levels/3/": {
   "hash": "9707a08b3de9c077",
   "date": null
  },
+ "/interview/generative-ai/levels/3/articles/advanced-rag-evaluation/": {
+  "hash": "b0051f266a0da22a",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/chunking-metadata/": {
+  "hash": "c36b5f31c691f061",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/grounded-app-integration/": {
+  "hash": "d4f0f354b1ce4601",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/hybrid-reranking/": {
+  "hash": "9a8d02f352c99b5c",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/langchain-langgraph/": {
+  "hash": "eaab65c36cf0c8ba",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/lora-qlora-peft/": {
+  "hash": "e89e9af0085779b4",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/mcp-tools-multiagent/": {
+  "hash": "5804454961ce4381",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/quantization/": {
+  "hash": "e77052131b4ac1fb",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/rag-pipeline/": {
+  "hash": "34c005302f965022",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/3/articles/vector-indexes/": {
+  "hash": "d814f774186f7544",
+  "date": "2026-12-10"
+ },
  "/interview/generative-ai/levels/4/": {
   "hash": "ebda0746791397ac",
   "date": null
  },
+ "/interview/generative-ai/levels/4/articles/docker-k8s-cloud/": {
+  "hash": "77bb0e7350012818",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/evaluation-judges/": {
+  "hash": "14630df7ca8f1675",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/gpu-inference/": {
+  "hash": "47b51a76813e6150",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/guardrails-injection/": {
+  "hash": "12ea842220542aa6",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/incident-response-projects/": {
+  "hash": "cc2de0a8e768529e",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/latency-token-cost/": {
+  "hash": "14fec0502dec501d",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/llmops-monitoring/": {
+  "hash": "a6f891d21f909a2d",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/production-api/": {
+  "hash": "e64e7f35fe56752a",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/rag-system-design/": {
+  "hash": "12f9961f20c0e1d4",
+  "date": "2026-12-10"
+ },
+ "/interview/generative-ai/levels/4/articles/responsible-ai-privacy/": {
+  "hash": "73dc81443573ee62",
+  "date": "2026-12-10"
+ },
  "/interview/google-cloud/": {
-  "hash": "2d277e032f712318",
-  "date": null
+  "hash": "9c55a60d137a97fe",
+  "date": "2026-12-10"
  },
  "/interview/google-cloud/levels/1/": {
   "hash": "04de3c2f9d369be1",
   "date": null
  },
+ "/interview/google-cloud/levels/1/days/1/": {
+  "hash": "9922f62a9fe192a8",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/1/days/2/": {
+  "hash": "6d1864a9f3c30852",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/1/days/3/": {
+  "hash": "1abf0179f8d85e2c",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/1/days/4/": {
+  "hash": "16cac887ced3456b",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/1/days/5/": {
+  "hash": "dd089b9dc6818038",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/1/days/6/": {
+  "hash": "980efcf192e3d56b",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/1/days/7/": {
+  "hash": "a2689feb2c0f91fe",
+  "date": "2026-12-10"
+ },
  "/interview/google-cloud/levels/2/": {
   "hash": "3938505b17ea5d46",
   "date": null
+ },
+ "/interview/google-cloud/levels/2/days/10/": {
+  "hash": "52c4271d0c661ce8",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/2/days/11/": {
+  "hash": "99d1cd0b92f7c15b",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/2/days/12/": {
+  "hash": "3d537693cd4fd7bd",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/2/days/13/": {
+  "hash": "b0ee0e2cab34b429",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/2/days/14/": {
+  "hash": "f1d7edb7929949b9",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/2/days/8/": {
+  "hash": "640ffaf734408e57",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/2/days/9/": {
+  "hash": "e6fc8c53b801078d",
+  "date": "2026-12-10"
  },
  "/interview/google-cloud/levels/3/": {
   "hash": "68898a790f636002",
   "date": null
  },
+ "/interview/google-cloud/levels/3/days/15/": {
+  "hash": "9ca3284fd6a80562",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/16/": {
+  "hash": "149e648a01bf35a1",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/17/": {
+  "hash": "5be2983b49795598",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/18/": {
+  "hash": "50f92196cb68cbc8",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/19/": {
+  "hash": "f432e200194c89cf",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/20/": {
+  "hash": "fd4bf146f6c0dd65",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/21/": {
+  "hash": "60cff9f8bcc042cd",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/3/days/22/": {
+  "hash": "957a5ab625029943",
+  "date": "2026-12-10"
+ },
  "/interview/google-cloud/levels/4/": {
   "hash": "8c7119ac9ecadc9d",
   "date": null
+ },
+ "/interview/google-cloud/levels/4/days/23/": {
+  "hash": "1ade91df326ce54f",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/24/": {
+  "hash": "4a340e17a4603f41",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/25/": {
+  "hash": "b17ebb925294625c",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/26/": {
+  "hash": "4284871aa09fd218",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/27/": {
+  "hash": "1f779d176021658e",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/28/": {
+  "hash": "e2b6e63bf0a55318",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/29/": {
+  "hash": "50cc6f9cdae0dd2e",
+  "date": "2026-12-10"
+ },
+ "/interview/google-cloud/levels/4/days/30/": {
+  "hash": "a6452a2c08816e94",
+  "date": "2026-12-10"
  },
  "/interview/guides/behavioral-evidence/": {
   "hash": "13285deabcd1451f",
@@ -872,28 +3784,148 @@
   "date": "2026-11-26"
  },
  "/interview/internship/": {
-  "hash": "580b3457a956cf4a",
-  "date": null
+  "hash": "c34066cf3934df37",
+  "date": "2026-12-10"
  },
  "/interview/internship/levels/1/": {
   "hash": "6e5831c02ac219bd",
   "date": null
  },
+ "/interview/internship/levels/1/days/1/": {
+  "hash": "658243f68ee930ac",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/1/days/2/": {
+  "hash": "797ad398d64bf564",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/1/days/3/": {
+  "hash": "1217aaa380b57da2",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/1/days/4/": {
+  "hash": "ac5725f2ac746c31",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/1/days/5/": {
+  "hash": "c88c59c084f62c81",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/1/days/6/": {
+  "hash": "8d3b4b2b4d1a8572",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/1/days/7/": {
+  "hash": "cd54e71868df822f",
+  "date": "2026-12-10"
+ },
  "/interview/internship/levels/2/": {
   "hash": "b2cd54384a9f98cc",
   "date": null
+ },
+ "/interview/internship/levels/2/days/10/": {
+  "hash": "d74a4bccce0e55a7",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/2/days/11/": {
+  "hash": "9d021500e53a9d8d",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/2/days/12/": {
+  "hash": "e3038a71bf0be8e7",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/2/days/13/": {
+  "hash": "4063debd2419511b",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/2/days/14/": {
+  "hash": "4cc1afae11ab151a",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/2/days/8/": {
+  "hash": "344fc6562b98fa6e",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/2/days/9/": {
+  "hash": "7b7c4b17b3f8ccc2",
+  "date": "2026-12-10"
  },
  "/interview/internship/levels/3/": {
   "hash": "a7e20c8b29f8b225",
   "date": null
  },
+ "/interview/internship/levels/3/days/15/": {
+  "hash": "ae48ce87f70c7c11",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/16/": {
+  "hash": "afab28cd9ff6c6e3",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/17/": {
+  "hash": "e9236a3aa76e40c0",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/18/": {
+  "hash": "46e9ad65c5c3d6f9",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/19/": {
+  "hash": "0c9043c5c5888aeb",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/20/": {
+  "hash": "2d51dfc82e727e3e",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/21/": {
+  "hash": "4c37ff0ef8b52a6c",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/3/days/22/": {
+  "hash": "9d88947caa553a29",
+  "date": "2026-12-10"
+ },
  "/interview/internship/levels/4/": {
   "hash": "0c4bba9eafa2a52a",
   "date": null
  },
+ "/interview/internship/levels/4/days/23/": {
+  "hash": "ac1eee8daa5d0e32",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/24/": {
+  "hash": "25f81e057dd93496",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/25/": {
+  "hash": "a29b2b7337cb1383",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/26/": {
+  "hash": "5ca2ce8947940146",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/27/": {
+  "hash": "c4a37b66f761d9ff",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/28/": {
+  "hash": "9e17bade705d4248",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/29/": {
+  "hash": "c970970c93575da2",
+  "date": "2026-12-10"
+ },
+ "/interview/internship/levels/4/days/30/": {
+  "hash": "56cf3ef628992a25",
+  "date": "2026-12-10"
+ },
  "/interview/java-full-stack-developer-gen-ai/": {
-  "hash": "c4ea0330c9e8f9a0",
-  "date": "2026-12-08"
+  "hash": "5cd86d7a36c4d5ef",
+  "date": "2026-12-10"
  },
  "/interview/java-full-stack-developer-gen-ai/levels/1/": {
   "hash": "c82d3f9dfd24ced6",
@@ -903,21 +3935,137 @@
   "hash": "1f3fb68f1e1f07ef",
   "date": "2026-12-08"
  },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/days/2/": {
+  "hash": "1b372e932694f1f1",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/days/3/": {
+  "hash": "9e96e8f7e658cb10",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/days/4/": {
+  "hash": "f040cdc63df65750",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/days/5/": {
+  "hash": "afefe4d75541b0a4",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/days/6/": {
+  "hash": "2b25358b5b3e0b62",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/1/days/7/": {
+  "hash": "fa6ab0b874c38db5",
+  "date": "2026-12-10"
+ },
  "/interview/java-full-stack-developer-gen-ai/levels/2/": {
   "hash": "8f50e2a92fac1afd",
   "date": null
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/10/": {
+  "hash": "e1a1aca16b3c9920",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/11/": {
+  "hash": "19d7f4feb7eea3f4",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/12/": {
+  "hash": "c9cace4922175fd2",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/13/": {
+  "hash": "9ddc0bc3ea33ce0a",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/14/": {
+  "hash": "ee5a70956adefc27",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/8/": {
+  "hash": "0b4d8d484b4c3451",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/2/days/9/": {
+  "hash": "001fca7b1d4c6dfc",
+  "date": "2026-12-10"
  },
  "/interview/java-full-stack-developer-gen-ai/levels/3/": {
   "hash": "00d15c0e6826ea1e",
   "date": null
  },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/15/": {
+  "hash": "3a4f3bd53b17fb8c",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/16/": {
+  "hash": "e6e667317ff2242f",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/17/": {
+  "hash": "0cf9e77d164809f8",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/18/": {
+  "hash": "ed0a36c177d514d2",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/19/": {
+  "hash": "2fd4258b45e6c51f",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/20/": {
+  "hash": "d11b537e4b747b94",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/21/": {
+  "hash": "131d3b90e205a256",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/3/days/22/": {
+  "hash": "4d245577bc84dfc3",
+  "date": "2026-12-10"
+ },
  "/interview/java-full-stack-developer-gen-ai/levels/4/": {
   "hash": "71fa5d28d9dfcb35",
   "date": null
  },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/23/": {
+  "hash": "507cc896f4e2d3a9",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/24/": {
+  "hash": "9ba284c95392c5aa",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/25/": {
+  "hash": "ce0ceeb9452f92b8",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/26/": {
+  "hash": "6eea3bfb134ac0e6",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/27/": {
+  "hash": "ddd238e1f1fe1938",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/28/": {
+  "hash": "0aecd8d9d734f325",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/29/": {
+  "hash": "6b05d93b5d59c7f7",
+  "date": "2026-12-10"
+ },
+ "/interview/java-full-stack-developer-gen-ai/levels/4/days/30/": {
+  "hash": "03bbd3d8611677ef",
+  "date": "2026-12-10"
+ },
  "/interview/mean-stack/": {
-  "hash": "d9e6b2a90bbfa2be",
-  "date": "2026-12-08"
+  "hash": "3d7b44bc3a724494",
+  "date": "2026-12-10"
  },
  "/interview/mean-stack/levels/1/": {
   "hash": "c5dd149ff67f9c08",
@@ -939,21 +4087,125 @@
   "hash": "7572faeb88d6854a",
   "date": "2026-12-08"
  },
+ "/interview/mean-stack/levels/1/days/5/": {
+  "hash": "3d1cf5116f3c65f7",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/1/days/6/": {
+  "hash": "77a8166eaf508c62",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/1/days/7/": {
+  "hash": "986d4a9e298b57a0",
+  "date": "2026-12-10"
+ },
  "/interview/mean-stack/levels/2/": {
   "hash": "7c524c697c39d27a",
   "date": null
+ },
+ "/interview/mean-stack/levels/2/days/10/": {
+  "hash": "ede0d58063ff7d62",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/2/days/11/": {
+  "hash": "7ffdf211b82ae297",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/2/days/12/": {
+  "hash": "6ae63a1cf529a80c",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/2/days/13/": {
+  "hash": "c077660ddfcf0a63",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/2/days/14/": {
+  "hash": "4faab498d1d0a04a",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/2/days/8/": {
+  "hash": "f4e513dd9d0afa12",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/2/days/9/": {
+  "hash": "daa18cf50acb99c2",
+  "date": "2026-12-10"
  },
  "/interview/mean-stack/levels/3/": {
   "hash": "5f503940c7e75b08",
   "date": null
  },
+ "/interview/mean-stack/levels/3/days/15/": {
+  "hash": "5a79118596c225ac",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/16/": {
+  "hash": "562cb2eea08f7fb3",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/17/": {
+  "hash": "f7e30f7d952a6024",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/18/": {
+  "hash": "bee184f75c08a07b",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/19/": {
+  "hash": "48758067d192232e",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/20/": {
+  "hash": "f7af0fe1d6e79f41",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/21/": {
+  "hash": "038c6d4de0716f55",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/3/days/22/": {
+  "hash": "b55aad33e3103290",
+  "date": "2026-12-10"
+ },
  "/interview/mean-stack/levels/4/": {
   "hash": "4880b6dfb36d66ab",
   "date": null
  },
+ "/interview/mean-stack/levels/4/days/23/": {
+  "hash": "10fd69256bd9af28",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/24/": {
+  "hash": "b9bb5c1d0c6c18a5",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/25/": {
+  "hash": "661c60054d5d9c2f",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/26/": {
+  "hash": "b57606a4a11a84bf",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/27/": {
+  "hash": "637ce3cebdc78bcd",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/28/": {
+  "hash": "f85b48c5a09acf9c",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/29/": {
+  "hash": "f92731456a31a3d8",
+  "date": "2026-12-10"
+ },
+ "/interview/mean-stack/levels/4/days/30/": {
+  "hash": "92cfd8171e7990ef",
+  "date": "2026-12-10"
+ },
  "/interview/mern-stack-gen-ai/": {
-  "hash": "3f176384b3415b9b",
-  "date": "2026-12-08"
+  "hash": "c5754b4261e0c4cd",
+  "date": "2026-12-10"
  },
  "/interview/mern-stack-gen-ai/levels/1/": {
   "hash": "74913d99908656ef",
@@ -971,21 +4223,129 @@
   "hash": "fb98fef3913d8406",
   "date": "2026-12-08"
  },
+ "/interview/mern-stack-gen-ai/levels/1/days/4/": {
+  "hash": "5ace67ae86353fc9",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/days/5/": {
+  "hash": "d87afc1bf9520848",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/days/6/": {
+  "hash": "166709ab01564097",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/1/days/7/": {
+  "hash": "27b57c64245b061e",
+  "date": "2026-12-10"
+ },
  "/interview/mern-stack-gen-ai/levels/2/": {
   "hash": "8cc67573011c58ee",
   "date": null
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/10/": {
+  "hash": "c66177e47856979b",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/11/": {
+  "hash": "85eb135449f35b7c",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/12/": {
+  "hash": "08c3e78c91dd21a4",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/13/": {
+  "hash": "3d3a6bddc8cabcf0",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/14/": {
+  "hash": "71dcbe93f931319c",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/8/": {
+  "hash": "315264ba05b078e1",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/2/days/9/": {
+  "hash": "831e3037b474e6cd",
+  "date": "2026-12-10"
  },
  "/interview/mern-stack-gen-ai/levels/3/": {
   "hash": "5224655b3c24d68c",
   "date": null
  },
+ "/interview/mern-stack-gen-ai/levels/3/days/15/": {
+  "hash": "61e34809849cc717",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/16/": {
+  "hash": "b0459bc8202734df",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/17/": {
+  "hash": "049f42a87a7ca9c4",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/18/": {
+  "hash": "669ce79857734538",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/19/": {
+  "hash": "5ab9769731f8be9a",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/20/": {
+  "hash": "a295d75cdd2bdf63",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/21/": {
+  "hash": "86ec0aea47ee0e38",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/3/days/22/": {
+  "hash": "74f14ee75b5452dd",
+  "date": "2026-12-10"
+ },
  "/interview/mern-stack-gen-ai/levels/4/": {
   "hash": "7e206012926a12e1",
   "date": null
  },
+ "/interview/mern-stack-gen-ai/levels/4/days/23/": {
+  "hash": "d8a3392ad4c4165b",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/24/": {
+  "hash": "20f961add71e224d",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/25/": {
+  "hash": "1983e8fd1d5e8f64",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/26/": {
+  "hash": "530ced1de5c36cb4",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/27/": {
+  "hash": "a48daaa722bb471b",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/28/": {
+  "hash": "e12d07c7d857a676",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/29/": {
+  "hash": "6ba7681651a84b09",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack-gen-ai/levels/4/days/30/": {
+  "hash": "0e96e20fcdb8bb26",
+  "date": "2026-12-10"
+ },
  "/interview/mern-stack/": {
-  "hash": "cf13dc203c5c689e",
-  "date": "2026-12-08"
+  "hash": "dba3f2ab2342e3c0",
+  "date": "2026-12-10"
  },
  "/interview/mern-stack/levels/1/": {
   "hash": "f0c5362247970868",
@@ -995,21 +4355,137 @@
   "hash": "0838f979f64719cf",
   "date": "2026-12-08"
  },
+ "/interview/mern-stack/levels/1/days/2/": {
+  "hash": "b153800e60464dbf",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/1/days/3/": {
+  "hash": "5e943a3e78862c23",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/1/days/4/": {
+  "hash": "594591899afd3fca",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/1/days/5/": {
+  "hash": "d0d203d6d7f92bf3",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/1/days/6/": {
+  "hash": "14bfb1cdb03e5932",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/1/days/7/": {
+  "hash": "f79aa247442370f2",
+  "date": "2026-12-10"
+ },
  "/interview/mern-stack/levels/2/": {
   "hash": "68624360ffab758c",
   "date": null
+ },
+ "/interview/mern-stack/levels/2/days/10/": {
+  "hash": "83e1b4d63edc4556",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/2/days/11/": {
+  "hash": "1b1811590e118da6",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/2/days/12/": {
+  "hash": "a3790f259c151ff9",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/2/days/13/": {
+  "hash": "465207a3780d23e3",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/2/days/14/": {
+  "hash": "0f1e093d5c83b269",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/2/days/8/": {
+  "hash": "7550279b6863f78b",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/2/days/9/": {
+  "hash": "ab55d928acd3e8b2",
+  "date": "2026-12-10"
  },
  "/interview/mern-stack/levels/3/": {
   "hash": "607e88d31fdc2d72",
   "date": null
  },
+ "/interview/mern-stack/levels/3/days/15/": {
+  "hash": "474e43ddc03a4304",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/16/": {
+  "hash": "a3966ed9d4037b21",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/17/": {
+  "hash": "4b6810447927af93",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/18/": {
+  "hash": "31c1f1825a95c7ac",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/19/": {
+  "hash": "d93e4b33e029a717",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/20/": {
+  "hash": "264e9739e9a41adf",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/21/": {
+  "hash": "4306e200070ba988",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/3/days/22/": {
+  "hash": "cd04940835e02bbe",
+  "date": "2026-12-10"
+ },
  "/interview/mern-stack/levels/4/": {
   "hash": "a76a0eed53d92bed",
   "date": null
  },
+ "/interview/mern-stack/levels/4/days/23/": {
+  "hash": "4bc41029ef3ab560",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/24/": {
+  "hash": "f3f8c8a51b976d73",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/25/": {
+  "hash": "3246534604388a7f",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/26/": {
+  "hash": "e2e050b0de491645",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/27/": {
+  "hash": "4183b50e3f8a5040",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/28/": {
+  "hash": "36d0ca4e00e060dd",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/29/": {
+  "hash": "3dfc6c32c38f9fab",
+  "date": "2026-12-10"
+ },
+ "/interview/mern-stack/levels/4/days/30/": {
+  "hash": "2653d15e2e61165f",
+  "date": "2026-12-10"
+ },
  "/interview/net-full-stack/": {
-  "hash": "4e8e0087a6f9faf5",
-  "date": "2026-12-08"
+  "hash": "a6b3121b4d754085",
+  "date": "2026-12-10"
  },
  "/interview/net-full-stack/levels/1/": {
   "hash": "088af8c146812a8e",
@@ -1027,41 +4503,269 @@
   "hash": "1a9363103adddfd5",
   "date": "2026-12-08"
  },
+ "/interview/net-full-stack/levels/1/days/4/": {
+  "hash": "601673cfd527478e",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/1/days/5/": {
+  "hash": "53197aa178c3b40b",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/1/days/6/": {
+  "hash": "e5baa696dbc4b967",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/1/days/7/": {
+  "hash": "e685ccc84135d0d7",
+  "date": "2026-12-10"
+ },
  "/interview/net-full-stack/levels/2/": {
   "hash": "5c2a54098f9a77ac",
   "date": null
+ },
+ "/interview/net-full-stack/levels/2/days/10/": {
+  "hash": "5191e8e4983d8c69",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/2/days/11/": {
+  "hash": "0d916c621bd8c4c2",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/2/days/12/": {
+  "hash": "abaaccb8b4355451",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/2/days/13/": {
+  "hash": "33406a2219610fd1",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/2/days/14/": {
+  "hash": "271e28f26e77427c",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/2/days/8/": {
+  "hash": "9f7fccdb716b6dbc",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/2/days/9/": {
+  "hash": "5d9f94b4ad4c42d2",
+  "date": "2026-12-10"
  },
  "/interview/net-full-stack/levels/3/": {
   "hash": "76fcf52afb18a426",
   "date": null
  },
+ "/interview/net-full-stack/levels/3/days/15/": {
+  "hash": "88cdea53eb078cd2",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/16/": {
+  "hash": "8cb27ea7f5d2f8be",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/17/": {
+  "hash": "52bbc06f5f5a0d7d",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/18/": {
+  "hash": "54a20657dc1524f7",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/19/": {
+  "hash": "cae67705bf0ab421",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/20/": {
+  "hash": "318cbd5b5d3f3630",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/21/": {
+  "hash": "a6b11bf7c92cf326",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/3/days/22/": {
+  "hash": "350aed77e763544e",
+  "date": "2026-12-10"
+ },
  "/interview/net-full-stack/levels/4/": {
   "hash": "be6f1be645353424",
   "date": null
  },
+ "/interview/net-full-stack/levels/4/days/23/": {
+  "hash": "4e980df5b12fbfa4",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/24/": {
+  "hash": "f9d83020a481ff8a",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/25/": {
+  "hash": "20fcea28243f1773",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/26/": {
+  "hash": "b781c1fefd75293b",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/27/": {
+  "hash": "c01a069e28267560",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/28/": {
+  "hash": "03b7c2cc09383bc4",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/29/": {
+  "hash": "3be7f22e8106cd79",
+  "date": "2026-12-10"
+ },
+ "/interview/net-full-stack/levels/4/days/30/": {
+  "hash": "5cd6a80b667acba0",
+  "date": "2026-12-10"
+ },
  "/interview/projects/": {
-  "hash": "9a7f64e9cd713ab4",
-  "date": null
+  "hash": "4691fcff889cb0c3",
+  "date": "2026-12-10"
  },
  "/interview/projects/levels/1/": {
   "hash": "aeed1314de571775",
   "date": null
  },
+ "/interview/projects/levels/1/days/1/": {
+  "hash": "622a8602c109bf6b",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/1/days/2/": {
+  "hash": "cf0831e4a10353a7",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/1/days/3/": {
+  "hash": "56d79547f3ee0bca",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/1/days/4/": {
+  "hash": "3ecd5bb5c7ba8d79",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/1/days/5/": {
+  "hash": "37268997df8c24f8",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/1/days/6/": {
+  "hash": "18d90daf2443b405",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/1/days/7/": {
+  "hash": "bab31484a7ac7e76",
+  "date": "2026-12-10"
+ },
  "/interview/projects/levels/2/": {
   "hash": "aee9f2461a3661bb",
   "date": null
+ },
+ "/interview/projects/levels/2/days/10/": {
+  "hash": "6c48e6d6ac6ff3b7",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/2/days/11/": {
+  "hash": "7feed2b967608f43",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/2/days/12/": {
+  "hash": "5c4b2f497798747e",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/2/days/13/": {
+  "hash": "eaa7e28b5772a278",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/2/days/14/": {
+  "hash": "4a75a54b90785bd9",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/2/days/8/": {
+  "hash": "80b9755cc638e68d",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/2/days/9/": {
+  "hash": "e274cf0cbc6ab535",
+  "date": "2026-12-10"
  },
  "/interview/projects/levels/3/": {
   "hash": "cba7c6e6a1e57376",
   "date": null
  },
+ "/interview/projects/levels/3/days/15/": {
+  "hash": "ba1cc5a54751b749",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/16/": {
+  "hash": "9d42f7b777890368",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/17/": {
+  "hash": "0a34f7db8cc9105c",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/18/": {
+  "hash": "f7e1e8fd18203241",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/19/": {
+  "hash": "b216ad08fb093557",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/20/": {
+  "hash": "f34ed48c60509451",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/21/": {
+  "hash": "4a8cc3623b083fa5",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/3/days/22/": {
+  "hash": "ca406127e1b33fe8",
+  "date": "2026-12-10"
+ },
  "/interview/projects/levels/4/": {
   "hash": "4030f88358c19dcb",
   "date": null
  },
+ "/interview/projects/levels/4/days/23/": {
+  "hash": "a59bbad7899f74b9",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/24/": {
+  "hash": "318e80fc127409bc",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/25/": {
+  "hash": "197a52c89020bf82",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/26/": {
+  "hash": "17e9ec2008f8ea3a",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/27/": {
+  "hash": "89d8656caa58c6b3",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/28/": {
+  "hash": "29b1092973a7e1f9",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/29/": {
+  "hash": "0c0fd95dc1324876",
+  "date": "2026-12-10"
+ },
+ "/interview/projects/levels/4/days/30/": {
+  "hash": "37d7abf75f70ea76",
+  "date": "2026-12-10"
+ },
  "/interview/prompt-engineering/": {
-  "hash": "9fa3e1d36fb8aed9",
-  "date": "2026-12-08"
+  "hash": "69dd29e9fca08c18",
+  "date": "2026-12-10"
  },
  "/interview/prompt-engineering/levels/1/": {
   "hash": "275024c18153949e",
@@ -1079,21 +4783,129 @@
   "hash": "3888f6ec88b299f9",
   "date": "2026-12-08"
  },
+ "/interview/prompt-engineering/levels/1/days/4/": {
+  "hash": "93c18658a4d58ca4",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/1/days/5/": {
+  "hash": "34f45a99d3384ce8",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/1/days/6/": {
+  "hash": "779e5ccb75c36274",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/1/days/7/": {
+  "hash": "cbe1bea6271fcd94",
+  "date": "2026-12-10"
+ },
  "/interview/prompt-engineering/levels/2/": {
   "hash": "43cc13db5261d638",
   "date": null
+ },
+ "/interview/prompt-engineering/levels/2/days/10/": {
+  "hash": "679be2402a76363d",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/2/days/11/": {
+  "hash": "b93cefae94275cc4",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/2/days/12/": {
+  "hash": "84522c120ff06e4d",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/2/days/13/": {
+  "hash": "fd7ccddddf275674",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/2/days/14/": {
+  "hash": "3e7daaa90377d80d",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/2/days/8/": {
+  "hash": "db10a806e919909b",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/2/days/9/": {
+  "hash": "3134cea22f72c3ea",
+  "date": "2026-12-10"
  },
  "/interview/prompt-engineering/levels/3/": {
   "hash": "a0f2f3efa34643cb",
   "date": null
  },
+ "/interview/prompt-engineering/levels/3/days/15/": {
+  "hash": "ad877e709dc6d0c8",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/16/": {
+  "hash": "32b86207f80ec1e0",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/17/": {
+  "hash": "0ca1ecd1cc967116",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/18/": {
+  "hash": "7d3cc36fc6d62dbe",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/19/": {
+  "hash": "4c75bd5fd9c0258a",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/20/": {
+  "hash": "162d56df2640587a",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/21/": {
+  "hash": "acbdf711dec40f64",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/3/days/22/": {
+  "hash": "121689831dc65025",
+  "date": "2026-12-10"
+ },
  "/interview/prompt-engineering/levels/4/": {
   "hash": "09d066d9d6934830",
   "date": null
  },
+ "/interview/prompt-engineering/levels/4/days/23/": {
+  "hash": "81a8290e6d809147",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/24/": {
+  "hash": "c8b14e0ba8c97a48",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/25/": {
+  "hash": "bcb9b999e86284e3",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/26/": {
+  "hash": "3bcfa870858fea16",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/27/": {
+  "hash": "2a1f866aaa70b9f1",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/28/": {
+  "hash": "2cc16f70227f97b0",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/29/": {
+  "hash": "e3de5be4bcf7457b",
+  "date": "2026-12-10"
+ },
+ "/interview/prompt-engineering/levels/4/days/30/": {
+  "hash": "4b9a66cf425be07f",
+  "date": "2026-12-10"
+ },
  "/interview/python-full-stack/": {
-  "hash": "12d2c68da840fe91",
-  "date": "2026-12-08"
+  "hash": "86a99ac5b97391bf",
+  "date": "2026-12-10"
  },
  "/interview/python-full-stack/levels/1/": {
   "hash": "006eea4bb0a8f903",
@@ -1115,21 +4927,125 @@
   "hash": "1e2850499fc1f580",
   "date": "2026-12-08"
  },
+ "/interview/python-full-stack/levels/1/days/5/": {
+  "hash": "1c5354b192e16319",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/1/days/6/": {
+  "hash": "4070cdfbc100772c",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/1/days/7/": {
+  "hash": "a156aa82a478aa89",
+  "date": "2026-12-10"
+ },
  "/interview/python-full-stack/levels/2/": {
   "hash": "236477796bb3f912",
   "date": null
+ },
+ "/interview/python-full-stack/levels/2/days/10/": {
+  "hash": "f41ffc798b98422e",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/2/days/11/": {
+  "hash": "798ceb23d84c241d",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/2/days/12/": {
+  "hash": "e61b43c01fb75ea8",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/2/days/13/": {
+  "hash": "dfad4cb6944bfcfd",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/2/days/14/": {
+  "hash": "73e0412aaef65bcc",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/2/days/8/": {
+  "hash": "0bf6698bc2c1062e",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/2/days/9/": {
+  "hash": "bcadf7ab6155250d",
+  "date": "2026-12-10"
  },
  "/interview/python-full-stack/levels/3/": {
   "hash": "e1186c336b21a8cc",
   "date": null
  },
+ "/interview/python-full-stack/levels/3/days/15/": {
+  "hash": "a440caa517617080",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/16/": {
+  "hash": "38e434ca7cbe8e5a",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/17/": {
+  "hash": "6fdf656543aba9cd",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/18/": {
+  "hash": "eabc4d9e699d2a61",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/19/": {
+  "hash": "abb2c56f73d05bcf",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/20/": {
+  "hash": "ea29cf5b3b4f03f1",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/21/": {
+  "hash": "d3e35288d415c2f1",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/3/days/22/": {
+  "hash": "b8e145d162c284ec",
+  "date": "2026-12-10"
+ },
  "/interview/python-full-stack/levels/4/": {
   "hash": "46744350c794ebc1",
   "date": null
  },
+ "/interview/python-full-stack/levels/4/days/23/": {
+  "hash": "1dd9aa2d2d7d9069",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/24/": {
+  "hash": "c84358fde9830573",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/25/": {
+  "hash": "608287708cc08c91",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/26/": {
+  "hash": "abae788c973c25c2",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/27/": {
+  "hash": "234fe54d29ef783a",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/28/": {
+  "hash": "90c5f4dd50145910",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/29/": {
+  "hash": "ce8b3dd10400ef42",
+  "date": "2026-12-10"
+ },
+ "/interview/python-full-stack/levels/4/days/30/": {
+  "hash": "bbde859e3f4e7173",
+  "date": "2026-12-10"
+ },
  "/interview/python-training-course/": {
-  "hash": "06a0885f7e7962c3",
-  "date": "2026-12-08"
+  "hash": "475e51fec8913842",
+  "date": "2026-12-10"
  },
  "/interview/python-training-course/levels/1/": {
   "hash": "1bed979f4624c7a3",
@@ -1175,17 +5091,101 @@
   "hash": "1175e6307d1e0458",
   "date": "2026-12-08"
  },
+ "/interview/python-training-course/levels/2/days/10/": {
+  "hash": "855558795e251788",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/2/days/11/": {
+  "hash": "96ecb837b59f1adb",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/2/days/12/": {
+  "hash": "b492f7274c0b0969",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/2/days/13/": {
+  "hash": "f38f353e507b348e",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/2/days/14/": {
+  "hash": "0614fa3f20618432",
+  "date": "2026-12-10"
+ },
  "/interview/python-training-course/levels/3/": {
   "hash": "4b1dfc25466cf529",
   "date": null
+ },
+ "/interview/python-training-course/levels/3/days/15/": {
+  "hash": "12e7653f9616ecb8",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/16/": {
+  "hash": "190cc728a5a9472d",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/17/": {
+  "hash": "99bb1f2eb4a0ba11",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/18/": {
+  "hash": "7d4d9144c2b0f614",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/19/": {
+  "hash": "3235baa483df3ce0",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/20/": {
+  "hash": "a73c6402be83984e",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/21/": {
+  "hash": "f706681700caeaf6",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/3/days/22/": {
+  "hash": "61f445ee220c76a2",
+  "date": "2026-12-10"
  },
  "/interview/python-training-course/levels/4/": {
   "hash": "21217de24b2fc165",
   "date": null
  },
+ "/interview/python-training-course/levels/4/days/23/": {
+  "hash": "964eaf0e0438821c",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/24/": {
+  "hash": "4741cfa6464c7e2e",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/25/": {
+  "hash": "7a824e54826915ba",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/26/": {
+  "hash": "1f47428d09c51431",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/27/": {
+  "hash": "73d9d937ee681559",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/28/": {
+  "hash": "245d91bafb4889a6",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/29/": {
+  "hash": "6cbac6e7991f48f4",
+  "date": "2026-12-10"
+ },
+ "/interview/python-training-course/levels/4/days/30/": {
+  "hash": "60e4c523541590e1",
+  "date": "2026-12-10"
+ },
  "/interview/react-full-stack/": {
-  "hash": "1c2ae4d97a856242",
-  "date": "2026-12-08"
+  "hash": "631c4abd08033206",
+  "date": "2026-12-10"
  },
  "/interview/react-full-stack/levels/1/": {
   "hash": "71fee5f1066d6bac",
@@ -1207,41 +5207,265 @@
   "hash": "7b4f4cfd882bfe56",
   "date": "2026-12-08"
  },
+ "/interview/react-full-stack/levels/1/days/5/": {
+  "hash": "ee75b2ac4b25a8e4",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/1/days/6/": {
+  "hash": "9bebcc7ae9e5651e",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/1/days/7/": {
+  "hash": "62ddc1a25c21a498",
+  "date": "2026-12-10"
+ },
  "/interview/react-full-stack/levels/2/": {
   "hash": "1f1167d74cd40b7d",
   "date": null
+ },
+ "/interview/react-full-stack/levels/2/days/10/": {
+  "hash": "cfb587bf76a63985",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/2/days/11/": {
+  "hash": "c4fe3ff95f0517b9",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/2/days/12/": {
+  "hash": "acee94ffd3cdbbaa",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/2/days/13/": {
+  "hash": "b48b0033c2f98063",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/2/days/14/": {
+  "hash": "dcd12b1acc57d17b",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/2/days/8/": {
+  "hash": "70d6da9ad1ecdc35",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/2/days/9/": {
+  "hash": "b767affa08f6fd7e",
+  "date": "2026-12-10"
  },
  "/interview/react-full-stack/levels/3/": {
   "hash": "4966237fdfd2ae85",
   "date": null
  },
+ "/interview/react-full-stack/levels/3/days/15/": {
+  "hash": "625764411b3da6f0",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/16/": {
+  "hash": "debf918d69c2fbeb",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/17/": {
+  "hash": "ee09bab7ae41d97d",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/18/": {
+  "hash": "c876e5d37f9cad6f",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/19/": {
+  "hash": "3549d40e6669e459",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/20/": {
+  "hash": "aa78590828cae802",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/21/": {
+  "hash": "480fe7b5cfe18145",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/3/days/22/": {
+  "hash": "df2303ab84165bcc",
+  "date": "2026-12-10"
+ },
  "/interview/react-full-stack/levels/4/": {
   "hash": "0fd9890ccc95af01",
   "date": null
  },
+ "/interview/react-full-stack/levels/4/days/23/": {
+  "hash": "84985156255f84aa",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/24/": {
+  "hash": "b6472530f992680f",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/25/": {
+  "hash": "bd753e725c9a2f78",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/26/": {
+  "hash": "4d0b0916977175d7",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/27/": {
+  "hash": "52884e2caad52bba",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/28/": {
+  "hash": "b9d7899b835c0d1b",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/29/": {
+  "hash": "31842747546e49ae",
+  "date": "2026-12-10"
+ },
+ "/interview/react-full-stack/levels/4/days/30/": {
+  "hash": "cb10f2b9770f2b56",
+  "date": "2026-12-10"
+ },
  "/interview/ui-ux-designing/": {
-  "hash": "e0b69af014c18fa0",
-  "date": null
+  "hash": "6f452032d442f553",
+  "date": "2026-12-10"
  },
  "/interview/ui-ux-designing/levels/1/": {
   "hash": "a25fe07f706752cb",
   "date": null
  },
+ "/interview/ui-ux-designing/levels/1/days/1/": {
+  "hash": "354e09227fce1bfe",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/1/days/2/": {
+  "hash": "83eb91b1e87291a9",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/1/days/3/": {
+  "hash": "9ec61944753a8098",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/1/days/4/": {
+  "hash": "bee04d6aa771d71d",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/1/days/5/": {
+  "hash": "2b4de4be6d30ba2a",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/1/days/6/": {
+  "hash": "eb5ea6f3d8e83cd7",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/1/days/7/": {
+  "hash": "1c6c13e543e2bbff",
+  "date": "2026-12-10"
+ },
  "/interview/ui-ux-designing/levels/2/": {
   "hash": "6fadf73533efe254",
   "date": null
+ },
+ "/interview/ui-ux-designing/levels/2/days/10/": {
+  "hash": "197c97929f466046",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/2/days/11/": {
+  "hash": "bf3bbb5e56f3a452",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/2/days/12/": {
+  "hash": "70ca33cdbfcbdc7c",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/2/days/13/": {
+  "hash": "d20d228cb66c3c88",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/2/days/14/": {
+  "hash": "18871ab3af4d5204",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/2/days/8/": {
+  "hash": "098c4f617b4bef20",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/2/days/9/": {
+  "hash": "13d4e855bca5f513",
+  "date": "2026-12-10"
  },
  "/interview/ui-ux-designing/levels/3/": {
   "hash": "52cec27acff4eef0",
   "date": null
  },
+ "/interview/ui-ux-designing/levels/3/days/15/": {
+  "hash": "44ef65c418a80c76",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/16/": {
+  "hash": "d6bbf92265143196",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/17/": {
+  "hash": "2c90f5b16e18aab9",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/18/": {
+  "hash": "c9d01dcd7a913846",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/19/": {
+  "hash": "aafe12b6832dec5b",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/20/": {
+  "hash": "e95030c2430ac063",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/21/": {
+  "hash": "d5d2c710abe0ae42",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/3/days/22/": {
+  "hash": "883dd2201dab5ef5",
+  "date": "2026-12-10"
+ },
  "/interview/ui-ux-designing/levels/4/": {
   "hash": "e60d6c7170dedcac",
   "date": null
  },
+ "/interview/ui-ux-designing/levels/4/days/23/": {
+  "hash": "9502615ad0e79914",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/24/": {
+  "hash": "f90d700405ea7e0c",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/25/": {
+  "hash": "765a10a332fd6cb4",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/26/": {
+  "hash": "c16d420420216fab",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/27/": {
+  "hash": "dcce33b65db70a2b",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/28/": {
+  "hash": "a081756b69f4c7b9",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/29/": {
+  "hash": "be6d9ab4dd3006cb",
+  "date": "2026-12-10"
+ },
+ "/interview/ui-ux-designing/levels/4/days/30/": {
+  "hash": "767fa079c0d14454",
+  "date": "2026-12-10"
+ },
  "/interview/vibe-coding-with-ai/": {
-  "hash": "e22d8b9c187be6c6",
-  "date": "2026-12-08"
+  "hash": "8c4bbf4b65ef5171",
+  "date": "2026-12-10"
  },
  "/interview/vibe-coding-with-ai/levels/1/": {
   "hash": "b8faf05336e8f6c2",
@@ -1263,101 +5487,205 @@
   "hash": "6705bda9c0875463",
   "date": "2026-12-08"
  },
+ "/interview/vibe-coding-with-ai/levels/1/days/5/": {
+  "hash": "724dcfb9e26a4b20",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/days/6/": {
+  "hash": "8793d38b7ef962f1",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/1/days/7/": {
+  "hash": "7ea4e656d20c7f84",
+  "date": "2026-12-10"
+ },
  "/interview/vibe-coding-with-ai/levels/2/": {
   "hash": "165b6bb8d2cc1fcc",
   "date": null
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/10/": {
+  "hash": "51941e999ec15fcc",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/11/": {
+  "hash": "361b4efbf8011c20",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/12/": {
+  "hash": "2ff18dd2270a457d",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/13/": {
+  "hash": "6a0d3f17d7a5f687",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/14/": {
+  "hash": "8a17021a17dcc978",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/8/": {
+  "hash": "83d7a8678ef67ecb",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/2/days/9/": {
+  "hash": "08a8627828337441",
+  "date": "2026-12-10"
  },
  "/interview/vibe-coding-with-ai/levels/3/": {
   "hash": "4b338ce41cc84cbd",
   "date": null
  },
+ "/interview/vibe-coding-with-ai/levels/3/days/15/": {
+  "hash": "5e1945d80b5029f2",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/16/": {
+  "hash": "f498d319fae8fff7",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/17/": {
+  "hash": "cde094aacb6efc9e",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/18/": {
+  "hash": "f3e44f25f209d904",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/19/": {
+  "hash": "e7a259a8aaa43a12",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/20/": {
+  "hash": "864f0e022e512b97",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/21/": {
+  "hash": "87e1e4255cbf96b4",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/3/days/22/": {
+  "hash": "2cbf45e061830c1a",
+  "date": "2026-12-10"
+ },
  "/interview/vibe-coding-with-ai/levels/4/": {
   "hash": "a8b20f05faa5033b",
   "date": null
  },
+ "/interview/vibe-coding-with-ai/levels/4/days/23/": {
+  "hash": "da0c7a37bf8ae5c5",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/24/": {
+  "hash": "04d0c53ba9563b40",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/25/": {
+  "hash": "f8c2e3d6fd4f770a",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/26/": {
+  "hash": "fceef0ec417c030e",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/27/": {
+  "hash": "1142823e4f2fb92c",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/28/": {
+  "hash": "28548192e7c5da1c",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/29/": {
+  "hash": "7890f86576be6f9f",
+  "date": "2026-12-10"
+ },
+ "/interview/vibe-coding-with-ai/levels/4/days/30/": {
+  "hash": "44f1f8d9a5197452",
+  "date": "2026-12-10"
+ },
  "/latest-jobs/": {
-  "hash": "6b713c80469b9ab5",
-  "date": "2026-11-30"
+  "hash": "252a172e1c282bd3",
+  "date": "2026-12-10"
  },
  "/locations/": {
-  "hash": "89c593c1308e6369",
-  "date": "2026-11-30"
+  "hash": "fd25d95d27e0fb1e",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-aya-nagar-delhi/": {
-  "hash": "be554d5a9e0704db",
-  "date": "2026-11-30"
+  "hash": "b136d83fac20bbbd",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-connaught-place-delhi/": {
-  "hash": "7f0466339cb32ad8",
-  "date": "2026-11-30"
+  "hash": "c2658a118ec79cf1",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-faridabad/": {
-  "hash": "884a7174f3371676",
-  "date": "2026-11-30"
+  "hash": "eaa183992cf16c3d",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-greater-noida/": {
-  "hash": "93453d90ee5a6a8b",
-  "date": "2026-11-30"
+  "hash": "85c5ebc7681587d5",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-gurugram-cyber-hub/": {
-  "hash": "b0f579fd14a0189a",
-  "date": "2026-11-30"
+  "hash": "cadf93bc7aad8583",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-gurugram/": {
-  "hash": "1cb789f99a15c067",
-  "date": "2026-11-30"
+  "hash": "3d00f26824552afa",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-lajpat-nagar-delhi/": {
-  "hash": "a85105918975a399",
-  "date": "2026-11-30"
+  "hash": "09c63fa953b8d70f",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-laxmi-nagar-delhi/": {
-  "hash": "c50894ac55234fdc",
-  "date": "2026-11-30"
+  "hash": "7a54dd6b643793ef",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-noida-sector-2/": {
-  "hash": "6f9037b25de70280",
-  "date": "2026-11-30"
+  "hash": "2c91bb633026bb1d",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-noida-sector-3/": {
-  "hash": "e40e46c8de378be1",
-  "date": "2026-11-30"
+  "hash": "4e77f7166bb33919",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-noida-sector-62/": {
-  "hash": "cae2657ff486b5d6",
-  "date": "2026-11-30"
+  "hash": "22a8086e34479011",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-nsp-delhi/": {
-  "hash": "f20d8a3500b4d5c4",
-  "date": "2026-11-30"
+  "hash": "d483f28176fa3adb",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-panipat/": {
-  "hash": "c93a662d31e620da",
-  "date": "2026-11-30"
+  "hash": "5fb9de6674a361fd",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-patel-nagar-delhi/": {
-  "hash": "8b9a4f5707162349",
-  "date": "2026-11-30"
+  "hash": "6b8420b031b3e0b4",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-pitampura-delhi/": {
-  "hash": "9364ff8825f61968",
-  "date": "2026-11-30"
+  "hash": "4564327635bce707",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-rohini-delhi/": {
-  "hash": "51c886ccf9c3dc81",
-  "date": "2026-11-30"
+  "hash": "6bb8b2bd9b3edf82",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-south-extension-delhi/": {
-  "hash": "813538a8d9643966",
-  "date": "2026-11-30"
+  "hash": "2b37e3bedc66f878",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-tagore-garden-delhi/": {
-  "hash": "6711a9588f269796",
-  "date": "2026-11-30"
+  "hash": "03010be24071f164",
+  "date": "2026-12-10"
  },
  "/locations/ai-course-in-uttam-nagar-delhi/": {
-  "hash": "432bd6f9fe5279ad",
-  "date": "2026-11-30"
+  "hash": "b529ef09606a0164",
+  "date": "2026-12-10"
  },
  "/notes/": {
   "hash": "d0036e6285062487",
@@ -1392,27 +5720,27 @@
   "date": "2026-11-26"
  },
  "/policies": {
-  "hash": "d18119374b9b6e64",
-  "date": "2026-11-30"
+  "hash": "0b03904cf7b17add",
+  "date": "2026-12-10"
  },
  "/program/ai-for-all": {
-  "hash": "dd983b65b293af9e",
-  "date": "2026-11-30"
+  "hash": "c78fb953f5558bc1",
+  "date": "2026-12-10"
  },
  "/program/data-analytics-with-ai": {
-  "hash": "13890950ccf1723a",
-  "date": "2026-11-30"
+  "hash": "8349a7318f923077",
+  "date": "2026-12-10"
  },
  "/program/vibe-coding-with-ai": {
-  "hash": "e880bc56236bd177",
-  "date": "2026-11-30"
+  "hash": "96f6f8be788f42bc",
+  "date": "2026-12-10"
  },
  "/projects": {
-  "hash": "416ca80fc20fccbe",
-  "date": "2026-11-30"
+  "hash": "16ec5e2bb5677709",
+  "date": "2026-12-10"
  },
  "/visual-lab/": {
-  "hash": "8cf726cc9fab3e6f",
-  "date": "2026-11-30"
+  "hash": "d0909634590d681c",
+  "date": "2026-12-10"
  }
 }

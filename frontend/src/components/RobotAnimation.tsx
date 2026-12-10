@@ -4,8 +4,7 @@ import './robot-animation.css'
 const BASE = '/assets/coding-hubs-ai-courses'
 
 /** The supplied six-second animation, with a smaller source and a persistent pause. */
-export function RobotAnimation({ className }: { className: string }) {
-  const [paused, setPaused] = useState(false)
+export function RobotAnimation({ className }: { className: string; compact?: boolean }) {
   const [nearViewport, setNearViewport] = useState(false)
   const frameRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -26,9 +25,8 @@ export function RobotAnimation({ className }: { className: string }) {
   return <div className="robot-frame" ref={frameRef}>
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcSet={`${BASE}-still.webp`} type="image/webp" />
-      <source srcSet={`${BASE}${paused || !nearViewport ? '-still' : ''}.webp`} type="image/webp" />
-      <img className={className} src={`${BASE}${paused ? '-still.webp' : '.gif'}`} alt="Animated Coding Hubs AI robot" width={760} height={800} loading="lazy" decoding="async" />
+      <source srcSet={`${BASE}${!nearViewport ? '-still' : ''}.webp`} type="image/webp" />
+      <img className={className} src={`${BASE}${nearViewport ? '.gif' : '-still.webp'}`} alt="Animated Coding Hubs AI robot" width={760} height={800} loading="lazy" decoding="async" />
     </picture>
-    <button className="robot-pause" type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Resume robot animation' : 'Pause robot animation'}</button>
   </div>
 }

@@ -37,7 +37,7 @@ test('reduced motion stops automatic certificate changes while dots stay usable'
   const section = page.locator('#career-support')
   await section.scrollIntoViewIfNeeded()
   const activeBefore = await section.locator('.placement-story-active img').getAttribute('src')
-  await expect(section.locator('.placement-story')).toHaveCSS('transition-duration', '0s')
+  await expect(section.locator('.placement-story').first()).toHaveCSS('transition-duration', '0s')
   await page.waitForTimeout(3200)
   await expect(section.locator('.placement-story-active img')).toHaveAttribute('src', activeBefore!)
   const secondDot = section.getByRole('button', { name: 'Show placement certificate 2' })
