@@ -12,6 +12,8 @@ describe('LMS video player', () => {
     const player = {
       getCurrentTime: vi.fn(() => 40),
       seekTo: vi.fn(),
+      setPlaybackRate: vi.fn(),
+      getAvailablePlaybackRates: vi.fn(() => [0.5, 1, 1.5, 2]),
       destroy: vi.fn(),
     }
     const construct = vi.fn(function (_element: HTMLElement, options: ConstructorParameters<NonNullable<typeof window.YT>['Player']>[1]) {
@@ -25,6 +27,7 @@ describe('LMS video player', () => {
       number: 1,
       title: 'Introduction',
       summary: '',
+      module: null,
       duration_seconds: 300,
       watched_seconds: 80,
       last_position: 40,

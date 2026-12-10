@@ -7,6 +7,7 @@ import { Learning } from '../../frontend/src/learning/Learning'
 import { siteRoutes } from '../../frontend/src/App'
 import { PortalEmbedContext, portalLinkClick } from '../../frontend/src/lib/portal-embed'
 import { LiveClasses, type Inbox } from './LiveClasses'
+import { MyLearningNotebook, SavedVideoBookmarks } from './Notebook'
 import { plural, RecentActivity, type Dashboard } from './Dashboard'
 import { categoryIcon, DashboardHome, enrollmentProgress } from './DashboardHome'
 import { BrandMark, CourseArtwork, courseImage, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
@@ -342,6 +343,8 @@ const navigation: { heading: string; items: NavItem[] }[] = [
   { heading: 'Learn', items: [
     { label: 'Dashboard', to: '/lms/', icon: 'home' },
     { label: 'My courses', to: '/lms/my-learning', icon: 'book' },
+    { label: 'My Learning Notebook', to: '/lms/notebook', icon: 'book' },
+    { label: 'Saved bookmarks', to: '/lms/bookmarks', icon: 'bookmark' },
     { label: 'Explore courses', to: '/lms/catalog', icon: 'compass' },
     { label: 'Live classes', to: '/lms/classes', icon: 'calendar' },
   ] },
@@ -446,6 +449,8 @@ export function StudentPortal() {
       <Routes>
         <Route index element={<DashboardHome user={user} dashboard={dashboard} />} />
         <Route path="my-learning" element={<main><MyLearning dashboard={dashboard} /></main>} />
+        <Route path="notebook" element={<MyLearningNotebook />} />
+        <Route path="bookmarks" element={<SavedVideoBookmarks />} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
         <Route path="classes" element={<main><LiveClasses /></main>} />
         <Route path="payments" element={<main><Payments /></main>} />

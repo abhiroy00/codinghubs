@@ -340,6 +340,7 @@ class ExtractedConcept(models.Model):
 class VideoLesson(models.Model):
     """One video in a course's ordered series. Learners unlock each video by watching the one before it."""
     course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, related_name='videos')
+    module = models.ForeignKey(Module, null=True, blank=True, on_delete=models.SET_NULL, related_name='videos')
     position = models.PositiveSmallIntegerField()
     title = models.CharField(max_length=180)
     summary = models.TextField(blank=True)
@@ -350,6 +351,10 @@ class VideoLesson(models.Model):
     class Meta:
         ordering = ['course', 'position', 'pk']
         constraints = [models.UniqueConstraint(fields=['course', 'position'], name='learning_video_position')]
+
+    def clean(self):
+        if self.module_id and self.module.course_id != self.course_id:
+            raise ValidationError({'module': 'Choose a module from this video course.'})
 
     def __str__(self):
         return f'{self.position} · {self.title}'
@@ -370,6 +375,42 @@ class VideoProgress(models.Model):
             models.UniqueConstraint(fields=['user', 'video'], name='learning_user_video'),
             models.CheckConstraint(condition=models.Q(last_position__lte=models.F('watched_seconds')), name='learning_video_resume_watched'),
         ]
+
+
+class VideoNote(models.Model):
+    """A private timestamped note attached to an authorized video lesson."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='video_notes')
+    video = models.ForeignKey(VideoLesson, on_delete=models.CASCADE, related_name='notes')
+    timestamp_seconds = models.PositiveIntegerField()
+    content = models.TextField(max_length=20000)
+    created_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-updated_at', '-pk']
+        indexes = [
+            models.Index(fields=['user', '-updated_at'], name='learning_vnote_user_recent'),
+            models.Index(fields=['user', 'video', 'timestamp_seconds'], name='learning_vnote_video_time'),
+        ]
+
+
+class VideoBookmark(models.Model):
+    """A private, uniquely-timestamped video bookmark for one learner."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='video_bookmarks')
+    video = models.ForeignKey(VideoLesson, on_delete=models.CASCADE, related_name='saved_bookmarks')
+    timestamp_seconds = models.PositiveIntegerField()
+    title = models.CharField(max_length=150)
+    description = models.TextField(blank=True, max_length=2000)
+    created_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['timestamp_seconds', 'pk']
+        indexes = [
+            models.Index(fields=['user', 'video', 'timestamp_seconds'], name='learning_vbmark_video_time'),
+            models.Index(fields=['user', '-created_at'], name='learning_vbmark_user_recent'),
+        ]
+        constraints = [models.UniqueConstraint(fields=['user', 'video', 'timestamp_seconds'], name='learning_bookmark_timestamp_uniq')]
 
 
 class VideoCourseCompletion(models.Model):

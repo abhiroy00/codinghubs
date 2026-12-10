@@ -13,7 +13,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.models import AuditLog
-from .models import LearningCourse, VideoLesson
+from .models import LearningCourse, Module, VideoLesson
 from .publishing import can_publish_courses, content_ready, with_readiness
 from .video_series import parse_duration, youtube_id
 
@@ -34,6 +34,8 @@ class SeriesPermission(permissions.BasePermission):
 def video_data(video):
     return {'id': video.pk, 'position': video.position, 'title': video.title, 'summary': video.summary,
             'youtube_id': video.youtube_id, 'duration_seconds': video.duration_seconds, 'is_published': video.is_published,
+            'module_id': video.module_id,
+            'module_title': video.module.title if video.module_id else None,
             'learners': getattr(video, 'learners', 0)}
 
 
@@ -171,6 +173,7 @@ class VideoInput(serializers.Serializer):
     summary = serializers.CharField(max_length=2000, allow_blank=True, required=False, default='')
     youtube = serializers.CharField(max_length=300)
     duration = serializers.CharField(max_length=12)
+    module_id = serializers.IntegerField(required=False, allow_null=True, min_value=1)
     is_published = serializers.BooleanField(required=False, default=False)
 
     def validate_youtube(self, value):
@@ -187,7 +190,7 @@ class VideoInput(serializers.Serializer):
 
 
 def videos_of(course):
-    return course.videos.annotate(learners=Count('progress', distinct=True)).order_by('position', 'pk')
+    return course.videos.select_related('module').annotate(learners=Count('progress', distinct=True)).order_by('position', 'pk')
 
 
 class SeriesDetailView(APIView):
@@ -196,19 +199,23 @@ class SeriesDetailView(APIView):
 
     def get(self, request, pk):
         course = get_object_or_404(courses(), pk=pk)
-        return Response({**course_data(course, request.user), 'videos': [video_data(v) for v in videos_of(course)]})
+        modules = list(course.modules.order_by('number', 'pk').values('id', 'number', 'title'))
+        return Response({**course_data(course, request.user), 'modules': modules, 'videos': [video_data(v) for v in videos_of(course)]})
 
     def post(self, request, pk):
         course = get_object_or_404(LearningCourse, pk=pk)
         data = VideoInput(data=request.data)
         data.is_valid(raise_exception=True)
         values = data.validated_data
+        module = None
+        if values.get('module_id') is not None:
+            module = get_object_or_404(Module, pk=values['module_id'], course=course)
         with transaction.atomic():
             LearningCourse.objects.select_for_update().get(pk=course.pk)  # serializes position allocation
             position = (course.videos.aggregate(top=Max('position'))['top'] or 0) + 1
             video = VideoLesson.objects.create(course=course, position=position, title=values['title'], summary=values['summary'],
                                                youtube_id=values['youtube'], duration_seconds=values['duration'],
-                                               is_published=values['is_published'])
+                                               is_published=values['is_published'], module=module)
             AuditLog.record(request.user, 'learning.video_added', video, {'course': course.slug, 'title': video.title})
             went_live = video.is_published and go_live_if_ready(course.pk, request.user)
         return Response({**video_data(video), 'course_went_live': went_live}, status=status.HTTP_201_CREATED)
@@ -227,6 +234,11 @@ class VideoDetailView(APIView):
             if key in data.validated_data and getattr(video, attribute) != data.validated_data[key]:
                 setattr(video, attribute, data.validated_data[key])
                 changed[attribute] = str(data.validated_data[key])
+        if 'module_id' in data.validated_data:
+            module = None if data.validated_data['module_id'] is None else get_object_or_404(Module, pk=data.validated_data['module_id'], course=video.course)
+            if video.module_id != (module.pk if module else None):
+                video.module = module
+                changed['module'] = str(module.pk) if module else ''
         went_live = False
         if changed:
             with transaction.atomic():

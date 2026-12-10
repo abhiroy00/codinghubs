@@ -4,7 +4,7 @@ from django.test import TestCase
 from rest_framework.test import APIClient
 
 from apps.accounts.models import AuditLog
-from .models import LearningCourse, VideoLesson, VideoProgress
+from .models import LearningCourse, Module, VideoLesson, VideoProgress
 
 BASE = '/api/admin/learning/'
 
@@ -101,6 +101,23 @@ class SeriesAdminTests(TestCase):
             response = self.add_video(course['id'], **overrides)
             self.assertEqual(response.status_code, 400, overrides)
         self.assertFalse(VideoLesson.objects.exists())
+
+    def test_video_module_assignment_is_course_scoped_and_available_to_learners(self):
+        course = self.create_series('Mapped series')
+        learning = LearningCourse.objects.get(pk=course['id'])
+        module = Module.objects.create(number=52, slug='mapped-video-module', title='Foundations', course=learning)
+        other = self.create_series('Other series')
+        other_module = Module.objects.create(number=53, slug='other-video-module', title='Other', course_id=other['id'])
+
+        video = self.add_video(course['id'], module_id=module.pk).data
+        self.assertEqual(video['module_title'], 'Foundations')
+        detail = self.admin.get(f"{BASE}series/{course['id']}/").data
+        self.assertEqual(detail['modules'], [{'id': module.pk, 'number': module.number, 'title': module.title}])
+        self.assertEqual(self.admin.get(f"/api/learning/courses/{learning.slug}/videos/").status_code, 200)
+        self.assertEqual(self.admin.patch(f"{BASE}videos/{video['id']}/", {'module_id': None}, format='json').data['module_id'], None)
+
+        invalid = self.add_video(course['id'], title='Wrong module', module_id=other_module.pk)
+        self.assertEqual(invalid.status_code, 404)
 
     def test_reorder_must_list_every_video_once(self):
         course = self.create_series()

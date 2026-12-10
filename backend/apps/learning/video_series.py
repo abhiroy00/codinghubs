@@ -57,7 +57,7 @@ def parse_duration(value):
 
 
 def published_videos(course):
-    return list(course.videos.filter(is_published=True).order_by('position', 'pk'))
+    return list(course.videos.filter(is_published=True).select_related('module').order_by('position', 'pk'))
 
 
 def series_state(user, course):
@@ -69,6 +69,9 @@ def series_state(user, course):
         done = bool(row and row.completed_at)
         items.append({
             'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
+            'module': None if not video.module_id else {
+                'id': video.module_id, 'number': video.module.number, 'title': video.module.title,
+            },
             'duration_seconds': video.duration_seconds, 'watched_seconds': row.watched_seconds if row else 0,
             'last_position': row.last_position if row else 0,
             'completed': done, 'unlocked': unlocked, 'youtube_id': video.youtube_id if unlocked else None,

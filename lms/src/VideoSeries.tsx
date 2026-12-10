@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { RequestStatus, usePortalData } from './portal-data'
 import { PortalIcon } from './portal-visuals'
+import { VideoWorkspacePanel } from './VideoWorkspace'
 
 export interface Video {
   id: number
   number: number
   title: string
   summary: string
+  module: { id: number; number: number; title: string } | null
   duration_seconds: number
   watched_seconds: number
   last_position: number
@@ -27,8 +29,12 @@ export interface Series {
 interface YouTubePlayer {
   getCurrentTime(): number
   seekTo(seconds: number, allowSeekAhead: boolean): void
+  setPlaybackRate(rate: number): void
+  getAvailablePlaybackRates(): number[]
   destroy(): void
 }
+
+export interface PlayerHandle { seekTo(seconds: number): void }
 
 interface YouTubeApi {
   Player: new (element: HTMLElement, options: {
@@ -81,17 +87,25 @@ export function clock(seconds: number) {
   return (parts[0] ? parts : parts.slice(1)).map((n, i) => i ? String(n).padStart(2, '0') : String(n)).join(':')
 }
 
-export function Player({ video, onReport, autoPlay = false }: { video: Video; autoPlay?: boolean; onReport: (position: number, ended: boolean) => Promise<void> }) {
+export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolean; startAt?: number; onReport: (position: number, ended: boolean) => Promise<void>; onTimeUpdate?: (position: number) => void }>(function Player({ video, onReport, autoPlay = false, startAt = 0, onTimeUpdate }, forwardedRef) {
   const host = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const playerRef = useRef<YouTubePlayer | null>(null)
   const furthest = useRef(video.watched_seconds)
   const report = useRef(onReport)
+  const updateTime = useRef(onTimeUpdate)
   // Read through a ref so finishing the video mid-playback does not recreate the player.
   const completed = useRef(video.completed)
   const [notice, setNotice] = useState('')
   const [unavailable, setUnavailable] = useState(false)
   const [ready, setReady] = useState(false)
+  const [rate, setRate] = useState(1)
+  const [rates, setRates] = useState([0.5, 0.75, 1, 1.25, 1.5, 2])
   report.current = onReport
+  updateTime.current = onTimeUpdate
   completed.current = video.completed
+
+  useImperativeHandle(forwardedRef, () => ({ seekTo: seconds => playerRef.current?.seekTo(seconds, true) }), [])
 
   useEffect(() => {
     let player: YouTubePlayer | undefined
@@ -103,6 +117,7 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
     // Checked every second and on every state change, so a seek is caught even while buffering or paused.
     const guard = () => {
       const now = position()
+      updateTime.current?.(now)
       if (!completed.current && now > furthest.current + SEEK_TOLERANCE) {
         player?.seekTo(furthest.current, true)
         setNotice('Finish watching this part before skipping ahead.')
@@ -122,8 +137,14 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
         playerVars: { autoplay: Number(autoPlay), controls: 1, fs: 1, disablekb: 0, rel: 0, playsinline: 1, modestbranding: 1, origin: window.location.origin },
         events: {
           onReady: ({ target }) => {
+            playerRef.current = target
             setReady(true)
-            if (!completed.current && video.last_position > 0) target.seekTo(video.last_position, true)
+            target.setPlaybackRate?.(rate)
+            const available = target.getAvailablePlaybackRates?.()
+            if (available?.length) setRates(available)
+            if (startAt > 0) target.seekTo(Math.min(startAt, video.duration_seconds), true)
+            else if (!completed.current && video.last_position > 0) target.seekTo(video.last_position, true)
+            updateTime.current?.(startAt > 0 ? startAt : video.last_position)
           },
           onError: () => { stop(); setUnavailable(true) },
           onStateChange: ({ data }) => {
@@ -138,20 +159,27 @@ export function Player({ video, onReport, autoPlay = false }: { video: Video; au
         },
       })
     }).catch(() => { if (!cancelled) setUnavailable(true) })
-    return () => { cancelled = true; stop(); player?.destroy() }
-  }, [video.youtube_id, video.duration_seconds, autoPlay])
+    return () => { cancelled = true; stop(); player?.destroy(); playerRef.current = null }
+  }, [video.youtube_id, video.duration_seconds, video.last_position, autoPlay, startAt])
 
   return <div className="lp-video">
-    <div className="lp-video-frame">
+    <div className="lp-video-frame" ref={frame}>
       <div ref={host} title={video.title} />
       {!ready && !unavailable && <p className="lp-video-loading" role="status">Loading video...</p>}
     </div>
+    {ready && <div className="lp-video-toolbar"><label>Playback speed<select aria-label="Playback speed" value={rate} onChange={event => {
+      const value = Number(event.target.value)
+      setRate(value)
+      playerRef.current?.setPlaybackRate(value)
+    }}>{rates.map(value => <option key={value} value={value}>{value}×</option>)}</select></label>
+      <button type="button" onClick={() => { const element = frame.current; if (!element) return; if (document.fullscreenElement) void document.exitFullscreen(); else void element.requestFullscreen?.() }}>Fullscreen</button>
+    </div>}
     {unavailable ? <p role="status" className="lp-muted">The embedded player is unavailable.{' '}
       <a href={`https://www.youtube.com/watch?v=${video.youtube_id}`} target="_blank" rel="noreferrer">Watch on YouTube</a>.
       Progress is saved while watching inside the LMS.</p>
       : notice && <p role="status" className="lp-muted">{notice}</p>}
   </div>
-}
+})
 
 export function useSeriesPlayback(initial: Series, episode = 0) {
   const [series, setSeries] = useState(initial)
@@ -175,25 +203,32 @@ export function useSeriesPlayback(initial: Series, episode = 0) {
   return { series, current, select: setSelected, error, report }
 }
 
-function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }) {
+function SeriesPlayer({ initial, episode, startAt = 0 }: { initial: Series; episode: number; startAt?: number }) {
   const { series, current, select, error, report } = useSeriesPlayback(initial, episode)
+  const player = useRef<PlayerHandle | null>(null)
+  const [currentTime, setCurrentTime] = useState(startAt)
   const { completed, total } = series.progress
   const currentIndex = current ? series.videos.findIndex(video => video.id === current.id) : -1
   const previous = series.videos[currentIndex - 1]
   const next = series.videos[currentIndex + 1]
+  const seekTo = (seconds: number) => player.current?.seekTo(seconds)
 
   return <div className="lp-page lp-watch-page">
-    <div className="lp-heading">
-      <h1>{series.course.title}</h1>
+    <div className="lp-heading lp-video-course-heading">
+      <div><p className="lp-eyebrow">VIDEO SERIES</p><h1>{series.course.title}</h1><p className="lp-muted">{completed} of {total} videos complete</p></div>
       <Link to="/lms/my-learning" className="lp-button lp-secondary">My courses</Link>
     </div>
     {error && <p role="alert">{error}</p>}
     {total === 0 ? <section className="lp-panel"><h2>Videos are being prepared</h2><p>Check back soon.</p></section> :
-      <div className="lp-series">
-        <section className="lp-series-main" aria-label="Current lesson">
+      <div className="lp-video-workspace">
+        <section className="lp-video-main" aria-label="Current lesson">
           {current?.youtube_id ? <>
-            <Player key={current.id} video={current} autoPlay onReport={(position, ended) => report(current, position, ended)} />
-            <h2>{current.number}. {current.title}</h2>
+            <Player ref={player} key={current.id} video={current} autoPlay startAt={current.id === episode ? startAt : 0}
+              onTimeUpdate={setCurrentTime} onReport={(position, ended) => report(current, position, ended)} />
+            <div className="lp-current-lesson">
+              <p className="lp-eyebrow">{current.module ? 'MODULE ' + current.module.number + ' · ' + current.module.title : 'VIDEO LESSON'} · EPISODE {current.number}</p>
+              <h2>{current.title}</h2>
+            </div>
             <label htmlFor="video-progress" className="lp-muted">
               {current.completed ? 'Completed' : `Watched ${clock(current.watched_seconds)} of ${clock(current.duration_seconds)}`}
             </label>
@@ -208,11 +243,8 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
               </button>
             </nav>
           </> : <p className="lp-panel">Finish the previous video to unlock this one.</p>}
-        </section>
-        <nav className="lp-panel lp-playlist" aria-label="Videos in this series">
-          <h2>Course playlist</h2>
-          <label htmlFor="series-progress">{completed} of {total} lessons complete</label>
-          <progress id="series-progress" max={total} value={completed} />
+        <details className="lp-playlist">
+          <summary>Course contents · {total} videos</summary>
           <ol>{series.videos.map(video => <li key={video.id}>
             <button type="button" disabled={!video.unlocked} aria-current={video.id === current?.id ? 'true' : undefined}
               onClick={() => select(video.id)}>
@@ -226,7 +258,9 @@ function SeriesPlayer({ initial, episode }: { initial: Series; episode: number }
             <Link className="lp-text-button" to="/lms/certificates">View certificate <PortalIcon name="arrow" /></Link>
             <small>Certificate {series.certificate.code}</small>
           </div>}
-        </nav>
+        </details>
+        </section>
+        {current && <VideoWorkspacePanel courseSlug={series.course.slug} video={current} currentTime={currentTime} onSeek={seekTo} />}
       </div>}
   </div>
 }
@@ -235,8 +269,9 @@ export function VideoSeries() {
   const { course = '' } = useParams()
   const [params] = useSearchParams()
   const episode = Number(params.get('episode'))
-  const series = usePortalData<Series>(`/learning/courses/${encodeURIComponent(course)}/videos/`)
-  if (series.data) return <SeriesPlayer key={`${course}:${episode}`} initial={series.data} episode={episode} />
+  const startAt = Math.max(0, Number(params.get('t')) || 0)
+  const series = usePortalData<Series>('/learning/courses/' + encodeURIComponent(course) + '/videos/')
+  if (series.data) return <SeriesPlayer key={course + ':' + episode + ':' + startAt} initial={series.data} episode={episode} startAt={startAt} />
   return <div className="lp-page"><h1>Video series</h1><RequestStatus {...series} />
     {series.error && <Link to="/lms/catalog">Back to the catalog</Link>}
   </div>

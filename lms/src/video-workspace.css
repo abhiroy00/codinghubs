@@ -1,0 +1,80 @@
+.lp-video-course-heading { align-items: center; }
+.lp-video-course-heading h1 { color: var(--learn-brand); font-size: clamp(1.45rem, 2vw, 2rem); }
+.lp-eyebrow { color: var(--learn-action); font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.lp-video-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(19rem, .85fr); gap: var(--learn-space-5); align-items: start; }
+.lp-video-main { display: grid; gap: var(--learn-space-3); min-width: 0; }
+.lp-video-main .lp-video { min-width: 0; }
+.lp-video-frame:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+.lp-video-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.lp-video-toolbar label { display: inline-flex; align-items: center; gap: 8px; color: var(--learn-muted); font-size: .8rem; }
+.lp-video-toolbar select, .lp-video-toolbar button { min-height: 38px; padding: 6px 10px; border: 1px solid var(--learn-divider); border-radius: var(--learn-radius); background: var(--learn-surface); color: var(--learn-ink); font: inherit; }
+.lp-video-toolbar button { cursor: pointer; }
+.lp-current-lesson { display: grid; gap: 5px; }
+.lp-current-lesson h2 { color: var(--learn-ink); font-size: 1.25rem; line-height: 1.35; }
+.lp-playlist { display: grid; gap: 10px; margin-top: 8px; padding: var(--learn-space-4); border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); }
+.lp-playlist > summary { cursor: pointer; color: var(--learn-brand); font-weight: 700; }
+.lp-workspace-panel { position: sticky; top: 82px; display: grid; min-width: 0; max-height: calc(100vh - 100px); overflow: hidden; border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); box-shadow: var(--learn-shadow); }
+.lp-workspace-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; border-bottom: 1px solid var(--learn-divider); background: var(--learn-surface); }
+.lp-workspace-tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-radius: var(--learn-radius); background: transparent; color: var(--learn-muted); font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer; }
+.lp-workspace-tabs button[aria-selected="true"] { background: var(--learn-action-soft); color: var(--learn-brand); }
+.lp-tab-count { display: grid; min-width: 20px; height: 20px; place-items: center; border-radius: 99px; background: #fff; color: var(--learn-brand); font-size: .68rem; }
+.lp-tool-panel { display: grid; align-content: start; gap: var(--learn-space-3); min-height: 0; overflow: auto; padding: var(--learn-space-4); }
+.lp-tool-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.lp-tool-heading h2 { color: var(--learn-brand); font-size: 1.05rem; }
+.lp-tool-heading p, .lp-notebook .lp-muted { color: var(--learn-muted); font-size: .78rem; }
+.lp-tool-heading .lp-button { min-height: 38px; padding: 8px 12px; font-size: .75rem; }
+.lp-tool-search, .lp-notebook-toolbar label { display: grid; gap: 5px; color: var(--learn-muted); font-size: .76rem; font-weight: 600; }
+.lp-tool-search input, .lp-notebook-toolbar :is(input, select), .lp-note-composer :is(input, textarea), .lp-notebook-card textarea { width: 100%; min-width: 0; min-height: 40px; padding: 8px 10px; border: 1px solid var(--learn-control-border); border-radius: var(--learn-radius); background: var(--learn-surface); color: var(--learn-ink); font: inherit; }
+.lp-tool-search input:focus, .lp-notebook-toolbar :is(input, select):focus, .lp-note-composer :is(input, textarea):focus, .lp-notebook-card textarea:focus { outline: 3px solid var(--learn-action-soft); border-color: var(--learn-action); }
+.lp-note-composer { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--learn-divider); border-radius: var(--learn-radius); background: var(--learn-canvas); }
+.lp-note-composer label, .lp-notebook-card label { display: grid; gap: 5px; color: var(--learn-brand); font-size: .78rem; font-weight: 650; }
+.lp-note-composer textarea, .lp-notebook-card textarea { resize: vertical; line-height: 1.5; }
+.lp-tool-actions, .lp-small-actions, .lp-notebook-exports { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lp-tool-actions { justify-content: flex-end; }
+.lp-tool-actions span { flex: 1; color: var(--learn-muted); font-size: .72rem; }
+.lp-tool-actions button, .lp-small-actions button, .lp-small-actions a, .lp-tool-error button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 5px 9px; border: 1px solid var(--learn-divider); border-radius: var(--learn-radius-sm); background: #fff; color: var(--learn-brand); font: inherit; font-size: .75rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.lp-saved-list, .lp-resources-list { display: grid; gap: 8px; max-height: 43vh; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.lp-saved-list > li, .lp-resources-list > li { display: grid; gap: 8px; padding: 11px; border: 1px solid var(--learn-divider); border-radius: var(--learn-radius); background: #fff; }
+.lp-saved-jump { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.lp-saved-jump time, .lp-note-meta time { color: var(--learn-action); font-variant-numeric: tabular-nums; font-weight: 750; }
+.lp-saved-jump span { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: .8rem; line-height: 1.5; }
+.lp-saved-jump small, .lp-resources-list small { color: var(--learn-muted); font-size: .72rem; }
+.lp-small-actions { justify-content: flex-end; }
+.lp-notebook-link { color: var(--learn-action); font-size: .78rem; font-weight: 650; }
+.lp-resource-kind { justify-self: start; padding: 3px 7px; border-radius: 99px; background: var(--learn-action-soft); color: var(--learn-brand); font-size: .68rem; font-weight: 700; }
+.lp-resources-list li > strong { font-size: .83rem; }
+.lp-resources-list a { color: var(--learn-action); font-size: .77rem; font-weight: 650; }
+.lp-resources-list details { min-width: 0; }
+.lp-resources-list pre { max-height: 260px; overflow: auto; padding: 10px; border-radius: var(--learn-radius-sm); background: #12243d; color: #eef4ff; font: .74rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lp-tool-error { margin: 8px; padding: 10px; border-radius: var(--learn-radius); background: var(--learn-danger-soft); color: var(--learn-danger); font-size: .8rem; }
+.lp-tool-status { color: var(--learn-success); font-size: .8rem; }
+.lp-notebook { max-width: 90rem; }
+.lp-notebook-toolbar { display: grid; grid-template-columns: minmax(14rem, 2fr) repeat(4, minmax(9rem, 1fr)); gap: 12px; padding: 14px; border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); }
+.lp-notebook-exports { justify-content: flex-end; padding-block: 4px; }
+.lp-notebook-exports > span { margin-right: auto; color: var(--learn-muted); font-size: .8rem; }
+.lp-notebook-exports .lp-button { min-height: 38px; padding: 7px 11px; font-size: .75rem; }
+.lp-notebook-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.lp-notebook-card { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); }
+.lp-note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; color: var(--learn-muted); font-size: .75rem; }
+.lp-note-meta a { color: var(--learn-action); font-weight: 700; }
+.lp-note-content { overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.6; }
+.lp-notebook-card h2 { color: var(--learn-brand); font-size: .95rem; }
+.lp-notebook-card .lp-small-actions { justify-content: flex-start; }
+.lp-notebook-card .lp-small-actions a { text-decoration: none; }
+.lp-notebook .lp-empty { justify-items: start; }
+@media (max-width: 1100px) {
+  .lp-video-workspace { grid-template-columns: minmax(0, 1fr); }
+  .lp-workspace-panel { position: static; max-height: none; }
+  .lp-saved-list, .lp-resources-list { max-height: none; }
+  .lp-notebook-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .lp-video-course-heading { align-items: flex-start; }
+  .lp-video-course-heading .lp-button { width: auto; }
+  .lp-video-toolbar { justify-content: flex-start; }
+  .lp-notebook-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .lp-notebook-exports { justify-content: flex-start; }
+  .lp-notebook-exports > span { flex-basis: 100%; }
+  .lp-tool-heading { align-items: flex-start; }
+  .lp-tool-heading .lp-button { width: auto; }
+}

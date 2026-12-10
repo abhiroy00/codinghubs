@@ -35,6 +35,7 @@ const shapes = {
   newspaper: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
   target: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
   file: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
+  bookmark: 'M6 3h12v18l-6-4-6 4z',
   grid: 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z',
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   external: 'M14 3h7v7m0-7L10 14M19 14v6H4V5h6',

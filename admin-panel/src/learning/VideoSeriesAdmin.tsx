@@ -20,6 +20,7 @@ interface Course {
   lessons_total: number
   lessons_published: number
   publish_blockers: string[]
+  modules?: ModuleOption[]
   can_publish?: boolean
   can_delete?: boolean
   can_restore?: boolean
@@ -34,7 +35,11 @@ interface Video {
   duration_seconds: number
   is_published: boolean
   learners: number
+  module_id: number | null
+  module_title: string | null
 }
+
+interface ModuleOption { id: number; number: number; title: string }
 
 type Failure = { response?: { status?: number; data?: Record<string, unknown> } }
 
@@ -181,8 +186,8 @@ export function VideoSeriesList() {
   </>
 }
 
-interface VideoForm { title: string; youtube: string; duration: string; summary: string; is_published: boolean }
-const emptyVideo: VideoForm = { title: '', youtube: '', duration: '', summary: '', is_published: true }
+interface VideoForm { title: string; youtube: string; duration: string; summary: string; is_published: boolean; module_id: number | null }
+const emptyVideo: VideoForm = { title: '', youtube: '', duration: '', summary: '', is_published: true, module_id: null }
 type Update = (change: (form: VideoForm) => VideoForm) => void
 
 interface ProbePlayer { getDuration(): number; getVideoData?: () => { title?: string }; destroy(): void }
@@ -260,7 +265,7 @@ function useYouTubeDetails(id: string): Details {
   return details.id === id ? details : { status: 'reading' }
 }
 
-function VideoFields({ form, update }: { form: VideoForm; update: Update }) {
+function VideoFields({ form, update, modules }: { form: VideoForm; update: Update; modules: ModuleOption[] }) {
   const id = previewId(form.youtube)
   const details = useYouTubeDetails(id)
   useEffect(() => {
@@ -286,12 +291,17 @@ function VideoFields({ form, update }: { form: VideoForm; update: Update }) {
         <small className="ad-muted">Filled automatically. Students finish a video at 90% watched.</small></label>
     </div>
     <label>Summary (optional)<textarea rows={2} maxLength={2000} value={form.summary} onChange={e => set({ summary: e.target.value })} /></label>
+    <label>Course module (optional)<select value={form.module_id ?? ''} onChange={e => set({ module_id: e.target.value ? Number(e.target.value) : null })}>
+      <option value="">No module assigned</option>
+      {modules.map(module => <option key={module.id} value={module.id}>Module {module.number}: {module.title}</option>)}
+    </select></label>
     <label className="ad-org-check"><input type="checkbox" checked={form.is_published} onChange={e => set({ is_published: e.target.checked })} /> Show to students</label>
   </div>
 }
 
-function VideoRow({ video, index, count, onSaved, onMove, onDeleted }: {
+function VideoRow({ video, index, count, modules, onSaved, onMove, onDeleted }: {
   video: Video; index: number; count: number; onSaved: (video: Video) => void; onMove: (from: number, to: number) => void; onDeleted: () => void
+  modules: ModuleOption[]
 }) {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState<VideoForm>()
@@ -338,7 +348,7 @@ function VideoRow({ video, index, count, onSaved, onMove, onDeleted }: {
         <button type="button" className="ad-btn" disabled={busy || index === count - 1} onClick={() => onMove(index, index + 1)} aria-label={`Move ${video.title} down`}>↓</button>
         <button type="button" className="ad-btn" disabled={busy} onClick={() => void send({ is_published: !video.is_published })}>{video.is_published ? 'Hide from students' : 'Show to students'}</button>
         <button type="button" className="ad-btn" disabled={busy} aria-expanded={editing} onClick={() => {
-          setForm({ title: video.title, youtube: video.youtube_id, duration: clock(video.duration_seconds), summary: video.summary, is_published: video.is_published })
+          setForm({ title: video.title, youtube: video.youtube_id, duration: clock(video.duration_seconds), summary: video.summary, is_published: video.is_published, module_id: video.module_id })
           setEditing(!editing)
         }}>Edit</button>
         {confirm ? <>
@@ -349,7 +359,7 @@ function VideoRow({ video, index, count, onSaved, onMove, onDeleted }: {
     </div>
     {error && <p className="ad-error" role="alert">{error}</p>}
     {editing && form && <form className="vs-edit" onSubmit={event => { event.preventDefault(); void send(form) }}>
-      <VideoFields form={form} update={change => setForm(current => current && change(current))} />
+      <VideoFields form={form} modules={modules} update={change => setForm(current => current && change(current))} />
       <div className="ad-role-actions">
         <button className="ad-btn ad-btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save video'}</button>
         <button type="button" className="ad-btn" onClick={() => setEditing(false)}>Cancel</button>
@@ -363,6 +373,7 @@ export function VideoSeriesDetail() {
   const navigate = useNavigate()
   const [course, setCourse] = useState<Course>()
   const [videos, setVideos] = useState<Video[]>([])
+  const [modules, setModules] = useState<ModuleOption[]>([])
   const [loadError, setLoadError] = useState('')
   const [form, setForm] = useState<VideoForm>(emptyVideo)
   const [busy, setBusy] = useState(false)
@@ -371,10 +382,11 @@ export function VideoSeriesDetail() {
 
   useEffect(() => {
     let active = true
-    adminApi.get<Course & { videos: Video[] }>(`/learning/series/${id}/`).then(({ data }) => {
+    adminApi.get<Course & { videos: Video[]; modules: ModuleOption[] }>(`/learning/series/${id}/`).then(({ data }) => {
       if (!active) return
       const { videos: list, ...rest } = data
       setCourse(rest)
+      setModules(data.modules ?? [])
       setVideos(list)
     }).catch(failure => { if (active) setLoadError(problem(failure, 'This course could not be loaded.')) })
     return () => { active = false }
@@ -465,14 +477,14 @@ export function VideoSeriesDetail() {
 
     <form className="ad-org-form" onSubmit={add}>
       <h2>Add a video</h2>
-      <VideoFields form={form} update={setForm} />
+      <VideoFields form={form} modules={modules} update={setForm} />
       <button className="ad-btn ad-btn-primary" disabled={busy}>{busy ? 'Adding…' : 'Add to series'}</button>
     </form>
 
     <section className="ad-org-form" aria-labelledby="episodes-heading">
       <h2 id="episodes-heading">Episodes</h2>
       <p className="ad-muted">Students watch in this order; each episode unlocks after the previous one. A video that students have started can be hidden but not deleted.</p>
-      {videos.length ? <ol className="vs-videos">{videos.map((video, index) => <VideoRow key={video.id} video={video} index={index} count={videos.length}
+      {videos.length ? <ol className="vs-videos">{videos.map((video, index) => <VideoRow key={video.id} video={video} index={index} count={videos.length} modules={modules}
         onMove={(from, to) => void move(from, to)} onDeleted={() => setReload(n => n + 1)}
         onSaved={saved => { setVideos(list => list.map(v => (v.id === saved.id ? saved : v))); setReload(n => n + 1) }} />)}</ol>
         : <p className="ad-muted">No videos yet. Add the first episode above.</p>}

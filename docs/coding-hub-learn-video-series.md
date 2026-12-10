@@ -28,6 +28,16 @@ The Android and iOS app has the same series screen, opened from the catalog or a
 - `POST /api/learning/videos/{id}/progress/` records `{"position": seconds}`. It rejects a locked video. Watched time advances only through continuous playback: each report may add at most twice the wall time since the previous report, capped at 30 seconds, plus 5 seconds. Seeking ahead does not count. The player resumes at the last accepted position while the server keeps the furthest watched point as the skip guard.
 - A video is complete at 90 percent watched. Completing every published video issues one certificate with the learner's account name and the course title. It appears under **Certificates** with PDF download and public verification.
 - The LMS video player retains YouTube's available keyboard, fullscreen and playback-speed controls, and offers explicit Previous/Next lesson actions. Next stays disabled until the API unlocks that episode; previous episodes remain available for review.
+
+## Video learning workspace
+
+Learners can write timestamped notes, edit or delete them, and save named bookmarks while watching a published video. These records belong to the signed-in learner and are available on any client using the shared API. The server checks course access and the same sequential video unlock rule before returning or changing them. Course revocation, unpublishing, or locking a later episode removes its notes and bookmarks from the learner's available workspace.
+
+Video notes and bookmarks use `/api/learning/video-notes/` and `/api/learning/video-bookmarks/` for paginated Notebook views, plus per-video endpoints for the player. The Notebook supports search and course/module/lesson filters. `/lms/notebook` exports all, course, or lesson notes through the browser print dialog, where the learner can save a PDF. `/lms/bookmarks` lists saved moments and links back to the player at the selected timestamp. The `B` shortcut opens bookmark creation when focus is outside an input.
+
+Staff can associate a video with one module belonging to its own course in the video editor. This optional link powers Notebook module filters; changing it does not move the video or change access rules. The player Resources tab reads existing published lesson references, code examples, assignments, practice questions, and course links. Draft curriculum and quiz answers are not exposed. Resources are not fetched or copied from third-party sites.
+
+Migration `0012_videolesson_module_videobookmark_videonote` adds the optional video/module association and private timestamped records. Apply it with the normal Django deployment migration step before serving the new LMS client.
 - Staff can revoke or reissue the certificate through the existing certificate admin. Revocation does not trigger another automatic issue. Ask learners to set their full name on the Profile page before they finish a series, because it appears on the certificate.
 
 ## Limits
