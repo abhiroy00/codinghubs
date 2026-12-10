@@ -2,9 +2,9 @@ import { NavLink } from 'react-router-dom'
 import { HeaderDropdown, type DropdownControl } from '../components/HeaderDropdown'
 
 const LINKS = [
+  ['/demo-videos', 'Demo Videos'],
   ['/ai-tools', 'AI Tools'],
   ['/blog', 'Blog'],
-  ['/notes/', 'Notes'],
   ['/newsletter/', 'Newsletter'],
   ['/case-studies', 'Case Studies'],
   ['/#session', 'About the Live Demo'],

@@ -5,7 +5,6 @@ const LINKS = [
   ['/courses/', 'All Courses'],
   ['/brochures/', 'Course Brochures'],
   ['/book-a-tutor/', 'Book a Tutor'],
-  ['/lms/', 'Student Portal'],
 ] as const
 
 export function CoursesMenu(props: DropdownControl) {

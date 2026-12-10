@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 const menus = {
   Courses: [['All Courses', '/courses/'], ['Course Brochures', '/brochures/'], ['Book a Tutor', '/book-a-tutor/']],
   Careers: [['Interview Prep', '/interview/'], ['Latest Jobs', '/latest-jobs/']],
-  Resources: [['AI Tools', '/ai-tools'], ['Blog', '/blog'], ['Notes', '/notes/'], ['Newsletter', '/newsletter/'], ['Case Studies', '/case-studies'], ['About the Live Demo', '/#session']],
+  Resources: [['Demo Videos', '/demo-videos'], ['AI Tools', '/ai-tools'], ['Blog', '/blog'], ['Newsletter', '/newsletter/'], ['Case Studies', '/case-studies'], ['About the Live Demo', '/#session']],
 } as const
 const header = (page: Page) => page.locator('.site-header')
 const primary = (page: Page) => header(page).getByRole('navigation', { name: 'Primary', exact: true })
@@ -15,18 +15,21 @@ test('all shells share the requested primary order and existing destinations', a
     const h = header(page), nav = primary(page)
     await expect(h).toHaveCount(1)
     await expect(h).toBeVisible()
-    await expect(nav.locator(':scope > a:not(.sh-mobile-login), :scope > .sh-res > button')).toHaveText(['Courses', 'Demo Videos', 'Projects', 'Certificates', 'Careers', 'Resources'])
+    await expect(nav.locator(':scope > a:not(.sh-mobile-login), :scope > .sh-res > button')).toHaveText(['Courses', 'Projects', 'Certificates', 'Careers', 'Notes', 'Resources'])
     await expect(nav.getByRole('link', { name: 'Certificates', exact: true })).toHaveAttribute('href', '/certificates/')
     await expect(h.getByRole('button', { name: 'Book Free Demo', exact: true })).toBeVisible()
     await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', '/projects')
-    await expect(nav.getByRole('link', { name: 'Demo Videos', exact: true })).toHaveAttribute('href', '/demo-videos')
+    await expect(nav.getByRole('link', { name: 'Notes', exact: true })).toHaveAttribute('href', '/notes/')
     await expect(h.locator('.sh-brand')).toHaveAttribute('href', '/#home')
     for (const [name, links] of Object.entries(menus)) {
       const trigger = nav.getByRole('button', { name, exact: true })
       await trigger.click()
       await expect(trigger).toHaveAttribute('aria-expanded', 'true')
       for (const [label, href] of links) await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href)
-      if (name === 'Courses') await expect(nav.getByRole('link', { name: 'Student Portal', exact: true })).toHaveAttribute('href', '/lms/')
+      if (name === 'Courses') {
+        await expect(nav.getByRole('link', { name: 'Student Portal', exact: true })).toHaveCount(0)
+        await expect(nav.getByRole('link', { name: 'Dashboard', exact: true })).toHaveCount(0)
+      }
       await page.keyboard.press('Escape')
       await expect(trigger).toHaveAttribute('aria-expanded', 'false')
       await expect(trigger).toBeFocused()
@@ -90,11 +93,12 @@ for (const width of [390, 1024, 1366]) test(`touch navigation uses tap disclosur
     await expect(primary(page).locator('.sh-res-button[aria-expanded="true"]')).toHaveCount(1)
     await expect(primary(page).getByRole('link', { name: menus[name][0][0], exact: true })).toBeVisible()
   }
-  await primary(page).getByRole('link', { name: 'Newsletter', exact: true }).tap()
-  await expect(page).toHaveURL(/\/newsletter\/$/); await expect(primary(page)).toBeHidden()
+  await primary(page).getByRole('link', { name: 'Notes', exact: true }).tap()
+  await expect(page).toHaveURL(/\/notes\/$/); await expect(primary(page)).toBeHidden()
   // Support and Locations moved to the account dropdown; the primary menu no longer lists them.
   await header(page).getByRole('button', { name: 'Open menu', exact: true }).tap()
   await expect(primary(page).getByRole('link', { name: 'Support', exact: true })).toHaveCount(0)
+  await primary(page).getByRole('button', { name: 'Resources', exact: true }).tap()
   await primary(page).getByRole('link', { name: 'Demo Videos', exact: true }).tap()
   await expect(page).toHaveURL(/\/demo-videos$/); await expect(primary(page)).toBeHidden()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -105,6 +109,7 @@ test('inner-page homepage anchors and project content stay intact', async ({ pag
   await page.goto('/projects')
   await expect(page.locator('.ow-item').first()).toBeVisible()
   const count = await page.locator('.ow-item').count(); expect(count).toBeGreaterThan(0)
+  await primary(page).getByRole('button', { name: 'Resources', exact: true }).click()
   await primary(page).getByRole('link', { name: 'Demo Videos', exact: true }).click()
   await expect(page).toHaveURL(/\/demo-videos$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Demo Classes')
@@ -167,7 +172,10 @@ test('header, mobile menu and CTA fit 320px through desktop', async ({ page }) =
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (width <= 1100) {
       await header(page).getByRole('button', { name: 'Open menu', exact: true }).click()
+      await primary(page).getByRole('button', { name: 'Resources', exact: true }).click()
       await expect(primary(page).getByRole('link', { name: 'Demo Videos', exact: true })).toHaveAttribute('href', '/demo-videos')
+      await page.keyboard.press('Escape')
+      await expect(primary(page).getByRole('button', { name: 'Resources', exact: true })).toHaveAttribute('aria-expanded', 'false')
       await page.keyboard.press('Escape')
       await expect(primary(page)).toBeHidden()
     }

@@ -152,10 +152,10 @@ function SiteHeader({ mainId = "main" }: { mainId?: string }) {
             }}
           >
             <CoursesMenu open={dropdown === 'Courses'} onOpenChange={expanded => changeDropdown('Courses', expanded)} />
-            <NavLink to="/demo-videos" className="sh-link">Demo Videos</NavLink>
             <NavLink to="/projects" className="sh-link">Projects</NavLink>
             <NavLink to="/certificates/" className="sh-link">Certificates</NavLink>
             <CareersMenu open={dropdown === 'Careers'} onOpenChange={expanded => changeDropdown('Careers', expanded)} />
+            <NavLink to="/notes/" className="sh-link">Notes</NavLink>
             <ResourcesMenu open={dropdown === 'Resources'} onOpenChange={expanded => changeDropdown('Resources', expanded)} />
             <div className="sh-mobile-utility" aria-label="Account">
               {!auth?.user && !auth?.loading && <Link to="/login" className="sh-link sh-mobile-login">
