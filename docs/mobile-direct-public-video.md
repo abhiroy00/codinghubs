@@ -10,7 +10,7 @@
 - Existing authenticated users keep their original tracked playlist, saved position, sequential unlock and certificate rules. The one app session is reused; there is no second video login.
 - Restricted/inactive courses and draft videos are not exposed by the public endpoint. A restricted course is shown as unavailable in demo, rather than opening a username/password form.
 
-The previously captured live catalog contained seven public courses, with ten Python videos and one database video. These are historical observations; no new live count or phone playback result is claimed.
+Live verification after deployment on 9 December 2026 found **22 published public videos**: Python 10, Web Development 11 and Database Engineering 1. All three public playlists returned HTTP 200 without credentials. Actual on-device video playback remains unverified; the Expo inspector disconnected before the final player check.
 
 ## API contract
 
@@ -28,18 +28,26 @@ Backend runtime changes:
 
 Verification coverage is in `backend/apps/learning/test_public_videos.py`. No migration, new dependency, paid service, database seed or enrollment grant is needed. Rollback removes/disables this endpoint; existing tracked learning remains unchanged. The mobile demo will show a retry/unavailable state if the endpoint is missing, so backend deployment must precede considering the feature live.
 
-The current repository deployment runs through `main` → GitHub Actions → container deployment, as documented in `DEPLOY.md`. Only this reviewed backend change should be included in its deployment commit; other pending mobile/workspace changes are outside that deployment scope. No push, production release or protected data mutation was performed in this task.
+The repository deployment runs through `main` → GitHub Actions → container deployment, as documented in `DEPLOY.md`. The founder approved this deployment with “hn kr do”. Commit `4ccef2e840c2b262d2d3f404ddf1366bfcaed2bd` included only the three backend runtime files above and their new test file. No migration, seed or enrollment grant was performed. Later repository changes are preserved; the verified live release is `3b7bf58d672513c06c91315956f8803c5ac55eea`, which contains the public-video deployment commit.
 
 ## Local verification
 
-- Mobile TypeScript and all **82 mobile tests passed**; Android and iOS Expo exports passed.
+- Mobile TypeScript and all **83 mobile tests passed**, including neutral public-video error handling; Android and iOS Expo exports passed before the final error-copy adjustment. The deployment's mobile CI build also passed.
 - Selected Django suite: **24 tests run, 23 passed, one PostgreSQL-only concurrency test skipped** under the isolated SQLite test settings.
 - Six new server tests cover anonymous public playback, no progress/certificate side effects, restricted/inactive/unknown denial, authenticated non-bypass, no personal-state disclosure, protected write endpoints and unpublish refresh.
 - Native regression checks cover anonymous GET without headers/cookies, rejected invalid slugs, public-course Home selection and restricted-course exclusion.
-- Diff whitespace checks passed. Real-device/provider playback and the new live endpoint are not verified until deployment.
+- Diff whitespace checks passed. Actual device/provider playback is still pending; live endpoint verification is recorded below.
 
-## Remaining approval
+## Deployment and live verification
 
-The user's attached implementation brief explicitly says: “Obtain separate approval before production deployment”. The local implementation is ready for review; enabling it against `https://codinghubs.in/api` requires approval for the scoped backend deployment above. Until then, the live API continues to require authentication on its existing video endpoint.
+The approved deployment completed successfully in [GitHub Actions run 48279904107](https://github.com/abhiroy00/codinghubs/actions/runs/48279904107). Frontend, admin, mobile, backend tests and deployment jobs all passed. The backend CI suite ran 688 tests with eight skips and no failures; its separate admin-reset suite passed seven tests.
 
-Live diagnosis follow-up: a normally validated HTTPS GET to `/api/learning/courses/python/public-videos/` returned HTTP 404 with the server's HTML Not Found page. The new route is not available on the live deployment. The mobile API previously mapped every 403/404 to an account error; public-video failures now use neutral video-unavailability copy and leave the demo session intact. TypeScript and all 83 mobile tests pass, including 401/403/404 cases. This copy fix does not make playback live: the reviewed backend deployment above remains necessary and awaits explicit approval.
+Normally validated HTTPS requests without cookies or authorization headers verified:
+
+- Python, Web Development and Database Engineering public playlists return 200 with 22 videos in total, valid video IDs, `public_playback: true`, unlocked videos, zero personal positions and no certificate.
+- The original tracked playlist, My Learning and personal certificates still return 401 anonymously. An unknown public course returns 404.
+- Release readiness returns 200 with `catalog_ready: true`.
+
+The earlier missing-route 404 is resolved. Public request failures use neutral video-unavailability copy and preserve the demo session rather than showing an account-access error. The connected vivo V2025 app was observed on Home with the real 10/11/1 video counts and Watch controls, but disconnected before playlist/player interaction could be verified. No actual playback success is claimed.
+
+Local evidence is in `artifacts/mobile-platform/verification/public-video-deployment.json` and `public-video-live-result.json`. These are ignored verification artifacts, not production configuration.

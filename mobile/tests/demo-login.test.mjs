@@ -1,18 +1,22 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createDemoSession, demoIdentifier } from '../src/demo-session.ts'
-import { DEMO_LOGIN_ENABLED } from '../src/demo-mode.ts'
+import { DEMO_LOGIN_ENABLED, demoLoginEnabled } from '../src/demo-mode.ts'
 import { appEntryStage } from '../src/app-entry.ts'
 
-test('demo authentication is retired even when an old preview flag is present', async () => {
+test('demo authentication requires development mode and an explicit preview flag', async () => {
+  for (const flag of [undefined, '', '0', '1', 'true']) {
+    assert.equal(demoLoginEnabled(false, flag), false)
+    assert.equal(demoLoginEnabled(true, flag), flag === '1')
+  }
   const beforeDev = globalThis.__DEV__
   const beforeFlag = process.env.EXPO_PUBLIC_DEMO_LOGIN
   try {
     globalThis.__DEV__ = true
     process.env.EXPO_PUBLIC_DEMO_LOGIN = '1'
     assert.equal(DEMO_LOGIN_ENABLED, false)
-    const preview = await import('../src/demo-mode.ts?old-preview-flag')
-    assert.equal(preview.DEMO_LOGIN_ENABLED, false)
+    const preview = await import('../src/demo-mode.ts?development-preview')
+    assert.equal(preview.DEMO_LOGIN_ENABLED, true)
   } finally {
     if (beforeDev === undefined) delete globalThis.__DEV__
     else globalThis.__DEV__ = beforeDev

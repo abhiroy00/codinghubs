@@ -80,7 +80,7 @@ function ProjectCompletion({ slug, project }: { slug: string; project: string })
 }
 
 export function CourseDirectory() {
-  return <div className="learn-shell csx-page"><CoursesHero /><CoursesShowcase /></div>
+  return <div className="learn-shell csx-page catalogue-theme"><CoursesHero /><CoursesShowcase /></div>
 }
 
 function LearningDashboard() {

@@ -65,7 +65,7 @@ export function Internship() {
               other backgrounds can discuss foundation options.
             </p>
           </Reveal>
-          <Reveal className="ip-learning ui-tone-dark">
+          <Reveal className="ip-learning">
             <p className="ip-eyebrow">BEFORE YOU BEGIN</p>
             <h2>
               A clear agreement.

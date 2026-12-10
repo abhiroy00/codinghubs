@@ -8,6 +8,7 @@ import { AI_TOOLS, AI_TOOL_CATEGORIES, logoColors, type AiTool, type AiToolCateg
 import { LOGO_URL, organizationNode, pageSeo, type PageMeta } from '../../seo/site'
 import { useSeo } from '../../seo/useSeo'
 import './ai-tools.css'
+import '../../styles/catalogue-theme.css'
 import { HeroVideo } from '../../components/HeroVideo'
 import { InnovativeToolkit } from '../../components/InnovativeToolkit'
 import { AnimatedCard } from '../../components/ui'
@@ -83,13 +84,13 @@ export function AiTools() {
   return (
     <div className="fs-page at-page">
       <FsHeader />
-      <main id="main">
+      <main id="main" className="catalogue-theme">
         <section className="at-band" aria-labelledby="at-title">
           <div className="at-stars" aria-hidden="true" />
           <div className="at-in">
             <header className="at-head hv-host"><HeroVideo clip="ai-tools" />
               <h1 id="at-title">
-                <span>Master the Tools Behind</span>
+                Master the Tools Behind
                 <span className="at-accent">AI Tools</span>
               </h1>
               <p>Get hands-on with the AI assistants, coding tools, data platforms and design apps we use in class and on real projects.</p>

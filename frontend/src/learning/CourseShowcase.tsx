@@ -5,6 +5,7 @@ import { COURSES } from '../pages/free-session/data'
 import { FsIcon } from '../pages/free-session/icons'
 import thumbnails from './course-thumbnails.json'
 import './course-showcase.css'
+import '../styles/catalogue-theme.css'
 import { HeroVideo } from '../components/HeroVideo'
 import { AnimatedCard, Reveal, Section } from '../components/ui'
 import { useRegisterPopup } from '../lib/register-popup'
@@ -50,9 +51,9 @@ export function CoursesHero() {
       <div className="csx-aurora" aria-hidden="true"><span className="a1" /><span className="a2" /><span className="a3" /></div>
       <div className="csx-hero-copy">
         <p className="csx-kicker">Introducing</p>
-        <h1>
-          <span>Practical AI &amp; Tech Courses</span>
-          <span>with <em>Certification</em></span>
+        <h1 id="courses-heading">
+          Practical AI &amp; Tech Courses
+          <span>with Certification</span>
         </h1>
         <p className="csx-lead">Live, mentor-led courses in AI, full stack development, cloud, data, security and design. Start with a free 2-hour demo class.</p>
         <div className="csx-hero-actions">

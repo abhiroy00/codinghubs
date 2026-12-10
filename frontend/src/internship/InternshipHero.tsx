@@ -9,7 +9,7 @@ export function InternshipHero({ program, duration }: { program?: typeof PROGRAM
     <div className="csx-aurora" aria-hidden="true"><span className="a1" /><span className="a2" /><span className="a3" /></div>
     <div className="csx-hero-copy">
       <p className="csx-kicker">Practical training · Delhi</p>
-      <h1 id="internship-heading"><span>Industrial Internship &amp; Training</span><span>Learn it. <em>Build it.</em></span></h1>
+      <h1 id="internship-heading">Industrial Internship &amp; Training<span>Learn it. Build it.</span></h1>
       <p className="csx-lead">Explore technology training for college students and freshers. Find your starting point, practise with purpose and discuss a program that fits your goals.</p>
       <div className="csx-hero-actions">
         <a className="ui-btn ui-btn-primary" href="#programs">Find your track <span aria-hidden="true">↗</span></a>

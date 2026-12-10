@@ -1,0 +1,71 @@
+/* Shared Courses / AI Tools styling, matching the internship page. */
+.catalogue-theme {
+  --f-head: 'Poppins', 'Poppins Fallback', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --f-body: var(--f-head);
+  --ui-ink: #0b1f3a;
+  --ui-primary: #2563eb;
+  --ui-primary-strong: #2563eb;
+  --ui-primary-soft: #f4f7ff;
+  --ui-text: #363636;
+  --muted: #475569;
+  color: var(--ui-ink);
+}
+
+html body .catalogue-theme,
+html body .catalogue-theme *:not(#_) {
+  font-family: var(--f-body) !important;
+}
+
+html body .catalogue-theme :is(h1, h2, h3):not(#_) {
+  color: var(--ui-ink) !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  letter-spacing: -.035em !important;
+}
+
+/* Match the requested size despite the site's global heading overrides. */
+html body .catalogue-theme :is(h1#courses-heading, h1#at-title):not(#_) {
+  font-size: 31.068px !important;
+}
+
+html body .catalogue-theme :is(h1, h2, h3) :is(span, em):not(#_) {
+  color: var(--ui-primary) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  font-weight: inherit;
+  font-style: normal;
+}
+
+.catalogue-theme :is(.csx-box label, .at-text strong, .itk-cat strong) {
+  color: var(--ui-ink);
+  font-weight: 700;
+}
+
+.catalogue-theme :is(.csx-chips button, .at-chips button, .itk-ctas a) { font-weight: 600; }
+.catalogue-theme :is(.csx-box, .csx-search input, .at-search input, .itk-stats) { background: var(--ui-primary-soft); }
+.catalogue-theme :is(.csx-next a, .csx-linkbtn) { color: var(--ui-primary); }
+.catalogue-theme .csx-strip li::before { background: var(--ui-primary); }
+.catalogue-theme .csx-side .csx-chips button.on { color: var(--ui-primary); }
+.catalogue-theme .csx-chips button:hover { border-color: var(--ui-primary); color: var(--ui-primary); }
+.catalogue-theme :is(.csx-search input, .at-search input):focus-visible { outline: 3px solid var(--ui-primary); outline-offset: 2px; }
+
+.catalogue-theme .at-band { background: #f4f7ff; color: #475569; }
+.catalogue-theme .at-text > span { color: #475569; }
+.catalogue-theme :is(.at-count, .at-note, .at-chips button span) { color: #475569; }
+.catalogue-theme .at-chips button.on { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
+.catalogue-theme .at-chips button.on span { color: #fff; }
+.catalogue-theme .at-card { background: #fff; border-color: #e2e8f0; }
+.catalogue-theme .at-card::before { background: var(--ui-primary); }
+.catalogue-theme .at-card:focus-visible { outline-color: var(--ui-primary); }
+.catalogue-theme .itk { --itk-ink: #0b1f3a; --itk-text: #363636; --itk-line: #e2e8f0; }
+.catalogue-theme .itk-stats dd { color: var(--ui-primary); background: none; font-weight: 700; }
+.catalogue-theme :is(.itk-cat-ico, .itk-chip-ico) { color: var(--ui-primary); background: var(--ui-primary-soft); }
+.catalogue-theme .itk-chip { color: var(--ui-ink); }
+
+@media (max-width: 900px) {
+  .catalogue-theme .csx-side .csx-chips button.on {
+    background: var(--ui-primary);
+    border-color: var(--ui-primary);
+    color: #fff;
+  }
+}
