@@ -295,6 +295,9 @@
 
 /* ---------- Course brochures (Brochures.tsx and backend newsletter/brochures.html share this markup) ---------- */
 .fs-page.brochures-page > .bl-wide-main { max-width: 1440px; }
+.fs-page.brochures-page .bl-main .hub-head h1 {
+  font-size: clamp(1.6rem, 1.25rem + 1vw, 2.2rem);
+}
 .fs-page.brochures-page .brochure-layout {
   grid-template-columns: 270px minmax(0, 1fr);
   grid-template-areas: "plan main";
@@ -360,7 +363,7 @@
 }
 .brochure-card h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
