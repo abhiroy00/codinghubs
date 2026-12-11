@@ -1,5 +1,6 @@
 from copy import deepcopy
 import uuid
+from pathlib import Path
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
@@ -151,6 +152,40 @@ class Concept(models.Model):
         if not changed:
             raise EditConflict('This lesson changed. Reload before publishing.')
         Revision.objects.create(concept=current, version=current.version, snapshot=snapshot, reviewer=reviewer)
+
+
+def lesson_resource_path(instance, filename):
+    suffix = Path(filename).suffix.lower()
+    return f'learning-resources/{uuid.uuid4().hex}{suffix}'
+
+
+class LessonResource(models.Model):
+    """Private downloadable material attached to a reviewed lesson."""
+    ALLOWED_EXTENSIONS = {'.pdf', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.csv', '.txt', '.md', '.json', '.zip', '.ipynb'}
+    MAX_SIZE = 25 * 1024 * 1024
+
+    concept = models.ForeignKey(Concept, on_delete=models.CASCADE, related_name='resources')
+    title = models.CharField(max_length=180)
+    file = models.FileField(storage=ReferenceStorage(), upload_to=lesson_resource_path)
+    original_filename = models.CharField(max_length=255)
+    file_size = models.PositiveBigIntegerField(default=0)
+    is_published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering = ['title', 'pk']
+
+    def clean(self):
+        super().clean()
+        name = self.original_filename or getattr(self.file, 'name', '')
+        if Path(name).suffix.lower() not in self.ALLOWED_EXTENSIONS:
+            raise ValidationError({'file': 'Use a PDF, Office document, CSV, text, JSON, notebook or ZIP resource.'})
+        size = getattr(self.file, 'size', self.file_size)
+        if size > self.MAX_SIZE:
+            raise ValidationError({'file': 'Lesson resources must be 25 MB or smaller.'})
+
+    def __str__(self):
+        return f'{self.concept.title}: {self.title}'
 
 
 class Revision(models.Model):

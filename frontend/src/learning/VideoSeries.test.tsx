@@ -1,6 +1,6 @@
 import { render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Player, type Video } from '../../../lms/src/VideoSeries'
+import { PLAYBACK_RATES, Player, type Video } from '../../../lms/src/VideoSeries'
 
 describe('LMS video player', () => {
   afterEach(() => {
@@ -38,6 +38,8 @@ describe('LMS video player', () => {
     const { unmount } = render(<Player video={video} onReport={vi.fn().mockResolvedValue(undefined)} />)
 
     await waitFor(() => expect(player.seekTo).toHaveBeenCalledWith(40, true))
+    const speed = document.querySelector<HTMLSelectElement>('[aria-label="Playback speed"]')
+    expect([...speed!.options].map(option => Number(option.value))).toEqual([...PLAYBACK_RATES])
     const playerVars = construct.mock.calls[0][1].playerVars
     expect(playerVars.controls).toBe(1)
     expect(playerVars.fs).toBe(1)

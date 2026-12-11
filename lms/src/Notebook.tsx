@@ -4,6 +4,7 @@ import { api } from '../../frontend/src/lib/api'
 import { fetchAllVideoBookmarks, fetchAllVideoNotes, formatVideoTime, printNotesPdf, videoWorkspaceLink, type NoteFilters, type VideoBookmark, type VideoNote } from './video-learning'
 
 type NotebookKind = 'notes' | 'bookmarks'
+interface LessonProgress { slug: string; title: string; bookmark: boolean; course?: { slug: string; title: string } | null }
 
 function errorMessage(error: unknown) {
   return (error as { response?: { data?: { detail?: string } } }).response?.data?.detail || 'This request failed. Check your connection and retry.'
@@ -161,6 +162,33 @@ export function SavedVideoBookmarks() {
         <time>{formatVideoTime(bookmark.timestamp_seconds)}</time></div>
       <h2>{bookmark.title}</h2>{bookmark.description && <p className="lp-note-content">{bookmark.description}</p>}
       <div className="lp-small-actions"><Link to={videoWorkspaceLink(bookmark)}>Open lesson at bookmark</Link><button type="button" onClick={() => void remove(bookmark.id)}>Delete</button></div>
-    </li>)}</ol> : <section className="lp-empty"><h2>{bookmarks.length ? 'No bookmarks match these filters' : 'No saved bookmarks yet'}</h2><p>Bookmark a moment from a video to find it quickly later.</p><Link className="lp-button" to="/lms/my-learning">Go to My courses</Link></section>}
+    </li>)}</ol> : <section className="lp-empty"><h2>{bookmarks.length ? 'No bookmarks match these filters' : 'No saved video bookmarks yet'}</h2><p>Bookmark a moment from a video to find it quickly later.</p><Link className="lp-button" to="/lms/my-learning">Go to My courses</Link></section>}
+    <SavedLessonBookmarks />
   </main>
+}
+
+function SavedLessonBookmarks() {
+  const [rows, setRows] = useState<LessonProgress[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let active = true
+    api.get<LessonProgress[]>('/learning/progress/').then(({ data }) => {
+      if (active) setRows(data.filter(row => row.bookmark))
+    }).catch(failure => { if (active) setError(errorMessage(failure)) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [])
+  return <section aria-labelledby="lp-saved-lessons-title">
+    <h2 id="lp-saved-lessons-title">Bookmarked lessons</h2>
+    <p className="lp-muted">Lessons you saved from the written course syllabus.</p>
+    {error && <p className="lp-tool-error" role="alert">{error}</p>}
+    {loading ? <p role="status">Loading bookmarked lessons…</p> : rows.length ? <ol className="lp-notebook-list">{rows.map(row => {
+      const course = row.course?.slug || 'ai-engineering'
+      return <li className="lp-notebook-card" key={row.slug}>
+        <div className="lp-note-meta"><span>{row.course?.title || 'Learning path'}</span><span>{row.title}</span></div>
+        <div className="lp-small-actions"><Link to={`/lms/learn/${course}/${row.slug}/`}>Open bookmarked lesson</Link></div>
+      </li>
+    })}</ol> : <p className="lp-empty-line">No bookmarked lessons yet.</p>}
+  </section>
 }

@@ -5,7 +5,7 @@ from django.http import HttpResponse
 
 from apps.enrollments.access import eligible_enrollments
 
-from .models import AssignmentReview, AssignmentSubmission, Chapter, Concept, DraftRevision, EditConflict, Module, Progress, QuizAttempt, Revision
+from .models import AssignmentReview, AssignmentSubmission, Chapter, Concept, DraftRevision, EditConflict, LessonResource, Module, Progress, QuizAttempt, Revision
 from .forms import ConceptForm
 from .editing import EDITABLE, save_draft
 from .models import VideoLesson
@@ -85,6 +85,22 @@ class RevisionAdmin(admin.ModelAdmin):
 
 admin.site.register(Module)
 admin.site.register(Chapter)
+
+
+@admin.register(LessonResource)
+class LessonResourceAdmin(admin.ModelAdmin):
+    list_display = ('title', 'concept', 'file_size', 'is_published', 'created_at')
+    list_filter = ('is_published', 'concept__chapter__module__course')
+    search_fields = ('title', 'original_filename', 'concept__title', 'concept__slug')
+    fields = ('concept', 'title', 'file', 'is_published', 'original_filename', 'file_size', 'created_at')
+    readonly_fields = ('original_filename', 'file_size', 'created_at')
+
+    def save_model(self, request, obj, form, change):
+        upload = form.cleaned_data.get('file')
+        if upload and 'file' in request.FILES and hasattr(upload, 'size'):
+            obj.original_filename = upload.name[:255]
+            obj.file_size = upload.size
+        super().save_model(request, obj, form, change)
 
 from .models import ClaimVerification, ExtractedConcept, LearningCourse, ReferenceDocument, ReferencePage, ResearchSource
 

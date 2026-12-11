@@ -24,6 +24,16 @@ def public_content(snapshot):
     return result
 
 
+def reading_minutes(snapshot):
+    words = sum(
+        len(block.get('body', '').split())
+        for part in snapshot.get('content', {}).values()
+        for block in part.get('blocks', [])
+        if isinstance(block, dict) and isinstance(block.get('body'), str)
+    )
+    return max(1, words // 180)
+
+
 def published_video_count():
     videos = VideoLesson.objects.filter(course=OuterRef('pk'), is_published=True).order_by().values('course')
     return Coalesce(Subquery(videos.annotate(total=Count('pk')).values('total')), 0)
@@ -64,6 +74,7 @@ class CurriculumView(PrivateLearningView):
                     'slug': concept.slug, 'title': concept.published.get('title', concept.title),
                     'available': bool(concept.version), 'status': 'published' if concept.version else concept.status,
                     'difficulty': concept.published.get('difficulty', concept.difficulty),
+                    'minutes': reading_minutes(concept.published) if concept.version else None,
                 } for concept in concepts]})
             result.append({
                 'number': index if request.query_params.get('course') else module.number, 'title': module.title, 'slug': module.slug,
@@ -150,9 +161,8 @@ class ConceptView(PrivateLearningView):
         else:
             return Response({'detail': 'This concept is being prepared and has not been published.'}, status=404)
         course_info = concept.chapter.module.course
-        data.update(slug=concept.slug, version=concept.version, preview=preview, module=concept.chapter.module.title,
-                    requires_enrollment=bool(course_info and course_info.requires_enrollment),
-                    minutes=max(1, sum(len(b['body'].split()) for p in data['content'].values() for b in p['blocks']) // 180))
+        data.update(slug=slug, version=concept.version, preview=preview, module=concept.chapter.module.title,
+                    requires_enrollment=bool(course_info and course_info.requires_enrollment), minutes=reading_minutes(data))
         return Response(data)
 
 
@@ -174,8 +184,10 @@ def progress_data(p, assignment_scores=None):
         assignment_scores = passed_assignments(p.user_id, [p.concept_id])
     completed = p.version == p.concept.version and len(set(p.parts)) == 4 and p.best_score >= 80
     assignment_score = assignment_scores.get((p.concept_id, p.concept.version))
-    return {'slug': p.concept.slug, 'version': p.version, 'parts': p.parts, 'bookmark': p.bookmark,
+    course = p.concept.chapter.module.course if p.concept.chapter.module.course_id else None
+    return {'slug': p.concept.slug, 'title': p.concept.published.get('title', p.concept.title), 'version': p.version, 'parts': p.parts, 'bookmark': p.bookmark,
             'notes': p.notes, 'best_score': p.best_score, 'completed': completed,
+            'course': {'slug': course.slug, 'title': course.title} if course else None,
             'assignment_score': assignment_score, 'assignment_passed': assignment_score is not None,
             'mastered': completed and assignment_score is not None}
 
@@ -185,7 +197,7 @@ class ProgressView(PrivateLearningView):
 
     def get(self, request):
         scores = passed_assignments(request.user)
-        rows = Progress.objects.filter(accessible_concepts(request.user, 'concept__'), user=request.user).select_related('concept')
+        rows = Progress.objects.filter(accessible_concepts(request.user, 'concept__'), user=request.user).select_related('concept__chapter__module__course')
         return Response([progress_data(p, scores) for p in rows])
 
     @transaction.atomic

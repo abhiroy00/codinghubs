@@ -31,7 +31,6 @@ interface YouTubePlayer {
   getCurrentTime(): number
   seekTo(seconds: number, allowSeekAhead: boolean): void
   setPlaybackRate(rate: number): void
-  getAvailablePlaybackRates(): number[]
   destroy(): void
 }
 
@@ -58,7 +57,8 @@ declare global {
 
 const PLAYING = 1, PAUSED = 2, ENDED = 0
 // Heartbeats are checked against wall time on the server; this matches its 30-second window.
-const REPORT_EVERY = 10_000
+const REPORT_EVERY = 5_000
+export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const
 // Seeking up to this far past the furthest watched point is treated as normal buffering jitter.
 const SEEK_TOLERANCE = 3
 
@@ -101,7 +101,7 @@ export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolea
   const [unavailable, setUnavailable] = useState(false)
   const [ready, setReady] = useState(false)
   const [rate, setRate] = useState(1)
-  const [rates, setRates] = useState([0.5, 0.75, 1, 1.25, 1.5, 2])
+  const [rates] = useState<number[]>([...PLAYBACK_RATES])
   report.current = onReport
   updateTime.current = onTimeUpdate
   completed.current = video.completed
@@ -115,6 +115,10 @@ export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolea
     let cancelled = false
     const stop = () => { window.clearInterval(watch); window.clearInterval(heartbeat) }
     const position = () => player?.getCurrentTime() ?? 0
+    const saveWhenHidden = () => {
+      if (document.visibilityState === 'hidden' && player) void report.current(position(), false)
+    }
+    document.addEventListener('visibilitychange', saveWhenHidden)
     // Checked every second and on every state change, so a seek is caught even while buffering or paused.
     const guard = () => {
       const now = position()
@@ -141,8 +145,6 @@ export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolea
             playerRef.current = target
             setReady(true)
             target.setPlaybackRate?.(rate)
-            const available = target.getAvailablePlaybackRates?.()
-            if (available?.length) setRates(available)
             if (startAt > 0) target.seekTo(Math.min(startAt, video.duration_seconds), true)
             else if (!completed.current && video.last_position > 0) target.seekTo(video.last_position, true)
             updateTime.current?.(startAt > 0 ? startAt : video.last_position)
@@ -160,7 +162,14 @@ export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolea
         },
       })
     }).catch(() => { if (!cancelled) setUnavailable(true) })
-    return () => { cancelled = true; stop(); player?.destroy(); playerRef.current = null }
+    return () => {
+      cancelled = true
+      stop()
+      document.removeEventListener('visibilitychange', saveWhenHidden)
+      if (player) void report.current(position(), false)
+      player?.destroy()
+      playerRef.current = null
+    }
   }, [video.youtube_id, video.duration_seconds, video.last_position, autoPlay, startAt])
 
   return <div className="lp-video">

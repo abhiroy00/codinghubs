@@ -10,6 +10,7 @@ from .doubts import (DiscussionsView, DoubtDetailView, DoubtMessageDetailView, D
 from .video_series import PublicVideoSeriesView, VideoProgressView, VideoSeriesView
 from .video_workspace import (VideoBookmarkCollectionView, VideoBookmarkDetailView, VideoBookmarksView,
                               VideoCourseResourcesView, VideoNoteCollectionView, VideoNoteDetailView, VideoNotesView)
+from .lesson_resources import LessonResourceDownloadView, LessonResourceListView
 from rest_framework.routers import SimpleRouter
 from .research import ClaimViewSet, SourceViewSet
 
@@ -29,6 +30,8 @@ urlpatterns = [
     path('doubt-messages/<int:pk>/pin/', DoubtMessagePinView.as_view(), name='lesson-doubt-message-pin'),
     path('doubt-messages/<int:pk>/vote/', DoubtMessageVoteView.as_view(), name='lesson-doubt-message-vote'),
     path('concepts/<slug:slug>/doubts/', LessonDoubtsView.as_view(), name='lesson-doubts'),
+    path('concepts/<slug:slug>/resources/', LessonResourceListView.as_view(), name='lesson-resources'),
+    path('concepts/<slug:slug>/resources/<int:pk>/download/', LessonResourceDownloadView.as_view(), name='lesson-resource-download'),
     path('release/', DeploymentStatusView.as_view(), name='learning-release'),
     path('documents/', DocumentsView.as_view()),
     path('documents/download/', DocumentDownloadView.as_view()),
