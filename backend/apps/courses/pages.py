@@ -29,7 +29,7 @@ vibe-coding vibe-coding-with-ai
 
 
 def public_custom_courses():
-    return Course.objects.filter(is_custom=True, is_active=True).select_related('category')
+    return Course.objects.filter(is_custom=True, is_active=True).select_related('category', 'brochure')
 
 
 def course_url(course):
@@ -82,7 +82,10 @@ class CustomCourseList(APIView):
 
     def get(self, request):
         return Response([
-            {'slug': c.slug, 'name': c.name, 'category': c.category.name, 'level': c.level, 'summary': c.summary, 'duration': c.duration_display, 'module_count': len(c.modules)}
+            {'slug': c.slug, 'name': c.name, 'category': c.category.name, 'level': c.level, 'summary': c.summary,
+             'duration': c.duration_display, 'module_count': len(c.modules),
+             'brochure_cover_url': f'{settings.MEDIA_URL}{c.brochure.cover_small_key}'
+             if c.brochure and c.brochure.is_published and c.brochure.cover_small_key else ''}
             for c in public_custom_courses().order_by('category__order', 'order', 'name')
         ])
 

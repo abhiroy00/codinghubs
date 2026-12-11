@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { AppHeader } from '../../../src/app-header'
 import { ExploreChip, ExploreLoading } from '../../../src/ExploreControls'
 import { ExploreCourseCard } from '../../../src/ExploreCourseCard'
@@ -12,6 +12,7 @@ import { useAuth } from '../../../src/auth'
 import { discoveryCourses } from '../../../src/public-library'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { Button, Screen, Status, colors, fonts } from '../../../src/ui'
+import { publicAssetUrl } from '../../../src/api'
 
 const collections: { value: ExploreCollection; label: string }[] = [
   { value: 'all', label: 'All' }, { value: 'video', label: 'Video' },
@@ -123,14 +124,18 @@ export default function Catalog() {
 }
 
 function AdminCourseCard({ course, onOpen }: { course: AdminCoursePage; onOpen: () => void }) {
+  const cover = publicAssetUrl(course.brochure_cover_url)
   return <Pressable accessibilityRole="button" accessibilityLabel={`View ${course.name} course page`} onPress={onOpen}
     style={({ pressed }) => [s.adminCourseCard, pressed && { opacity: 0.82 }]}>
-    <View style={{ flex: 1, gap: 5 }}>
-      <Text style={s.adminCourseName}>{course.name}</Text>
-      <Text style={s.adminCourseMeta}>{[course.category, course.level, course.duration].filter(Boolean).join(' · ')}</Text>
-      {!!course.summary && <Text numberOfLines={3} style={s.emptyText}>{course.summary}</Text>}
+    {cover && <Image source={{ uri: cover }} accessibilityLabel={`${course.name} course cover`} resizeMode="cover" style={s.adminCourseCover} />}
+    <View style={s.adminCourseCardContent}>
+      <View style={{ flex: 1, gap: 5 }}>
+        <Text style={s.adminCourseName}>{course.name}</Text>
+        <Text style={s.adminCourseMeta}>{[course.category, course.level, course.duration].filter(Boolean).join(' · ')}</Text>
+        {!!course.summary && <Text numberOfLines={3} style={s.emptyText}>{course.summary}</Text>}
+      </View>
+      <Icon name="north_east" size={19} color={colors.blue} />
     </View>
-    <Icon name="north_east" size={19} color={colors.blue} />
   </Pressable>
 }
 
@@ -155,8 +160,9 @@ const s = StyleSheet.create({
   programLink: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, alignSelf: 'flex-start', marginTop: 4 },
   adminCourses: { gap: 10, marginTop: 10 },
   adminCoursesTitle: { fontFamily: fonts.sansSemiBold, color: colors.brand, fontSize: 16, lineHeight: 22 },
-  adminCourseCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, minHeight: 76, borderRadius: 12,
-    borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+  adminCourseCard: { borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+  adminCourseCover: { width: '100%', aspectRatio: 4 / 3, backgroundColor: colors.blueTint },
+  adminCourseCardContent: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, minHeight: 76 },
   adminCourseName: { fontFamily: fonts.sansSemiBold, color: colors.ink, fontSize: 14, lineHeight: 20 },
   adminCourseMeta: { fontFamily: fonts.sansMedium, color: colors.blue, fontSize: 11, lineHeight: 16 },
 })

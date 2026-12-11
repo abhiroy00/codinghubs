@@ -1,6 +1,5 @@
 from collections import defaultdict
 
-from django.conf import settings
 from django.db.models import F, Max
 from rest_framework import permissions
 from rest_framework.pagination import PageNumberPagination
@@ -8,6 +7,7 @@ from rest_framework.pagination import PageNumberPagination
 from apps.enrollments.access import eligible_enrollments
 from apps.enrollments.models import Enrollment
 from .access import accessible_courses
+from .covers import course_cover_urls
 from .models import Concept, LearningCourse, Progress, VideoLesson, VideoProgress
 from .views import PrivateLearningView
 
@@ -17,7 +17,7 @@ class MyLearningView(PrivateLearningView):
 
     def get(self, request):
         enrollments = list(Enrollment.objects.filter(user=request.user).select_related(
-            'course__learning_course', 'course__category',
+            'course__learning_course__commerce_course__brochure', 'course__category',
         ).order_by('-enrolled_at', '-pk'))
         pagination = PageNumberPagination()
         pagination.page_size = 25
@@ -27,6 +27,7 @@ class MyLearningView(PrivateLearningView):
         represented_courses = set()
         for enrollment in enrollments:
             learning = getattr(enrollment.course, 'learning_course', None)
+            cover_url, cover_small_url = course_cover_urls(learning) if learning else (None, None)
             if learning:
                 represented_courses.add(learning.pk)
             item = {
@@ -36,8 +37,8 @@ class MyLearningView(PrivateLearningView):
                 'learning_course_slug': learning.slug if learning else None,
                 'category': learning.category if learning else enrollment.course.category.name,
                 'effort_hours': learning.effort_hours if learning else None,
-                'cover_url': f'{settings.MEDIA_URL}{learning.cover_key}' if learning and learning.cover_key else None,
-                'cover_small_url': f'{settings.MEDIA_URL}{learning.cover_small_key}' if learning and learning.cover_small_key else None,
+                'cover_url': cover_url,
+                'cover_small_url': cover_small_url,
                 'availability': 'materials_pending',
                 'resume_lesson_slug': None,
                 'progress': None,
@@ -109,7 +110,7 @@ class MyLearningView(PrivateLearningView):
         if started_ids:
             started_courses = LearningCourse.objects.filter(
                 pk__in=started_ids, videos__is_published=True,
-            ).distinct().order_by('title', 'pk')
+            ).select_related('commerce_course__brochure').distinct().order_by('title', 'pk')
             published_counts = defaultdict(int)
             completed_counts = defaultdict(int)
             first_video = {}
@@ -127,12 +128,13 @@ class MyLearningView(PrivateLearningView):
                 user=request.user, video__course__in=started_courses, video__is_published=True,
             ).values('video__course_id').annotate(last_activity=Max('reported_at')).values_list('video__course_id', 'last_activity'))
             for course in started_courses:
+                cover_url, cover_small_url = course_cover_urls(course, first_video.get(course.pk))
                 payload.append({
                     'enrollment_id': -course.pk,
                     'course_slug': course.slug,
                     'course_title': course.title,
-                    'cover_url': f'{settings.MEDIA_URL}{course.cover_key}' if course.cover_key else (f'https://i.ytimg.com/vi/{first_video[course.pk]}/hqdefault.jpg' if first_video.get(course.pk) else None),
-                    'cover_small_url': f'{settings.MEDIA_URL}{course.cover_small_key}' if course.cover_small_key else (f'https://i.ytimg.com/vi/{first_video[course.pk]}/mqdefault.jpg' if first_video.get(course.pk) else None),
+                    'cover_url': cover_url,
+                    'cover_small_url': cover_small_url,
                     'learning_course_slug': course.slug,
                     'category': course.category,
                     'effort_hours': course.effort_hours,

@@ -17,7 +17,7 @@ export function CourseCover({ course, small = false }: { course: Pick<Course, 't
   const theme = courseTheme(course)
   const mark = marks[theme.art]!
   const artwork = publicAssetUrl(small ? course.cover_small_url || course.cover_url : course.cover_url || course.cover_small_url)
-  if (artwork) return <Image source={{ uri: artwork }} accessibilityLabel={`${course.title} course thumbnail`} resizeMode="contain"
+  if (artwork) return <Image source={{ uri: artwork }} accessibilityLabel={`${course.title} course thumbnail`} resizeMode="cover"
     style={[s.cover, small && s.small, { backgroundColor: theme.panel }]} />
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     style={[s.cover, { backgroundColor: theme.panel }, small && s.small]}>
@@ -30,7 +30,7 @@ export function CourseCover({ course, small = false }: { course: Pick<Course, 't
 }
 
 const s = StyleSheet.create({
-  cover: { width: '100%', aspectRatio: 16 / 9, minHeight: 148, padding: 18, justifyContent: 'space-between', gap: 16 },
+  cover: { width: '100%', aspectRatio: 4 / 3, minHeight: 148, padding: 18, justifyContent: 'space-between', gap: 16 },
   small: { minHeight: 0, padding: 14, gap: 8 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 1.6 },

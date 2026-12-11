@@ -27,7 +27,7 @@ export type Course = {
   outcomes: string[]; prerequisites: string[]; projects: { name: string; brief: string; deliverables: string[] }[]
   sources: Resource[]; module_count: number; concept_count: number
 }
-export type AdminCoursePage = { slug: string; name: string; category: string; level: string; summary: string; duration: string; module_count: number }
+export type AdminCoursePage = { slug: string; name: string; category: string; level: string; summary: string; duration: string; module_count: number; brochure_cover_url?: string }
 export type { Block, Part, LessonPart, Question } from '../../frontend/src/learning/types'
 export type Outline = { number: number; slug: string; title: string; objectives: string[]; chapters: { title: string; concepts: { slug: string; title: string; available: boolean; status: string; difficulty: string }[] }[] }
 export type Resource = { title: string; url: string }

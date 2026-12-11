@@ -16,6 +16,7 @@ from .access import accessible_courses
 from .activity import record_learning
 from .models import LearningCourse, VideoCourseCompletion, VideoLesson, VideoProgress
 from .views import PrivateLearningView
+from .covers import course_cover_urls
 
 COMPLETE_RATIO = 0.9
 # Watched time may grow by at most this much video time per second of wall time (YouTube's top speed is 2x),
@@ -61,13 +62,6 @@ def published_videos(course):
     return list(course.videos.filter(is_published=True).select_related('module').order_by('position', 'pk'))
 
 
-def course_cover_urls(course, videos):
-    first_youtube = videos[0].youtube_id if videos else None
-    large = f'{settings.MEDIA_URL}{course.cover_key}' if course.cover_key else (f'https://i.ytimg.com/vi/{first_youtube}/hqdefault.jpg' if first_youtube else None)
-    small = f'{settings.MEDIA_URL}{course.cover_small_key}' if course.cover_small_key else (f'https://i.ytimg.com/vi/{first_youtube}/mqdefault.jpg' if first_youtube else large)
-    return large, small
-
-
 def video_thumbnail_url(course, video):
     if course.cover_small_key or course.cover_key:
         return f'{settings.MEDIA_URL}{course.cover_small_key or course.cover_key}'
@@ -94,7 +88,7 @@ def series_state(user, course):
         unlocked = unlocked and done
     completion = VideoCourseCompletion.objects.filter(user=user, course=course).select_related('certificate').first()
     certificate = completion.certificate if completion else None
-    cover_url, cover_small_url = course_cover_urls(course, videos)
+    cover_url, cover_small_url = course_cover_urls(course, videos[0].youtube_id if videos else None)
     return {
         'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary,
                    'cover_url': cover_url, 'cover_small_url': cover_small_url},
@@ -121,7 +115,7 @@ class VideoSeriesView(PrivateLearningView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, course):
-        course = get_object_or_404(LearningCourse.objects.filter(accessible_courses(request.user)), slug=course)
+        course = get_object_or_404(LearningCourse.objects.filter(accessible_courses(request.user)).select_related('commerce_course__brochure'), slug=course)
         return Response(series_state(request.user, course))
 
 
@@ -131,9 +125,9 @@ class PublicVideoSeriesView(PrivateLearningView):
     authentication_classes = []
 
     def get(self, request, course):
-        course = get_object_or_404(LearningCourse, slug=course, is_active=True, requires_enrollment=False)
+        course = get_object_or_404(LearningCourse.objects.select_related('commerce_course__brochure'), slug=course, is_active=True, requires_enrollment=False)
         videos = published_videos(course)
-        cover_url, cover_small_url = course_cover_urls(course, videos)
+        cover_url, cover_small_url = course_cover_urls(course, videos[0].youtube_id if videos else None)
         return Response({
             'public_playback': True,
             'course': {'slug': course.slug, 'title': course.title, 'summary': course.summary,
@@ -163,7 +157,7 @@ class VideoProgressView(PrivateLearningView):
         data = VideoProgressInput(data=request.data)
         data.is_valid(raise_exception=True)
         courses = LearningCourse.objects.filter(accessible_courses(request.user))
-        video = get_object_or_404(VideoLesson.objects.select_related('course').filter(is_published=True, course__in=courses), pk=pk)
+        video = get_object_or_404(VideoLesson.objects.select_related('course__commerce_course__brochure').filter(is_published=True, course__in=courses), pk=pk)
         earlier = [v.pk for v in published_videos(video.course) if (v.position, v.pk) < (video.position, video.pk)]
         if VideoProgress.objects.filter(user=request.user, video_id__in=earlier, completed_at__isnull=False).count() != len(earlier):
             return Response({'detail': 'Finish the previous video to unlock this one.'}, status=403)
