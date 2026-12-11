@@ -120,7 +120,7 @@ function CourseCard({ c, rating }: { c: CourseDefinition; rating?: Rating }) {
         {c.custom ? c.duration && <span className="ui-chip">{c.duration}</span> : <span className="ui-chip">30-day roadmap</span>}
         <span className="ui-chip">{c.modules.length} modules</span>
       </div>
-      <h3 className="csx-title"><Link to={`/courses/${c.slug}/`}>{c.name}</Link></h3>
+      <h3 className="csx-title keep-type-size"><Link to={`/courses/${c.slug}/`}>{c.name}</Link></h3>
       <p className="csx-pdesc">{blurb(c)}</p>
       <Stars rating={rating} />
       <div className="csx-pactions">
