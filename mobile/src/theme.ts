@@ -1,6 +1,6 @@
 /** Premium white learning workspace using the Coding Hub logo palette. */
 export const colors = {
-  brand: '#153B73', blue: '#2563EB', accent: '#F4C542', canvas: '#FFFFFF', ink: '#172033',
+  brand: '#153B73', blue: '#2563EB', accent: '#F4C542', canvas: '#F7F9FC', ink: '#172033',
   muted: '#58677D', line: '#E4EAF5', surface: '#FFFFFF', error: '#B42318', deep: '#153B73',
   brandTint: '#EEF4FF', blueTint: '#EEF4FF', accentTint: '#FFF7D6',
   lilac: '#F1EEFF', pink: '#FFF0F3', sky: '#EAF6FF', subtle: '#F8FAFD',
