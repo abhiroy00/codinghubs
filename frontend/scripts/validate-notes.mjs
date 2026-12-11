@@ -26,6 +26,7 @@ for (const subject of subjects) {
     assert.equal(article.subject, subject.slug)
     assert.equal(article.sourceUrl, `https://codingnowai.in/notes/${subject.slug}/${topic.slug}`)
     assert.ok(article.wordCount > 5 && article.html.length > 40, `Empty article: ${topic.slug}`)
+    assert.equal(topic.wordCount, article.wordCount, `Stale catalog word count: ${topic.slug}`)
     assert.doesNotMatch(article.html, /<(script|iframe|object|embed|form|input|button|style|svg)\b/i, topic.slug)
     for (const match of article.html.matchAll(/<[a-z][^>]*>/gi)) {
       assert.doesNotMatch(match[0], /\s(?:on[a-z]+|style|srcdoc)\s*=/i, topic.slug)

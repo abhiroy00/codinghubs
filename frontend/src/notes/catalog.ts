@@ -7,6 +7,10 @@ export type NoteTopic = NoteSubject['topics'][number]
 export type NoteArticle = NoteTopic & { subject: string; html: string; wordCount: number }
 export const NOTE_COUNT = NOTE_SUBJECTS.reduce((count, subject) => count + subject.topics.length, 0)
 
+/** Reading time at 220 words a minute, the same rate the reader shows. */
+export const readMinutes = (wordCount: number) => Math.max(1, Math.ceil(wordCount / 220))
+export const subjectMinutes = (subject: NoteSubject) => subject.topics.reduce((total, topic) => total + readMinutes(topic.wordCount), 0)
+
 export function notesMeta(subject?: NoteSubject): PageMeta {
   return {
     path: subject ? `/notes/${subject.slug}/` : '/notes/',

@@ -139,6 +139,9 @@ def main():
             completed.append(result)
             if len(completed) % 50 == 0:
                 print(f'Imported {len(completed)}/{len(tasks)} articles', flush=True)
+    # The notes explorer shows each topic's reading time without loading the article.
+    for (_, topic), (_, words) in zip(tasks, completed):
+        topic['wordCount'] = words
     destination = ROOT / 'frontend/src/notes'
     destination.mkdir(parents=True, exist_ok=True)
     (destination / 'catalog.json').write_text(json.dumps(subjects, ensure_ascii=False, indent=2) + '\n')
