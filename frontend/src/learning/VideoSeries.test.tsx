@@ -35,7 +35,8 @@ describe('LMS video player', () => {
       unlocked: true,
       youtube_id: 'abcdefghijk',
     }
-    const { unmount } = render(<Player video={video} onReport={vi.fn().mockResolvedValue(undefined)} />)
+    const onReport = vi.fn().mockResolvedValue(undefined)
+    const { rerender, unmount } = render(<Player video={video} onReport={onReport} />)
 
     await waitFor(() => expect(player.seekTo).toHaveBeenCalledWith(40, true))
     const speed = document.querySelector<HTMLSelectElement>('[aria-label="Playback speed"]')
@@ -44,6 +45,9 @@ describe('LMS video player', () => {
     expect(playerVars.controls).toBe(1)
     expect(playerVars.fs).toBe(1)
     expect(playerVars.disablekb).toBe(0)
+    rerender(<Player video={{ ...video, watched_seconds: 45, last_position: 45 }} onReport={onReport} />)
+    expect(construct).toHaveBeenCalledTimes(1)
+    expect(player.destroy).not.toHaveBeenCalled()
     unmount()
   })
 })

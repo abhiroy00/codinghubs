@@ -170,7 +170,10 @@ export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolea
       player?.destroy()
       playerRef.current = null
     }
-  }, [video.youtube_id, video.duration_seconds, video.last_position, autoPlay, startAt])
+  // Progress heartbeats refresh `video.last_position` from the API. Keep that
+  // refreshed value out of the player lifecycle: this instance should resume
+  // only from the position captured when this lesson was selected.
+  }, [video.youtube_id, video.duration_seconds, autoPlay, startAt])
 
   return <div className="lp-video">
     <div className="lp-video-frame" ref={frame}>
