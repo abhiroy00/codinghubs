@@ -5,6 +5,9 @@ import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import { takeInitial } from "../content-pages/api";
 import { HubPlan, PageFrame } from "../content-pages/shared";
+import { COURSE_CATALOG, type CourseDefinition } from "../learning/catalog";
+import { useCustomCourses } from "../learning/customCourses";
+import thumbnails from "../learning/course-thumbnails.json";
 import "./public.css";
 import "../content-pages/blog.css";
 import { AnimatedCard, Reveal } from '../components/ui'
@@ -30,6 +33,66 @@ const size = (bytes: number) =>
 /** Admin titles sometimes say "Ai"; show the acronym correctly (mirrored in backend newsletter/ssr.py). */
 const fixAcronyms = (text: string) => text.replace(/\bAi\b/g, "AI");
 
+function BrochureReadMore({ content }: { content: string }) {
+  if (!content.trim()) return null;
+  return (
+    <details className="brochure-read-more">
+      <summary>Read more</summary>
+      <p>{content}</p>
+    </details>
+  );
+}
+
+function BrochureCard({ course, brochure }: { course?: CourseDefinition; brochure?: Brochure }) {
+  const image = brochure?.cover_url || (course && ((thumbnails as Record<string, string>)[course.slug] || `/assets/courses/track-${course.track}.webp`));
+  const title = fixAcronyms(course?.name || brochure?.title || brochure?.course_name || "Course");
+  const category = course?.category || brochure?.course_name || "Course";
+  const description = brochure?.description || course?.introduction || course?.summary || "";
+
+  return (
+    <AnimatedCard bare className={`brochure-card${image ? " brochure-card--cover" : ""}`}>
+      <div className={`brochure-card-main${image ? "" : " brochure-card-main--no-cover"}`}>
+        {image && (
+          <div className="brochure-cover">
+            <img
+              src={image}
+              srcSet={brochure?.cover_small_url ? `${brochure.cover_small_url} 480w, ${brochure.cover_url} 960w` : undefined}
+              sizes="(max-width: 380px) 92px, (max-width: 700px) 110px, 140px"
+              alt=""
+              width={960}
+              height={720}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
+        <div className="brochure-copy">
+          <p className="brochure-course keep-type-size">{category}</p>
+          <h2 className="keep-type-size">{title}</h2>
+          <BrochureReadMore content={description} />
+        </div>
+      </div>
+      {brochure ? (
+        <p className="brochure-meta keep-type-size">
+          <span className="brochure-tag">PDF</span>
+          <span>{size(brochure.size)}</span>
+          <span>Updated {new Date(brochure.updated_at).toLocaleDateString("en-IN")}</span>
+        </p>
+      ) : (
+        <p className="brochure-meta keep-type-size"><span className="brochure-tag brochure-tag-muted">Coming soon</span><span>Brochure not published yet</span></p>
+      )}
+      <div className="brochure-actions">
+        {brochure ? <>
+          <a className="brochure-btn brochure-download" href={brochure.download_url} download="" aria-label={`Download ${title} brochure`}>Download</a>
+          <a className="brochure-btn brochure-view" href={brochure.view_url} target="_blank" rel="noopener" aria-label={`View ${title} brochure (opens in a new tab)`}>View</a>
+        </> : course ? (
+          <Link className="brochure-btn brochure-view" to={`/courses/${course.slug}/`}>View course</Link>
+        ) : null}
+      </div>
+    </AnimatedCard>
+  );
+}
+
 export function Brochures() {
   useSeo(
     pageSeo({
@@ -49,6 +112,8 @@ export function Brochures() {
   });
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
+  const [clientReady, setClientReady] = useState(false);
+  const customCourses = useCustomCourses();
   const [embedded] = useState(() => data !== null);
   useEffect(() => {
     document.title = "Course PDF Brochures | Coding Hubs";
@@ -67,6 +132,15 @@ export function Brochures() {
       active = false;
     };
   }, [retry, embedded]);
+  useEffect(() => setClientReady(true), []);
+
+  const brochureBySlug = new Map((data ?? []).map((brochure) => [brochure.course_slug, brochure]));
+  const courses = [...COURSE_CATALOG, ...customCourses].filter((course, index, all) =>
+    all.findIndex((candidate) => candidate.slug === course.slug) === index,
+  );
+  const courseSlugs = new Set(courses.map((course) => course.slug));
+  const brochureOnly = (data ?? []).filter((brochure) => !courseSlugs.has(brochure.course_slug));
+  const courseCount = courses.length + brochureOnly.length;
   return (
     <PageFrame wide insight className="brochures-page">
       <header className="hub-head">
@@ -93,48 +167,35 @@ export function Brochures() {
           </p>
         ) : !data ? (
           <p role="status">Loading brochures…</p>
-        ) : data.length === 0 ? (
+        ) : data.length === 0 && (!clientReady || courseCount === 0) ? (
           <p className="brochure-empty">
             No course brochures are published yet.{" "}
             <Link to="/courses/">Explore our course outlines</Link> or contact
             us for details.
           </p>
         ) : (
-          // Same markup as the server page (backend newsletter/brochures.html), so nothing moves when React takes over.
-          // The cover image is optional (added in the admin panel); without one the card is text-only.
-          <Reveal stagger className="brochure-grid">
-            {data.map((b) => (
-              <AnimatedCard bare className={`brochure-card${b.cover_url ? " brochure-card--cover" : ""}`} key={b.id}>
-                {b.cover_url && (
-                  // Optional admin cover in a fixed 4:3 frame (no layout shift). Decorative: the title follows.
-                  <div className="brochure-cover">
-                    <img src={b.cover_url} srcSet={b.cover_small_url ? `${b.cover_small_url} 480w, ${b.cover_url} 960w` : undefined} sizes="(max-width: 700px) calc(100vw - 3rem), 400px" alt="" width={960} height={720} loading="lazy" decoding="async" />
-                  </div>
-                )}
-                {fixAcronyms(b.course_name) !== fixAcronyms(b.title) && (
-                  <p className="brochure-course keep-type-size">{b.course_name}</p>
-                )}
-                <h2 className="keep-type-size">{fixAcronyms(b.title)}</h2>
-                {b.description && <p className="brochure-desc">{b.description}</p>}
-                <p className="brochure-meta keep-type-size">
-                  <span className="brochure-tag">PDF</span>
-                  <span>{size(b.size)}</span>
-                  <span>Updated {new Date(b.updated_at).toLocaleDateString("en-IN")}</span>
-                </p>
-                <div className="brochure-actions">
-                  <a className="brochure-btn brochure-download" href={b.download_url} download="" aria-label="Download Brochure">
-                    Download
-                  </a>
-                  <a className="brochure-btn brochure-view" href={b.view_url} target="_blank" rel="noopener" aria-label="View Brochure (opens in a new tab)">
-                    View
-                  </a>
-                </div>
-                <Link className="brochure-more" to={`/courses/${b.course_slug}/`}>
-                  Course details →
-                </Link>
-              </AnimatedCard>
-            ))}
-          </Reveal>
+          <>
+            <p className="brochure-count" aria-live="polite">
+              Showing {clientReady ? courseCount : data.length} {clientReady ? "courses" : "published brochures"}
+              {clientReady && <> · {data.length} brochures available</>}
+            </p>
+            {!clientReady ? (
+              // Keep the first client render aligned with the server-rendered brochure list.
+              <Reveal stagger className="brochure-grid">
+                {data.map((b) => (
+                  <BrochureCard brochure={b} key={b.id} />
+                ))}
+              </Reveal>
+            ) : (
+              <Reveal stagger className="brochure-grid">
+                {courses.map((course) => {
+                  const brochure = brochureBySlug.get(course.slug);
+                  return <BrochureCard course={course} brochure={brochure} key={course.slug} />;
+                })}
+                {brochureOnly.map((brochure) => <BrochureCard brochure={brochure} key={`brochure-${brochure.id}`} />)}
+              </Reveal>
+            )}
+          </>
         )}
       </section>
       <HubPlan current="/brochures/" />
