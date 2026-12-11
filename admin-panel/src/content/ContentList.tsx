@@ -15,8 +15,6 @@ const SORTS = [
   ['title', 'Title A–Z'],
   ['status', 'Status'],
   ['-views', 'Most viewed'],
-  ['-clicks', 'Most Google search clicks'],
-  ['-impressions', 'Most Google search impressions'],
 ] as const
 
 export function ContentList({ kind }: { kind: Kind }) {
@@ -35,8 +33,6 @@ export function ContentList({ kind }: { kind: Kind }) {
   const [del, setDel] = useState<Row | null>(null)
   const [delError, setDelError] = useState('')
   const [busyId, setBusyId] = useState<number | null>(null)
-  const [gsc, setGsc] = useState<{ configured: boolean } | null>(null)
-  const [gscBusy, setGscBusy] = useState(false)
   const [stats, setStats] = useState<{ total: number; published: number; drafts: number } | null>(null)
 
   useEffect(() => {
@@ -87,24 +83,6 @@ export function ContentList({ kind }: { kind: Kind }) {
       setError(msg ? Object.values(msg).flat().join(' ') : 'That did not work. Please try again.')
     } finally {
       setBusyId(null)
-    }
-  }
-  useEffect(() => {
-    adminApi.get<{ configured: boolean }>(`/${kind}/search-console/`).then((r) => setGsc(r.data)).catch(() => setGsc(null))
-  }, [kind])
-  const refreshGoogle = async () => {
-    setGscBusy(true)
-    setNotice('')
-    setError('')
-    try {
-      const { data: r } = await adminApi.post<{ posts: number; inspected: number; never_checked: number }>(`/${kind}/search-console/`)
-      setNotice(`Google data updated: impressions/clicks refreshed for ${r.posts} ${noun}s, index status checked for ${r.inspected}${r.never_checked ? `, ${r.never_checked} still to check — click again` : ''}.`)
-      load()
-    } catch (err) {
-      const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
-      setError(detail ?? 'Could not reach Google Search Console.')
-    } finally {
-      setGscBusy(false)
     }
   }
   const toggleFeatured = async (row: Row) => {
@@ -160,9 +138,6 @@ export function ContentList({ kind }: { kind: Kind }) {
         <header className="cx-card-head">
           <h1><span className="cx-head-ico"><Icon name="posts" /></span>All {kind === 'blogs' ? 'Blog Posts' : 'Case Studies'}</h1>
           <div className="cx-head-actions">
-            {gsc?.configured && (
-              <button type="button" className="cx-btn-outline" disabled={gscBusy} onClick={() => void refreshGoogle()}>{gscBusy ? 'Refreshing Google metrics…' : 'Refresh Google metrics'}</button>
-            )}
             <Link className="cx-btn-primary" to={`/${kind}/create`}><Icon name="plus" />{kind === 'blogs' ? 'Write New Post' : 'Add New Study'}</Link>
           </div>
         </header>
@@ -206,8 +181,6 @@ export function ContentList({ kind }: { kind: Kind }) {
                   <th>Status</th>
                   <th>Featured</th>
                   <th>Views</th>
-                  <th title="Clicks from Google Search results in the last 28 days. Refresh Google metrics to update.">Search clicks (28d)</th>
-                  <th title="Impressions in Google Search results in the last 28 days. Refresh Google metrics to update.">Search impressions (28d)</th>
                   <th>Date</th>
                   <th>Actions</th>
                 </tr>
@@ -228,9 +201,7 @@ export function ContentList({ kind }: { kind: Kind }) {
                       <td>{(kind === 'blogs' ? r.category_name : r.industry) || '—'}</td>
                       <td><span className={`cx-status st-${r.status}`}>{r.status === 'published' ? '✅ ' : r.status === 'scheduled' ? '🕒 ' : r.status === 'draft' ? '📝 ' : ''}{r.status[0].toUpperCase() + r.status.slice(1)}</span></td>
                       <td>{r.is_featured ? <span className="cx-star" title="Featured">⭐</span> : <span className="cx-muted">—</span>}</td>
-                      <td className="cx-views" title="Article page views: one per visitor per post every 30 minutes (refreshes and bots excluded)">{(r.view_count ?? 0).toLocaleString('en-IN')}</td>
-                      <td className="cx-views" title="Clicks from Google Search results in the last 28 days">{(r.gsc_clicks ?? 0).toLocaleString('en-IN')}</td>
-                      <td className="cx-views" title="Impressions in Google Search results in the last 28 days">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>
+                      <td className="cx-views" title="Article page views: each visit counts; bots are excluded">{(r.view_count ?? 0).toLocaleString('en-IN')}</td>
                       <td className="cx-date">{fmtDate(r.published_at || r.updated_at)}</td>
                       <td>
                         <div className="cx-acts">

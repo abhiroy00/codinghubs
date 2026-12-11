@@ -15,11 +15,6 @@ export interface Row {
   reading_time: number
   featured_image?: string
   view_count?: number
-  gsc_status?: '' | 'indexed' | 'not_indexed'
-  gsc_coverage?: string
-  gsc_clicks?: number
-  gsc_impressions?: number
-  gsc_checked_at?: string | null
 }
 
 export interface Taxon {
