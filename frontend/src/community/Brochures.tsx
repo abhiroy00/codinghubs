@@ -104,11 +104,20 @@ export function Brochures() {
           // The cover image is optional (added in the admin panel); without one the card is text-only.
           <Reveal stagger className="brochure-grid">
             {data.map((b) => (
-              <AnimatedCard bare className="brochure-card" key={b.id}>
+              <AnimatedCard bare className={`brochure-card${b.cover_url ? " brochure-card--cover" : ""}`} key={b.id}>
                 {b.cover_url && (
-                  // Optional cover from the admin panel, in a fixed 16:9 frame (no layout shift). Decorative: the title follows.
+                  // Optional admin cover in a fixed 4:3 frame (no layout shift). Decorative: the title follows.
                   <div className="brochure-cover">
-                    <img src={b.cover_url} srcSet={`${b.cover_small_url} 480w, ${b.cover_url} 960w`} sizes="(max-width: 700px) calc(100vw - 3rem), 400px" alt="" width={960} height={540} loading="lazy" decoding="async" />
+                    <img
+                      src={b.cover_url}
+                      srcSet={b.cover_small_url ? `${b.cover_small_url} 480w, ${b.cover_url} 960w` : undefined}
+                      sizes="(max-width: 700px) calc(100vw - 3rem), 400px"
+                      alt=""
+                      width={960}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 )}
                 <p className="brochure-course">{b.course_name}</p>

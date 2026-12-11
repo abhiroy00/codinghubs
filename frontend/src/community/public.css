@@ -307,19 +307,22 @@
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid #d9e2f0;
-  border-top: 4px solid #1554d6;
+  border-top: 4px solid #153b73;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 12px 28px -18px rgba(11, 18, 32, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.brochure-card--cover {
+  padding-top: 0;
+}
 .brochure-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.06), 0 18px 36px -18px rgba(21, 84, 214, 0.35);
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.06), 0 18px 36px -18px rgba(37, 99, 235, 0.28);
 }
 .brochure-cover {
-  aspect-ratio: 16 / 9;
-  margin: -1.5rem -1.5rem 0.4rem;
+  aspect-ratio: 4 / 3;
+  margin: 0 -1.5rem 0.4rem;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
   background: #eef3fb;
@@ -329,6 +332,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 .brochure-card:hover .brochure-cover img {
@@ -336,7 +340,7 @@
 }
 .brochure-course {
   margin: 0;
-  color: #1554d6;
+  color: #153b73;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -365,8 +369,8 @@
 .brochure-tag {
   padding: 0.12rem 0.5rem;
   border-radius: 6px;
-  background: #e8f0ff;
-  color: #1554d6;
+  background: #eef3fb;
+  color: #153b73;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -383,7 +387,7 @@
   justify-content: center;
   min-height: 46px;
   padding: 0.6rem 1.1rem;
-  border: 1px solid #1554d6;
+  border: 1px solid #153b73;
   border-radius: 10px;
   font: 600 0.95rem var(--f-body, system-ui);
   text-decoration: none;
@@ -395,25 +399,30 @@
 }
 .community .brochure-download {
   flex: 1.4 1 0;
-  background: #1554d6;
+  background: #153b73;
   color: #fff;
 }
 .community .brochure-download:hover {
-  background: #0f43b0;
+  background: #2563eb;
 }
 .community .brochure-view {
   flex: 1 1 0;
   min-width: 4.75rem;
   background: #fff;
-  color: #1554d6;
+  color: #153b73;
 }
 .community .brochure-view:hover {
-  background: #eef4ff;
+  background: #eef3fb;
 }
 .community .brochure-more {
   align-self: flex-start;
   font-size: 0.92rem;
   font-weight: 500;
+}
+.community .brochure-btn:focus-visible,
+.community .brochure-more:focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 3px;
 }
 .brochure-empty {
   margin-block: 2rem 3rem;
@@ -427,8 +436,11 @@
   .brochure-card {
     padding: 1.15rem;
   }
+  .brochure-card--cover {
+    padding-top: 0;
+  }
   .brochure-cover {
-    margin: -1.15rem -1.15rem 0.3rem;
+    margin: 0 -1.15rem 0.3rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
