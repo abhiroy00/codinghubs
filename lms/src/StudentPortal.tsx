@@ -16,10 +16,12 @@ import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
 import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './course-links'
 import { StudentDiscussions } from './DoubtDiscussion'
+import { LearningAnalyticsPage } from './LearningAnalytics'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 import './dashboard-home.css'
 import './portal-pages.css'
+import './analytics.css'
 
 const InstituteCertificates = lazy(() => import('../../frontend/src/pages/Certificates').then(m => ({ default: m.Certificates })))
 
@@ -348,6 +350,7 @@ const navigation: { heading: string; items: NavItem[] }[] = [
   { heading: 'Learn', items: [
     { label: 'Dashboard', to: '/lms/', icon: 'home' },
     { label: 'My courses', to: '/lms/my-learning', icon: 'book' },
+    { label: 'Learning analytics', to: '/lms/analytics', icon: 'chart' },
     { label: 'My Learning Notebook', to: '/lms/notebook', icon: 'book' },
     { label: 'Saved bookmarks', to: '/lms/bookmarks', icon: 'bookmark' },
     { label: 'Explore courses', to: '/lms/catalog', icon: 'compass' },
@@ -462,6 +465,7 @@ export function StudentPortal() {
       <Routes>
         <Route index element={<DashboardHome user={user} dashboard={dashboard} />} />
         <Route path="my-learning" element={<main><MyLearning dashboard={dashboard} /></main>} />
+        <Route path="analytics" element={<LearningAnalyticsPage />} />
         <Route path="notebook" element={<MyLearningNotebook />} />
         <Route path="bookmarks" element={<SavedVideoBookmarks />} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />

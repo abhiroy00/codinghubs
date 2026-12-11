@@ -11,6 +11,7 @@ from .video_series import PublicVideoSeriesView, VideoProgressView, VideoSeriesV
 from .video_workspace import (VideoBookmarkCollectionView, VideoBookmarkDetailView, VideoBookmarksView,
                               VideoCourseResourcesView, VideoNoteCollectionView, VideoNoteDetailView, VideoNotesView)
 from .lesson_resources import LessonResourceDownloadView, LessonResourceListView
+from .analytics import StudentLearningAnalyticsView
 from rest_framework.routers import SimpleRouter
 from .research import ClaimViewSet, SourceViewSet
 
@@ -48,6 +49,7 @@ urlpatterns = [
     path('video-bookmarks/<int:pk>/', VideoBookmarkDetailView.as_view(), name='video-bookmark-detail'),
     path('courses/<slug:course_slug>/video-resources/', VideoCourseResourcesView.as_view(), name='video-course-resources'),
     path('summary/', LearningSummaryView.as_view()),
+    path('analytics/', StudentLearningAnalyticsView.as_view(), name='student-learning-analytics'),
     path('concepts/<slug:slug>/submissions/', SubmissionsView.as_view()),
     path('concepts/<slug:slug>/quiz-attempts/', QuizHistoryView.as_view()),
     path('curriculum/', CurriculumView.as_view()),

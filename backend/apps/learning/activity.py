@@ -8,16 +8,22 @@ from django.utils import timezone
 from .models import LearningDay
 
 
-def record_learning(user):
-    """Count one learning action for today (local time). Safe to call from concurrent requests."""
+def record_learning(user, *, study_seconds=0, lessons_completed=0):
+    """Record meaningful learner activity for today (local time), atomically."""
     today = timezone.localdate()
-    if LearningDay.objects.filter(user=user, day=today).update(actions=F('actions') + 1):
+    increments = {'actions': F('actions') + 1}
+    if study_seconds:
+        increments['study_seconds'] = F('study_seconds') + study_seconds
+    if lessons_completed:
+        increments['lessons_completed'] = F('lessons_completed') + lessons_completed
+    if LearningDay.objects.filter(user=user, day=today).update(**increments):
         return
     try:
         with transaction.atomic():
-            LearningDay.objects.create(user=user, day=today)
+            LearningDay.objects.create(user=user, day=today, study_seconds=study_seconds,
+                                       lessons_completed=lessons_completed)
     except IntegrityError:
-        LearningDay.objects.filter(user=user, day=today).update(actions=F('actions') + 1)
+        LearningDay.objects.filter(user=user, day=today).update(**increments)
 
 
 def streaks(days, today):

@@ -6,6 +6,7 @@ import { plural, UpcomingWork, WeeklyGoal, type Dashboard } from './Dashboard'
 import { clock, type Series } from './VideoSeries'
 import { CourseArtwork, courseImage, PortalIcon, type IconName } from './portal-visuals'
 import { RequestStatus, usePortalData } from './portal-data'
+import { AnalyticsPreview } from './LearningAnalytics'
 
 const today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -130,6 +131,8 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
       <Stat icon="clock" tone="navy" value={hours !== undefined ? `${hours} h` : undefined} label="Video learning time" />
       <Stat icon="flame" tone="amber" value={data ? plural(data.streak.current, 'day') : undefined} label="Learning streak" />
     </dl>
+
+    <AnalyticsPreview />
 
     {data && <div className="lp-dash-secondary">
       <WeeklyGoal key={data.goal.days_per_week} goal={data.goal} streak={data.streak} onSaved={dashboard.retry} />

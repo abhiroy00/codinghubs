@@ -466,6 +466,8 @@ class LearningDay(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='learning_days')
     day = models.DateField()
     actions = models.PositiveIntegerField(default=1)
+    study_seconds = models.PositiveIntegerField(default=0)
+    lessons_completed = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
         ordering = ['-day']

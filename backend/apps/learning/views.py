@@ -216,13 +216,15 @@ class ProgressView(PrivateLearningView):
             if created:
                 transaction.set_rollback(True)
             return Response({'detail': 'Account notes changed. Refresh before syncing this draft.'}, status=409)
+        was_completed = p.version == concept.version and len(set(p.parts)) == 4 and p.best_score >= 80
         if p.version != concept.version:
             p.parts, p.best_score = [], 0
         p.version = concept.version
         for k, v in data.items():
             setattr(p, k, list(dict.fromkeys(v)) if k == 'parts' else v)
         p.save()
-        record_learning(request.user)
+        is_completed = len(set(p.parts)) == 4 and p.best_score >= 80
+        record_learning(request.user, lessons_completed=int(is_completed and not was_completed))
         return Response(progress_data(p))
 
 
@@ -244,10 +246,12 @@ class QuizView(PrivateLearningView):
                                    answers=answers, score=score, question_count=len(quiz), correct_count=sum(correct))
         p, _ = Progress.objects.get_or_create(user=request.user, concept=concept)
         p = Progress.objects.select_for_update().get(pk=p.pk)
+        was_completed = p.version == concept.version and len(set(p.parts)) == 4 and p.best_score >= 80
         if p.version != concept.version:
             p.parts, p.best_score = [], 0
         p.version = concept.version
         p.best_score = max(p.best_score, score)
         p.save()
-        record_learning(request.user)
+        is_completed = len(set(p.parts)) == 4 and p.best_score >= 80
+        record_learning(request.user, lessons_completed=int(is_completed and not was_completed))
         return Response({'score': score, 'feedback': [{'correct': c, 'explanation': q['explanation']} for c, q in zip(correct, quiz)], 'progress': progress_data(p)})
