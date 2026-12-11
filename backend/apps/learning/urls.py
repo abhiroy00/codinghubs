@@ -4,7 +4,9 @@ from .assessments import LearningSummaryView, QuizHistoryView, SubmissionsView
 from .documents import DocumentsView, DocumentDetailView, DocumentDownloadView
 from .mentor import LessonMentorView
 from .banners import LearningBannerView
-from .doubts import DoubtDetailView, DoubtReviewQueueView, LessonDoubtsView
+from .doubts import (DiscussionsView, DoubtDetailView, DoubtMessageDetailView, DoubtMessagePinView,
+                     DoubtMessageVoteView, DoubtNotificationListView, DoubtReviewQueueView,
+                     DoubtThreadMessagesView, LessonDoubtsView)
 from .video_series import PublicVideoSeriesView, VideoProgressView, VideoSeriesView
 from .video_workspace import (VideoBookmarkCollectionView, VideoBookmarkDetailView, VideoBookmarksView,
                               VideoCourseResourcesView, VideoNoteCollectionView, VideoNoteDetailView, VideoNotesView)
@@ -18,7 +20,14 @@ router.register('research/claims', ClaimViewSet)
 urlpatterns = [
     path('banners/', LearningBannerView.as_view(), name='learning-banners'),
     path('doubts/review/', DoubtReviewQueueView.as_view(), name='lesson-doubt-review'),
+    path('discussions/', DiscussionsView.as_view(), name='learning-discussions'),
+    path('doubt-notifications/', DoubtNotificationListView.as_view(), name='learning-doubt-notifications'),
+    path('doubt-notifications/<int:notification_id>/read/', DoubtNotificationListView.as_view(), name='learning-doubt-notification-read'),
+    path('doubts/<uuid:pk>/messages/', DoubtThreadMessagesView.as_view(), name='lesson-doubt-messages'),
     path('doubts/<uuid:pk>/', DoubtDetailView.as_view(), name='lesson-doubt-detail'),
+    path('doubt-messages/<int:pk>/', DoubtMessageDetailView.as_view(), name='lesson-doubt-message-detail'),
+    path('doubt-messages/<int:pk>/pin/', DoubtMessagePinView.as_view(), name='lesson-doubt-message-pin'),
+    path('doubt-messages/<int:pk>/vote/', DoubtMessageVoteView.as_view(), name='lesson-doubt-message-vote'),
     path('concepts/<slug:slug>/doubts/', LessonDoubtsView.as_view(), name='lesson-doubts'),
     path('release/', DeploymentStatusView.as_view(), name='learning-release'),
     path('documents/', DocumentsView.as_view()),

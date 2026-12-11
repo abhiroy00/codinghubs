@@ -15,6 +15,7 @@ import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
 import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './course-links'
+import { EducatorDoubtInbox, StudentDiscussions } from './DoubtDiscussion'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 import './dashboard-home.css'
@@ -351,6 +352,7 @@ const navigation: { heading: string; items: NavItem[] }[] = [
     { label: 'Saved bookmarks', to: '/lms/bookmarks', icon: 'bookmark' },
     { label: 'Explore courses', to: '/lms/catalog', icon: 'compass' },
     { label: 'Live classes', to: '/lms/classes', icon: 'calendar' },
+    { label: 'Doubts & discussion', to: '/lms/discussions', icon: 'book' },
   ] },
   { heading: 'Career', items: [
     { label: 'Certificates', to: '/lms/certificates', icon: 'award' },
@@ -377,12 +379,19 @@ function NotificationMenu({ unread }: { unread: number }) {
 
 function NotificationList() {
   const notices = usePortalData<Inbox>('/lms/v1/notifications/')
+  const doubtNotices = usePortalData<Page<{ id: number; kind: string; title: string; lesson: string; doubt_id: string; created_at: string; read_at: string | null }>>('/learning/doubt-notifications/')
+  const { user } = useAuth()
+  const combined = [
+    ...(notices.data?.results ?? []).map(notice => ({ key: `class-${notice.id}`, title: notice.title, at: notice.starts_at, read: !!notice.read_at, to: '/lms/classes' })),
+    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `${user?.can_review_doubts ? '/lms/educator/doubts' : '/lms/discussions'}?doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
+  ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5)
   return <div className="lp-account-menu lp-notice-list">
     <strong>Notifications</strong>
     <RequestStatus {...notices} />
-    {notices.data && (notices.data.results.length ? notices.data.results.slice(0, 3).map(notice =>
-      <Link key={notice.id} to="/lms/classes">{notice.title}{!notice.read_at && <small>Unread</small>}</Link>,
-    ) : <p>No class notifications yet.</p>)}
+    <RequestStatus {...doubtNotices} />
+    {combined.length ? combined.map(notice => <Link key={notice.key} to={notice.to} onClick={() => {
+      if ('id' in notice) void api.post(`/learning/doubt-notifications/${notice.id}/read/`)
+    }}>{notice.title}{!notice.read && <small>Unread</small>}</Link>) : <p>No notifications yet.</p>}
     <Link to="/lms/classes">View classes and notifications</Link>
   </div>
 }
@@ -421,6 +430,7 @@ export function StudentPortal() {
             <PortalIcon name={item.icon} /><span>{item.label}</span>
           </NavLink>)}
         </div>)}
+        {user.can_review_doubts && <div className="lp-nav-group"><p className="lp-nav-heading">Educator</p><NavLink to="/lms/educator/doubts" title={collapsed ? 'Doubt inbox' : undefined} onClick={() => setDrawer(false)}><PortalIcon name="book" /><span>Doubt inbox</span></NavLink></div>}
         <div className="lp-nav-group lp-nav-bottom">
           <NavLink to="/lms/profile" title={collapsed ? 'Profile' : undefined} onClick={() => setDrawer(false)}>
             <PortalIcon name="user" /><span>Profile & settings</span></NavLink>
@@ -457,6 +467,8 @@ export function StudentPortal() {
         <Route path="bookmarks" element={<SavedVideoBookmarks />} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
         <Route path="classes" element={<main><LiveClasses /></main>} />
+        <Route path="discussions" element={<StudentDiscussions />} />
+        <Route path="educator/doubts" element={user.can_review_doubts ? <EducatorDoubtInbox /> : <main className="lp-page"><h1>Page unavailable</h1><Link to="/lms/">Back to dashboard</Link></main>} />
         <Route path="payments" element={<main><Payments /></main>} />
         <Route path="certificates" element={<main><Certificates /></main>} />
         <Route path="profile" element={<main><ProfileScreen /></main>} />

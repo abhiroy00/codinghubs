@@ -12,7 +12,8 @@ from apps.accounts.roles import EDUCATORS_GROUP
 from apps.batches.models import Batch, BatchMembership
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
-from .models import Chapter, Concept, LearningCourse, LessonDoubt, DoubtReply, Module
+from .models import (Chapter, Concept, DoubtMessage, DoubtMessageVote, LearningCourse,
+                     LearningNotification, LessonDoubt, DoubtReply, Module)
 
 
 class LessonDoubtTests(TestCase):
@@ -192,3 +193,59 @@ class LessonDoubtTests(TestCase):
             self.assertEqual(stale.status_code, 200)
             self.assertContains(stale, 'another reviewer')
             self.assertEqual(DoubtReply.objects.count(), 1)
+
+    def test_private_and_public_discussion_threads_followups_votes_pins_and_notices(self):
+        self.auth()
+        private = self.ask(title='Private question', visibility='private')
+        self.assertEqual(private.status_code, 201)
+        private_id = private.json()['id']
+        self.assertEqual(DoubtMessage.objects.filter(doubt_id=private_id).count(), 1)
+        self.assertEqual(LearningNotification.objects.filter(recipient=self.teacher).count(), 1)
+
+        self.auth(self.other)
+        self.assertEqual(self.api.get('/api/learning/discussions/').json()['count'], 0)
+        self.assertEqual(self.api.get(f'/api/learning/doubts/{private_id}/messages/').status_code, 404)
+        self.auth()
+        self.assertEqual(self.api.post(f'/api/learning/doubts/{private_id}/messages/', {'body': 'I tried the example and still need help.'}, format='json').status_code, 201)
+        self.assertEqual(LearningNotification.objects.filter(recipient=self.teacher).count(), 2)
+
+        self.auth(self.teacher)
+        answer = self.answer(private_id)
+        self.assertEqual(answer.status_code, 200)
+        self.assertEqual(LearningNotification.objects.filter(recipient=self.learner).count(), 1)
+        messages = self.api.get(f'/api/learning/doubts/{private_id}/messages/').json()['results']
+        official = next(message for message in messages if message['author_role'] == 'educator')
+        pinned = self.api.post(f"/api/learning/doubt-messages/{official['id']}/pin/", {'is_pinned': True}, format='json')
+        self.assertEqual(pinned.status_code, 200)
+        self.assertTrue(pinned.json()['is_pinned'])
+        self.auth()
+        vote_path = f"/api/learning/doubt-messages/{official['id']}/vote/"
+        self.assertEqual(self.api.post(vote_path).status_code, 200)
+        self.assertEqual(self.api.post(vote_path).json()['helpful_count'], 1)
+        self.assertEqual(DoubtMessageVote.objects.filter(message_id=official['id']).count(), 1)
+
+        public = self.ask(title='Public question', visibility='public')
+        self.assertEqual(public.status_code, 201)
+        self.auth(self.other)
+        visible = self.api.get('/api/learning/discussions/').json()
+        self.assertEqual(visible['count'], 1)
+        self.assertEqual(visible['results'][0]['id'], public.json()['id'])
+        self.assertEqual(self.api.get(f"/api/learning/doubts/{private_id}/").status_code, 404)
+
+    def test_educator_inbox_filters_and_notification_read_scope(self):
+        self.auth()
+        created = self.ask(title='Filterable question')
+        doubt_id = created.json()['id']
+        self.auth(self.other_teacher)
+        self.assertEqual(self.api.get('/api/learning/doubts/review/').json()['count'], 0)
+        self.assertEqual(self.api.get('/api/learning/doubt-notifications/').json()['count'], 0)
+        self.auth(self.teacher)
+        queue = self.api.get('/api/learning/doubts/review/?q=Filterable&status=open&course=doubt-course&lesson=doubt-first')
+        self.assertEqual(queue.status_code, 200)
+        self.assertEqual(queue.json()['count'], 1)
+        notice = self.api.get('/api/learning/doubt-notifications/').json()['results'][0]
+        self.assertEqual(self.api.post(f"/api/learning/doubt-notifications/{notice['id']}/read/").status_code, 204)
+        self.assertIsNotNone(LearningNotification.objects.get(pk=notice['id']).read_at)
+        self.auth(self.other)
+        self.assertEqual(self.api.post(f"/api/learning/doubt-notifications/{notice['id']}/read/").status_code, 404)
+        self.assertEqual(self.api.get(f'/api/learning/doubts/{doubt_id}/messages/').status_code, 404)
