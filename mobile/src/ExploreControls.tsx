@@ -11,10 +11,11 @@ export function ExploreChip({ label, active, onPress }: { label: string; active:
 export function ExploreLoading() {
   return <View accessibilityLabel="Loading courses" accessibilityState={{ busy: true }} style={{ gap: 8 }}>
     {[0, 1, 2].map(item => <View key={item} style={s.loadingCard} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[s.placeholder, { width: 48, height: 48 }]} />
-      <View style={{ flex: 1, gap: 8 }}>
-        <View style={[s.placeholder, { width: '75%', height: 16 }]} />
-        <View style={[s.placeholder, { width: '55%', height: 12 }]} />
+      <View style={[s.placeholder, s.loadingCover]} />
+      <View style={s.loadingBody}>
+        <View style={[s.placeholder, { width: '68%', height: 16 }]} />
+        <View style={[s.placeholder, { width: '88%', height: 12 }]} />
+        <View style={[s.placeholder, { width: '48%', height: 12 }]} />
       </View>
     </View>)}
   </View>
@@ -27,8 +28,8 @@ const s = StyleSheet.create({
   active: { backgroundColor: colors.blue, borderColor: colors.blue },
   label: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.brand },
   activeLabel: { color: colors.onPrimary },
-  loadingCard: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 80, padding: 12,
-    borderRadius: 12, backgroundColor: colors.surface,
-    shadowColor: colors.brand, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  loadingCard: { borderRadius: 12, overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  loadingCover: { width: '100%', aspectRatio: 4 / 3, borderRadius: 0 },
+  loadingBody: { padding: 14, gap: 8 },
   placeholder: { backgroundColor: colors.blueTint, borderRadius: 6 },
 })

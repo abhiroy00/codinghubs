@@ -1,6 +1,6 @@
 import type { Course } from './learning'
 
-export type ExploreCollection = 'all' | 'video' | 'written' | 'ready'
+export type ExploreCollection = 'all' | 'video' | 'written' | 'ready' | 'saved'
 export type ExploreSort = 'suggested' | 'lessons' | 'title'
 export interface ExploreFilters {
   search: string
@@ -18,12 +18,13 @@ export const hasPublishedContent = (course: Course) => course.video_count > 0 ||
 export const readyToLearn = (course: Course) => hasPublishedContent(course) && (course.can_study ?? !course.requires_enrollment)
 
 /** Derive discovery results from the same published catalog and server access decision. */
-export function exploreCourses(courses: Course[], filters: ExploreFilters) {
+export function exploreCourses(courses: Course[], filters: ExploreFilters, savedSlugs: ReadonlySet<string> = new Set()) {
   const words = filters.search.trim().toLocaleLowerCase('en-IN').split(/\s+/).filter(Boolean)
   return courses.filter(course => {
     const text = [course.title, course.summary, course.category, course.level, ...course.skills].join(' ').toLocaleLowerCase('en-IN')
     return (!filters.category || course.category === filters.category)
       && (!filters.level || course.level === filters.level)
+      && (filters.collection !== 'saved' || savedSlugs.has(course.slug))
       && words.every(word => text.includes(word))
       && (filters.collection !== 'video' || course.video_count > 0)
       && (filters.collection !== 'written' || course.published_count > 0)

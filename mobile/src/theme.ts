@@ -18,7 +18,7 @@ export const iconCodes = {
   workspace_premium: 0xe7af, credit_card: 0xe870, logout: 0xe9ba, cloud: 0xe2bd, favorite: 0xe87d,
   auto_awesome: 0xe65f, check_circle: 0xe86c, local_fire_department: 0xef55, north_east: 0xf1e1,
   bolt: 0xea0b, code: 0xe86f, download: 0xf090, schedule: 0xe8b5, tune: 0xe429, lock: 0xe897,
-  memory: 0xe322, layers: 0xe53b,
+  memory: 0xe322, layers: 0xe53b, bookmark: 0xe866, bookmark_border: 0xe867,
 } as const
 export type IconName = keyof typeof iconCodes
 

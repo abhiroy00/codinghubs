@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { CourseCover } from '../../../src/CourseCover'
 import { CoursePath } from '../../../src/CoursePath'
 import { canWatchCourse, courseContentLabel } from '../../../src/course-navigation'
@@ -11,7 +11,7 @@ import { ResourceLink } from '../../../src/LessonPartContent'
 import { nextPractice, publishedLessons } from '../../../src/learning-workspace'
 import { WorkspaceTabs } from '../../../src/WorkspaceTabs'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
-import { Button, Screen, Status, styles } from '../../../src/ui'
+import { Button, Screen, Status, colors, styles } from '../../../src/ui'
 
 const sections = [{ value: 'path' as const, label: 'Learning path' }, { value: 'about' as const, label: 'About' }, { value: 'resources' as const, label: 'Resources' }]
 
@@ -30,7 +30,7 @@ export default function CourseOverview() {
   return <Screen>
     <Status pending={catalogQuery.isPending} error={catalogQuery.error} retry={() => void catalogQuery.refetch()} />
     {current ? <>
-      <View style={{ borderRadius: 16, overflow: 'hidden' }}><CourseCover course={current} /></View>
+      <View style={s.coverFrame}><CourseCover course={current} imageFit="contain" /></View>
       <Text style={styles.muted}>{current.category} · {current.level}</Text>
       <Text style={[styles.title, { fontSize: 26, lineHeight: 33 }]} accessibilityRole="header">{current.title}</Text>
       <Text style={styles.muted}>{courseContentLabel(current)}</Text>
@@ -64,3 +64,7 @@ export default function CourseOverview() {
     </> : !catalogQuery.isPending && !catalogQuery.error && <Text style={styles.muted}>This course is unavailable.</Text>}
   </Screen>
 }
+
+const s = StyleSheet.create({
+  coverFrame: { overflow: 'hidden', borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+})
