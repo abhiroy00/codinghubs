@@ -18,10 +18,10 @@ export function SearchIcon() {
   )
 }
 
-export function PageFrame({ children, wide = false, reading = false, insight = false }: { children: ReactNode; wide?: boolean; reading?: boolean; insight?: boolean }) {
+export function PageFrame({ children, wide = false, reading = false, insight = false, className = '' }: { children: ReactNode; wide?: boolean; reading?: boolean; insight?: boolean; className?: string }) {
   useScopedStylesheet([FS_CSS])
   return (
-    <div className={`fs-page${reading ? ' bl-reading-page' : ''}${insight ? ' ins-page' : ''}`}>
+    <div className={`fs-page${reading ? ' bl-reading-page' : ''}${insight ? ' ins-page' : ''}${className ? ` ${className}` : ''}`}>
       <FsHeader />
       <main id="main" className={reading ? 'bl-main bl-reading-main' : `wrap bl-main${wide ? ' bl-wide-main' : ''}`}>
         {children}

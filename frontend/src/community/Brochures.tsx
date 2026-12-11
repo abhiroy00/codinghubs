@@ -68,7 +68,7 @@ export function Brochures() {
     };
   }, [retry, embedded]);
   return (
-    <PageFrame wide insight>
+    <PageFrame wide insight className="brochures-page">
       <header className="hub-head">
         <p className="ins-kicker">Explore · Course PDFs</p>
         <h1>
@@ -79,7 +79,7 @@ export function Brochures() {
           required.
         </p>
       </header>
-      <div className="hub-layout">
+      <div className="hub-layout brochure-layout">
       <section className="hub-main community" aria-label="Brochures">
         {error ? (
           <p role="alert">

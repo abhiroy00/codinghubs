@@ -294,9 +294,16 @@
 .interview-topic-nav nav{max-height:calc(100dvh - 130px);overflow-y:auto;padding-right:.5rem}.community-article > section{margin-top:2rem}
 
 /* ---------- Course brochures (Brochures.tsx and backend newsletter/brochures.html share this markup) ---------- */
+.fs-page.brochures-page > .bl-wide-main { max-width: 1440px; }
+.fs-page.brochures-page .brochure-layout {
+  grid-template-columns: 270px minmax(0, 1fr);
+  grid-template-areas: "plan main";
+  grid-template-rows: auto;
+}
+.fs-page.brochures-page .hub-plan { position: sticky; top: 96px; }
 .brochure-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-block: 0;
 }
@@ -322,16 +329,18 @@
 }
 .brochure-cover {
   aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
   margin: 0 -1.5rem 0.4rem;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
-  background: #eef3fb;
+  background: #eaf1fb;
 }
 .brochure-cover img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.35s ease;
 }
 .brochure-card:hover .brochure-cover img {
@@ -351,7 +360,7 @@
 }
 .brochure-card h2 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -440,6 +449,19 @@
   .brochure-cover {
     margin: 0 -1.15rem 0.3rem;
   }
+}
+@media (max-width: 1180px) {
+  .brochure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .fs-page.brochures-page .brochure-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "plan" "main";
+  }
+  .fs-page.brochures-page .hub-plan { position: static; }
+}
+@media (max-width: 639px) {
+  .brochure-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .brochure-card,
