@@ -1,43 +1,98 @@
 import { expect, test } from '@playwright/test'
 
-test('subject cards open complete notes, topic search and shareable selections', async ({ page }) => {
+test('library, topic grid, search and reader work together with shareable selections', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/notes/')
-  await expect(page.getByRole('heading', { name: 'Free Programming & AI Notes Library' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Free Programming & AI Notes Library' })).toBeVisible()
   await expect(page.locator('.nt-card')).toHaveCount(7)
   await expect(page.getByText('1,078 learning notes', { exact: true })).toBeVisible()
   await page.getByRole('searchbox', { name: 'Search notebooks' }).fill('Python')
   await expect(page.locator('#subject-python')).toBeVisible()
   await page.locator('#subject-python').click()
   await expect(page).toHaveURL(/\/notes\/python\/$/)
-  await expect(page.locator('.nt-workspace')).toHaveCSS('animation-name', 'ntOpen')
-  await page.getByRole('searchbox', { name: 'Search topics' }).fill('History')
-  await expect(page.locator('.nt-topic-list a')).toHaveCount(1)
-  await page.locator('.nt-topic-list').getByRole('link', { name: /History of Python/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Python Notes' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Explore Python Topics' })).toBeVisible()
+  await expect(page.locator('.nt-topic-card')).toHaveCount(15)
+
+  // Grid filter with its empty state.
+  await page.getByRole('searchbox', { name: 'Search topics' }).fill('no-such-topic')
+  await expect(page.getByRole('heading', { name: 'No topics match “no-such-topic”.' })).toBeVisible()
+  await page.getByRole('button', { name: 'Clear search', exact: true }).click()
+  await expect(page.locator('.nt-topic-card')).toHaveCount(15)
+
+  // Hero search opens the best match with Enter.
+  const search = page.getByRole('combobox', { name: 'Search Python topics' })
+  await search.fill('history')
+  await expect(page.getByRole('option')).toHaveCount(1)
+  await search.press('Enter')
   await expect(page).toHaveURL(/topic=history-of-python/)
+  await expect(page.getByRole('heading', { level: 1, name: 'History of Python' })).toBeVisible()
   await expect(page.locator('.nt-article-body')).toContainText('Guido van Rossum')
   await expect(page.locator('.nt-article-body table')).toBeVisible()
   await page.reload()
   await expect(page.locator('.nt-article-body')).toContainText('Guido van Rossum')
-  await page.getByRole('searchbox', { name: 'Search topics' }).fill('no-such-topic')
-  await expect(page.getByText('No topics found.', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Clear search', exact: true }).click()
-  await expect(page.locator('.nt-topic-list a')).toHaveCount(15)
-  await page.locator('.nt-topic-list').getByRole('link', { name: /Functions in Python/ }).click()
-  await expect(page.locator('.nt-article-body pre')).not.toHaveCount(0)
-  await expect(page.locator('.nt-article-body')).toContainText('def ')
-  await page.getByRole('searchbox', { name: 'Search topics' }).focus()
-  await page.keyboard.press('Escape')
-  await expect(page).toHaveURL(/\/notes\/#subject-python$/)
-  await expect(page.locator('#subject-python')).toBeFocused()
+
+  // Sidebar search and navigation.
+  const nav = page.locator('.nt-doc-nav')
+  await nav.getByRole('searchbox', { name: 'Search topics' }).fill('no-such-topic')
+  await expect(nav.getByText('No topics found.', { exact: true })).toBeVisible()
+  await nav.getByRole('button', { name: 'Clear search', exact: true }).click()
+  await expect(nav.locator('.nt-nav-list a')).toHaveCount(15)
+  await nav.getByRole('link', { name: /Functions in Python/ }).click()
+  await expect(nav.getByRole('link', { name: /Functions in Python/ })).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('.nt-article-body .nt-code pre')).not.toHaveCount(0)
+  await expect(page.locator('.nt-article-body .nt-code-lang').first()).toHaveText('Python')
+  await expect(page.locator('.nt-article-body .tk-keyword', { hasText: 'def' }).first()).toBeVisible()
+
+  // The table of contents jumps to a section and marks it.
+  const section = page.locator('.nt-doc-toc .nt-toc-list a').nth(2)
+  await section.click()
+  await expect(section).toHaveAttribute('aria-current', 'location')
+  await expect(page).toHaveURL(/topic=functions-in-python#/)
+
+  // Copy code.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  const copy = page.locator('.nt-code-copy').first()
+  await copy.click()
+  await expect(copy).toHaveText('Copied')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('def ')
+
+  // Next note, then back to the grid through the breadcrumb.
+  await page.getByRole('link', { name: /Next.*List in Python/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'List in Python' })).toBeVisible()
+  await page.locator('.nt-doc-main .nt-crumbs').getByRole('link', { name: 'Python', exact: true }).click()
+  await expect(page).toHaveURL(/\/notes\/python\/$/)
+  await expect(page.locator('.nt-topic-card')).toHaveCount(15)
   expect(errors).toEqual([])
 })
 
-test('all seven notebooks expose their published articles', async ({ page }) => {
+test('library search finds topics across every notebook from the keyboard', async ({ page }) => {
+  await page.goto('/notes/')
+  const search = page.getByRole('combobox', { name: 'Search all notes' })
+  await expect(search).toBeVisible()
+  await page.keyboard.press('/')
+  await expect(search).toBeFocused()
+  await search.fill('full outer join')
+  await expect(page.getByRole('option').first()).toContainText('SQL notes')
+  await search.press('Escape')
+  await expect(page.getByRole('listbox', { name: 'Matching topics' })).toBeHidden()
+  await search.press('ArrowDown')
+  await search.press('Enter')
+  await expect(page).toHaveURL(/\/notes\/sql\/\?topic=full-outer-join$/)
+  await expect(page.locator('.nt-article-body .nt-code-lang').first()).toHaveText('SQL')
+})
+
+test('all seven notebooks list their topics and open their articles', async ({ page }) => {
   for (const [slug, count] of [['python', 15], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153]] as const) {
     await page.goto(`/notes/${slug}/`)
-    await expect(page.locator('.nt-topic-list a')).toHaveCount(count)
+    if (count > 24) {
+      await expect(page.locator('.nt-topic-card')).toHaveCount(24)
+      await page.getByRole('button', { name: `Show all ${count} topics` }).click()
+    }
+    await expect(page.locator('.nt-topic-card')).toHaveCount(count)
+    await page.locator('.nt-topic-card').first().click()
+    await expect(page.locator('.nt-doc-nav .nt-nav-list a')).toHaveCount(count)
     await expect(page.locator('.nt-article-body')).toBeVisible()
     expect((await page.locator('.nt-article-body').innerText()).length).toBeGreaterThan(40)
   }
@@ -56,21 +111,34 @@ test('reader recovers from a failed content request and handles an unknown topic
   await expect(page.locator('.nt-article-body')).toContainText('Guido van Rossum')
   await page.goto('/notes/python/?topic=missing-note')
   await expect(page.getByRole('heading', { name: 'That topic isn’t in this notebook.' })).toBeVisible()
-  await page.getByRole('button', { name: 'Open the first note' }).click()
+  await page.getByRole('link', { name: 'Open the first note' }).click()
   await expect(page.locator('.nt-article-body')).toBeVisible()
 })
 
 test('notes and the redesigned demo fit mobile, tablet and desktop', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const width of [320, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('/notes/')
     await expect(page.locator('.nt-card')).toHaveCount(7)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.goto('/notes/python/')
+    await expect(page.locator('.nt-topic-card')).toHaveCount(15)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.goto('/notes/python/?topic=history-of-python')
     await expect(page.locator('.nt-article-body')).toBeVisible()
-    await expect(page.locator('.nt-workspace')).toHaveCSS('animation-name', 'none')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    if (width < 1024) {
+      await expect(page.locator('.nt-doc-nav')).toBeHidden()
+      await page.getByRole('button', { name: 'Topics' }).click()
+      const drawer = page.getByRole('dialog', { name: 'Python topics' })
+      await drawer.getByRole('link', { name: /Loops in Python/ }).click()
+      await expect(drawer).toBeHidden()
+      await expect(page.getByRole('heading', { level: 1, name: 'Loops in Python' })).toBeVisible()
+    } else {
+      await expect(page.locator('.nt-doc-nav')).toBeVisible()
+    }
+    await expect(page.locator('.nt-doc-toc')).toBeVisible({ visible: width >= 1280 })
     await page.locator('.site-header').getByRole('button', { name: 'Book Free Demo', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: 'Free demo registration' })
     await expect(dialog).toHaveClass(/rp-consultation/)
