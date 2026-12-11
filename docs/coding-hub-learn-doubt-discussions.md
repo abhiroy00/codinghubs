@@ -1,11 +1,11 @@
 # LMS doubt and discussion workflow
 
-The student LMS includes a Doubts & Discussion workspace and a lesson-scoped link. Questions default to private and can be made public explicitly. Private threads are visible to their learner and authorized educators; public threads are visible only to learners who can access that published lesson. Educator inbox scope follows the existing course and batch assignment rules.
+The student LMS includes a Doubts & Discussion workspace and a lesson-scoped link. LMS questions are public lesson discussions, with no privacy dropdown. Any signed-in learner who can access that published lesson may add a reply. Existing private questions remain visible only to their learner and authorized educators. Educators answer from the Coding Hub admin panel's **Educator → Doubt discussions** workspace; its queue follows existing course and batch assignment rules. The API keeps private as its default for older clients, including mobile.
 
 ## Web routes
 
 - `/lms/discussions` — learner's private threads and accessible public discussions, with search, status, course and lesson filters.
-- `/lms/educator/doubts` — assignment-scoped educator inbox, filters and reply/edit controls.
+- `/admin-panel/educator/doubts` — assignment-scoped educator inbox, filters, replies and answer history.
 - Lesson pages inside `/lms/learn/` link to the discussion workspace with the course and lesson preselected.
 
 Educator navigation is conditional on the read-only `can_review_doubts` field from the signed-in profile. Every read and write remains permission-checked by Django; hiding a navigation link is not an authorization boundary.
@@ -16,11 +16,11 @@ All routes below are under `/api/learning/` and require an active authenticated 
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /discussions/?q=&status=&course=&lesson=&page=` | Learner's own questions plus accessible public threads |
-| `GET, POST /concepts/{slug}/doubts/` | Read or create a lesson-bound question; creation includes title, details, visibility and idempotency key |
+| `GET /discussions/?q=&status=&course=&lesson=&page=` | Learner's own private threads plus accessible public discussions |
+| `GET, POST /concepts/{slug}/doubts/` | Read or create a lesson-bound question; LMS creation sets public visibility and includes title, details and idempotency key |
 | `GET /doubts/review/?q=&status=&course=&lesson=&page=` | Educator's assigned review queue or permissioned staff queue |
 | `GET /doubts/{uuid}/` | Visible doubt details and immutable answer revisions |
-| `GET, POST /doubts/{uuid}/messages/` | Chronological messages or learner follow-up |
+| `GET, POST /doubts/{uuid}/messages/` | Chronological messages or authenticated community reply |
 | `POST /doubts/{uuid}/` | Educator answer using compare-and-set reply version |
 | `PATCH /doubt-messages/{id}/` | Revise an educator answer while appending answer history |
 | `POST /doubt-messages/{id}/pin/` | Pin/unpin an official answer for its authorized thread |

@@ -230,7 +230,17 @@ class LessonDoubtTests(TestCase):
         visible = self.api.get('/api/learning/discussions/').json()
         self.assertEqual(visible['count'], 1)
         self.assertEqual(visible['results'][0]['id'], public.json()['id'])
+        public_reply = self.api.post(f"/api/learning/doubts/{public.json()['id']}/messages/", {'body': 'I used this approach on a small project and it worked well.'}, format='json')
+        self.assertEqual(public_reply.status_code, 201)
+        self.assertEqual(public_reply.json()['author_role'], 'student')
+        self.assertEqual(LearningNotification.objects.filter(recipient=self.learner).count(), 2)
         self.assertEqual(self.api.get(f"/api/learning/doubts/{private_id}/").status_code, 404)
+
+    def test_legacy_api_clients_keep_private_visibility_without_a_choice(self):
+        self.auth()
+        created = self.ask()
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.json()['visibility'], 'private')
 
     def test_educator_inbox_filters_and_notification_read_scope(self):
         self.auth()

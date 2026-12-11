@@ -97,7 +97,7 @@ def doubt_payload(doubt, *, history=False, viewer=None):
         'question': doubt.question, 'created_at': doubt.created_at, 'answer': doubt.answer,
         'answered_at': doubt.answered_at, 'answered_by': reviewer_name(doubt.answered_by), 'reply_version': doubt.reply_version,
         'status': doubt_status(doubt),
-        'can_follow_up': bool(viewer and doubt.user_id == viewer.pk),
+        'can_reply': bool(viewer and (doubt.user_id == viewer.pk or doubt.visibility == LessonDoubt.Visibility.PUBLIC)),
         'course': {'slug': course.slug, 'title': course.title} if course else None,
     }
     if history:
@@ -373,12 +373,13 @@ class DoubtThreadMessagesView(PrivateLearningView):
 
     def post(self, request, pk):
         doubt = visible_doubt(request.user, pk)
-        if doubt.user_id != request.user.pk:
-            raise PermissionDenied('Only the learner who asked this doubt can send a follow-up.')
+        if doubt.visibility != LessonDoubt.Visibility.PUBLIC and doubt.user_id != request.user.pk:
+            raise PermissionDenied('Only the learner who asked this private doubt can reply.')
         data = DoubtFollowUpInput(data=request.data)
         data.is_valid(raise_exception=True)
         message = create_message(doubt, request.user, DoubtMessage.Kind.FOLLOW_UP, data.validated_data['body'])
-        notify_doubt(doubt, message, LearningNotification.Kind.STUDENT_FOLLOW_UP, educator_ids_for_doubt(doubt))
+        notify_doubt(doubt, message, LearningNotification.Kind.STUDENT_FOLLOW_UP,
+                     educator_ids_for_doubt(doubt) | {doubt.user_id})
         return Response(message_payload_for_user(message.pk, request.user, doubt.pk), status=201)
 
 

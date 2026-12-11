@@ -15,7 +15,7 @@ import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
 import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './course-links'
-import { EducatorDoubtInbox, StudentDiscussions } from './DoubtDiscussion'
+import { StudentDiscussions } from './DoubtDiscussion'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 import './dashboard-home.css'
@@ -383,7 +383,7 @@ function NotificationList() {
   const { user } = useAuth()
   const combined = [
     ...(notices.data?.results ?? []).map(notice => ({ key: `class-${notice.id}`, title: notice.title, at: notice.starts_at, read: !!notice.read_at, to: '/lms/classes' })),
-    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `${user?.can_review_doubts ? '/lms/educator/doubts' : '/lms/discussions'}?doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
+    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `${user?.can_review_doubts ? '/admin-panel/educator/doubts' : '/lms/discussions'}?doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
   ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5)
   return <div className="lp-account-menu lp-notice-list">
     <strong>Notifications</strong>
@@ -430,7 +430,6 @@ export function StudentPortal() {
             <PortalIcon name={item.icon} /><span>{item.label}</span>
           </NavLink>)}
         </div>)}
-        {user.can_review_doubts && <div className="lp-nav-group"><p className="lp-nav-heading">Educator</p><NavLink to="/lms/educator/doubts" title={collapsed ? 'Doubt inbox' : undefined} onClick={() => setDrawer(false)}><PortalIcon name="book" /><span>Doubt inbox</span></NavLink></div>}
         <div className="lp-nav-group lp-nav-bottom">
           <NavLink to="/lms/profile" title={collapsed ? 'Profile' : undefined} onClick={() => setDrawer(false)}>
             <PortalIcon name="user" /><span>Profile & settings</span></NavLink>
@@ -468,7 +467,6 @@ export function StudentPortal() {
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
         <Route path="classes" element={<main><LiveClasses /></main>} />
         <Route path="discussions" element={<StudentDiscussions />} />
-        <Route path="educator/doubts" element={user.can_review_doubts ? <EducatorDoubtInbox /> : <main className="lp-page"><h1>Page unavailable</h1><Link to="/lms/">Back to dashboard</Link></main>} />
         <Route path="payments" element={<main><Payments /></main>} />
         <Route path="certificates" element={<main><Certificates /></main>} />
         <Route path="profile" element={<main><ProfileScreen /></main>} />

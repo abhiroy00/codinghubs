@@ -9,6 +9,8 @@ vi.mock('../lib/api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn(
 describe('LMS doubt discussions', () => {
   beforeEach(() => {
     vi.mocked(api.get).mockImplementation(async (path: string) => {
+      if (path.startsWith('/learning/courses/')) return { data: [{ slug: 'python', title: 'Python for Engineers' }] } as never
+      if (path === '/learning/curriculum/') return { data: [{ title: 'Getting started', chapters: [{ title: 'Basics', concepts: [{ slug: 'python-basics', title: 'Python basics', available: true }] }] }] } as never
       if (path.includes('/concepts/')) return { data: { version: 3 } } as never
       return { data: { count: 0, results: [], next: null, previous: null } } as never
     })
@@ -16,21 +18,15 @@ describe('LMS doubt discussions', () => {
     Object.defineProperty(globalThis, 'crypto', { configurable: true, value: { randomUUID: () => 'request-key' } })
   })
 
-  it('submits a lesson question privately by default with the current lesson version', async () => {
+  it('submits a public lesson discussion with the current lesson version', async () => {
     render(<MemoryRouter initialEntries={['/lms/discussions?course=python&lesson=python-basics']}><StudentDiscussions /></MemoryRouter>)
     fireEvent.change(screen.getByLabelText('Question title'), { target: { value: 'Why does this return None?' } })
     fireEvent.change(screen.getByLabelText('Details'), { target: { value: 'I tried returning the value but do not understand this output.' } })
-    expect(screen.getByLabelText('Who can see this?')).toHaveProperty('value', 'private')
+    expect(screen.queryByLabelText(/Who can see this/)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Submit question' }))
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/learning/concepts/python-basics/doubts/', {
       request_key: 'request-key', version: 3, title: 'Why does this return None?',
-      question: 'I tried returning the value but do not understand this output.', visibility: 'private',
+      question: 'I tried returning the value but do not understand this output.', visibility: 'public',
     }))
-  })
-
-  it('allows the learner to explicitly choose a public lesson discussion', () => {
-    render(<MemoryRouter><StudentDiscussions /></MemoryRouter>)
-    fireEvent.change(screen.getByLabelText('Who can see this?'), { target: { value: 'public' } })
-    expect(screen.getByLabelText('Who can see this?')).toHaveProperty('value', 'public')
   })
 })
