@@ -445,7 +445,7 @@ class LessonDoubt(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='lesson_doubts')
-    concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts')
+    concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts', null=True, blank=True)
     concept_version = models.PositiveIntegerField()
     lesson_title = models.CharField(max_length=180)
     title = models.CharField(max_length=180, blank=True)

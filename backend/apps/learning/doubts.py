@@ -27,6 +27,12 @@ class DoubtInput(StrictInput):
     visibility = serializers.ChoiceField(choices=LessonDoubt.Visibility.choices, required=False, default=LessonDoubt.Visibility.PRIVATE)
 
 
+class CommunityQuestionInput(StrictInput):
+    request_key = serializers.UUIDField()
+    question = serializers.CharField(min_length=10, max_length=2000)
+    title = serializers.CharField(max_length=180, required=False, allow_blank=True, default='', trim_whitespace=True)
+
+
 class DoubtAnswerInput(StrictInput):
     reply_version = serializers.IntegerField(min_value=0)
     answer = serializers.CharField(min_length=10, max_length=4000)
@@ -74,7 +80,9 @@ def reviewable_doubts(user, *, write=False):
         enrollment__user_id=OuterRef('user_id'),
         enrollment__course_id=OuterRef('concept__chapter__module__course__commerce_course_id'),
     )
-    return LessonDoubt.objects.filter(Exists(memberships))
+    return LessonDoubt.objects.annotate(_assigned_to_educator=Exists(memberships)).filter(
+        Q(_assigned_to_educator=True) | Q(concept__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),
+    )
 
 
 def reviewer_name(user):
@@ -91,9 +99,9 @@ def doubt_status(doubt):
 def doubt_payload(doubt, *, history=False, viewer=None):
     course = getattr(getattr(getattr(doubt.concept, 'chapter', None), 'module', None), 'course', None)
     result = {
-        'id': str(doubt.pk), 'concept': doubt.concept.slug, 'title': doubt.lesson_title,
+        'id': str(doubt.pk), 'concept': doubt.concept.slug if doubt.concept_id else '', 'title': doubt.lesson_title,
         'question_title': doubt.title or doubt.question[:180], 'visibility': doubt.visibility,
-        'concept_version': doubt.concept_version, 'is_current_version': doubt.concept_version == doubt.concept.version,
+        'concept_version': doubt.concept_version, 'is_current_version': bool(doubt.concept_id and doubt.concept_version == doubt.concept.version),
         'question': doubt.question, 'created_at': doubt.created_at, 'answer': doubt.answer,
         'answered_at': doubt.answered_at, 'answered_by': reviewer_name(doubt.answered_by), 'reply_version': doubt.reply_version,
         'status': doubt_status(doubt),
@@ -140,8 +148,6 @@ def serialized_messages(doubt, viewer):
 def educator_ids_for_doubt(doubt):
     course = getattr(getattr(getattr(doubt.concept, 'chapter', None), 'module', None), 'course', None)
     commerce_course_id = course.commerce_course_id if course else None
-    if not commerce_course_id:
-        return set()
     from apps.batches.models import BatchMembership
     from django.contrib.auth import get_user_model
     trainer_ids = BatchMembership.objects.filter(
@@ -150,9 +156,11 @@ def educator_ids_for_doubt(doubt):
         batch__trainer__groups__name='Educators', starts_at__lte=doubt.created_at,
         batch__course_id=commerce_course_id, enrollment__user_id=doubt.user_id,
         enrollment__course_id=commerce_course_id,
-    ).values_list('batch__trainer_id', flat=True).distinct()
+    ).values_list('batch__trainer_id', flat=True).distinct() if commerce_course_id else ()
     ids = set(trainer_ids)
     User = get_user_model()
+    if not commerce_course_id:
+        ids.update(User.objects.filter(is_active=True, groups__name='Educators').values_list('pk', flat=True))
     for staff in User.objects.filter(is_active=True, is_staff=True).prefetch_related('user_permissions', 'groups__permissions'):
         if staff_can_review(staff, write=True):
             ids.add(staff.pk)
@@ -175,13 +183,15 @@ def create_message(doubt, author, kind, body):
 def visible_doubt(user, pk):
     own = LessonDoubt.objects.filter(user=user, pk=pk).select_related('concept__chapter__module__course', 'answered_by', 'user').first()
     if own:
-        published_lesson(user, own.concept.slug)
+        if own.concept_id:
+            published_lesson(user, own.concept.slug)
         return own
     public = LessonDoubt.objects.filter(pk=pk, visibility=LessonDoubt.Visibility.PUBLIC).select_related(
         'concept__chapter__module__course', 'answered_by', 'user',
     ).first()
     if public:
-        published_lesson(user, public.concept.slug)
+        if public.concept_id:
+            published_lesson(user, public.concept.slug)
         return public
     return get_object_or_404(reviewable_doubts(user).select_related('concept__chapter__module__course', 'answered_by', 'user'), pk=pk)
 
@@ -268,18 +278,47 @@ class LessonDoubtsView(PrivateLearningView):
 
 
 class DiscussionsView(PrivateLearningView):
-    """Private learner doubts plus explicitly public doubts for lessons the learner can access."""
+    """Private lesson doubts plus public community questions visible to signed-in learners."""
     permission_classes = [AuthenticatedLearner]
 
     def get(self, request):
         concepts = Concept.objects.filter(accessible_concepts(request.user), version__gt=0)
-        rows = LessonDoubt.objects.filter(concept__in=concepts).filter(
-            Q(user=request.user) | Q(visibility=LessonDoubt.Visibility.PUBLIC),
+        rows = LessonDoubt.objects.filter(
+            Q(concept__in=concepts) & Q(user=request.user) |
+            Q(concept__in=concepts, visibility=LessonDoubt.Visibility.PUBLIC) |
+            Q(concept__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),
         ).select_related('concept__chapter__module__course', 'answered_by', 'user').distinct()
         rows = filtered_doubts(request, rows)
         pager = DoubtPagination()
         page = pager.paginate_queryset(rows, request)
         return pager.get_paginated_response([doubt_payload(row, viewer=request.user) for row in page])
+
+    def get_throttles(self):
+        return [DoubtThrottle()] if self.request.method == 'POST' else super().get_throttles()
+
+    @transaction.atomic
+    def post(self, request):
+        data = CommunityQuestionInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        existing = LessonDoubt.objects.filter(user=request.user, request_key=values['request_key']).select_related('answered_by').first()
+        title = values['title'] or values['question'][:180]
+        if existing:
+            if existing.concept_id is not None or existing.question != values['question'] or (existing.title or existing.question[:180]) != title:
+                return Response({'detail': 'This request key belongs to a different question.'}, status=409)
+            return Response(doubt_payload(existing, viewer=request.user), status=200)
+        try:
+            with transaction.atomic():
+                doubt = LessonDoubt.objects.create(
+                    user=request.user, concept=None, concept_version=1, lesson_title='Community discussion',
+                    request_key=values['request_key'], question=values['question'], title=title,
+                    visibility=LessonDoubt.Visibility.PUBLIC,
+                )
+        except IntegrityError:
+            return Response({'detail': 'Another question was saved. Refresh your discussions before retrying.'}, status=409)
+        message = create_message(doubt, request.user, DoubtMessage.Kind.QUESTION, values['question'])
+        notify_doubt(doubt, message, LearningNotification.Kind.NEW_DOUBT, educator_ids_for_doubt(doubt))
+        return Response(doubt_payload(doubt, viewer=request.user), status=201)
 
 
 class DoubtReviewPermission(permissions.BasePermission):
@@ -452,7 +491,10 @@ class DoubtNotificationListView(PrivateLearningView):
             return rows.filter(doubt_id__in=reviewable_doubts(user).values('pk'))
         if is_educator(user):
             return rows.filter(doubt_id__in=reviewable_doubts(user).values('pk'))
-        return rows.filter(doubt__user=user, doubt__concept__in=Concept.objects.filter(accessible_concepts(user), version__gt=0))
+        return rows.filter(doubt__user=user).filter(
+            Q(doubt__concept__in=Concept.objects.filter(accessible_concepts(user), version__gt=0)) |
+            Q(doubt__concept__isnull=True, doubt__visibility=LessonDoubt.Visibility.PUBLIC),
+        )
 
     def get(self, request):
         rows = self.visible_rows(request.user)
@@ -460,7 +502,7 @@ class DoubtNotificationListView(PrivateLearningView):
         page = pager.paginate_queryset(rows, request)
         response = pager.get_paginated_response([{
             'id': row.pk, 'kind': row.kind, 'title': row.doubt.title or row.doubt.lesson_title,
-            'lesson': row.doubt.concept.slug, 'lesson_title': row.doubt.lesson_title,
+            'lesson': row.doubt.concept.slug if row.doubt.concept_id else '', 'lesson_title': row.doubt.lesson_title,
             'doubt_id': str(row.doubt_id), 'message_id': row.message_id,
             'actor': reviewer_name(row.actor), 'created_at': row.created_at, 'read_at': row.read_at,
         } for row in page])

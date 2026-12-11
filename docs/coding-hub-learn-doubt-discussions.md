@@ -1,12 +1,13 @@
 # LMS doubt and discussion workflow
 
-The student LMS includes a Doubts & Discussion workspace and a lesson-scoped link. LMS questions are public lesson discussions, with no privacy dropdown. Any signed-in learner who can access that published lesson may add a reply. Existing private questions remain visible only to their learner and authorized educators. Educators answer from the Coding Hub admin panel's **Educator → Doubt discussions** workspace; its queue follows existing course and batch assignment rules. The API keeps private as its default for older clients, including mobile.
+The student LMS includes a general Doubts & Discussion community. Learners can post a question without choosing a course or lesson, and every signed-in learner can read and reply. Educators answer from **Doubt discussions** in the Coding Hub admin panel; educators can also access the queue from their educator workspace. Lesson-scoped private doubts from older clients remain visible only to their learner and authorized educators. The legacy lesson API keeps private as its default for older clients, including mobile.
 
 ## Web routes
 
-- `/lms/discussions` — learner's private threads and accessible public discussions, with search, status, course and lesson filters.
-- `/admin-panel/educator/doubts` — assignment-scoped educator inbox, filters, replies and answer history.
-- Lesson pages inside `/lms/learn/` link to the discussion workspace with the course and lesson preselected.
+- `/lms/discussions` — general community questions plus the learner's accessible legacy lesson threads, with search and status filters.
+- `/admin-panel/educator/doubts` - assignment-scoped educator inbox, filters, replies and answer history.
+- `/admin-panel/doubt-discussions` - staff/admin inbox for community questions, replies and answer history.
+- New community questions are not tied to a lesson or course.
 
 Educator navigation is conditional on the read-only `can_review_doubts` field from the signed-in profile. Every read and write remains permission-checked by Django; hiding a navigation link is not an authorization boundary.
 
@@ -16,7 +17,7 @@ All routes below are under `/api/learning/` and require an active authenticated 
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /discussions/?q=&status=&course=&lesson=&page=` | Learner's own private threads plus accessible public discussions |
+| `GET, POST /discussions/?q=&status=&page=` | Read community discussions or post a general question without a course or lesson |
 | `GET, POST /concepts/{slug}/doubts/` | Read or create a lesson-bound question; LMS creation sets public visibility and includes title, details and idempotency key |
 | `GET /doubts/review/?q=&status=&course=&lesson=&page=` | Educator's assigned review queue or permissioned staff queue |
 | `GET /doubts/{uuid}/` | Visible doubt details and immutable answer revisions |
@@ -30,7 +31,7 @@ All routes below are under `/api/learning/` and require an active authenticated 
 
 ## Data and compatibility
 
-The module extends `LessonDoubt` with a title and private/public visibility, reuses `DoubtReply` as the immutable answer revision ledger, and adds `DoubtMessage`, `DoubtMessageVote` and `LearningNotification`. Migration `0014_doubt_discussion_threads` backfills existing questions and answers into threads and links existing revisions without removing the original fields or records. Existing endpoints remain available for the current lesson client.
+The module extends `LessonDoubt` with a title and private/public visibility, reuses `DoubtReply` as the immutable answer revision ledger, and adds `DoubtMessage`, `DoubtMessageVote` and `LearningNotification`. Migration `0014_doubt_discussion_threads` backfills existing questions and answers into threads. Migration `0015_community_doubt_questions` allows new general community questions to omit a lesson while retaining the legacy lesson endpoint and its private default.
 
 Helpful votes are unique per user and message. Only educator answers can receive votes or pins. Staff pins and answers require the existing explicit learning permissions; educators must be assigned to the learner's course/batch under the same time-bound checks used by the existing review queue. In-app notice records stay in the Django learning API and do not change mobile or live-class notification delivery.
 

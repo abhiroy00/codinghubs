@@ -17,8 +17,6 @@ type Message = {
   helpful_by_me: boolean; can_edit: boolean; can_pin: boolean; can_vote: boolean
 }
 type Page<T> = { count: number; next: string | null; previous: string | null; results: T[] }
-type CourseOption = { slug: string; title: string }
-type CurriculumModule = { title: string; chapters: { title: string; concepts: { slug: string; title: string; available: boolean }[] }[] }
 const readError = (error: unknown) => {
   const data = (error as { response?: { data?: unknown } })?.response?.data
   if (data && typeof data === 'object') {
@@ -39,10 +37,6 @@ function DoubtWorkspace() {
   const [selected, setSelected] = useState<Doubt | null>(null)
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('')
-  const [course, setCourse] = useState(params.get('course') || '')
-  const [lesson, setLesson] = useState(params.get('lesson') || '')
-  const [courses, setCourses] = useState<CourseOption[]>([])
-  const [lessons, setLessons] = useState<{ slug: string; title: string }[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -52,39 +46,16 @@ function DoubtWorkspace() {
   const [page, setPage] = useState(1)
   const requestedId = params.get('doubt')
 
-  useEffect(() => {
-    let active = true
-    api.get<CourseOption[]>('/learning/courses/?student=1').then(({ data }) => {
-      if (!active) return
-      setCourses(data)
-      if (course && !data.some(item => item.slug === course) && data[0]) { setCourse(data[0].slug); setLesson('') }
-    }).catch(cause => { if (active) setError(readError(cause)) })
-    return () => { active = false }
-  }, [])
-
-  useEffect(() => {
-    if (!course) { setLessons([]); return }
-    let active = true
-    api.get<CurriculumModule[]>('/learning/curriculum/', { params: { course } }).then(({ data }) => {
-      if (!active) return
-      const available = data.flatMap(module => module.chapters.flatMap(chapter => chapter.concepts
-        .filter(concept => concept.available).map(concept => ({ slug: concept.slug, title: `${module.title} · ${chapter.title} · ${concept.title}` }))))
-      setLessons(available)
-      if (lesson && !available.some(item => item.slug === lesson)) setLesson('')
-    }).catch(cause => { if (active) setError(readError(cause)) })
-    return () => { active = false }
-  }, [course])
-
   const loadRows = useCallback(async () => {
     setLoading(true); setError('')
     try {
-      const { data } = await api.get<Page<Doubt>>('/learning/discussions/', { params: { q: query, status, course, lesson, page } })
+      const { data } = await api.get<Page<Doubt>>('/learning/discussions/', { params: { q: query, status, page } })
       setRows(data.results)
       const wanted = data.results.find(row => row.id === requestedId) || data.results[0] || null
       setSelected(current => current && data.results.some(row => row.id === current.id)
         ? data.results.find(row => row.id === current.id)! : wanted)
     } catch (cause) { setError(readError(cause)) } finally { setLoading(false) }
-  }, [course, lesson, page, query, requestedId, status])
+  }, [page, query, requestedId, status])
 
   useEffect(() => { void loadRows() }, [loadRows])
   useEffect(() => {
@@ -102,12 +73,11 @@ function DoubtWorkspace() {
     const next = new URLSearchParams(params); next.set('doubt', row.id); setParams(next, { replace: true })
   }
   async function submitQuestion(event: FormEvent) {
-    event.preventDefault(); if (!lesson.trim() || !course.trim()) { setError('Open this form from a lesson, or enter its course and lesson slugs above.'); return }
+    event.preventDefault()
     setBusy(true); setError('')
     try {
-      const concept = await api.get<{ version: number }>(`/learning/concepts/${encodeURIComponent(lesson)}/`, { params: { course } })
-      await api.post(`/learning/concepts/${encodeURIComponent(lesson)}/doubts/`, {
-        request_key: crypto.randomUUID(), version: concept.data.version, title, question: body, visibility: 'public',
+      await api.post('/learning/discussions/', {
+        request_key: crypto.randomUUID(), title, question: body,
       })
       setTitle(''); setBody(''); await loadRows()
     } catch (cause) { setError(readError(cause)) } finally { setBusy(false) }
@@ -127,33 +97,31 @@ function DoubtWorkspace() {
     } catch (cause) { setError(readError(cause)) }
   }
   return <main className="lp-page lp-doubts">
-    <header className="lp-heading"><div><p className="lp-eyebrow">LEARNING SUPPORT</p><h1>Doubts &amp; discussion</h1><p className="lp-muted">Ask about a lesson and learn together in its community thread.</p></div>
+    <header className="lp-heading"><div><p className="lp-eyebrow">LEARNING COMMUNITY</p><h1>Doubts &amp; discussion</h1><p className="lp-muted">Ask anything, share what helped, and learn together.</p></div>
       <Link className="lp-button lp-secondary" to="/lms/my-learning">My courses</Link></header>
     {error && <p className="lp-doubt-error" role="alert">{error}</p>}
     <div className="lp-doubt-filters" aria-label="Filter discussions">
       <label>Search<input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} placeholder="Question, lesson or reply" /></label>
       <label>Status<select value={status} onChange={event => { setStatus(event.target.value); setPage(1) }}><option value="">All statuses</option><option value="open">Needs a reply</option><option value="answered">Answered</option></select></label>
-      <label>Course<select value={course} onChange={event => { setCourse(event.target.value); setLesson(''); setPage(1) }}><option value="">All courses</option>{courses.map(item => <option value={item.slug} key={item.slug}>{item.title}</option>)}</select></label>
-      <label>Lesson<select value={lesson} onChange={event => { setLesson(event.target.value); setPage(1) }} disabled={!course}><option value="">All lessons</option>{lessons.map(item => <option value={item.slug} key={item.slug}>{item.title}</option>)}</select></label>
     </div>
     <div className="lp-doubt-layout">
       <section className="lp-doubt-list" aria-label="Discussion questions">
-        {course && lesson ? <form className="lp-panel lp-doubt-form" onSubmit={submitQuestion}>
-          <h2>Ask a lesson question</h2>
-          <label>Question title<input required maxLength={180} value={title} onChange={event => setTitle(event.target.value)} /></label>
-          <label>Details<textarea required minLength={10} maxLength={2000} rows={4} value={body} onChange={event => setBody(event.target.value)} placeholder="Describe what you tried and where you got stuck." /></label>
-          <button className="lp-button" disabled={busy}>Submit question</button>
-        </form> : <div className="lp-panel lp-doubt-form"><h2>Ask a lesson question</h2><p className="lp-muted">Choose a course and lesson above to post your question to its community discussion.</p></div>}
-        <h2>Your questions and public discussions</h2>
+        <form className="lp-panel lp-doubt-form" onSubmit={submitQuestion}>
+          <h2>Ask the community</h2>
+          <label>Question title<input required maxLength={180} value={title} onChange={event => setTitle(event.target.value)} placeholder="What would you like help with?" /></label>
+          <label>Details<textarea required minLength={10} maxLength={2000} rows={4} value={body} onChange={event => setBody(event.target.value)} placeholder="Add details so the community can help." /></label>
+          <button className="lp-button" disabled={busy}>{busy ? 'Submitting…' : 'Submit question'}</button>
+        </form>
+        <h2>Community questions</h2>
         {loading ? <p role="status">Loading questions…</p> : rows.length ? rows.map(row => <button className={`lp-doubt-row${selected?.id === row.id ? ' is-selected' : ''}`} key={row.id} onClick={() => pick(row)}>
           <span className="lp-doubt-row-top"><strong>{row.question_title || row.title}</strong><span className={`lp-doubt-status lp-doubt-${row.status}`}>{row.status}</span></span>
-          <span>{row.course?.title || row.concept} · {row.title}</span>
+          <span>{row.course?.title || (row.concept ? row.title : 'Community discussion')}</span>
           <span className="lp-doubt-row-bottom">{row.visibility === 'public' ? 'Community discussion' : 'Private discussion'} · {new Date(row.created_at).toLocaleDateString()}</span>
         </button>) : <p className="lp-muted">No discussions match these filters.</p>}
         <div className="lp-actions"><button className="lp-button lp-secondary" disabled={page <= 1} onClick={() => setPage(value => value - 1)}>Previous</button><span>Page {page}</span><button className="lp-button lp-secondary" disabled={rows.length < 25} onClick={() => setPage(value => value + 1)}>Next</button></div>
       </section>
       <section className="lp-panel lp-doubt-thread" aria-label="Selected doubt conversation">
-        {selected ? <><p className="lp-eyebrow">{selected.course?.title || selected.concept} / {selected.title}</p><h2>{selected.question_title || selected.title}</h2><p className="lp-muted">{selected.visibility === 'private' ? 'Private · visible only to the learner and assigned educators' : 'Public lesson discussion'}</p>
+        {selected ? <><p className="lp-eyebrow">{selected.course?.title || (selected.concept ? selected.title : 'Community discussion')}</p><h2>{selected.question_title || selected.title}</h2><p className="lp-muted">{selected.visibility === 'private' ? 'Private · visible only to the learner and assigned educators' : 'Visible to signed-in learners'}</p>
           <div className="lp-message-thread">{messages.map(message => <article className={`lp-thread-message lp-message-${message.author_role}${message.is_pinned ? ' is-pinned' : ''}`} key={message.id}>
             <div className="lp-thread-meta"><strong>{message.author_name || (message.author_role === 'educator' ? 'Educator' : 'Learner')}</strong><time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString()}</time>{message.is_pinned && <span className="lp-doubt-status">Pinned answer</span>}</div>
             <p>{message.body}</p>

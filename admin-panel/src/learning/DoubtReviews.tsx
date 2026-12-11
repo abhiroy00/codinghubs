@@ -101,7 +101,7 @@ export function DoubtReviewQueue() {
 
   return <div className="la-workspace la-doubt-admin">
     <h1>Doubt discussions</h1>
-    <p>Read student questions and reply as an educator. Learners and educators share the same lesson thread.</p>
+    <p>Review community questions and reply as an educator. Signed-in learners can join the same discussion.</p>
     {error && <p className="ad-error" role="alert">{error}</p>}
     <div className="la-filters">
       <label>Search<input className="ad-input" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} placeholder="Question, lesson or reply" /></label>
@@ -110,10 +110,10 @@ export function DoubtReviewQueue() {
       <label>Lesson slug<input className="ad-input" value={lesson} onChange={event => { setLesson(event.target.value); setPage(1) }} /></label>
     </div>
     <div className="la-doubt-layout">
-      <section aria-label="Assigned student discussions">
+      <section aria-label="Community questions">
         {loading ? <p role="status">Loading discussion queue…</p> : rows.length ? rows.map(row => <button type="button" key={row.id} className={`la-doubt-row${selected?.id === row.id ? ' on' : ''}`} onClick={() => choose(row)}>
           <span><strong>{row.question_title || row.title}</strong><em>{row.status}</em></span>
-          <span>{row.learner} · {row.course?.title || row.concept}</span>
+          <span>{row.learner} · {row.course?.title || (row.concept ? row.concept : 'Community discussion')}</span>
           <small>{row.title}</small>
         </button>) : <p>No assigned discussions match these filters.</p>}
         <nav className="la-actions" aria-label="Doubt queue pages"><button type="button" className="ad-btn" disabled={page <= 1 || loading} onClick={() => setPage(value => value - 1)}>Previous</button><span>Page {page}</span><button type="button" className="ad-btn" disabled={rows.length < 25 || loading} onClick={() => setPage(value => value + 1)}>Next</button></nav>

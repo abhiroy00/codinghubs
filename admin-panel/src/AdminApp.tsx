@@ -22,6 +22,7 @@ import { VideoSeriesDetail, VideoSeriesList } from './learning/VideoSeriesAdmin'
 const ResearchDesk = lazy(() => import('./learning/ResearchDesk').then(m => ({default:m.ResearchDesk})))
 const LearningEditor = lazy(() => import('./learning/LearningEditor').then(m => ({default:m.LearningEditor})))
 import { AssignmentReviewEditor, AssignmentReviewQueue } from './learning/AssignmentReviews'
+import { DoubtReviewQueue } from './learning/DoubtReviews'
 import { StudioAdmin } from './StudioAdmin'
 import { BatchDirectory, BatchTimetable, EducatorDirectory, SessionRoster } from './batches/BatchWorkspace'
 import { EducatorWorkspace } from './batches/EducatorWorkspace'
@@ -98,6 +99,7 @@ const NAV: { heading: string; items: { to: string; label: string; icon: string; 
       { to: '/learning', label: 'Generative AI curriculum', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
       { to: '/video-series', label: 'Video series', icon: 'M4 5h16v12H4V5Zm6 3v6l5-3-5-3ZM8 20h8' },
       { to: '/learning-reviews', label: 'Assignment reviews', icon: 'M4 4h16v16H4V4Zm3 3v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z' },
+      { to: '/doubt-discussions', label: 'Doubt discussions', icon: 'M4 4h16v13H8l-4 4V4Zm4 4h8v2H8V8Zm0 4h6v2H8v-2Z' },
     ],
   },
   {
@@ -311,6 +313,7 @@ function Shell({ identity, onLogout }: { identity: WorkspaceIdentity; onLogout: 
             <Route path="video-series" element={<VideoSeriesList />} />
             <Route path="video-series/:id" element={<VideoSeriesDetail key={location.pathname} />} />
             <Route path="learning-reviews" element={<AssignmentReviewQueue />} />
+            <Route path="doubt-discussions" element={<DoubtReviewQueue />} />
             <Route path="learning-reviews/:id" element={<AssignmentReviewEditor key={location.pathname} />} />
             <Route path="learning/:id" element={<LearningEditor key={location.pathname} />} />
             <Route index element={<Overview />} />

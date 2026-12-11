@@ -383,7 +383,7 @@ function NotificationList() {
   const { user } = useAuth()
   const combined = [
     ...(notices.data?.results ?? []).map(notice => ({ key: `class-${notice.id}`, title: notice.title, at: notice.starts_at, read: !!notice.read_at, to: '/lms/classes' })),
-    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `${user?.can_review_doubts ? '/admin-panel/educator/doubts' : '/lms/discussions'}?doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
+    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `${user?.can_review_doubts ? '/admin-panel/doubt-discussions' : '/lms/discussions'}?doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
   ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5)
   return <div className="lp-account-menu lp-notice-list">
     <strong>Notifications</strong>
