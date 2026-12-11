@@ -296,7 +296,7 @@
 /* ---------- Course brochures (Brochures.tsx and backend newsletter/brochures.html share this markup) ---------- */
 .brochure-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 1.25rem;
   margin-block: 0;
 }
@@ -313,13 +313,16 @@
   box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 12px 28px -18px rgba(11, 18, 32, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.brochure-card--cover {
+  padding-top: 0;
+}
 .brochure-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 1px 2px rgba(11, 18, 32, 0.06), 0 18px 36px -18px rgba(21, 84, 214, 0.35);
 }
 .brochure-cover {
-  aspect-ratio: 16 / 9;
-  margin: -1.5rem -1.5rem 0.4rem;
+  aspect-ratio: 4 / 3;
+  margin: 0 -1.5rem 0.4rem;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
   background: #eef3fb;
@@ -335,16 +338,20 @@
   transform: scale(1.03);
 }
 .brochure-course {
+  width: fit-content;
   margin: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #eef3fb;
   color: #1554d6;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .brochure-card h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -427,8 +434,11 @@
   .brochure-card {
     padding: 1.15rem;
   }
+  .brochure-card--cover {
+    padding-top: 0;
+  }
   .brochure-cover {
-    margin: -1.15rem -1.15rem 0.3rem;
+    margin: 0 -1.15rem 0.3rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

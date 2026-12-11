@@ -44,7 +44,7 @@ export function CourseBrochureSection({ course }: { course: Pick<CourseDefinitio
             src={brochure.cover_url}
             srcSet={brochure.cover_small_url ? `${brochure.cover_small_url} 480w, ${brochure.cover_url} 960w` : undefined}
             sizes="(max-width: 640px) 100vw, 240px"
-            alt="" width={960} height={540} loading="lazy" decoding="async"
+            alt="" width={960} height={720} loading="lazy" decoding="async"
           />
         ) : (
           <div className="course-brochure-paper">
