@@ -12,7 +12,7 @@ from rest_framework import permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Course
+from .models import Course, CourseBrochure
 
 INSTITUTE = 'Coding Hubs School of AI'
 
@@ -29,7 +29,7 @@ vibe-coding vibe-coding-with-ai
 
 
 def public_custom_courses():
-    return Course.objects.filter(is_custom=True, is_active=True).select_related('category', 'brochure')
+    return Course.objects.filter(is_custom=True, is_active=True).select_related('category')
 
 
 def course_url(course):
@@ -81,12 +81,18 @@ class CustomCourseList(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
+        courses = list(public_custom_courses().order_by('category__order', 'order', 'name'))
+        cover_keys = dict(
+            CourseBrochure.objects.filter(
+                course_id__in=[course.pk for course in courses],
+                is_published=True,
+            ).exclude(cover_small_key='').values_list('course_id', 'cover_small_key')
+        )
         return Response([
             {'slug': c.slug, 'name': c.name, 'category': c.category.name, 'level': c.level, 'summary': c.summary,
              'duration': c.duration_display, 'module_count': len(c.modules),
-             'brochure_cover_url': f'{settings.MEDIA_URL}{c.brochure.cover_small_key}'
-             if c.brochure and c.brochure.is_published and c.brochure.cover_small_key else ''}
-            for c in public_custom_courses().order_by('category__order', 'order', 'name')
+             'brochure_cover_url': f'{settings.MEDIA_URL}{cover_keys[c.pk]}' if c.pk in cover_keys else ''}
+            for c in courses
         ])
 
 

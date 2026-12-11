@@ -46,6 +46,7 @@ class CustomCourseTests(TestCase):
 
         listed = self.anon.get('/api/courses/custom/').json()
         self.assertEqual([c['slug'] for c in listed], ['automation-testing-x'])
+        self.assertEqual(listed[0]['brochure_cover_url'], '')
         detail = self.anon.get('/api/courses/custom/automation-testing-x/').json()
         self.assertEqual(detail['modules'][0]['topics'], ['Locators', 'Waits'])
 
