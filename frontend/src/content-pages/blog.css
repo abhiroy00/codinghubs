@@ -163,6 +163,11 @@
 .fs-page .ins-prose pre{margin:1.4rem 0;padding:1.1rem 1.3rem;border-radius:12px;background:#0b1530;color:#e6edff;font-size:.9rem;line-height:1.65;overflow:auto}
 .fs-page .ins-prose code{padding:.12em .4em;border-radius:6px;background:#e3eafb;font-size:.9em}
 .fs-page .ins-prose pre code{padding:0;background:none}
+.fs-page .bl-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,2vw,1.25rem);margin:clamp(2rem,4vw,3rem) 0}
+.fs-page .bl-gallery figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--ins-line);border-radius:14px;background:#fff;box-shadow:0 12px 28px -24px rgba(11,31,58,.45)}
+.fs-page .bl-gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f1f5fb}
+.fs-page .bl-gallery figcaption{padding:.65rem .8rem;color:var(--ins-muted);font-size:.82rem;line-height:1.5}
+.fs-page .bl-gallery>img{overflow:hidden;border:1px solid var(--ins-line);border-radius:14px}
 .fs-page .ins-faq{margin-top:3rem}
 .fs-page.bl-reading-page .ins-faq h2{margin:0 0 1.2rem;color:var(--ins-ink-2);font:800 1.6rem var(--f-head,Poppins,sans-serif)}
 .fs-page .ins-faq details{margin-bottom:.8rem;border:1px solid var(--ins-line);border-radius:14px;background:#fff}
@@ -173,7 +178,7 @@
 .fs-page.ins-page .bl-share a{color:var(--ins-blue)}
 .fs-page .ins-related{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 4.5rem}
 .fs-page.bl-reading-page .ins-related h2{margin:0 0 1.6rem;color:var(--ins-ink);font:800 1.8rem var(--f-head,Poppins,sans-serif);text-align:center}
-@media (max-width:640px){.fs-page .ins-hero h1 br{display:none}.fs-page .ins-prose{font-size:1rem}.fs-page.bl-reading-page .ins-prose h2{font-size:1.45rem}}
+@media (max-width:640px){.fs-page .ins-hero h1 br{display:none}.fs-page .ins-prose{font-size:1rem}.fs-page.bl-reading-page .ins-prose h2{font-size:1.45rem}.fs-page .bl-gallery{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.fs-page .ins-card,.fs-page .ins-card-img img,.fs-page .ins-featured-img img{transition:none}.fs-page .ins-skel{animation:none}}
 /* Article breadcrumb (Home / Blog / Category): matches the BreadcrumbList schema. */
 .fs-page .ins-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 1.2rem;font:500 .85rem/1.4 var(--f-body,Poppins,sans-serif);color:#5c6c81}

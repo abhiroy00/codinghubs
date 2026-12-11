@@ -8,6 +8,7 @@ import { useContentForm } from './useContentForm'
 
 const TinyBodyEditor = lazy(() => import('./TinyBodyEditor').then((m) => ({ default: m.TinyBodyEditor })))
 const SITE = 'codinghubs.in'
+const MAX_GALLERY_IMAGES = 4
 const list = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolean)
 
 function Label({ htmlFor, children, required, note }: { htmlFor?: string; children: ReactNode; required?: boolean; note?: string }) {
@@ -23,9 +24,11 @@ export function BlogEditor() {
   const [cats, setCats] = useState<Taxon[]>([])
   const [uploading, setUploading] = useState(false)
   const [imageError, setImageError] = useState('')
+  const [galleryError, setGalleryError] = useState('')
   const [keywordsText, setKeywordsText] = useState<string | null>(null)
   const [tagsText, setTagsText] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
+  const galleryFileInputs = useRef<Array<HTMLInputElement | null>>([])
 
   useEffect(() => {
     adminApi.get<Taxon[]>('/blog-categories/').then((r) => setCats(r.data)).catch(() => undefined)
@@ -49,6 +52,18 @@ export function BlogEditor() {
     setImageError('')
     try { set('featured_image', await uploadImage(file, file.name)) }
     catch { setImageError('Could not upload the image. Choose a JPG, PNG, WebP or GIF under 5 MB.') }
+    finally { setUploading(false) }
+  }
+  const updateGalleryImage = (index: number, patch: Partial<(typeof form.gallery)[number]>) => {
+    setGalleryError('')
+    set('gallery', form.gallery.map((image, i) => i === index ? { ...image, ...patch } : image))
+  }
+  const uploadGalleryImage = async (index: number, file?: File) => {
+    if (!file) return
+    setUploading(true)
+    setGalleryError('')
+    try { updateGalleryImage(index, { src: await uploadImage(file, file.name) }) }
+    catch { setGalleryError('Could not upload the image. Choose a JPG, PNG, WebP or GIF under 5 MB.') }
     finally { setUploading(false) }
   }
 
@@ -219,6 +234,41 @@ export function BlogEditor() {
             <p className={`cx-count${words > MAX_BLOG_WORDS ? ' over' : words > MAX_BLOG_WORDS * 0.9 ? ' near' : ''}`} role="status">{words.toLocaleString()} / {MAX_BLOG_WORDS.toLocaleString()} words · {readingMinutes(form.content)} min read</p>
             {(errors.content || words > MAX_BLOG_WORDS) && <p className="cx-error" role="alert">{errors.content || `Article mein maximum ${MAX_BLOG_WORDS.toLocaleString()} words ho sakte hain. ${(words - MAX_BLOG_WORDS).toLocaleString()} words kam karo.`}</p>}
           </div>
+
+          <section className="cx-field cx-gallery" aria-labelledby="gallery-title">
+            <div className="cx-gallery-head">
+              <div>
+                <h2 id="gallery-title" className="cx-gallery-title">Article images</h2>
+                <p className="cx-hint">Add up to 4 images; they appear together below the article text. Add alt text, and remove any unused slot before saving.</p>
+              </div>
+              <span className="cx-gallery-count" aria-live="polite">
+                {form.gallery.length > MAX_GALLERY_IMAGES ? `${form.gallery.length} existing` : `${form.gallery.length} / ${MAX_GALLERY_IMAGES}`}
+              </span>
+            </div>
+            {form.gallery.length > MAX_GALLERY_IMAGES && <p className="cx-hint">This older post has more than 4 images. Remove one if you want to bring it down to the new limit.</p>}
+            {form.gallery.length > 0 && (
+              <div className="cx-gallery-grid">
+                {form.gallery.map((image, index) => (
+                  <div className="cx-gallery-item" key={`${index}-${image.src}`}>
+                    <div className="cx-gallery-preview" aria-hidden="true">
+                      {image.src ? <img src={image.src} alt="" loading="lazy" /> : <span>Image {index + 1} preview</span>}
+                    </div>
+                    <div className="cx-gallery-actions">
+                      <button type="button" className="ad-btn" disabled={uploading} onClick={() => galleryFileInputs.current[index]?.click()}>{uploading ? 'Uploading…' : image.src ? 'Replace image' : 'Upload image'}</button>
+                      <input ref={(node) => { galleryFileInputs.current[index] = node }} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif" disabled={uploading} aria-label={`Upload image ${index + 1}`} onChange={(e) => { void uploadGalleryImage(index, e.target.files?.[0]); e.target.value = '' }} />
+                      <button type="button" className="ad-link ad-danger" disabled={uploading} onClick={() => set('gallery', form.gallery.filter((_, i) => i !== index))} aria-label={`Remove image ${index + 1}`}>Remove</button>
+                    </div>
+                    <label className="cx-label" htmlFor={`gallery-src-${index}`}>Image URL</label>
+                    <input id={`gallery-src-${index}`} className="cx-input" type="text" value={image.src} onChange={(e) => updateGalleryImage(index, { src: e.target.value })} placeholder="Upload an image or paste an https:// or /media/ URL" disabled={uploading} />
+                    <label className="cx-label" htmlFor={`gallery-alt-${index}`}>Alt text</label>
+                    <input id={`gallery-alt-${index}`} className="cx-input" type="text" maxLength={200} value={image.alt} onChange={(e) => updateGalleryImage(index, { alt: e.target.value })} placeholder="Describe what the image shows" disabled={uploading} />
+                  </div>
+                ))}
+              </div>
+            )}
+            {form.gallery.length < MAX_GALLERY_IMAGES && <button type="button" className="ad-btn" disabled={uploading} onClick={() => set('gallery', [...form.gallery, { src: '', alt: '' }])}>Add image {form.gallery.length + 1}</button>}
+            {(galleryError || errors.gallery) && <p className="cx-error" role="alert">{galleryError || errors.gallery}</p>}
+          </section>
 
           <hr className="cx-rule" />
 

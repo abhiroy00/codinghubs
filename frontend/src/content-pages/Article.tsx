@@ -130,7 +130,7 @@ export function BlogDetail() {
             <section className="bl-gallery" aria-label="Article gallery">
               {a.gallery.map((g, idx) => (
                 <figure key={`${g.src}-${idx}`}>
-                  <img src={g.src} alt={g.alt || a.title} loading="lazy" decoding="async" />
+                  <img src={g.src} alt={g.alt || a.title} width={960} height={600} loading="lazy" decoding="async" />
                   {g.alt && <figcaption>{g.alt}</figcaption>}
                 </figure>
               ))}
@@ -210,7 +210,7 @@ export function CaseDetail() {
           </section>
         )}
         {a.gallery && a.gallery.length > 0 && (
-          <section className="bl-gallery">
+          <section className="bl-gallery" aria-label="Case study gallery">
             {a.gallery.map((g) => (
               <img key={g.src} src={g.src} alt={g.alt} loading="lazy" decoding="async" />
             ))}
