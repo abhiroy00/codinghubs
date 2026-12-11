@@ -679,6 +679,7 @@ export function BrochureAdmin() {
   const [data, setData] = useState<Brochure | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [cover, setCover] = useState<File | null>(null);
+  const [coverPreviewUrl, setCoverPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -686,6 +687,15 @@ export function BrochureAdmin() {
   useEffect(() => {
     if (hash === "#brochure-cover-h") coverHeading.current?.focus();
   }, [id, hash]);
+  useEffect(() => {
+    if (!cover) {
+      setCoverPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(cover);
+    setCoverPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [cover]);
   useEffect(() => {
     let active = true;
     adminApi
@@ -898,23 +908,25 @@ export function BrochureAdmin() {
         <h2 id="brochure-cover-h" ref={coverHeading} tabIndex={-1}>Card image (optional)</h2>
         <p className="ad-muted">
           Shown at the top of this brochure's card on the website. The card
-          frame is landscape 16:9 (for example 1200 × 675); other shapes are
+          frame is landscape 4:3 (for example 1200 × 900); other shapes are
           cropped to fit. JPEG, PNG or WebP up to 5 MB, optimised
           automatically.
         </p>
         {!data && <p>Upload and save the PDF above first, then add its card image here.</p>}
-        {data?.cover_small_url ? (
-          <img
-            src={data.cover_small_url}
-            alt="Current cover"
-            width={320}
-            height={180}
-            style={{ objectFit: "cover", borderRadius: 10, border: "1px solid #d9e2f0", background: "#eef3fb" }}
-          />
-        ) : (
-          data && <p>No cover image yet: the card shows text only.</p>
-        )}
-        <label>
+        <div className="ad-brochure-cover-preview" aria-label="4:3 brochure cover preview">
+          {coverPreviewUrl || data?.cover_small_url ? (
+            <img
+              src={coverPreviewUrl || data?.cover_small_url || ""}
+              alt={cover ? "Selected brochure cover preview" : "Current brochure cover"}
+              width={480}
+              height={360}
+            />
+          ) : (
+            <p>No cover image yet. The website card will show without an image.</p>
+          )}
+        </div>
+        {cover && <p className="ad-muted">Previewing {cover.name}. The website crops covers to this 4:3 frame.</p>}
+        <label className="ad-brochure-cover-field">
           {data?.cover_url ? "Replace cover image" : "Cover image"}
           <input
             key={data?.cover_url || "no-cover"}

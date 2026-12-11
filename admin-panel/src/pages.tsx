@@ -575,7 +575,7 @@ export function CoursesPage() {
                 </td>
                 <td>
                   <Link className="ad-course-cover-link" to={`/courses/${c.id}/brochure#brochure-cover-h`} aria-label={`${c.brochure_cover_url ? 'Change' : 'Add'} card image for ${c.name}`}>
-                    {c.brochure_cover_url && <img className="ad-course-cover-thumb" src={c.brochure_cover_url} alt="" width={96} height={54} loading="lazy" />}
+                    {c.brochure_cover_url && <img className="ad-course-cover-thumb" src={c.brochure_cover_url} alt="" width={96} height={72} loading="lazy" />}
                     <span>{c.brochure_cover_url ? 'Change image' : 'Add image'}</span>
                   </Link>
                 </td>

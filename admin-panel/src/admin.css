@@ -179,6 +179,10 @@ textarea.ad-input{resize:vertical;line-height:1.5}
 .ad-image-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .ad-course-cover-link{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;white-space:nowrap}
 .ad-course-cover-thumb{display:block;object-fit:cover;border-radius:6px;background:var(--bg)}
+.ad-brochure-cover-preview{display:grid;place-items:center;width:min(100%,30rem);aspect-ratio:4/3;overflow:hidden;border:1px solid #d9e2f0;border-radius:12px;background:#eef3fb;color:var(--mut);text-align:center}
+.ad-brochure-cover-preview p{max-width:28rem;margin:1rem;padding:1rem;line-height:1.6}
+.ad-brochure-cover-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.ad-brochure-cover-field input[type=file]{min-height:auto;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:#fff}
 #brochure-cover-h{scroll-margin-top:5rem}
 .ad-rich{display:grid;gap:.4rem}.ad-rich-head{display:flex;justify-content:space-between;align-items:center}
 .ad-skeleton{display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;color:var(--mut);background:#fafcff}
