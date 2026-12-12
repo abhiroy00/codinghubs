@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 const gradient = 'linear-gradient(135deg, rgb(248, 250, 252), rgb(238, 244, 255))'
-const routes = ['/courses/', '/book-a-tutor/', '/latest-jobs/', '/notes/', '/notes/python/', '/ai-tools', '/blog', '/case-studies', '/brochures/', '/interview/', '/learn/', '/locations/']
+// Notes has its own roadmap and reader layout (covered by notes.spec.ts) rather than the shared banner.
+const routes = ['/courses/', '/book-a-tutor/', '/latest-jobs/', '/ai-tools', '/blog', '/case-studies', '/brochures/', '/interview/', '/learn/', '/locations/']
 
 for (const width of [320, 768, 1440]) {
   test(`public inner-page banners share the Courses theme at ${width}px`, async ({ page }) => {
@@ -27,7 +28,7 @@ for (const width of [320, 768, 1440]) {
   })
 }
 
-for (const route of ['/courses/', '/internship/', '/notes/', '/book-a-tutor/', '/latest-jobs/']) {
+for (const route of ['/courses/', '/internship/', '/book-a-tutor/', '/latest-jobs/']) {
   test(`decorative robot has no pause controls: ${route}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(route)

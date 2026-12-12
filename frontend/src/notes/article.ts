@@ -1,0 +1,183 @@
+/** Reader enhancements for imported note HTML: heading anchors, labelled code blocks and syntax highlighting. */
+
+export type CodeLanguage = 'python' | 'sql' | 'html' | 'css' | 'javascript' | 'bash' | 'text'
+export type ArticleHeading = { id: string; text: string; level: 2 | 3 }
+
+export const LANGUAGE_LABELS: Record<CodeLanguage, string> = { python: 'Python', sql: 'SQL', html: 'HTML', css: 'CSS', javascript: 'JavaScript', bash: 'Shell', text: 'Text' }
+
+type Rule = [token: string, pattern: RegExp]
+
+const NUMBER: Rule = ['number', /\b(?:0[xob][\da-f_]+|\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?j?)\b/iy]
+const CALL: Rule = ['function', /[A-Za-z_]\w*(?=\()/y]
+
+const RULES: Record<Exclude<CodeLanguage, 'text'>, Rule[]> = {
+  python: [
+    ['comment', /#[^\n]*/y],
+    ['string', /(?:\b[rbuf]{1,2})?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/iy],
+    ['decorator', /@[A-Za-z_][\w.]*/y],
+    ['keyword', /\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|None|True|False)\b/y],
+    ['builtin', /\b(?:print|len|range|int|float|str|bool|list|dict|set|tuple|type|input|open|enumerate|zip|map|filter|sum|min|max|abs|round|sorted|isinstance|super|self)\b/y],
+    NUMBER,
+    CALL,
+  ],
+  sql: [
+    ['comment', /--[^\n]*|\/\*[\s\S]*?\*\//y],
+    ['string', /'(?:''|[^'])*'/y],
+    ['keyword', /\b(?:select|from|where|and|or|not|in|is|null|as|on|join|inner|left|right|full|outer|cross|group|by|order|having|limit|offset|insert|into|values|update|set|delete|create|table|view|index|drop|alter|add|column|primary|foreign|key|references|unique|default|check|constraint|distinct|union|all|case|when|then|else|end|between|like|exists|asc|desc|with|begin|commit|rollback|transaction|int|integer|varchar|char|text|date|decimal|numeric|float|boolean|auto_increment|serial|over|partition|true|false)\b/iy],
+    NUMBER,
+    CALL,
+  ],
+  html: [
+    ['comment', /<!--[\s\S]*?-->/y],
+    ['tag', /<\/?[A-Za-z][\w-]*|\/?>/y],
+    ['attr', /[A-Za-z_:@][\w:.-]*(?==)/y],
+    ['string', /(?<==)\s*(?:"[^"]*"|'[^']*')/y],
+  ],
+  css: [
+    ['comment', /\/\*[\s\S]*?\*\//y],
+    ['string', /"[^"\n]*"|'[^'\n]*'/y],
+    ['attr', /[\w-]+(?=\s*:[^:])/y],
+    ['number', /#[\da-f]{3,8}\b|-?\d*\.?\d+(?:px|rem|em|%|vh|vw|s|ms|fr|deg)?\b/iy],
+  ],
+  javascript: [
+    ['comment', /\/\/[^\n]*|\/\*[\s\S]*?\*\//y],
+    ['string', /`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y],
+    ['keyword', /\b(?:const|let|var|function|return|if|else|for|while|of|in|new|class|extends|import|export|from|default|async|await|try|catch|finally|throw|typeof|instanceof|null|undefined|true|false|this)\b/y],
+    NUMBER,
+    CALL,
+  ],
+  bash: [
+    ['comment', /#[^\n]*/y],
+    ['string', /"(?:\\.|[^"\\])*"|'[^']*'/y],
+    ['keyword', /^\s*(?:\$\s*)?(?:pip3?|npm|npx|python3?|conda|git|cd|ls|mkdir|export|curl|uvicorn|streamlit|docker)\b/my],
+  ],
+}
+const FALLBACK = /[A-Za-z_]\w*|\s+|[\s\S]/y
+
+const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/** Returns escaped HTML with `tk-*` spans; unknown text passes through escaped. */
+export function highlight(code: string, language: CodeLanguage) {
+  if (language === 'text') return escapeHtml(code)
+  const rules = RULES[language]
+  let html = ''
+  let index = 0
+  scan: while (index < code.length) {
+    for (const [token, pattern] of rules) {
+      pattern.lastIndex = index
+      const match = pattern.exec(code)
+      if (match?.[0]) {
+        html += `<span class="tk-${token}">${escapeHtml(match[0])}</span>`
+        index += match[0].length
+        continue scan
+      }
+    }
+    FALLBACK.lastIndex = index
+    const plain = FALLBACK.exec(code)![0]
+    html += escapeHtml(plain)
+    index += plain.length
+  }
+  return html
+}
+
+const PYTHON_SIGNS = /^\s*(?:import \w|from [\w.]+ import|def |class \w|print\(|for .+ in .+:|while .+:|if .+:|return\b|@\w|#)|^\s*[A-Za-z_][\w.[\]'"]*\s*[+\-*/]?=\s*\S/m
+const SQL_SIGNS = /^\s*(?:select|insert\s+into|update\s+\w+\s+set|delete\s+from|create\s+(?:table|view|index|database)|alter\s+table|drop\s+table|with\s+\w+\s+as)\b/im
+
+/** Picks a language from the code itself, using the notebook's subject only to break ties. */
+export function detectLanguage(code: string, subject: string): CodeLanguage {
+  const source = code.trim()
+  if (/^(?:\$\s|pip3? install|npm (?:install|run)|npx |conda |python3? -m )/m.test(source)) return 'bash'
+  if (/^<(?:!--|!doctype|\/?[a-z][\w-]*[\s>/])/i.test(source)) return 'html'
+  if (SQL_SIGNS.test(source)) return 'sql'
+  if (subject === 'html') {
+    if (/\b(?:const|let|function|document\.|=>|console\.)/.test(source)) return 'javascript'
+    if (/[^{}]+\{[^}]*:[^}]*;?\s*\}/.test(source)) return 'css'
+    return 'text'
+  }
+  return PYTHON_SIGNS.test(source) ? 'python' : 'text'
+}
+
+const RESERVED_IDS = new Set(['main', 'root', 'topics', 'notebooks', 'nt-title'])
+
+function slugify(text: string) {
+  return text.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 64)
+}
+
+// Imported notes only contain these entities (validate:notes checks the HTML is otherwise plain and safe).
+const decodeHtml = (value: string) => value.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+const plainText = (html: string) => decodeHtml(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
+
+/** Where a note links, by its own URL: `/notes/<subject>/<topic>/`. */
+export const notePath = (subject: string, topic: string) => `/notes/${subject}/${topic}/`
+
+/**
+ * Imported notes link to each other with the old `/notes/<subject>/?topic=<slug>` form. Links to published notes
+ * become note URLs; links to notes that were never published fall back to their subject, so none of them 404.
+ */
+export function rewriteNoteLinks(html: string, published: (subject: string, topic: string) => boolean) {
+  return html.replace(/href="\/notes\/([a-z0-9-]+)\/\?topic=([a-z0-9-]+)(#[^"]*)?"/g, (_, subject: string, topic: string, hash = '') =>
+    `href="${published(subject, topic) ? notePath(subject, topic) + hash : `/notes/${subject}/`}"`)
+}
+
+/**
+ * Prepares trusted, validated note HTML for the reader: heading anchors (leading h3s become h2s so the outline
+ * never skips a level under the page's h1), labelled and highlighted code blocks, scrollable tables.
+ * String-based so the build-time prerender and the browser produce identical markup.
+ */
+export function enhanceArticle(html: string, subject: string, published: (subject: string, topic: string) => boolean = () => true) {
+  const used = new Set(RESERVED_IDS)
+  const headings: ArticleHeading[] = []
+  let seenH2 = false
+
+  const output = rewriteNoteLinks(html, published)
+    .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, tag: string, inner: string) => {
+      const level: 2 | 3 = tag === '2' || !seenH2 ? 2 : 3
+      if (level === 2) seenH2 = true
+      const text = plainText(inner)
+      if (!text) return `<h${level}>${inner}</h${level}>`
+      const base = slugify(text) || 'section'
+      let id = base
+      for (let n = 2; used.has(id); n++) id = `${base}-${n}`
+      used.add(id)
+      headings.push({ id, text, level })
+      return `<h${level} id="${id}">${inner}</h${level}>`
+    })
+    .replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, inner: string) => {
+      const code = decodeHtml(inner.replace(/<[^>]+>/g, '')).replace(/\n+$/, '')
+      const language = detectLanguage(code, subject)
+      const label = LANGUAGE_LABELS[language]
+      return `<div class="nt-code nt-code--${language}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
+    })
+    .replace(/<table\b/g, '<div class="nt-table" tabindex="0"><table')
+    .replace(/<\/table>/g, '</table></div>')
+
+  return { html: output, headings }
+}
+
+/** A 25–70 character page title; long topic names drop the brand, then the subject, then get shortened. */
+export function noteTitle(topic: string, subject: string) {
+  const fits = (title: string) => title.length >= 25 && title.length <= 70
+  for (const title of [`${topic} | ${subject} Notes | Coding Hubs`, `${topic} | ${subject} Notes`, `${topic} | Coding Hubs`, topic]) if (fits(title)) return title
+  const suffix = ` | ${subject} Notes`
+  const room = 70 - suffix.length - 1
+  return `${topic.slice(0, topic.lastIndexOf(' ', room)).replace(/[\s,:;–-]+$/, '')}…${suffix}`
+}
+
+/**
+ * A 70–160 character meta description: the note's own summary when it is long enough, otherwise extended with its
+ * opening paragraphs, so every description is specific to the note.
+ */
+export function noteDescription(summary: string, html: string, subject: string) {
+  const join = (a: string, b: string) => a ? `${a}${/[.!?:]$/.test(a) ? '' : '.'} ${b}` : b
+  let text = summary.replace(/\s+/g, ' ').trim()
+  if (text.length >= 70 && text.length <= 160) return text
+  for (const match of html.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+    if (text.length >= 110) break
+    const paragraph = plainText(match[1])
+    if (paragraph && !text.includes(paragraph)) text = join(text, paragraph)
+  }
+  if (text.length < 70) text = join(text, `Free ${subject} notes with clear explanations and code examples from Coding Hubs.`)
+  if (text.length <= 160) return text
+  const cut = text.slice(0, 157)
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}…`
+}

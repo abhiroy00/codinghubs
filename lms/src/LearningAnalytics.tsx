@@ -77,7 +77,13 @@ function useRefreshingAnalytics(path: string) {
       document.removeEventListener('visibilitychange', refreshWhenVisible)
     }
   }, [])
-  return usePortalData<StudentAnalytics>(`${path}${path.includes('?') ? '&' : '?'}refresh=${refresh}`)
+  const result = usePortalData<StudentAnalytics>(`${path}${path.includes('?') ? '&' : '?'}refresh=${refresh}`)
+  // A reply that is not an analytics report (a proxy or error body) shows the retry state instead of crashing the page.
+  const report = result.data
+  if (report && !(typeof report === 'object' && report.overview && Array.isArray(report.courses) && Array.isArray(report.activity))) {
+    return { ...result, data: undefined, error: true }
+  }
+  return result
 }
 
 function ActivityChart({ rows }: { rows: ActivityBucket[] }) {

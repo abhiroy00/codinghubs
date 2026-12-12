@@ -44,7 +44,8 @@ import { genaiMeta } from './learning/genai-seo'
 import { isIndexable } from './seo/robots'
 import { Certificates } from './pages/Certificates'
 import { NotesPage } from './notes/NotesPage'
-import { NOTE_SUBJECTS, notesMeta } from './notes/catalog'
+import { NOTE_SUBJECTS, notesMeta, type NoteArticle } from './notes/catalog'
+import { primeNoteArticle } from './notes/article-store'
 import { GENAI_LEVELS,genaiPath,type GenAILevel } from './learning/genai-content'
 import type { LocationContent } from './locations/types'
 import { CERTIFICATES_META, GONE_META, HOME_META, LOGO_URL, NOT_FOUND_META, STUDIO_META, POLICIES_META, PROGRAM_METAS, TUTOR_META, JOBS_META, organizationNode } from './seo/site'
@@ -104,17 +105,25 @@ export function lessonDayRedirects(): [string, string][] {
 /** A sitemap lists a page only when the shared rule indexes it and its canonical is itself. */
 const sitemapEligible = (seo: { robots: string; canonical: string }, path: string) => isIndexable(seo.robots) && seo.canonical === SITE_URL + path
 
-export function renderAll(options: { skipMissing?: boolean } = {}): PrerenderedPage[] {
+/** `readNote` loads a note's article (public/notes-content) so each note gets its own prerendered page. */
+export function renderAll(options: { skipMissing?: boolean; readNote?: (subject: string, topic: string) => NoteArticle } = {}): PrerenderedPage[] {
   const pages: PrerenderedPage[] = []
   for (const [meta, element] of [[INTERNSHIP_META,<Internship/>]] as const) {
     pages.push({...meta, file:meta.path.slice(1)+'index.html',fsDesign:true,robots:meta.indexable?'index, follow':'noindex, nofollow',
       html:renderToString(<AuthProvider><StaticRouter location={meta.path}><LenisProvider><ModalProvider>{element}</ModalProvider></LenisProvider></StaticRouter></AuthProvider>)})
   }
+  const renderNotes = (path: string) => renderToString(<AuthProvider><StaticRouter location={path}><LenisProvider><ModalProvider><Routes>
+    <Route path="/notes/:subject?" element={<NotesPage />} /><Route path="/notes/:subject/:topic" element={<NotesPage />} />
+  </Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>)
   for (const subject of [undefined, ...NOTE_SUBJECTS]) {
     const meta = notesMeta(subject)
-    pages.push({ ...meta, file: meta.path.slice(1) + 'index.html', fsDesign: true,
-      html: renderToString(<AuthProvider><StaticRouter location={meta.path}><LenisProvider><ModalProvider><Routes><Route path="/notes/:subject?" element={<NotesPage />} /></Routes></ModalProvider></LenisProvider></StaticRouter></AuthProvider>),
-    })
+    pages.push({ ...meta, file: meta.path.slice(1) + 'index.html', fsDesign: true, html: renderNotes(meta.path) })
+  }
+  if (options.readNote) for (const subject of NOTE_SUBJECTS) for (const topic of subject.topics) {
+    const article = options.readNote(subject.slug, topic.slug)
+    primeNoteArticle(article)
+    const meta = notesMeta(subject, topic, article.html)
+    pages.push({ ...meta, file: meta.path.slice(1) + 'index.html', fsDesign: true, html: renderNotes(meta.path) })
   }
   pages.push({
     ...OUR_WORK_META, file: 'projects.html', fsDesign: true,

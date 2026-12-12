@@ -15,6 +15,10 @@ for (const subject of subjects) {
   slugs.add(subject.slug)
   assert.ok(subject.title && subject.topics.length > 0)
   assert.equal(subject.topics.length, report.subjectCounts[subject.slug])
+  // Chapters come from the source site in topic order and must cover every topic exactly once.
+  assert.ok(Array.isArray(subject.sections), `Missing sections: ${subject.slug}`)
+  if (subject.sections.length) assert.equal(subject.sections.reduce((total, section) => total + section.count, 0), subject.topics.length, `Sections do not cover ${subject.slug}`)
+  for (const section of subject.sections) assert.ok(section.title && section.count > 0, `Empty section in ${subject.slug}`)
   const topicSlugs = new Set()
   for (const topic of subject.topics) {
     assert.match(topic.slug, /^[a-z0-9-]+$/)
@@ -26,6 +30,7 @@ for (const subject of subjects) {
     assert.equal(article.subject, subject.slug)
     assert.equal(article.sourceUrl, `https://codingnowai.in/notes/${subject.slug}/${topic.slug}`)
     assert.ok(article.wordCount > 5 && article.html.length > 40, `Empty article: ${topic.slug}`)
+    assert.equal(topic.wordCount, article.wordCount, `Stale catalog word count: ${topic.slug}`)
     assert.doesNotMatch(article.html, /<(script|iframe|object|embed|form|input|button|style|svg)\b/i, topic.slug)
     for (const match of article.html.matchAll(/<[a-z][^>]*>/gi)) {
       assert.doesNotMatch(match[0], /\s(?:on[a-z]+|style|srcdoc)\s*=/i, topic.slug)
