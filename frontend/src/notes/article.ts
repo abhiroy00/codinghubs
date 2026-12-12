@@ -103,46 +103,81 @@ function slugify(text: string) {
   return text.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 64)
 }
 
-/** Prepares trusted, validated note HTML for the reader. Browser-only: it uses DOMParser. */
-export function enhanceArticle(html: string, subject: string) {
-  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html')
-  const root = doc.body.firstElementChild as HTMLElement
+// Imported notes only contain these entities (validate:notes checks the HTML is otherwise plain and safe).
+const decodeHtml = (value: string) => value.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+const plainText = (html: string) => decodeHtml(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
+
+/** Where a note links, by its own URL: `/notes/<subject>/<topic>/`. */
+export const notePath = (subject: string, topic: string) => `/notes/${subject}/${topic}/`
+
+/**
+ * Imported notes link to each other with the old `/notes/<subject>/?topic=<slug>` form. Links to published notes
+ * become note URLs; links to notes that were never published fall back to their subject, so none of them 404.
+ */
+export function rewriteNoteLinks(html: string, published: (subject: string, topic: string) => boolean) {
+  return html.replace(/href="\/notes\/([a-z0-9-]+)\/\?topic=([a-z0-9-]+)(#[^"]*)?"/g, (_, subject: string, topic: string, hash = '') =>
+    `href="${published(subject, topic) ? notePath(subject, topic) + hash : `/notes/${subject}/`}"`)
+}
+
+/**
+ * Prepares trusted, validated note HTML for the reader: heading anchors (leading h3s become h2s so the outline
+ * never skips a level under the page's h1), labelled and highlighted code blocks, scrollable tables.
+ * String-based so the build-time prerender and the browser produce identical markup.
+ */
+export function enhanceArticle(html: string, subject: string, published: (subject: string, topic: string) => boolean = () => true) {
   const used = new Set(RESERVED_IDS)
   const headings: ArticleHeading[] = []
+  let seenH2 = false
 
-  root.querySelectorAll('h2, h3').forEach(heading => {
-    const text = heading.textContent?.replace(/\s+/g, ' ').trim()
-    if (!text) return
-    const base = slugify(text) || 'section'
-    let id = base
-    for (let n = 2; used.has(id); n++) id = `${base}-${n}`
-    used.add(id)
-    heading.id = id
-    headings.push({ id, text, level: heading.tagName === 'H2' ? 2 : 3 })
-  })
+  const output = rewriteNoteLinks(html, published)
+    .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, tag: string, inner: string) => {
+      const level: 2 | 3 = tag === '2' || !seenH2 ? 2 : 3
+      if (level === 2) seenH2 = true
+      const text = plainText(inner)
+      if (!text) return `<h${level}>${inner}</h${level}>`
+      const base = slugify(text) || 'section'
+      let id = base
+      for (let n = 2; used.has(id); n++) id = `${base}-${n}`
+      used.add(id)
+      headings.push({ id, text, level })
+      return `<h${level} id="${id}">${inner}</h${level}>`
+    })
+    .replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, inner: string) => {
+      const code = decodeHtml(inner.replace(/<[^>]+>/g, '')).replace(/\n+$/, '')
+      const language = detectLanguage(code, subject)
+      const label = LANGUAGE_LABELS[language]
+      return `<div class="nt-code nt-code--${language}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
+    })
+    .replace(/<table\b/g, '<div class="nt-table" tabindex="0"><table')
+    .replace(/<\/table>/g, '</table></div>')
 
-  root.querySelectorAll('pre').forEach(pre => {
-    const code = (pre.textContent ?? '').replace(/\n+$/, '')
-    const language = detectLanguage(code, subject)
-    const block = doc.createElement('div')
-    block.className = `nt-code nt-code--${language}`
-    block.innerHTML = `<div class="nt-code-bar"><span class="nt-code-lang">${LANGUAGE_LABELS[language]}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${LANGUAGE_LABELS[language]} code">Copy</button></div>`
-    const body = doc.createElement('pre')
-    body.tabIndex = 0
-    const inner = doc.createElement('code')
-    inner.innerHTML = highlight(code, language)
-    body.append(inner)
-    block.append(body)
-    pre.replaceWith(block)
-  })
+  return { html: output, headings }
+}
 
-  root.querySelectorAll('table').forEach(table => {
-    const scroller = doc.createElement('div')
-    scroller.className = 'nt-table'
-    scroller.tabIndex = 0
-    table.replaceWith(scroller)
-    scroller.append(table)
-  })
+/** A 25–70 character page title; long topic names drop the brand, then the subject, then get shortened. */
+export function noteTitle(topic: string, subject: string) {
+  const fits = (title: string) => title.length >= 25 && title.length <= 70
+  for (const title of [`${topic} | ${subject} Notes | Coding Hubs`, `${topic} | ${subject} Notes`, `${topic} | Coding Hubs`, topic]) if (fits(title)) return title
+  const suffix = ` | ${subject} Notes`
+  const room = 70 - suffix.length - 1
+  return `${topic.slice(0, topic.lastIndexOf(' ', room)).replace(/[\s,:;–-]+$/, '')}…${suffix}`
+}
 
-  return { html: root.innerHTML, headings }
+/**
+ * A 70–160 character meta description: the note's own summary when it is long enough, otherwise extended with its
+ * opening paragraphs, so every description is specific to the note.
+ */
+export function noteDescription(summary: string, html: string, subject: string) {
+  const join = (a: string, b: string) => a ? `${a}${/[.!?:]$/.test(a) ? '' : '.'} ${b}` : b
+  let text = summary.replace(/\s+/g, ' ').trim()
+  if (text.length >= 70 && text.length <= 160) return text
+  for (const match of html.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+    if (text.length >= 110) break
+    const paragraph = plainText(match[1])
+    if (paragraph && !text.includes(paragraph)) text = join(text, paragraph)
+  }
+  if (text.length < 70) text = join(text, `Free ${subject} notes with clear explanations and code examples from Coding Hubs.`)
+  if (text.length <= 160) return text
+  const cut = text.slice(0, 157)
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}…`
 }

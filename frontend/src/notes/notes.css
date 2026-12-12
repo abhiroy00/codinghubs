@@ -16,6 +16,7 @@
 .nt-page--reader .bl-main{max-width:1440px}
 .nt-page :is(h1,h2,h3){font-family:var(--nt-head);color:var(--nt-navy)}
 .nt-page :is(a,button,input,summary,pre,[tabindex]):focus-visible{outline:2px solid var(--nt-primary);outline-offset:2px;border-radius:6px}
+.nt-page h1[tabindex='-1']:focus-visible{outline:none}
 .nt-page .ico{flex:none}
 
 /* Notes is a scoped exception to typography.css (one font, 32px headings, 14px #363636 paragraphs, all !important):

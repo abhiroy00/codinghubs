@@ -73,6 +73,7 @@ export function siteRoutes(embedded = false) {
 <Route path="internship" element={<Internship/>}/>
 <Route path="notes" element={<NotesPage />} />
 <Route path="notes/:subject" element={<NotesPage />} />
+<Route path="notes/:subject/:topic" element={<NotesPage />} />
 <Route path="interview-prep/*" element={<LegacyInterviewRedirect/>}/>
 <Route path="newsletter" element={<Newsletter/>}/><Route path="newsletter/issues/:slug" element={<NewsletterIssue/>}/><Route path="newsletter/confirm" element={<NewsletterAction action="confirm"/>}/><Route path="newsletter/unsubscribe" element={<NewsletterAction action="unsubscribe"/>}/><Route path="brochures" element={<Brochures/>}/>
               <Route path="learn" element={<LearnFrame><Academy /></LearnFrame>} />
