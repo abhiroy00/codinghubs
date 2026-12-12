@@ -27,16 +27,17 @@ export default function CourseOverview() {
   const saved = useQuery({ queryKey: ['progress'], queryFn: progress })
   const next = nextPractice(outline.data ?? [], saved.data ?? [])
   const published = publishedLessons(outline.data ?? [])
-  return <Screen>
+  return <Screen footer={current && canStudy && next ? <View style={s.footerInner}>
+    <Button label={saved.data?.some(row => row.slug === next.slug) ? 'Continue learning' : 'Start learning'}
+      onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course, lesson: next.slug } })} />
+  </View> : undefined}>
     <Status pending={catalogQuery.isPending} error={catalogQuery.error} retry={() => void catalogQuery.refetch()} />
     {current ? <>
       <View style={s.coverFrame}><CourseCover course={current} imageFit="contain" /></View>
       <Text style={styles.muted}>{current.category} · {current.level}</Text>
       <Text style={[styles.title, { fontSize: 26, lineHeight: 33 }]} accessibilityRole="header">{current.title}</Text>
       <Text style={styles.muted}>{courseContentLabel(current)}</Text>
-      {canWatchCourse(current) && <Button label={`Watch videos (${current.video_count})`} onPress={() => router.push({ pathname: '/series/[course]', params: { course } })} />}
-      {canStudy && next && <Button label={saved.data?.some(row => row.slug === next.slug) ? 'Continue lesson' : 'Start learning'} secondary={current.video_count > 0}
-        onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course, lesson: next.slug } })} />}
+      {canWatchCourse(current) && <Button label={`Watch videos (${current.video_count})`} secondary={canStudy && !!next} onPress={() => router.push({ pathname: '/series/[course]', params: { course } })} />}
       {!canStudy && !canWatchCourse(current) && <View style={styles.card}><Text style={styles.text}>{current.catalog_source === 'public' ? current.requires_enrollment ? 'This course is not included in demo access.' : 'Lessons are in preparation.' : 'Enrollment required'}</Text>
         {current.catalog_source !== 'public' && current.commerce_course_slug && <ResourceLink title="View enrollment options" url={`https://codinghubs.in/courses/${encodeURIComponent(current.commerce_course_slug)}/`} />}</View>}
       <WorkspaceTabs items={sections} value={section} onChange={setSection} />
@@ -67,4 +68,5 @@ export default function CourseOverview() {
 
 const s = StyleSheet.create({
   coverFrame: { overflow: 'hidden', borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+  footerInner: { width: '100%', maxWidth: 760 },
 })

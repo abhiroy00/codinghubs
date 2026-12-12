@@ -30,6 +30,18 @@ export function ContinueLearningCard({ title, detail, progress, isContinue, onPr
   </Pressable>
 }
 
+export function AskAiTutorCard({ onPress }: { onPress: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel="Ask the AI Tutor about your current lesson"
+    onPress={onPress} style={({ pressed }) => [s.tutorCard, pressed && s.pressed]}>
+    <View style={s.tutorIcon}><Icon name="auto_awesome" size={18} color={colors.brand} /></View>
+    <View style={{ flex: 1, gap: 2 }}>
+      <Text accessibilityRole="header" style={s.tutorTitle}>Ask AI Tutor</Text>
+      <Text style={s.detail} numberOfLines={1}>Get a grounded explanation from your current lesson</Text>
+    </View>
+    <Icon name="arrow_forward" size={18} color={colors.blue} />
+  </Pressable>
+}
+
 export function NextClassCard({ session, onPress }: { session?: DashboardClass; onPress: () => void }) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -123,6 +135,9 @@ const s = StyleSheet.create({
   progressTrack: { height: 6, borderRadius: 4, backgroundColor: colors.line, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 4, backgroundColor: colors.blue },
   link: { color: colors.blue, fontFamily: fonts.sansSemiBold, fontSize: 12, lineHeight: 18 },
+  tutorCard: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, backgroundColor: colors.lilac, borderWidth: 1, borderColor: colors.line },
+  tutorIcon: { width: 32, height: 32, borderRadius: 10, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  tutorTitle: { color: colors.ink, fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 19 },
   classCard: { padding: 12, gap: 9, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   classInfo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   classIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: colors.canvas, alignItems: 'center', justifyContent: 'center' },

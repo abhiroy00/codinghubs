@@ -170,7 +170,7 @@ export default function Profile() {
       {career.data.education.length ? <Reveal delay={230}><View style={s.card}>
         <Text style={s.heading} accessibilityRole="header">Education</Text>
         {career.data.education.map((row, index) => <View key={index} style={s.listRow}>
-          <Text style={[s.text, { fontWeight: '700' }]}>{row.institution}</Text>
+          <Text style={[s.text, { fontFamily: fonts.sansSemiBold }]}>{row.institution}</Text>
           <Text style={s.muted}>{[row.degree, row.field].filter(Boolean).join(', ')}</Text>
           {yearRange(row.start_year, row.end_year) ? <Text style={s.muted}>{yearRange(row.start_year, row.end_year)}</Text> : null}
         </View>)}
@@ -179,7 +179,7 @@ export default function Profile() {
       {career.data.experience.length ? <Reveal delay={270}><View style={s.card}>
         <Text style={s.heading} accessibilityRole="header">Experience</Text>
         {career.data.experience.map((row, index) => <View key={index} style={s.listRow}>
-          <Text style={[s.text, { fontWeight: '700' }]}>{row.title}</Text>
+          <Text style={[s.text, { fontFamily: fonts.sansSemiBold }]}>{row.title}</Text>
           <Text style={s.muted}>{row.organization}</Text>
           <Text style={s.muted}>{yearRange(row.start_year, row.end_year, row.current)}</Text>
         </View>)}

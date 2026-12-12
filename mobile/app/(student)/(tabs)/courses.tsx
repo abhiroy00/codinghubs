@@ -138,7 +138,7 @@ const s = StyleSheet.create({
   filters: { gap: 8, paddingRight: 8 },
   resultsHeader: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   viewToggle: { flexDirection: 'row', padding: 3, borderRadius: 10, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
-  viewButton: { width: 38, height: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 7 },
+  viewButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
   viewButtonActive: { backgroundColor: colors.blueTint },
   recentRail: { gap: 10, paddingRight: 10 },
   recentCard: { width: 190, overflow: 'hidden', borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },

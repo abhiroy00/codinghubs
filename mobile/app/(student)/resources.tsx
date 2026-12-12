@@ -1,6 +1,7 @@
-import { Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { Icon } from '../../src/icons'
 import { ResourceLink } from '../../src/LessonPartContent'
+import { Reveal } from '../../src/reveal'
 import type { IconName } from '../../src/theme'
 import { Screen, colors, styles } from '../../src/ui'
 
@@ -15,11 +16,22 @@ const resources: { title: string; url: string; icon: IconName }[] = [
 
 export default function LearningResourcesScreen() {
   return <Screen>
-    <Text accessibilityRole="header" style={styles.title}>Learning resources</Text>
-    <Text style={styles.muted}>More from your LMS. These pages stay current with codinghubs.in.</Text>
-    {resources.map(resource => <View key={resource.url} style={styles.card}>
-      <Icon name={resource.icon} color={colors.blue} size={24} />
-      <ResourceLink title={`${resource.title} ↗`} url={resource.url} />
-    </View>)}
+    <Reveal>
+      <View>
+        <Text style={styles.sectionHeading} accessibilityRole="header">Learning resources</Text>
+        <Text style={styles.sectionSubtitle}>More from your LMS. These pages stay current with codinghubs.in.</Text>
+      </View>
+    </Reveal>
+    {resources.map((resource, index) => <Reveal key={resource.url} delay={60 + index * 50}>
+      <View style={[styles.card, s.row]}>
+        <View style={s.icon}><Icon name={resource.icon} color={colors.brand} size={22} /></View>
+        <View style={{ flex: 1 }}><ResourceLink title={resource.title} url={resource.url} /></View>
+      </View>
+    </Reveal>)}
   </Screen>
 }
+
+const s = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  icon: { width: 42, height: 42, borderRadius: 13, backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
+})

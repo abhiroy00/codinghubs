@@ -12,7 +12,7 @@ import { WorkspaceTabs } from '../../../src/WorkspaceTabs'
 import { VideoWorkspace } from '../../../src/VideoWorkspace'
 import type { YouTubePlayerHandle } from '../../../src/YouTubePlayer'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
-import { Button, colors, ProgressBar, Screen, Status, styles } from '../../../src/ui'
+import { Button, colors, fonts, ProgressBar, Screen, Status, styles } from '../../../src/ui'
 
 const tabs = [
   { value: 'playlist' as const, label: 'Lessons' }, { value: 'notes' as const, label: 'Notes' },
@@ -88,7 +88,7 @@ function SeriesPlayer({ course, series, episode, startAt }: { course: string; se
           ? <Image source={{ uri: publicAssetUrl(video.thumbnail_url)! }} style={{ width: 96, height: 60, borderRadius: 8, backgroundColor: colors.line }} resizeMode="cover" accessibilityLabel={`${video.title} thumbnail`} />
           : <Icon name={video.completed ? 'check_circle' : video.unlocked ? 'play_circle' : 'lock'} size={25} color={video.unlocked ? colors.blue : colors.muted} />}
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={[styles.text, { fontWeight: '600' }, !video.unlocked && { color: colors.muted }]}>{video.number}. {video.title}</Text>
+          <Text style={[styles.text, { fontFamily: fonts.sansSemiBold }, !video.unlocked && { color: colors.muted }]}>{video.number}. {video.title}</Text>
           <Text style={styles.muted}>{clock(video.duration_seconds)} · {video.completed ? 'Completed' : video.unlocked ? 'Ready' : 'Locked'}</Text>
         </View>
       </Pressable>)}

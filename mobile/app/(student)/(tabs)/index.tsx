@@ -14,7 +14,7 @@ import { catalog, dashboard as getDashboard, enrollments, videoSeries, type Cour
 import { discoveryCourses } from '../../../src/public-library'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { colors, fonts, Screen, Status } from '../../../src/ui'
-import { ContinueLearningCard, NextClassCard, WeeklyProgressCard } from '../../../src/HomeLearningWidgets'
+import { AskAiTutorCard, ContinueLearningCard, NextClassCard, WeeklyProgressCard } from '../../../src/HomeLearningWidgets'
 
 const longDate = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -83,6 +83,9 @@ export default function Home() {
       onPress={openResume}
       isContinue={!!resumeLesson || !!current}
     />
+    <AskAiTutorCard onPress={() => router.push(resumeLesson?.course_slug
+      ? { pathname: '/ai-tutor', params: { course: resumeLesson.course_slug, lesson: resumeLesson.slug } }
+      : { pathname: '/ai-tutor' })} />
     <NextClassCard session={homeDashboard.data?.upcoming_classes[0]} onPress={() => router.push('/notifications')} />
     <WeeklyProgressCard goal={homeDashboard.data?.goal} streak={homeDashboard.data?.streak.current ?? 0}
       activeToday={homeDashboard.data?.streak.active_today ?? false} onStart={openResume} />

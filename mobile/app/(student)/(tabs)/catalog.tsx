@@ -201,7 +201,7 @@ const s = StyleSheet.create({
   adminCoursesTitle: { fontFamily: fonts.sansSemiBold, color: colors.brand, fontSize: 16, lineHeight: 22 },
   adminCourseWrap: { borderRadius: 12 },
   adminCourseCard: { borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
-  adminSaveButton: { position: 'absolute', top: 8, right: 8, width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: colors.line },
+  adminSaveButton: { position: 'absolute', top: 8, right: 8, width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: colors.line },
   adminCourseCover: { width: '100%', aspectRatio: 4 / 3, backgroundColor: colors.blueTint },
   adminCourseCoverFallback: { width: '100%', aspectRatio: 4 / 3, justifyContent: 'space-between', padding: 18, backgroundColor: colors.brand },
   coverCategory: { color: colors.accent, fontFamily: fonts.sansSemiBold, fontSize: 10, letterSpacing: 1 },

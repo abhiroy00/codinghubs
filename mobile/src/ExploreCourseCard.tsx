@@ -43,7 +43,7 @@ export function ExploreCourseCard({ course, saved, saving, onToggleSaved }: {
 const s = StyleSheet.create({
   wrap: { borderRadius: 12 },
   card: { backgroundColor: colors.surface, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: colors.line },
-  saveButton: { position: 'absolute', top: 8, right: 8, width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: colors.line },
+  saveButton: { position: 'absolute', top: 8, right: 8, width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: colors.line },
   body: { padding: 14, gap: 7 },
   topline: { minHeight: 22, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   category: { flex: 1, color: colors.blue, fontFamily: fonts.sansSemiBold, fontSize: 10, lineHeight: 15 },
