@@ -13,11 +13,14 @@ const marks = [
 ]
 
 /** Native typesetting and code motifs, not generated stock illustration. */
-export function CourseCover({ course, small = false }: { course: Pick<Course, 'title' | 'category' | 'skills'> & Partial<Pick<Course, 'cover_url' | 'cover_small_url'>>; small?: boolean }) {
+export function CourseCover({ course, small = false, imageFit }: {
+  course: Pick<Course, 'title' | 'category' | 'skills'> & Partial<Pick<Course, 'cover_url' | 'cover_small_url'>>
+  small?: boolean; imageFit?: 'cover' | 'contain'
+}) {
   const theme = courseTheme(course)
   const mark = marks[theme.art]!
   const artwork = publicAssetUrl(small ? course.cover_small_url || course.cover_url : course.cover_url || course.cover_small_url)
-  if (artwork) return <Image source={{ uri: artwork }} accessibilityLabel={`${course.title} course thumbnail`} resizeMode="cover"
+  if (artwork) return <Image source={{ uri: artwork }} accessibilityLabel={`${course.title} course thumbnail`} resizeMode={imageFit ?? (small ? 'contain' : 'cover')}
     style={[s.cover, small && s.small, { backgroundColor: theme.panel }]} />
   return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     style={[s.cover, { backgroundColor: theme.panel }, small && s.small]}>

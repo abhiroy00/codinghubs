@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 import { api, change, errorMessage } from '../../../../src/api'
 import { LessonAssessment, updateProgress } from '../../../../src/LessonAssessment'
-import { LessonMentor } from '../../../../src/LessonMentor'
 import { curriculum, partLabels, progress, type Outline, type Lesson, type Part, type Progress } from '../../../../src/learning'
 import { LessonPartContent, ResourceLink } from '../../../../src/LessonPartContent'
 import { LessonNotes } from '../../../../src/LessonNotes'
@@ -85,7 +84,10 @@ function LessonContent({ item, current, course, ready, outline, initialTab, init
           ? <Button key={slug} label={lesson.title} secondary onPress={() => openLesson(slug)} />
           : <Text key={slug} style={styles.muted}>{lesson?.title ?? slug}</Text> })}</View>}
     </>}
-    {tab === 'doubts' && <><LessonDoubts slug={item.slug} version={item.version} /><LessonMentor slug={item.slug} version={item.version} /></>}
+    {tab === 'doubts' && <>
+      <LessonDoubts slug={item.slug} version={item.version} />
+      <Button secondary label="Ask AI Tutor about this lesson" onPress={() => router.push({ pathname: '/ai-tutor', params: { course, lesson: item.slug } })} />
+    </>}
     <Button label="Course path" secondary onPress={() => router.push({ pathname: '/course/[course]', params: { course } })} />
   </>
 }

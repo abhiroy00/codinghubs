@@ -15,7 +15,7 @@ export function HomeClassBanner({ title, thumbnailUrl, onPress }: { title: strin
 }
 
 const s = StyleSheet.create({
-  card: { width: '100%', aspectRatio: 16 / 9, borderRadius: 16, backgroundColor: colors.brand, overflow: 'hidden' },
+  card: { width: '100%', aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: colors.brand, overflow: 'hidden' },
   thumbnail: { width: '100%', height: '100%' },
   brand: { position: 'absolute', right: 10, bottom: 10, paddingHorizontal: 7, paddingVertical: 4,
     borderRadius: 6, backgroundColor: 'rgba(255,255,255,.94)' },

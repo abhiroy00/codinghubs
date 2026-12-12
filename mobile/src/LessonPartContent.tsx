@@ -9,7 +9,7 @@ import { questionGroups } from './lesson-content'
 import { youtubeId } from './video-player'
 import { YouTubePlayer } from './YouTubePlayer'
 import { SaveOfflineResource } from './offline-resource'
-import { Button, colors, styles } from './ui'
+import { Button, colors, fonts, styles } from './ui'
 
 export function ResourceLink({ title, url }: { title: string; url: string }) {
   const router = useRouter()
@@ -98,7 +98,7 @@ function Answer({ question, answer }: { question: string; answer: string }) {
   return <View style={styles.field}>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(value => !value)}
       style={{ minHeight: 48, justifyContent: 'center' }}>
-      <Text style={[styles.text, { fontWeight: '700' }]}>{open ? '−' : '+'} {question}</Text>
+      <Text style={[styles.text, { fontFamily: fonts.sansSemiBold }]}>{open ? '−' : '+'} {question}</Text>
     </Pressable>
     {open && <Text selectable style={styles.text}>{answer}</Text>}
   </View>

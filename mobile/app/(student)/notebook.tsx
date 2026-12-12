@@ -127,7 +127,7 @@ const s = StyleSheet.create({
   search: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12,
     borderWidth: 1, borderColor: colors.line, borderRadius: 12, backgroundColor: colors.surface },
   input: { flex: 1, minWidth: 0, paddingVertical: 10, color: colors.ink, fontFamily: fonts.sans, fontSize: 13 },
-  clear: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
+  clear: { width: 44, height: 48, alignItems: 'center', justifyContent: 'center' },
   list: { gap: 10, paddingBottom: 20 },
   item: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: 14, borderRadius: 12,
     borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
@@ -136,6 +136,6 @@ const s = StyleSheet.create({
   video: { color: colors.ink, fontFamily: fonts.sansSemiBold, fontSize: 13, lineHeight: 18 },
   time: { color: colors.blue, fontFamily: fonts.sansMedium, fontSize: 11 },
   content: { color: colors.ink, fontFamily: fonts.sans, fontSize: 12, lineHeight: 18 },
-  delete: { width: 36, height: 40, alignItems: 'center', justifyContent: 'center' },
+  delete: { width: 44, height: 48, alignItems: 'center', justifyContent: 'center' },
   notice: { color: '#16704B', fontFamily: fonts.sansMedium, fontSize: 12 },
 })

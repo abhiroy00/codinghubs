@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
+import { useRouter } from 'expo-router'
 import { Text, View } from 'react-native'
 import { learningSummary } from './learning'
 import { Button, ProgressBar, Status, styles } from './ui'
 
 export function LearningEvidence({ course }: { course: string }) {
+  const router = useRouter()
   const query = useQuery({ queryKey: ['learning-summary', course], queryFn: () => learningSummary(course) })
   const data = query.data
   return <View style={styles.card}>
@@ -19,6 +21,7 @@ export function LearningEvidence({ course }: { course: string }) {
       </View>)}
       <Text style={styles.text}>Certificate eligibility: {data.certificate_eligible ? 'Eligible' : 'Not eligible'}</Text>
       {data.certificate_blockers.map(reason => <Text key={reason} style={styles.muted}>• {reason}</Text>)}
+      {data.certificate_eligible && <Button label="View certificate" onPress={() => router.push('/certificates')} />}
       <Button label="Refresh learning evidence" secondary disabled={query.isFetching} onPress={() => void query.refetch()} />
     </>}
   </View>

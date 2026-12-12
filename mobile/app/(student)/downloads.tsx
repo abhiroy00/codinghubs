@@ -4,6 +4,7 @@ import { useAuth } from '../../src/auth'
 import { OfflineNoteEditor } from '../../src/offline-note-editor'
 import type { OfflineNote, OfflineResource, OfflineState } from '../../src/offline-model'
 import { loadOfflineData, offlineWriteEpoch, openOfflineResource, removeOfflineNote, removeOfflineResource, saveSampleOfflinePdf, subscribeOfflineChanges } from '../../src/offline-store'
+import { Reveal } from '../../src/reveal'
 import { Button, Screen, styles } from '../../src/ui'
 
 function SavedNote({ note, remove }: { note: OfflineNote; remove: () => void }) {
@@ -49,8 +50,12 @@ export default function DownloadsScreen() {
     catch (error) { setNotice(error instanceof Error ? error.message : 'Device storage is unavailable.') }
   }
   return <Screen>
-    <Text accessibilityRole="header" style={styles.title}>Downloads</Text>
-    <Text style={styles.muted}>Your notes and saved PDFs. Device copies are removed on sign out.</Text>
+    <Reveal>
+      <View>
+        <Text style={styles.sectionHeading} accessibilityRole="header">Downloads</Text>
+        <Text style={styles.sectionSubtitle}>Your notes and saved PDFs. Device copies are removed on sign out.</Text>
+      </View>
+    </Reveal>
     {!!notice && <Text accessibilityLiveRegion="polite" style={styles.muted}>{notice}</Text>}
     <Text accessibilityRole="header" style={styles.heading}>Notes</Text>
     {data?.notes.length === 0 && <Text style={styles.muted}>Notes saved in lessons appear here.</Text>}

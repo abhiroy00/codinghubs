@@ -23,12 +23,14 @@ export function demoIdentifier(channel: DemoChannel, input: string) {
 }
 
 const emptyPage = () => ({ count: 0, next: null, previous: null, results: [] })
+const localDateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 
 /** In-memory preview only: no tokens, network fallback, external messages or durable personal data. */
 export function createDemoSession() {
   let user: User | null = null
   let work = createDemoWork(lessonSlug)
   let progress: Progress = freshProgress()
+  let lastLearningDay: string | null = null
   let attempts: { id: number; score: number; correct_count: number; question_count: number; is_current_version: boolean; created_at: string }[] = []
   let profile = freshProfile()
   const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
@@ -41,7 +43,7 @@ export function createDemoSession() {
       education: [], experience: [], skills: ['Python'], career_interests: ['AI'], github_url: '', linkedin_url: '', portfolio_url: '',
       has_photo: false, resume: null, weekly_goal_days: 3, updated_at: new Date().toISOString() }
   }
-  function clear() { user = null; progress = freshProgress(); profile = freshProfile(); attempts = []; work = createDemoWork(lessonSlug) }
+  function clear() { user = null; progress = freshProgress(); lastLearningDay = null; profile = freshProfile(); attempts = []; work = createDemoWork(lessonSlug) }
   function login(channel: DemoChannel, identifier: string, method: DemoMethod, secret: string) {
     if (!['otp', 'password'].includes(method)) throw new Error('Choose OTP or password.')
     const normalized = demoIdentifier(channel, identifier)
@@ -77,7 +79,10 @@ export function createDemoSession() {
     if (method === 'PATCH' && route === `/learning/concepts/${lessonSlug}/progress/`) {
       if (patch.version !== 1) throw new Error('Reopen the demo lesson before saving.')
       if ('expected_notes' in patch && patch.expected_notes !== progress.notes) throw new Error('Account notes changed. Refresh before syncing this draft.')
-      if (Array.isArray(patch.parts)) progress.parts = patch.parts.filter((part): part is Progress['parts'][number] => ['concept', 'practice', 'industry', 'assessment'].includes(String(part)))
+      if (Array.isArray(patch.parts)) {
+        progress.parts = patch.parts.filter((part): part is Progress['parts'][number] => ['concept', 'practice', 'industry', 'assessment'].includes(String(part)))
+        if (progress.parts.length > 0) lastLearningDay = localDateKey(new Date())
+      }
       if (typeof patch.notes === 'string') progress.notes = patch.notes.slice(0, 20000)
       if (typeof patch.bookmark === 'boolean') progress.bookmark = patch.bookmark
       progress.completed = progress.parts.length === 4
@@ -101,16 +106,23 @@ export function createDemoSession() {
     if (route === '/learning/progress/') return clone([progress])
     if (route === `/learning/concepts/${lessonSlug}/quiz-attempts/`) return clone({ ...emptyPage(), count: attempts.length, results: attempts })
     if (route === '/lms/v1/my-learning/') {
-      const entry: Enrollment = { enrollment_id: -1, course_title: course.title, availability: 'ready', learning_course_slug: course.slug,
+      const entry: Enrollment = { enrollment_id: -1, course_title: course.title, category: course.category, availability: 'ready', learning_course_slug: course.slug,
         resume_lesson_slug: lessonSlug, progress: { published_lessons: 1, completed_lessons: progress.completed ? 1 : 0 }, video_series: null }
       return clone({ count: 1, next: null, previous: null, results: [entry] })
     }
     if (route === '/lms/v1/dashboard/') {
-      const today = new Date().toISOString().slice(0, 10)
+      const now = new Date()
+      const today = localDateKey(now)
+      const activeToday = lastLearningDay === today
+      const weekStart = new Date(now)
+      weekStart.setDate(now.getDate() - (now.getDay() + 6) % 7)
       const dashboard: Dashboard = { today, completed_courses: progress.completed ? 1 : 0, watched_seconds: 0,
-        streak: { current: 0, longest: 0, active_today: false }, goal: { days_per_week: profile.weekly_goal_days, active_days: 0,
-          week: Array.from({ length: 7 }, (_, i) => ({ date: new Date(Date.now() - (6 - i) * 86400000).toISOString().slice(0, 10), active: false })) },
-        continue: [], awaiting_review: [], resubmit: [], upcoming_classes: [], recent_activity: [], certificates: 0, unread_notifications: 0 }
+        streak: { current: activeToday ? 1 : 0, longest: activeToday ? 1 : 0, active_today: activeToday }, goal: { days_per_week: profile.weekly_goal_days, active_days: activeToday ? 1 : 0,
+          week: Array.from({ length: 7 }, (_, i) => { const date = new Date(weekStart); date.setDate(weekStart.getDate() + i); const key = localDateKey(date); return { date: key, active: activeToday && key === today } }) },
+        continue: progress.parts.length < 4 || progress.best_score < 80
+          ? [{ title: lesson.title, slug: lessonSlug, course_slug: course.slug, parts_done: progress.parts.length, best_score: progress.best_score }]
+          : [],
+        awaiting_review: [], resubmit: [], upcoming_classes: [], recent_activity: [], certificates: 0, unread_notifications: 0 }
       return dashboard
     }
     if (route === '/learning/summary/') return { total_concepts: 1, published_concepts: 1, mastered_concepts: 0, percent_mastered: 0,

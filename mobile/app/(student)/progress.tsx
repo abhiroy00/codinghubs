@@ -8,14 +8,14 @@ import { LmsLibrary } from '../../src/LmsLibrary'
 import { useLearningRefresh } from '../../src/use-learning-refresh'
 import { dashboard, enrollments, type LessonRef } from '../../src/learning'
 import { Reveal } from '../../src/reveal'
-import { Button, Screen, StatPill, Status, styles } from '../../src/ui'
+import { Button, Screen, StatPill, Status, fonts, styles } from '../../src/ui'
 
 const shortDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' })
 const classTime = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
 
 function LessonLink({ item, suffix, router }: { item: LessonRef; suffix?: string; router: ReturnType<typeof useRouter> }) {
   const body = <>
-    <Text style={[styles.text, { fontWeight: '700' }]}>{item.title}</Text>
+    <Text style={[styles.text, { fontFamily: fonts.sansSemiBold }]}>{item.title}</Text>
     {suffix ? <Text style={styles.muted}>{suffix}</Text> : null}
   </>
   if (!item.course_slug) return <View style={styles.listRow}>{body}</View>
@@ -104,7 +104,7 @@ export default function MyProgress() {
         <View style={styles.card}>
           <Text style={styles.heading} accessibilityRole="header">Next 14 days</Text>
           {dash.data.upcoming_classes.length ? dash.data.upcoming_classes.map(session => <View key={session.id} style={styles.listRow}>
-            <Text style={[styles.text, { fontWeight: '700' }]}>{classTime.format(new Date(session.starts_at))}</Text>
+            <Text style={[styles.text, { fontFamily: fonts.sansSemiBold }]}>{classTime.format(new Date(session.starts_at))}</Text>
             <Text style={styles.text}>{session.title}</Text>
             <Text style={styles.muted}>{session.batch} · {session.mode === 'online' ? 'Online' : session.classroom?.name ?? 'Classroom'}</Text>
           </View>) : <Text style={styles.muted}>No classes scheduled in the next two weeks.</Text>}

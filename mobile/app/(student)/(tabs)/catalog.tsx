@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
@@ -13,6 +13,7 @@ import { discoveryCourses } from '../../../src/public-library'
 import { useLearningRefresh } from '../../../src/use-learning-refresh'
 import { Button, Screen, Status, colors, fonts } from '../../../src/ui'
 import { publicAssetUrl } from '../../../src/api'
+import { readSavedCourses, toggleSavedCourse } from '../../../src/saved-courses'
 
 const collections: { value: ExploreCollection; label: string }[] = [
   { value: 'all', label: 'All' }, { value: 'video', label: 'Video' },
@@ -24,22 +25,28 @@ const sorts: { value: ExploreSort; label: string }[] = [
 
 export default function Catalog() {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { user } = useAuth()
   useLearningRefresh()
   const [filters, setFilters] = useState(defaultExploreFilters)
   const [showFilters, setShowFilters] = useState(false)
+  const [savingSlug, setSavingSlug] = useState<string | null>(null)
+  const [saveMessage, setSaveMessage] = useState('')
   const query = useQuery({ queryKey: ['catalog'], queryFn: catalog })
   const adminCourses = useQuery({ queryKey: ['admin-courses'], queryFn: adminCourseCatalog })
+  const savedQueryKey = ['saved-course-slugs', user?.id, user?.email, user?.phone]
+  const savedQuery = useQuery({ queryKey: savedQueryKey, queryFn: () => user ? readSavedCourses(user) : [], enabled: !!user, staleTime: Infinity })
+  const savedSlugs = new Set(savedQuery.data ?? [])
   const courses = discoveryCourses(query.data ?? [])
   const customPages = (adminCourses.data ?? []).filter(row => !courses.some(course => course.slug === row.slug))
   const categories = [...exploreCategories(courses), ...[...new Set(customPages.map(course => course.category).filter(Boolean))]
     .filter(name => !courses.some(course => course.category === name)).map(name => ({ name, count: customPages.filter(course => course.category === name).length }))]
     .sort((a, b) => a.name.localeCompare(b.name, 'en-IN'))
   const levels = [...new Set([...courses.map(course => course.level), ...customPages.map(course => course.level)].filter(Boolean))].sort()
-  const results = exploreCourses(courses, filters)
-  const catalogRefreshing = query.isFetching || adminCourses.isFetching
+  const results = exploreCourses(courses, filters, savedSlugs)
+  const catalogRefreshing = query.isFetching || adminCourses.isFetching || savedQuery.isFetching
   const search = filters.search.trim().toLocaleLowerCase('en-IN')
-  const adminPageCourses = customPages.filter(course => filters.collection === 'all'
+  const adminPageCourses = customPages.filter(course => (filters.collection === 'all' || filters.collection === 'saved' && savedSlugs.has(course.slug))
     && (!filters.category || course.category === filters.category)
     && (!filters.level || course.level === filters.level)
     && [course.name, course.summary, course.category, course.level].some(value => value.toLocaleLowerCase('en-IN').includes(search)))
@@ -49,7 +56,21 @@ export default function Catalog() {
   const filterCount = [filters.category, filters.level, filters.collection !== 'all', filters.sort !== 'suggested'].filter(Boolean).length
   const canReset = !!(filters.search || filterCount)
   const reset = () => setFilters({ ...defaultExploreFilters })
-  const refresh = () => { void Promise.all([query.refetch(), adminCourses.refetch()]) }
+  const refresh = () => { void Promise.all([query.refetch(), adminCourses.refetch(), savedQuery.refetch()]) }
+  function toggleSaved(slug: string, title: string) {
+    if (!user || savingSlug) return
+    setSavingSlug(slug)
+    setSaveMessage('')
+    try {
+      const next = toggleSavedCourse(user, slug)
+      queryClient.setQueryData(savedQueryKey, next)
+      setSaveMessage(next.includes(slug) ? `${title} saved on this device.` : `${title} removed from saved courses.`)
+    } catch (error) {
+      setSaveMessage(error instanceof Error ? error.message : 'Could not update saved courses.')
+    } finally { setSavingSlug(null) }
+  }
+  const collectionLabel = filters.collection === 'saved' ? 'Saved courses' : collections.find(item => item.value === filters.collection)?.label
+  const resultCount = results.length + adminPageCourses.length
 
   return <Screen compact topInset bottomInset={false} refreshing={catalogRefreshing && !query.isPending && !adminCourses.isPending} onRefresh={refresh}>
     <AppHeader compact />
@@ -68,14 +89,18 @@ export default function Catalog() {
       </Pressable>
     </View>
 
-    {!!categories.length && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips} keyboardShouldPersistTaps="handled">
-      <ExploreChip label="All" active={!filters.category} onPress={() => setFilters(current => ({ ...current, category: '' }))} />
+    {!!categories.length || !!user ? <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips} keyboardShouldPersistTaps="handled">
+      <ExploreChip label="All" active={!filters.category && filters.collection !== 'saved'}
+        onPress={() => setFilters(current => ({ ...current, category: '', collection: 'all' }))} />
       {categories.map(({ name }) => <ExploreChip key={name} label={name} active={filters.category === name}
         onPress={() => setFilters(current => ({ ...current, category: current.category === name ? '' : name }))} />)}
-    </ScrollView>}
+      {user && <ExploreChip label={`Saved${savedQuery.data?.length ? ` · ${savedQuery.data.length}` : ''}`} active={filters.collection === 'saved'}
+        onPress={() => setFilters(current => ({ ...current, collection: current.collection === 'saved' ? 'all' : 'saved' }))} />}
+    </ScrollView> : null}
+    {saveMessage ? <Text accessibilityLiveRegion="polite" style={s.saveMessage}>{saveMessage}</Text> : null}
 
     {showFilters && <View style={s.filters}>
-      <Text style={s.label}>Format</Text>
+      <Text style={s.label}>Course type</Text>
       <View style={s.chipsWrap}>{collections.map(item => <ExploreChip key={item.value} label={item.label} active={filters.collection === item.value}
         onPress={() => setFilters(current => ({ ...current, collection: item.value }))} />)}</View>
       {!!levels.length && <><Text style={s.label}>Level</Text><View style={s.chipsWrap}>
@@ -91,26 +116,30 @@ export default function Catalog() {
 
     {query.isPending && <ExploreLoading />}
     <Status error={query.error} retry={refresh} />
+    {filters.collection === 'saved' && <Status pending={savedQuery.isPending} error={savedQuery.error} retry={() => void savedQuery.refetch()} />}
     {query.data && <>
       <View style={s.resultsHeader}>
-        <Text accessibilityLiveRegion="polite" style={s.resultsCount}>{results.length} {results.length === 1 ? 'course' : 'courses'} · {sorts.find(item => item.value === filters.sort)?.label}{filters.level ? ` · ${filters.level}` : ''}{filters.collection !== 'all' ? ` · ${collections.find(item => item.value === filters.collection)?.label}` : ''}</Text>
+        <Text accessibilityLiveRegion="polite" style={s.resultsCount}>{resultCount} {resultCount === 1 ? 'course' : 'courses'} · {sorts.find(item => item.value === filters.sort)?.label}{filters.level ? ` · ${filters.level}` : ''}{filters.collection !== 'all' ? ` · ${collectionLabel}` : ''}</Text>
         {canReset && <Pressable accessibilityRole="button" onPress={reset} style={s.textButton}><Text style={s.link}>Clear</Text></Pressable>}
         <Pressable accessibilityRole="button" accessibilityLabel="Refresh course catalog" disabled={catalogRefreshing} accessibilityState={{ disabled: catalogRefreshing }} onPress={refresh} style={s.iconButton}>
           {catalogRefreshing ? <ActivityIndicator size="small" color={colors.blue} /> : <Icon name="download" size={18} />}
         </Pressable>
       </View>
-      {results.length === 0 && adminPageCourses.length === 0 && <View style={s.empty}>
-        <Text style={s.label}>{courses.length ? 'No matching courses' : 'Courses are on their way'}</Text>
-        <Text style={s.emptyText}>{courses.length ? 'Try another skill or clear your filters.' : 'Pull down to check for new courses.'}</Text>
-        <Button label={courses.length ? 'Clear filters' : 'Check again'} secondary onPress={courses.length ? reset : refresh} disabled={catalogRefreshing} />
+      {results.length === 0 && adminPageCourses.length === 0 && !(filters.collection === 'saved' && savedQuery.isPending) && <View style={s.empty}>
+        <Text style={s.label}>{filters.collection === 'saved' ? 'No saved courses yet' : courses.length ? 'No matching courses' : 'Courses are on their way'}</Text>
+        <Text style={s.emptyText}>{filters.collection === 'saved' ? 'Use the bookmark on a course to keep it here for later.' : courses.length ? 'Try another skill or clear your filters.' : 'Pull down to check for new courses.'}</Text>
+        <Button label={filters.collection === 'saved' ? 'Browse courses' : courses.length ? 'Clear filters' : 'Check again'} secondary
+          onPress={filters.collection === 'saved' ? () => setFilters(current => ({ ...current, collection: 'all' })) : courses.length ? reset : refresh} disabled={catalogRefreshing} />
       </View>}
-      {results.map(course => <ExploreCourseCard key={course.slug} course={course} />)}
+      {results.map(course => <ExploreCourseCard key={course.slug} course={course} saved={savedSlugs.has(course.slug)} saving={savingSlug === course.slug}
+        onToggleSaved={() => toggleSaved(course.slug, course.title)} />)}
     </>}
 
     <View style={s.adminCourses}>
       <Text accessibilityRole="header" style={s.adminCoursesTitle}>More Coding Hubs courses</Text>
       <Status pending={adminCourses.isPending} error={adminCourses.error} retry={() => void adminCourses.refetch()} />
-      {adminPageCourses.map(course => <AdminCourseCard key={course.slug} course={course} onOpen={() => router.push({
+      {adminPageCourses.map(course => <AdminCourseCard key={course.slug} course={course} saved={savedSlugs.has(course.slug)} saving={savingSlug === course.slug}
+        onToggleSaved={() => toggleSaved(course.slug, course.name)} onOpen={() => router.push({
         pathname: '/web', params: { url: `https://codinghubs.in/courses/${encodeURIComponent(course.slug)}/` },
       })} />)}
       {adminCourses.data && customPages.length === 0 && <Text style={s.emptyText}>New course pages published by the team will appear here.</Text>}
@@ -123,20 +152,30 @@ export default function Catalog() {
   </Screen>
 }
 
-function AdminCourseCard({ course, onOpen }: { course: AdminCoursePage; onOpen: () => void }) {
+function AdminCourseCard({ course, onOpen, saved, saving, onToggleSaved }: {
+  course: AdminCoursePage; onOpen: () => void; saved: boolean; saving: boolean; onToggleSaved: () => void
+}) {
   const cover = publicAssetUrl(course.brochure_cover_url)
-  return <Pressable accessibilityRole="button" accessibilityLabel={`View ${course.name} course page`} onPress={onOpen}
-    style={({ pressed }) => [s.adminCourseCard, pressed && { opacity: 0.82 }]}>
-    {cover && <Image source={{ uri: cover }} accessibilityLabel={`${course.name} course cover`} resizeMode="cover" style={s.adminCourseCover} />}
-    <View style={s.adminCourseCardContent}>
-      <View style={{ flex: 1, gap: 5 }}>
-        <Text style={s.adminCourseName}>{course.name}</Text>
-        <Text style={s.adminCourseMeta}>{[course.category, course.level, course.duration].filter(Boolean).join(' · ')}</Text>
-        {!!course.summary && <Text numberOfLines={3} style={s.emptyText}>{course.summary}</Text>}
+  return <View style={s.adminCourseWrap}>
+    <Pressable accessibilityRole="button" accessibilityLabel={`View ${course.name} course page`} onPress={onOpen}
+      style={({ pressed }) => [s.adminCourseCard, pressed && { opacity: 0.88 }]}>
+      {cover
+        ? <Image source={{ uri: cover }} accessibilityLabel={`${course.name} course cover`} resizeMode="contain" style={s.adminCourseCover} />
+        : <View style={s.adminCourseCoverFallback}><Text style={s.coverCategory}>{course.category || 'CODING HUBS'}</Text><Text style={s.coverName} numberOfLines={2}>{course.name}</Text></View>}
+      <View style={s.adminCourseCardContent}>
+        <View style={{ flex: 1, gap: 5 }}>
+          <Text style={s.adminCourseName}>{course.name}</Text>
+          <Text style={s.adminCourseMeta}>{[course.category, course.level, course.duration].filter(Boolean).join(' · ')}</Text>
+          {!!course.summary && <Text numberOfLines={3} style={s.emptyText}>{course.summary}</Text>}
+        </View>
+        <Icon name="north_east" size={19} color={colors.blue} />
       </View>
-      <Icon name="north_east" size={19} color={colors.blue} />
-    </View>
-  </Pressable>
+    </Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={saved ? `Remove ${course.name} from saved courses` : `Save ${course.name} for later`}
+      accessibilityState={{ selected: saved, disabled: saving }} disabled={saving} onPress={onToggleSaved} style={({ pressed }) => [s.adminSaveButton, (pressed || saving) && { opacity: 0.72 }]}>
+      <Icon name={saved ? 'bookmark' : 'bookmark_border'} size={21} color={saved ? colors.blue : colors.brand} />
+    </Pressable>
+  </View>
 }
 
 const s = StyleSheet.create({
@@ -148,11 +187,11 @@ const s = StyleSheet.create({
   chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   iconButton: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   activeDot: { position: 'absolute', right: 10, top: 8, width: 5, height: 5, borderRadius: 3, backgroundColor: colors.blue },
-  filters: { padding: 12, gap: 4, borderRadius: 12, backgroundColor: colors.surface,
-    shadowColor: colors.brand, shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  filters: { padding: 12, gap: 4, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   label: { fontFamily: fonts.sansSemiBold, color: colors.brand, fontSize: 13, lineHeight: 18 },
   resultsHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   resultsCount: { flex: 1, fontFamily: fonts.sans, color: colors.muted, fontSize: 12, lineHeight: 17 },
+  saveMessage: { fontFamily: fonts.sans, color: colors.brand, fontSize: 12, lineHeight: 18 },
   textButton: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 },
   link: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.blue },
   empty: { padding: 16, gap: 10, borderRadius: 12, backgroundColor: colors.surface },
@@ -160,8 +199,13 @@ const s = StyleSheet.create({
   programLink: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, alignSelf: 'flex-start', marginTop: 4 },
   adminCourses: { gap: 10, marginTop: 10 },
   adminCoursesTitle: { fontFamily: fonts.sansSemiBold, color: colors.brand, fontSize: 16, lineHeight: 22 },
+  adminCourseWrap: { borderRadius: 12 },
   adminCourseCard: { borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
+  adminSaveButton: { position: 'absolute', top: 8, right: 8, width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: colors.line },
   adminCourseCover: { width: '100%', aspectRatio: 4 / 3, backgroundColor: colors.blueTint },
+  adminCourseCoverFallback: { width: '100%', aspectRatio: 4 / 3, justifyContent: 'space-between', padding: 18, backgroundColor: colors.brand },
+  coverCategory: { color: colors.accent, fontFamily: fonts.sansSemiBold, fontSize: 10, letterSpacing: 1 },
+  coverName: { color: colors.onPrimary, fontFamily: fonts.sansSemiBold, fontSize: 20, lineHeight: 26 },
   adminCourseCardContent: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, minHeight: 76 },
   adminCourseName: { fontFamily: fonts.sansSemiBold, color: colors.ink, fontSize: 14, lineHeight: 20 },
   adminCourseMeta: { fontFamily: fonts.sansMedium, color: colors.blue, fontSize: 11, lineHeight: 16 },

@@ -87,7 +87,6 @@ export default function Profile() {
 
     <Reveal delay={60}>
       <View style={s.hero}>
-        <View style={s.heroOrb} /><View style={s.heroOrbSmall} />
         <Text style={s.heroEyebrow}>CODING HUB · YOUR SPACE</Text>
         <View style={s.identity}>
           <View style={s.avatarWrap}>{photo ? <Image source={photo} accessibilityLabel="Your profile photo" style={s.photo} />
@@ -171,7 +170,7 @@ export default function Profile() {
       {career.data.education.length ? <Reveal delay={230}><View style={s.card}>
         <Text style={s.heading} accessibilityRole="header">Education</Text>
         {career.data.education.map((row, index) => <View key={index} style={s.listRow}>
-          <Text style={[s.text, { fontWeight: '700' }]}>{row.institution}</Text>
+          <Text style={[s.text, { fontFamily: fonts.sansSemiBold }]}>{row.institution}</Text>
           <Text style={s.muted}>{[row.degree, row.field].filter(Boolean).join(', ')}</Text>
           {yearRange(row.start_year, row.end_year) ? <Text style={s.muted}>{yearRange(row.start_year, row.end_year)}</Text> : null}
         </View>)}
@@ -180,7 +179,7 @@ export default function Profile() {
       {career.data.experience.length ? <Reveal delay={270}><View style={s.card}>
         <Text style={s.heading} accessibilityRole="header">Experience</Text>
         {career.data.experience.map((row, index) => <View key={index} style={s.listRow}>
-          <Text style={[s.text, { fontWeight: '700' }]}>{row.title}</Text>
+          <Text style={[s.text, { fontFamily: fonts.sansSemiBold }]}>{row.title}</Text>
           <Text style={s.muted}>{row.organization}</Text>
           <Text style={s.muted}>{yearRange(row.start_year, row.end_year, row.current)}</Text>
         </View>)}
@@ -218,52 +217,51 @@ export default function Profile() {
         <Text style={s.muted}>{certificate.status} · Issued {certificate.issued_on}</Text>
       </View>
     </Reveal>)}
-    <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }} style={[s.signOut, busy && { opacity: 0.5 }]} onPress={() => { void logout().catch(() => undefined) }}><Icon name="logout" size={18} color={colors.error} /><Text style={s.signOutText}>Sign out</Text></Pressable>
     <View style={s.card}>
       <Text accessibilityRole="header" style={s.heading}>Help & privacy</Text>
       <ResourceLink title="Contact support" url="https://codinghubs.in/#contact" />
       <ResourceLink title="Privacy policy" url="https://codinghubs.in/policies#privacy" />
     </View>
+    <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }} style={[s.signOut, busy && { opacity: 0.5 }]} onPress={() => { void logout().catch(() => undefined) }}>
+      <Icon name="logout" size={18} color={colors.error} /><Text style={s.signOutText}>Sign out</Text>
+    </Pressable>
   </Screen>
 }
 
 const s = StyleSheet.create({
-  card: { padding: 16, gap: 10, borderRadius: 16, backgroundColor: cred.surface, borderWidth: 1, borderColor: cred.border,
-    shadowColor: cred.plum, shadowOpacity: 0.035, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 1 },
-  hero: { position: 'relative', overflow: 'hidden', padding: 18, gap: 14, borderRadius: 22, backgroundColor: cred.plum },
-  heroOrb: { position: 'absolute', width: 190, height: 190, borderRadius: 100, top: -118, right: -35, borderWidth: 1, borderColor: 'rgba(255,255,255,.13)', backgroundColor: 'rgba(255,255,255,.035)' },
-  heroOrbSmall: { position: 'absolute', width: 100, height: 100, borderRadius: 55, bottom: 70, right: -58, borderWidth: 1, borderColor: 'rgba(244,197,66,.36)' },
-  heroEyebrow: { color: 'rgba(255,255,255,.68)', fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 1.7 },
+  card: { padding: 14, gap: 9, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  hero: { padding: 15, gap: 12, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  heroEyebrow: { color: colors.muted, fontFamily: fonts.sansMedium, fontSize: 10, letterSpacing: 0.5 },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  avatarWrap: { borderRadius: 34, borderWidth: 2, borderColor: 'rgba(255,255,255,.6)' },
+  avatarWrap: { borderRadius: 34, borderWidth: 2, borderColor: colors.blueTint },
   photo: { width: 58, height: 58, borderRadius: 29 },
-  name: { fontFamily: fonts.sansSemiBold, fontSize: 20, lineHeight: 26, color: colors.white },
-  heroHeadline: { color: 'rgba(255,255,255,.78)', fontFamily: fonts.sans, fontSize: 11, lineHeight: 16 },
-  heroLocation: { color: 'rgba(255,255,255,.62)', fontFamily: fonts.sans, fontSize: 10, lineHeight: 15 },
-  heroAction: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 13,
-    borderRadius: 12, backgroundColor: cred.text },
-  heroActionText: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 12 },
+  name: { fontFamily: fonts.sansSemiBold, fontSize: 20, lineHeight: 26, color: colors.ink },
+  heroHeadline: { color: colors.muted, fontFamily: fonts.sans, fontSize: 11, lineHeight: 16 },
+  heroLocation: { color: colors.muted, fontFamily: fonts.sans, fontSize: 10, lineHeight: 15 },
+  heroAction: { minHeight: 42, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 12,
+    borderRadius: 9, backgroundColor: colors.blueTint },
+  heroActionText: { color: colors.blue, fontFamily: fonts.sansSemiBold, fontSize: 12 },
   quickLinks: { gap: 8 },
   quickLink: { minHeight: 66, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 8,
-    borderRadius: 14, borderWidth: 1, borderColor: cred.border, backgroundColor: cred.surface },
+    borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   quickIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   quickTitle: { color: cred.plum, fontFamily: fonts.sansSemiBold, fontSize: 12, lineHeight: 17 },
   quickCaption: { color: cred.muted, fontFamily: fonts.sans, fontSize: 10, lineHeight: 15 },
-  heading: { fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20, color: cred.plum },
+  heading: { fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20, color: colors.brand },
   text: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 20, color: cred.ink },
   muted: { fontFamily: fonts.sans, fontSize: 12, lineHeight: 18, color: cred.muted },
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
-  stat: { flexGrow: 1, flexBasis: '46%', paddingVertical: 8, paddingHorizontal: 6, gap: 2, borderRadius: 11,
-    borderWidth: 1, borderColor: 'rgba(255,255,255,.14)', backgroundColor: 'rgba(255,255,255,.08)', alignItems: 'center' },
-  statNumber: { fontFamily: fonts.sansSemiBold, fontSize: 17, lineHeight: 22, color: cred.text },
-  statLabel: { fontFamily: fonts.sans, fontSize: 9, lineHeight: 14, color: cred.muted, textAlign: 'center' },
+  stat: { flexGrow: 1, flexBasis: '46%', paddingVertical: 8, paddingHorizontal: 6, gap: 2, borderRadius: 9,
+    borderWidth: 1, borderColor: colors.line, backgroundColor: colors.subtle, alignItems: 'center' },
+  statNumber: { fontFamily: fonts.sansSemiBold, fontSize: 17, lineHeight: 22, color: colors.brand },
+  statLabel: { fontFamily: fonts.sans, fontSize: 9, lineHeight: 14, color: colors.muted, textAlign: 'center' },
   action: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 },
   link: { fontFamily: fonts.sansMedium, fontSize: 13, lineHeight: 19, color: cred.steel },
   tag: { alignSelf: 'flex-start', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 6, backgroundColor: cred.accentSoft },
   tagWarning: { backgroundColor: colors.brandTint },
   tagText: { fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 16, color: cred.plum },
   listRow: { gap: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: cred.border },
-  signOut: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    borderRadius: 13, borderWidth: 1, borderColor: '#F2D7D7', backgroundColor: '#FFF7F7' },
+  signOut: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 4,
+    borderRadius: 10, borderWidth: 1, borderColor: '#F2D7D7', backgroundColor: '#FFF7F7' },
   signOutText: { color: '#B73525', fontFamily: fonts.sansSemiBold, fontSize: 13 },
 })

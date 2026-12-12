@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native'
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context'
+import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context'
 import { errorMessage } from './api'
 
 import { Icon } from './icons'
@@ -55,21 +55,21 @@ export const styles = StyleSheet.create({
     textShadowColor: 'rgba(244,197,66,0.35)', textShadowRadius: 18, textShadowOffset: { width: 0, height: 0 } },
   statPillDark: { flexGrow: 1, flexBasis: '45%', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 12,
     paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center', gap: 2, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
-  statNumberDark: { fontSize: 20, fontWeight: '800', color: colors.white },
-  statLabelDark: { fontSize: 12, color: 'rgba(255,255,255,0.72)', fontWeight: '600', textAlign: 'center' },
+  statNumberDark: { fontSize: 20, fontFamily: fonts.sansBold, color: colors.white },
+  statLabelDark: { fontSize: 12, color: 'rgba(255,255,255,0.72)', fontFamily: fonts.sansSemiBold, textAlign: 'center' },
   pillButton: { minHeight: 52, borderRadius: 26, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center',
     justifyContent: 'center', gap: 8, backgroundColor: colors.blue,
     shadowColor: '#000', shadowOpacity: 0.28, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 5 },
-  pillButtonLabel: { fontSize: 16, fontWeight: '600', color: colors.onPrimary },
+  pillButtonLabel: { fontSize: 16, fontFamily: fonts.sansSemiBold, color: colors.onPrimary },
   quickGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12 },
   quickItem: { width: '23%', alignItems: 'center', gap: 6 },
   quickIcon: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   quickIconText: { fontSize: 22 },
-  quickLabel: { fontSize: 12, color: colors.ink, fontWeight: '600', textAlign: 'center' },
+  quickLabel: { fontSize: 12, color: colors.ink, fontFamily: fonts.sansSemiBold, textAlign: 'center' },
   weekRow: { flexDirection: 'row', gap: 6, justifyContent: 'space-between' },
   dayChip: { flex: 1, aspectRatio: 1, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.canvas, borderWidth: 1, borderColor: colors.line },
   dayChipActive: { backgroundColor: colors.blue, borderColor: colors.blue },
-  dayChipText: { fontSize: 13, fontWeight: '700', color: colors.muted },
+  dayChipText: { fontSize: 13, fontFamily: fonts.sansBold, color: colors.muted },
   dayChipTextActive: { color: colors.onPrimary },
   tag: { alignSelf: 'flex-start', paddingVertical: 5, paddingHorizontal: 11, borderRadius: 6, backgroundColor: colors.blueTint },
   tagWarning: { backgroundColor: colors.accentTint },
@@ -92,14 +92,14 @@ export const styles = StyleSheet.create({
   goalIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   goalEyebrow: { fontFamily: fonts.sansMedium, fontSize: 10, color: colors.muted, letterSpacing: 0.6 },
   goalText: { fontFamily: fonts.sansMedium, fontSize: 15, color: colors.ink, marginTop: 2 },
-  chevron: { fontSize: 20, color: colors.muted, fontWeight: '700' },
+  chevron: { fontSize: 20, color: colors.muted, fontFamily: fonts.sansBold },
 
   heroBannerBlue: { backgroundColor: colors.surface, borderRadius: 20, padding: 22, minHeight: 170, overflow: 'hidden',
     flexDirection: 'row', justifyContent: 'space-between' },
   heroBannerCopy: { flex: 1, justifyContent: 'space-between', paddingRight: 10 },
-  heroBannerEyebrow: { fontSize: 12, fontWeight: '800', color: 'rgba(255,255,255,0.68)', letterSpacing: 0.4 },
+  heroBannerEyebrow: { fontSize: 12, fontFamily: fonts.sansBold, color: 'rgba(255,255,255,0.68)', letterSpacing: 0.4 },
   heroBannerTitle: { fontFamily: fonts.sansBold, fontSize: 24, lineHeight: 29, color: colors.white, marginTop: 6 },
-  heroBannerLink: { fontSize: 15, fontWeight: '700', color: colors.blue },
+  heroBannerLink: { fontSize: 15, fontFamily: fonts.sansBold, color: colors.blue },
   coverTilt: { width: 92, height: 126, borderRadius: 14, padding: 12, justifyContent: 'flex-end',
     transform: [{ rotate: '8deg' }], shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } },
   coverTiltText: { fontFamily: fonts.sansBold, fontSize: 13, lineHeight: 16, color: colors.white },
@@ -111,7 +111,7 @@ export const styles = StyleSheet.create({
   railBookmark: { alignSelf: 'flex-end', width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.22)',
     alignItems: 'center', justifyContent: 'center' },
   railTitle: { fontFamily: fonts.sansBold, fontSize: 15, lineHeight: 19 },
-  railMeta: { fontSize: 11, fontWeight: '700', marginTop: 4 },
+  railMeta: { fontSize: 11, fontFamily: fonts.sansBold, marginTop: 4 },
 
   searchPill: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surface, borderRadius: 999,
     paddingHorizontal: 16, minHeight: 50, borderWidth: 1, borderColor: colors.line },
@@ -120,6 +120,8 @@ export const styles = StyleSheet.create({
   listCover: { width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center' },
   listCoverText: { fontFamily: fonts.sansBold, fontSize: 20 },
 
+  stickyFooter: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.line,
+    paddingHorizontal: 20, paddingTop: 12, alignItems: 'center' },
   tabBar: { backgroundColor: colors.chrome, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 8, elevation: 0 },
   tabLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11 },
   tabIconWrap: { width: 48, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
@@ -127,15 +129,17 @@ export const styles = StyleSheet.create({
   tabIconText: { fontSize: 18 },
 })
 
-export function Screen({ children, topInset = false, bottomInset = true, refreshing = false, onRefresh, compact = false }: {
-  children: ReactNode; topInset?: boolean; bottomInset?: boolean; refreshing?: boolean; onRefresh?: () => void; compact?: boolean
+export function Screen({ children, topInset = false, bottomInset = true, refreshing = false, onRefresh, compact = false, footer }: {
+  children: ReactNode; topInset?: boolean; bottomInset?: boolean; refreshing?: boolean; onRefresh?: () => void; compact?: boolean; footer?: ReactNode
 }) {
+  const insets = useSafeAreaInsets()
   const edges: Edge[] = ['left', 'right']
   if (topInset) edges.push('top')
-  if (bottomInset) edges.push('bottom')
+  if (bottomInset && !footer) edges.push('bottom')
   return <SafeAreaView style={styles.screen} edges={edges}>
-      <ScrollView contentContainerStyle={[styles.content, compact && { padding: 16, paddingBottom: 24, gap: 8 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      <ScrollView contentContainerStyle={[styles.content, compact && { padding: 16, paddingBottom: 24, gap: 8 }, !!footer && { paddingBottom: 100 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
         refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.blue} colors={[colors.blue]} /> : undefined}>{children}</ScrollView>
+      {footer && <View style={[styles.stickyFooter, { paddingBottom: Math.max(insets.bottom, 16) }]}>{footer}</View>}
   </SafeAreaView>
 }
 
