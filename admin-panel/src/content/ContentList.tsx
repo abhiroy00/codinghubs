@@ -15,6 +15,8 @@ const SORTS = [
   ['title', 'Title A–Z'],
   ['status', 'Status'],
   ['-views', 'Most viewed'],
+] as const
+const SEARCH_CONSOLE_SORTS = [
   ['-clicks', 'Most Google search clicks'],
   ['-impressions', 'Most Google search impressions'],
 ] as const
@@ -90,6 +92,7 @@ export function ContentList({ kind }: { kind: Kind }) {
     }
   }
   useEffect(() => {
+    if (kind === 'blogs') return
     adminApi.get<{ configured: boolean }>(`/${kind}/search-console/`).then((r) => setGsc(r.data)).catch(() => setGsc(null))
   }, [kind])
   const refreshGoogle = async () => {
@@ -160,7 +163,7 @@ export function ContentList({ kind }: { kind: Kind }) {
         <header className="cx-card-head">
           <h1><span className="cx-head-ico"><Icon name="posts" /></span>All {kind === 'blogs' ? 'Blog Posts' : 'Case Studies'}</h1>
           <div className="cx-head-actions">
-            {gsc?.configured && (
+            {kind !== 'blogs' && gsc?.configured && (
               <button type="button" className="cx-btn-outline" disabled={gscBusy} onClick={() => void refreshGoogle()}>{gscBusy ? 'Refreshing Google metrics…' : 'Refresh Google metrics'}</button>
             )}
             <Link className="cx-btn-primary" to={`/${kind}/create`}><Icon name="plus" />{kind === 'blogs' ? 'Write New Post' : 'Add New Study'}</Link>
@@ -180,7 +183,7 @@ export function ContentList({ kind }: { kind: Kind }) {
             {STATUSES.map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
           </select>
           <select className="cx-input" value={ordering} onChange={(e) => { setOrdering(e.target.value); setPage(1) }} aria-label="Sort">
-            {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {[...SORTS, ...(kind === 'blogs' ? [] : SEARCH_CONSOLE_SORTS)].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <button type="submit" className="cx-btn-primary">Filter</button>
         </form>
@@ -206,8 +209,10 @@ export function ContentList({ kind }: { kind: Kind }) {
                   <th>Status</th>
                   <th>Featured</th>
                   <th>Views</th>
-                  <th title="Clicks from Google Search results in the last 28 days. Refresh Google metrics to update.">Search clicks (28d)</th>
-                  <th title="Impressions in Google Search results in the last 28 days. Refresh Google metrics to update.">Search impressions (28d)</th>
+                  {kind !== 'blogs' && <>
+                    <th title="Clicks from Google Search results in the last 28 days. Refresh Google metrics to update.">Search clicks (28d)</th>
+                    <th title="Impressions in Google Search results in the last 28 days. Refresh Google metrics to update.">Search impressions (28d)</th>
+                  </>}
                   <th>Date</th>
                   <th>Actions</th>
                 </tr>
@@ -229,8 +234,10 @@ export function ContentList({ kind }: { kind: Kind }) {
                       <td><span className={`cx-status st-${r.status}`}>{r.status === 'published' ? '✅ ' : r.status === 'scheduled' ? '🕒 ' : r.status === 'draft' ? '📝 ' : ''}{r.status[0].toUpperCase() + r.status.slice(1)}</span></td>
                       <td>{r.is_featured ? <span className="cx-star" title="Featured">⭐</span> : <span className="cx-muted">—</span>}</td>
                       <td className="cx-views" title="Article page views: one per visitor per post every 30 minutes (refreshes and bots excluded)">{(r.view_count ?? 0).toLocaleString('en-IN')}</td>
-                      <td className="cx-views" title="Clicks from Google Search results in the last 28 days">{(r.gsc_clicks ?? 0).toLocaleString('en-IN')}</td>
-                      <td className="cx-views" title="Impressions in Google Search results in the last 28 days">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>
+                      {kind !== 'blogs' && <>
+                        <td className="cx-views" title="Clicks from Google Search results in the last 28 days">{(r.gsc_clicks ?? 0).toLocaleString('en-IN')}</td>
+                        <td className="cx-views" title="Impressions in Google Search results in the last 28 days">{(r.gsc_impressions ?? 0).toLocaleString('en-IN')}</td>
+                      </>}
                       <td className="cx-date">{fmtDate(r.published_at || r.updated_at)}</td>
                       <td>
                         <div className="cx-acts">
