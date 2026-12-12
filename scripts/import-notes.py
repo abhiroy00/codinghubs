@@ -106,10 +106,50 @@ def import_article(task):
     return topic['sourceUrl'], words
 
 
+def slug_of(href):
+    return urlparse(urljoin(SOURCE, href)).path.rstrip('/').split('/')[-1]
+
+
+def sections_of(soup, topics):
+    """The subject page's own chapters, as [{title, count}] in topic order; [] when the page has none."""
+    order = [topic['slug'] for topic in topics]
+    sections, position = [], 0
+    for block in soup.select('.cat-section'):
+        slugs = []
+        for card in block.select('a.topic-card[href]'):
+            slug = slug_of(card['href'])
+            if slug not in slugs and slug not in order[:position]:
+                slugs.append(slug)
+        if not slugs:
+            continue
+        title = re.sub(r'^[^\w(]+', '', text(block.select_one('.cat-section-head h2'))).strip()
+        if order[position:position + len(slugs)] != slugs:
+            raise ValueError('Section order differs from topic order: ' + title)
+        sections.append({'title': title, 'count': len(slugs)})
+        position += len(slugs)
+    if sections and position != len(order):
+        raise ValueError('Sections do not cover every topic')
+    return sections
+
+
+def import_sections():
+    """Adds each subject's chapters to the existing catalog without re-importing any article."""
+    path = ROOT / 'frontend/src/notes/catalog.json'
+    subjects = json.loads(path.read_text(encoding='utf-8'))
+    for subject in subjects:
+        soup = BeautifulSoup(fetch(SOURCE + '/notes/' + subject['slug']), 'html.parser')
+        subject['sections'] = sections_of(soup, subject['topics'])
+        print(f"{subject['slug']}: {len(subject['sections'])} sections", flush=True)
+    path.write_text(json.dumps(subjects, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--sections-only', action='store_true', help='refresh subject chapters in the existing catalog')
     args = parser.parse_args()
+    if args.sections_only:
+        return import_sections()
     subjects = []
     index = BeautifulSoup(fetch(SOURCE + '/notes/'), 'html.parser')
     for card in index.select('a.subject-card[href]'):
@@ -130,7 +170,7 @@ def main():
             topics.append({'slug': topic_slug, 'title': text(topic.select_one('h3')), 'description': text(topic.select_one('p')), 'sourceUrl': url})
         if not topics:
             raise ValueError('No topics found: ' + slug)
-        subjects.append({'slug': slug, 'title': text(card.select_one('h3')), 'description': text(card.select_one('p')), 'icon': text(card.select_one('.subject-icon')), 'topics': topics})
+        subjects.append({'slug': slug, 'title': text(card.select_one('h3')), 'description': text(card.select_one('p')), 'icon': text(card.select_one('.subject-icon')), 'topics': topics, 'sections': sections_of(soup, topics)})
         print(f'{slug}: {len(topics)} published topics', flush=True)
     tasks = [(subject['slug'], topic) for subject in subjects for topic in subject['topics']]
     completed = []

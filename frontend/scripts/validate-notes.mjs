@@ -15,6 +15,10 @@ for (const subject of subjects) {
   slugs.add(subject.slug)
   assert.ok(subject.title && subject.topics.length > 0)
   assert.equal(subject.topics.length, report.subjectCounts[subject.slug])
+  // Chapters come from the source site in topic order and must cover every topic exactly once.
+  assert.ok(Array.isArray(subject.sections), `Missing sections: ${subject.slug}`)
+  if (subject.sections.length) assert.equal(subject.sections.reduce((total, section) => total + section.count, 0), subject.topics.length, `Sections do not cover ${subject.slug}`)
+  for (const section of subject.sections) assert.ok(section.title && section.count > 0, `Empty section in ${subject.slug}`)
   const topicSlugs = new Set()
   for (const topic of subject.topics) {
     assert.match(topic.slug, /^[a-z0-9-]+$/)
