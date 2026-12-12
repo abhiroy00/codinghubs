@@ -126,20 +126,74 @@ function Metric({ icon, label, value, detail }: { icon: 'clock' | 'book' | 'char
 }
 
 export function AnalyticsPreview() {
-  const analytics = useRefreshingAnalytics('/learning/analytics/?interval=week')
-  const data = analytics.data?.overview
+  const [days, setDays] = useState(30)
+  const range = defaultDates()
+  const from = new Date(`${range.to}T12:00:00`)
+  from.setDate(from.getDate() - days + 1)
+  const interval = days === 7 ? 'day' : 'week'
+  const path = `/learning/analytics/?from=${dateInput(from)}&to=${range.to}&interval=${interval}`
+  const analytics = useRefreshingAnalytics(path)
+  const data = analytics.data
+  const overview = data?.overview
+  const featuredCourse = data?.courses.find(course => course.progress_percent < 100) ?? data?.courses[0]
+
   return <section className="lp-card lp-analytics-preview" aria-labelledby="analytics-preview-title">
-    <div className="lp-section-head">
-      <div><h2 id="analytics-preview-title"><PortalIcon name="chart" /> Learning analytics</h2><p className="lp-muted">See your study trends, course progress, and quiz results.</p></div>
-      <Link className="lp-text-button" to="/lms/analytics">Detailed analytics <PortalIcon name="arrow" /></Link>
+    <div className="lp-analytics-preview-head">
+      <div className="lp-analytics-preview-copy">
+        <span className="lp-analytics-kicker"><PortalIcon name="chart" /> YOUR LEARNING PULSE</span>
+        <h2 id="analytics-preview-title">Progress that keeps you moving</h2>
+        <p>See your study rhythm, course progress, and quiz performance at a glance.</p>
+      </div>
+      <Link className="lp-analytics-report-link" to="/lms/analytics">Full progress report <PortalIcon name="arrow" /></Link>
     </div>
+
+    <div className="lp-analytics-preview-toolbar">
+      <div className="lp-analytics-range-tabs" role="group" aria-label="Analytics date range">
+        {[7, 30, 90].map(option => <button key={option} type="button" aria-pressed={days === option} onClick={() => setDays(option)}>{option} days</button>)}
+      </div>
+      <span className="lp-analytics-range-caption">{days === 7 ? 'This week' : `Last ${days} days`}</span>
+    </div>
+
     <RequestStatus {...analytics} />
-    {data && <div className="lp-analytics-preview-stats">
-      <span><strong>{data.active_courses}</strong> active courses</span>
-      <span><strong>{data.lessons_completed}/{data.total_lessons}</strong> lessons completed</span>
-      <span><strong>{data.quiz_average === null ? '—' : `${data.quiz_average}%`}</strong> quiz average</span>
-      <span><strong>{data.overall_progress}%</strong> overall progress</span>
-    </div>}
+    {data && overview && <>
+      <div className="lp-analytics-preview-grid">
+        <article className="lp-analytics-highlight lp-highlight-blue">
+          <span className="lp-analytics-highlight-icon"><PortalIcon name="clock" /></span>
+          <div><small>Study time</small><strong>{duration(overview.total_study_seconds)}</strong><span>verified video learning</span></div>
+        </article>
+        <article className="lp-analytics-highlight lp-highlight-green">
+          <span className="lp-analytics-highlight-icon"><PortalIcon name="book" /></span>
+          <div><small>Lessons completed</small><strong>{overview.lessons_completed}<i> / {overview.total_lessons}</i></strong><span>{overview.overall_progress}% overall progress</span></div>
+        </article>
+        <article className="lp-analytics-highlight lp-highlight-amber">
+          <span className="lp-analytics-highlight-icon"><PortalIcon name="chart" /></span>
+          <div><small>Quiz average</small><strong>{overview.quiz_average === null ? '—' : `${overview.quiz_average}%`}</strong><span>{overview.quiz_attempts} attempts in this period</span></div>
+        </article>
+        <article className="lp-analytics-highlight lp-highlight-violet">
+          <span className="lp-analytics-highlight-icon"><PortalIcon name="flame" /></span>
+          <div><small>Learning streak</small><strong>{overview.current_streak}<i> days</i></strong><span>{overview.active_days} active days · {overview.consistency_percent}% consistency</span></div>
+        </article>
+      </div>
+
+      <div className="lp-analytics-preview-lower">
+        <section className="lp-analytics-preview-chart" aria-labelledby="dashboard-activity-heading">
+          <div className="lp-analytics-mini-heading"><div><h3 id="dashboard-activity-heading">Your activity</h3><p>Study time, lesson completions, and quiz attempts</p></div><span>{interval === 'day' ? 'Daily' : 'Weekly'}</span></div>
+          {data.activity.length ? <>
+            <div className="lp-analytics-legend"><span><i className="study" /> Study time</span><span><i className="lessons" /> Lessons</span><span><i className="quizzes" /> Quizzes</span></div>
+            <ActivityChart rows={data.activity} />
+          </> : <p className="lp-empty-line">Your learning activity will appear here.</p>}
+        </section>
+        <section className="lp-analytics-course-peek" aria-labelledby="dashboard-course-heading">
+          <div className="lp-analytics-mini-heading"><div><h3 id="dashboard-course-heading">Course progress</h3><p>{overview.active_courses} active {overview.active_courses === 1 ? 'course' : 'courses'}</p></div><Link to="/lms/my-learning" aria-label="View all courses"><PortalIcon name="arrow" /></Link></div>
+          {data.courses.length ? <ul>{data.courses.slice(0, 3).map(course => <li key={course.slug ?? course.title}>
+            <div className="lp-analytics-course-title"><strong>{course.title}</strong><span>{course.progress_percent}%</span></div>
+            <progress value={course.progress_percent} max="100" aria-label={`${course.title}: ${course.progress_percent}% complete`} />
+            <small>{course.completed_lessons} of {course.total_lessons} lessons · {dateLabel(course.last_activity)}</small>
+          </li>)}</ul> : <p className="lp-empty-line">Start a course to see your progress.</p>}
+          {featuredCourse && <p className="lp-analytics-nudge"><span><PortalIcon name="target" /></span><span><strong>Keep your momentum</strong><small>{featuredCourse.progress_percent === 100 ? 'Great work completing your courses!' : `${featuredCourse.title} is ready for your next session.`}</small></span></p>}
+        </section>
+      </div>
+    </>}
   </section>
 }
 

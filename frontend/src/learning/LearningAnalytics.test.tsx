@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import { api } from '../lib/api'
-import { LearningAnalyticsPage, type StudentAnalytics } from '../../../lms/src/LearningAnalytics'
+import { AnalyticsPreview, LearningAnalyticsPage, type StudentAnalytics } from '../../../lms/src/LearningAnalytics'
 
 vi.mock('../lib/api', () => ({ api: { get: vi.fn() } }))
 
@@ -52,5 +52,18 @@ describe('Student learning analytics', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     await waitFor(() => expect(api.get).toHaveBeenCalledWith(expect.stringContaining('from=2026-12-05'), expect.anything()))
     expect(screen.getByRole('button', { name: 'Download report' })).toBeTruthy()
+  })
+
+  it('integrates a live analytics overview and interactive date ranges into the dashboard', async () => {
+    render(<MemoryRouter><AnalyticsPreview /></MemoryRouter>)
+
+    expect(await screen.findByText('Progress that keeps you moving')).toBeTruthy()
+    expect(screen.getAllByText('Study time').length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Your activity' })).toBeTruthy()
+    expect(screen.getByRole('progressbar', { name: 'Python: 40% complete' })).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: '7 days' }))
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith(expect.stringContaining('interval=day'), expect.anything()))
+    expect(screen.getByRole('link', { name: /Full progress report/ })).toBeTruthy()
   })
 })
