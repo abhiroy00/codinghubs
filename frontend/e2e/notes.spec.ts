@@ -26,7 +26,7 @@ test('library, topic grid, search and reader work together with shareable select
   await search.fill('history')
   await expect(page.getByRole('option')).toHaveCount(1)
   await search.press('Enter')
-  await expect(page).toHaveURL(/topic=history-of-python/)
+  await expect(page).toHaveURL(/\/notes\/python\/history-of-python\/$/)
   await expect(page.getByRole('heading', { level: 1, name: 'History of Python' })).toBeVisible()
   await expect(page.locator('.nt-article-body')).toContainText('Guido van Rossum')
   await expect(page.locator('.nt-article-body table')).toBeVisible()
@@ -49,7 +49,7 @@ test('library, topic grid, search and reader work together with shareable select
   const section = page.locator('.nt-doc-toc .nt-toc-list a').nth(2)
   await section.click()
   await expect(section).toHaveAttribute('aria-current', 'location')
-  await expect(page).toHaveURL(/topic=functions-in-python#/)
+  await expect(page).toHaveURL(/\/notes\/python\/functions-in-python\/#/)
 
   // Copy code.
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
@@ -79,7 +79,7 @@ test('library search finds topics across every notebook from the keyboard', asyn
   await expect(page.getByRole('listbox', { name: 'Matching topics' })).toBeHidden()
   await search.press('ArrowDown')
   await search.press('Enter')
-  await expect(page).toHaveURL(/\/notes\/sql\/\?topic=full-outer-join$/)
+  await expect(page).toHaveURL(/\/notes\/sql\/full-outer-join\/$/)
   await expect(page.locator('.nt-article-body .nt-code-lang').first()).toHaveText('SQL')
 })
 
@@ -104,15 +104,30 @@ test('reader recovers from a failed content request and handles an unknown topic
     if (unavailable) await route.fulfill({ status: 503, json: {} })
     else await route.continue()
   })
-  await page.goto('/notes/python/?topic=history-of-python')
+  await page.goto('/notes/python/history-of-python/')
   await expect(page.getByRole('heading', { name: 'This note couldn’t be loaded.' })).toBeVisible()
   unavailable = false
   await page.getByRole('button', { name: 'Try again', exact: true }).click()
   await expect(page.locator('.nt-article-body')).toContainText('Guido van Rossum')
-  await page.goto('/notes/python/?topic=missing-note')
-  await expect(page.getByRole('heading', { name: 'That topic isn’t in this notebook.' })).toBeVisible()
-  await page.getByRole('link', { name: 'Open the first note' }).click()
-  await expect(page.locator('.nt-article-body')).toBeVisible()
+  await page.goto('/notes/python/missing-note/')
+  await expect(page.getByRole('heading', { level: 1, name: 'We could not find that page' })).toBeVisible()
+})
+
+test('every note has its own URL, metadata, and old ?topic= links still arrive', async ({ page }) => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/notes/python/?topic=functions-in-python#parameters-and-arguments')
+  await expect(page).toHaveURL(/\/notes\/python\/functions-in-python\/#parameters-and-arguments$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Functions in Python' })).toBeVisible()
+  await expect(page).toHaveTitle('Functions in Python | Python Notes | Coding Hubs')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://codinghubs.in/notes/python/functions-in-python/')
+  await page.getByRole('button', { name: 'Copy link' }).click()
+  await expect(page.getByText('Link copied')).toBeVisible()
+
+  // Links inside notes use note URLs and stay in the app; unpublished targets fall back to their notebook.
+  await page.goto('/notes/sql/')
+  await page.locator('.nt-topic-card').first().click()
+  const internal = page.locator('.nt-article-body a[href^="/notes/"]')
+  expect(await internal.evaluateAll(links => links.filter(link => link.getAttribute('href')!.includes('?topic=')).length)).toBe(0)
 })
 
 test('notes and the redesigned demo fit mobile, tablet and desktop', async ({ page }) => {
@@ -125,7 +140,7 @@ test('notes and the redesigned demo fit mobile, tablet and desktop', async ({ pa
     await page.goto('/notes/python/')
     await expect(page.locator('.nt-topic-card')).toHaveCount(15)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await page.goto('/notes/python/?topic=history-of-python')
+    await page.goto('/notes/python/history-of-python/')
     await expect(page.locator('.nt-article-body')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (width < 1024) {

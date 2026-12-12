@@ -31,7 +31,14 @@ async function start() {
   if (sp) await Promise.all([import('./shop-pages/catalog'), import('./shop-pages/guides')]).catch(() => null)
   // Program, courses, interview prep and the locations index are lazy chunks as well.
   const path = window.location.pathname
-  if (/^\/notes(?:\/|$)/.test(path)) await import('./notes/NotesPage').catch(() => null)
+  if (/^\/notes(?:\/|$)/.test(path)) {
+    // A note page loads its article with the chunk, so the first render replaces the prerendered note with the same note.
+    const note = path.match(/^\/notes\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/)
+    await Promise.all([
+      import('./notes/NotesPage'),
+      note && import('./notes/article-store').then(store => store.loadNoteArticle(note[1], note[2])),
+    ].map(task => task?.catch(() => null)))
+  }
   if (/^\/book-a-tutor(?:\/|$)/.test(path)) await import('./pages/BookTutor').catch(() => null)
   if (/^\/latest-jobs(?:\/|$)/.test(path)) await import('./pages/LatestJobs').catch(() => null)
   if (/^\/interview-studio(\/|$)/.test(path)) await import('./studio/Studio').catch(() => null)

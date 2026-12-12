@@ -1,19 +1,20 @@
 import { useEffect, useId, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageFrame, SearchIcon } from '../content-pages/shared'
 import { useSeo } from '../seo/useSeo'
 import { pageSeo } from '../seo/site'
 import { NotFound } from '../pages/NotFound'
 import { useLenisRef } from '../lib/lenis-context'
-import { NOTE_COUNT, NOTE_SUBJECTS, notesMeta, readMinutes, subjectMinutes, type NoteArticle, type NoteSubject, type NoteTopic } from './catalog'
-import { enhanceArticle, highlight, type ArticleHeading, type CodeLanguage } from './article'
+import { NOTE_COUNT, NOTE_SUBJECTS, isPublishedNote, notesMeta, readMinutes, subjectMinutes, type NoteArticle, type NoteSubject, type NoteTopic } from './catalog'
+import { enhanceArticle, highlight, notePath, type ArticleHeading, type CodeLanguage } from './article'
+import { cachedNoteArticle, loadNoteArticle } from './article-store'
 import './notes.css'
 
 const GLYPHS: Record<string, string> = { python: 'Py', sql: 'SQL', 'machine-learning': 'ML', dl: 'DL', 'agentic-ai': 'AI', html: '</>', 'generative-ai': 'Gen' }
 const FIRST_TOPICS = 24
 const NO_HEADINGS: ArticleHeading[] = []
 const pad = (value: number) => String(value).padStart(2, '0')
-const topicHref = (subject: NoteSubject, topic: NoteTopic) => `/notes/${subject.slug}/?topic=${topic.slug}`
+const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -254,7 +255,7 @@ function TopicExplorer({ subject }: { subject: NoteSubject }) {
     <p className="nt-count" role="status">{tokens.length ? `${matching.length} of ${subject.topics.length} topics match` : `Showing ${shown.length} of ${subject.topics.length} topics`}</p>
     {shown.length > 0 && <ol className="nt-topic-grid">
       {shown.map(({ topic, number }) => <li key={topic.slug}>
-        <Link className="nt-topic-card" to={`?topic=${topic.slug}`}>
+        <Link className="nt-topic-card" to={topicHref(subject, topic)}>
           <span className="nt-topic-top"><span className="nt-topic-num" aria-hidden="true">{pad(number)}</span><span className="nt-topic-time"><ClockIcon />{readMinutes(topic.wordCount)} min read</span></span>
           <h3>{topic.title}</h3>
           {topic.description && <p>{topic.description}</p>}
@@ -273,24 +274,21 @@ function useArticle(subject: string, topic: string) {
   const key = `${subject}/${topic}`
   const [state, setState] = useState<{ key: string; article?: NoteArticle; failed?: boolean }>({ key: '' })
   const [attempt, setAttempt] = useState(0)
+  // Prerendered and directly visited notes are already in the store, so they render without a loading state.
+  const cached = cachedNoteArticle(subject, topic)
 
   useEffect(() => {
-    const controller = new AbortController()
-    fetch(`/notes-content/${subject}/${topic}.json`, { signal: controller.signal })
-      .then(response => {
-        if (!response.ok) throw new Error('Unavailable')
-        return response.json() as Promise<NoteArticle>
-      })
-      .then(data => {
-        if (data.slug !== topic || data.subject !== subject || typeof data.html !== 'string') throw new Error('Invalid note')
-        if (!controller.signal.aborted) setState({ key, article: data })
-      })
-      .catch(() => { if (!controller.signal.aborted) setState({ key, failed: true }) })
-    return () => controller.abort()
+    if (cachedNoteArticle(subject, topic)) return
+    let live = true
+    loadNoteArticle(subject, topic).then(
+      article => { if (live) setState({ key, article }) },
+      () => { if (live) setState({ key, failed: true }) },
+    )
+    return () => { live = false }
   }, [key, subject, topic, attempt])
 
   const current = state.key === key ? state : { key }
-  return { article: current.article, failed: Boolean(current.failed), retry: () => { setState({ key: '' }); setAttempt(value => value + 1) } }
+  return { article: cached ?? current.article, failed: !cached && Boolean(current.failed), retry: () => { setState({ key: '' }); setAttempt(value => value + 1) } }
 }
 
 function useScrollTo() {
@@ -346,7 +344,7 @@ function DocNav({ subject, current, onNavigate }: { subject: NoteSubject; curren
       <nav aria-label={`${subject.title} topics`}>
         <ol>
           {visible.map(({ topic, number }) => <li key={topic.slug}>
-            <Link to={`?topic=${topic.slug}`} aria-current={current?.slug === topic.slug ? 'page' : undefined} onClick={onNavigate}>
+            <Link to={topicHref(subject, topic)} aria-current={current?.slug === topic.slug ? 'page' : undefined} onClick={onNavigate}>
               <span aria-hidden="true">{pad(number)}</span><span>{topic.title}</span>
             </Link>
           </li>)}
@@ -365,24 +363,35 @@ function PageToc({ headings, active, onJump }: { headings: ArticleHeading[]; act
   </ol>
 }
 
-function Reader({ subject, topic }: { subject: NoteSubject; topic?: NoteTopic }) {
-  const index = topic ? subject.topics.indexOf(topic) : -1
-  const { article, failed, retry } = useArticle(subject.slug, topic?.slug ?? subject.topics[0].slug)
-  const enhanced = useMemo(() => article && topic ? enhanceArticle(article.html, subject.slug) : null, [article, topic, subject.slug])
+function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) {
+  const index = subject.topics.indexOf(topic)
+  const { article, failed, retry } = useArticle(subject.slug, topic.slug)
+  const enhanced = useMemo(() => article ? enhanceArticle(article.html, subject.slug, isPublishedNote) : null, [article, subject.slug])
+  useSeo(useMemo(() => pageSeo(notesMeta(subject, topic, article?.html)), [subject, topic, article]))
   const headings = enhanced?.headings ?? NO_HEADINGS
   const [active, setActive] = useState('')
   const [message, setMessage] = useState({ topic: '', text: '' })
-  const status = message.topic === topic?.slug ? message.text : ''
-  const setStatus = (text: string) => setMessage({ topic: topic?.slug ?? '', text })
+  const status = message.topic === topic.slug ? message.text : ''
+  const setStatus = (text: string) => setMessage({ topic: topic.slug, text })
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const drawer = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const inlineToc = useRef<HTMLDetailsElement>(null)
   const navigate = useNavigate()
   const scrollTo = useScrollTo()
   const previous = index > 0 ? subject.topics[index - 1] : undefined
-  const next = index >= 0 && index < subject.topics.length - 1 ? subject.topics[index + 1] : undefined
+  const next = index < subject.topics.length - 1 ? subject.topics[index + 1] : undefined
 
-  useEffect(() => { title.current?.focus({ preventScroll: true }) }, [topic?.slug])
+  // Moving to another note inside the app puts screen-reader focus on its title; a direct visit keeps the default.
+  const shownTopic = useRef(topic.slug)
+  useEffect(() => {
+    if (shownTopic.current === topic.slug) return
+    shownTopic.current = topic.slug
+    title.current?.focus({ preventScroll: true })
+  }, [topic.slug])
+
+  // The drawer's topic list renders only while it is open, so each prerendered note carries the list once.
+  useEffect(() => { if (drawerOpen && !drawer.current?.open) drawer.current?.showModal() }, [drawerOpen])
 
   useEffect(() => {
     if (!enhanced) return
@@ -421,10 +430,7 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic?: NoteTopic })
 
   async function copyLink() {
     try {
-      const url = new URL(window.location.href)
-      url.hash = ''
-      if (topic) url.searchParams.set('topic', topic.slug)
-      await navigator.clipboard.writeText(url.href)
+      await navigator.clipboard.writeText(window.location.origin + notePath(subject.slug, topic.slug))
       setStatus('Link copied')
     } catch { setStatus('Copy this page’s address to share the note.') }
   }
@@ -459,28 +465,27 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic?: NoteTopic })
   return <div className="nt-doc">
     <aside className="nt-doc-nav" aria-label="Notebook navigation"><DocNav subject={subject} current={topic} /></aside>
 
-    <dialog className="nt-drawer" ref={drawer} aria-label={`${subject.title} topics`} onClick={event => { if (event.target === event.currentTarget) closeDrawer() }}>
-      <div className="nt-drawer-in">
+    <dialog className="nt-drawer" ref={drawer} aria-label={`${subject.title} topics`} onClose={() => setDrawerOpen(false)} onClick={event => { if (event.target === event.currentTarget) closeDrawer() }}>
+      {drawerOpen && <div className="nt-drawer-in">
         <div className="nt-drawer-head"><strong>Topics</strong><button type="button" className="nt-icon-btn" aria-label="Close topics" onClick={closeDrawer}><CloseIcon /></button></div>
         <DocNav subject={subject} current={topic} onNavigate={closeDrawer} />
-      </div>
+      </div>}
     </dialog>
 
     <article className="nt-doc-main" aria-labelledby="nt-title">
       <div className="nt-doc-bar">
-        <button type="button" className="nt-btn nt-btn--ghost nt-btn--sm" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><MenuIcon /> Topics</button>
-        {topic && <span>Note {index + 1} of {subject.topics.length}</span>}
+        <button type="button" className="nt-btn nt-btn--ghost nt-btn--sm" aria-haspopup="dialog" onClick={() => setDrawerOpen(true)}><MenuIcon /> Topics</button>
+        <span>Note {index + 1} of {subject.topics.length}</span>
       </div>
       <nav className="nt-crumbs" aria-label="Breadcrumb">
         <ol>
           <li><Link to="/notes/">Notes</Link></li>
           <li><Link to={`/notes/${subject.slug}/`}>{subject.title}</Link></li>
-          {topic && <li><span aria-current="page">{topic.title}</span></li>}
+          <li><span aria-current="page">{topic.title}</span></li>
         </ol>
       </nav>
 
-      {topic ? <>
-        <header className="nt-doc-head">
+      <header className="nt-doc-head">
           <p className="nt-eyebrow">Note {pad(index + 1)} · {subject.title}</p>
           <h1 id="nt-title" ref={title} tabIndex={-1}>{topic.title}</h1>
           {topic.description && <p className="nt-doc-lead">{topic.description}</p>}
@@ -506,14 +511,9 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic?: NoteTopic })
           : <div className="nt-loading" role="status"><span>Opening your note…</span><i /><i /><i /><i /></div>}
 
         <nav className="nt-pager" aria-label="Adjacent notes">
-          {previous ? <Link className="nt-pager-link" to={`?topic=${previous.slug}`}><small><BackIcon /> Previous</small><span>{previous.title}</span></Link> : <span />}
-          {next && <Link className="nt-pager-link nt-pager-link--next" to={`?topic=${next.slug}`}><small>Next <ArrowIcon /></small><span>{next.title}</span></Link>}
+          {previous ? <Link className="nt-pager-link" to={topicHref(subject, previous)}><small><BackIcon /> Previous</small><span>{previous.title}</span></Link> : <span />}
+          {next && <Link className="nt-pager-link nt-pager-link--next" to={topicHref(subject, next)}><small>Next <ArrowIcon /></small><span>{next.title}</span></Link>}
         </nav>
-      </> : <div className="nt-empty">
-        <h1 id="nt-title" ref={title} tabIndex={-1}>That topic isn’t in this notebook.</h1>
-        <p>Choose a topic from the list to continue reading.</p>
-        <Link className="nt-btn" to={`?topic=${subject.topics[0].slug}`}>Open the first note</Link>
-      </div>}
     </article>
 
     <aside className="nt-doc-toc" aria-label="On this page">
@@ -528,9 +528,9 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic?: NoteTopic })
 
 /* ---------- Page ---------- */
 
-function SubjectView({ subject, topicParam }: { subject: NoteSubject; topicParam: string | null }) {
+function SubjectView({ subject }: { subject: NoteSubject }) {
   const entries = useMemo(() => subject.topics.map((topic, index) => ({ subject, topic, number: index + 1 })), [subject])
-  if (topicParam !== null) return <Reader subject={subject} topic={subject.topics.find(topic => topic.slug === topicParam)} />
+  useSeo(useMemo(() => pageSeo(notesMeta(subject)), [subject]))
   const minutes = subjectMinutes(subject)
   return <>
     <NotesHero
@@ -554,6 +554,7 @@ function LibraryView() {
   const [query, setQuery] = useState('')
   const entries = useMemo(() => NOTE_SUBJECTS.flatMap(subject => subject.topics.map((topic, index) => ({ subject, topic, number: index + 1 }))), [])
   const totalMinutes = useMemo(() => NOTE_SUBJECTS.reduce((total, subject) => total + subjectMinutes(subject), 0), [])
+  useSeo(useMemo(() => pageSeo(notesMeta()), []))
   const visible = NOTE_SUBJECTS.filter(item => `${item.title} ${item.description} ${item.topics.map(topic => topic.title).join(' ')}`.toLowerCase().includes(query.trim().toLowerCase()))
 
   useEffect(() => {
@@ -601,27 +602,32 @@ function LibraryView() {
 }
 
 export function NotesPage() {
-  const { subject: slug } = useParams()
+  const { subject: slug, topic: topicSlug } = useParams()
   const [params] = useSearchParams()
-  const topicParam = params.get('topic')
+  const { hash } = useLocation()
+  const legacyTopic = params.get('topic')
   const subject = NOTE_SUBJECTS.find(item => item.slug === slug)
+  const topic = topicSlug ? subject?.topics.find(item => item.slug === topicSlug) : undefined
   const lenis = useLenisRef()
   const view = useRef('')
-  useSeo(slug && !subject ? null : pageSeo(notesMeta(subject)))
 
   // Moving between the library, a topic grid and a note starts each view at its top.
   useEffect(() => {
-    const key = `${slug}/${topicParam}`
+    const key = `${slug}/${topicSlug}`
     if (view.current && view.current !== key) {
       if (lenis.current) lenis.current.scrollTo(0, { immediate: true })
       else window.scrollTo(0, 0)
     }
     view.current = key
-  }, [slug, topicParam, lenis])
+  }, [slug, topicSlug, lenis])
 
   if (slug && !subject) return <NotFound />
-  const reading = Boolean(subject && topicParam !== null)
-  return <div className={`ch-home nt-page${reading ? ' nt-page--reader' : ''}`}><PageFrame wide>
-    {subject ? <SubjectView subject={subject} topicParam={topicParam} /> : <LibraryView />}
+  // Notes used to live at /notes/<subject>/?topic=<slug>; nginx answers those with a 301, and this covers app links.
+  if (subject && !topicSlug && legacyTopic !== null) {
+    return <Navigate replace to={(/^[a-z0-9-]+$/.test(legacyTopic) ? notePath(subject.slug, legacyTopic) : `/notes/${subject.slug}/`) + hash} />
+  }
+  if (topicSlug && !topic) return <NotFound />
+  return <div className={`ch-home nt-page${topic ? ' nt-page--reader' : ''}`}><PageFrame wide>
+    {subject && topic ? <Reader subject={subject} topic={topic} /> : subject ? <SubjectView subject={subject} /> : <LibraryView />}
   </PageFrame></div>
 }

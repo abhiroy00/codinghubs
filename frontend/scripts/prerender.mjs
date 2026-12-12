@@ -4,6 +4,7 @@ import { validContentDate } from './interview-content.mjs'
 // plus dist/sitemap.xml. dist/index.html stays the neutral, noindex SPA shell used for app-only routes
 // (login, register, dashboard, admin panel). nginx maps URLs to these files (see nginx.conf).
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -234,7 +235,11 @@ const chrome = renderContentChrome()
 await writeFile(path.join(dist, 'content-shell.html'), render({ fsDesign: true, rawHead: `<link rel="stylesheet" href="/free-session.css?v=${cssVersion}" />\n    <!--SEO_HEAD-->`, html: '<!--SSR_ROOT-->' })
   .replace('</body>', `<!--CHROME_TOP-->${chrome.top}<!--/CHROME_TOP--><!--CHROME_BOTTOM-->${chrome.bottom}<!--/CHROME_BOTTOM-->\n</body>`))
 
-const pages = renderAll({ skipMissing: process.env.ALLOW_MISSING_LOCATIONS === '1' })
+const pages = renderAll({
+  skipMissing: process.env.ALLOW_MISSING_LOCATIONS === '1',
+  // Every published note gets its own page (and sitemap entry) from its imported article.
+  readNote: (subject, topic) => JSON.parse(readFileSync(path.join(root, 'public', 'notes-content', subject, `${topic}.json`), 'utf8')),
+})
 // Canonical hygiene: a noindex page must not name another noindex page as its canonical; it then has none.
 const robotsByUrl = new Map(pages.map(p => [`${SITE}${p.path}`, p.robots ?? (p.indexable ? 'index' : 'noindex')]))
 for (const page of pages) {
