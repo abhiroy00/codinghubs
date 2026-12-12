@@ -5,18 +5,26 @@ import { useSeo } from '../seo/useSeo'
 import { pageSeo } from '../seo/site'
 import { NotFound } from '../pages/NotFound'
 import { useLenisRef } from '../lib/lenis-context'
-import { NOTE_COUNT, NOTE_SUBJECTS, isPublishedNote, notesMeta, readMinutes, subjectMinutes, type NoteArticle, type NoteSubject, type NoteTopic } from './catalog'
-import { enhanceArticle, highlight, notePath, type ArticleHeading, type CodeLanguage } from './article'
+import { NOTE_COUNT, NOTE_SUBJECTS, isPublishedNote, notesMeta, readMinutes, subjectMinutes, subjectSections, type NoteArticle, type NoteSection, type NoteSubject, type NoteTopic } from './catalog'
+import { enhanceArticle, notePath, type ArticleHeading } from './article'
 import { cachedNoteArticle, loadNoteArticle } from './article-store'
+import { NoteArt } from './illustrations'
+import { rememberNote, setNoteDone, useNotesProgress } from './progress'
 import './notes.css'
 
-const GLYPHS: Record<string, string> = { python: 'Py', sql: 'SQL', 'machine-learning': 'ML', dl: 'DL', 'agentic-ai': 'AI', html: '</>', 'generative-ai': 'Gen' }
-const FIRST_TOPICS = 24
 const NO_HEADINGS: ArticleHeading[] = []
 const pad = (value: number) => String(value).padStart(2, '0')
 const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`
+const percentOf = (done: number, total: number) => total ? Math.round(done / total * 100) : 0
+const tone = (section?: NoteSection) => ((section?.number ?? 1) - 1) % 4
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+// Per-viewer layout preferences; storage can be unavailable (private mode), so every access is guarded.
+const stored = (key: string) => { try { return localStorage.getItem(key) } catch { return null } }
+const store = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch { /* not remembered */ } }
+
+// The motif a notebook's cover shows, described the way a note title would be.
+const SUBJECT_ART: Record<string, string> = { python: 'def function class', sql: 'select table rows', 'machine-learning': 'accuracy score curve', dl: 'neural network layers', 'agentic-ai': 'search tool memory', html: 'tag element attribute', 'generative-ai': 'prompt tokens' }
 
 /* ---------- Icons ---------- */
 
@@ -28,6 +36,15 @@ const LinkIcon = () => icon(<path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-
 const MenuIcon = () => icon(<path d="M4 6h16M4 12h16M4 18h10" />)
 const CloseIcon = () => icon(<path d="M6 6l12 12M18 6 6 18" />)
 const UpIcon = () => icon(<path d="m6 15 6-6 6 6" />, 14)
+const ChevronIcon = () => icon(<path d="m9 6 6 6-6 6" />, 14)
+const CheckIcon = ({ size = 14 }: { size?: number }) => icon(<path d="m5 12 5 5 9-10" />, size)
+const CircleCheckIcon = () => icon(<><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>, 18)
+const DocIcon = () => icon(<><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>, 15)
+const BookIcon = () => icon(<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7" />, 20)
+const GridIcon = () => icon(<><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>, 15)
+const ListIcon = () => icon(<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />, 15)
+const PlayIcon = () => <svg className="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+const PanelIcon = () => icon(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></>, 16)
 
 /* ---------- Search ---------- */
 
@@ -55,8 +72,8 @@ function rankEntries(entries: SearchEntry[], query: string) {
     .map(item => item.entry)
 }
 
-/** Instant topic search with a keyboard-navigable suggestion list (ARIA combobox). */
-function TopicSearch({ entries, label, placeholder, showSubject }: { entries: SearchEntry[]; label: string; placeholder: string; showSubject?: boolean }) {
+/** Instant search across every note, with a keyboard-navigable suggestion list (ARIA combobox). */
+function TopicSearch({ entries, label, placeholder }: { entries: SearchEntry[]; label: string; placeholder: string }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -86,7 +103,7 @@ function TopicSearch({ entries, label, placeholder, showSubject }: { entries: Se
     event.preventDefault()
     if (results[active]) go(results[active])
   }}>
-    <label className="nt-hero-search">
+    <label className="nt-search">
       <SearchIcon />
       <span className="sr-only">{label}</span>
       <input ref={input} type="search" value={query} placeholder={placeholder} autoComplete="off" spellCheck={false}
@@ -112,7 +129,7 @@ function TopicSearch({ entries, label, placeholder, showSubject }: { entries: Se
         {results.map((entry, index) => <li key={`${entry.subject.slug}/${entry.topic.slug}`} id={`${id}-option-${index}`} role="option" aria-selected={index === active}
           onMouseDown={event => event.preventDefault()} onMouseEnter={() => setActive(index)} onClick={() => go(entry)}>
           <span className="nt-suggest-num" aria-hidden="true">{pad(entry.number)}</span>
-          <span className="nt-suggest-text"><strong>{entry.topic.title}</strong>{showSubject && <small>{entry.subject.title} notes</small>}</span>
+          <span className="nt-suggest-text"><strong>{entry.topic.title}</strong><small>{entry.subject.title} notes</small></span>
           <span className="nt-suggest-time">{readMinutes(entry.topic.wordCount)} min</span>
         </li>)}
       </ul>
@@ -122,150 +139,248 @@ function TopicSearch({ entries, label, placeholder, showSubject }: { entries: Se
   </form>
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Shared pieces ---------- */
 
-type Snippet = { file: string; language: CodeLanguage; code: string; output?: string }
-const PYTHON_SNIPPET: Snippet = {
-  file: 'average.py', language: 'python', output: 'Average: 85.0',
-  code: `# Functions, lists and f-strings
-def average(marks: list[float]) -> float:
-    # Return the mean of a list of marks
-    return sum(marks) / len(marks)
+const Bar = ({ value, label }: { value: number; label?: string }) =>
+  <span className="nt-bar" role={label ? 'progressbar' : undefined} aria-label={label} aria-valuenow={label ? value : undefined} aria-valuemin={label ? 0 : undefined} aria-valuemax={label ? 100 : undefined}><i style={{ width: `${value}%` }} /></span>
 
-scores = [78, 92, 85]
-print(f"Average: {average(scores):.1f}")`,
-}
-const SNIPPETS: Record<string, Snippet> = {
-  python: PYTHON_SNIPPET,
-  sql: {
-    file: 'enrollments.sql', language: 'sql',
-    code: `-- Learners per course, most popular first
-SELECT course, COUNT(*) AS learners
-FROM enrollments
-WHERE status = 'active'
-GROUP BY course
-HAVING COUNT(*) > 10
-ORDER BY learners DESC;`,
-  },
-  'machine-learning': {
-    file: 'regression.py', language: 'python', output: '[11.]',
-    code: `from sklearn.linear_model import LinearRegression
+/** The notebook's chapters as an accordion, with this browser's progress and a topic search. */
+function SubjectNav({ subject, sections, current, onNavigate }: { subject: NoteSubject; sections: NoteSection[]; current?: NoteTopic; onNavigate?: () => void }) {
+  const { done } = useNotesProgress(subject.slug)
+  const [query, setQuery] = useState('')
+  const [toggled, setToggled] = useState<Map<number, boolean>>(() => new Map())
+  const list = useRef<HTMLDivElement>(null)
+  const tokens = tokensOf(query)
+  const currentSection = current ? sections.find(section => section.topics.some(item => item.topic === current))?.number : sections[0]?.number
+  const isOpen = (section: NoteSection) => toggled.get(section.number) ?? section.number === currentSection
+  const percent = percentOf(done.size, subject.topics.length)
 
-# Fit y = 2x + 1 from four examples
-X = [[1], [2], [3], [4]]
-y = [3, 5, 7, 9]
-model = LinearRegression().fit(X, y)
-print(model.predict([[5]]))`,
-  },
-  dl: {
-    file: 'activations.py', language: 'python', output: '[0.  0.5 3. ]',
-    code: `import numpy as np
+  useEffect(() => {
+    const box = list.current
+    const active = box?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (box && active) box.scrollTop = Math.max(0, active.offsetTop - box.clientHeight / 2 + active.offsetHeight / 2)
+  }, [current?.slug])
 
-def relu(x):
-    # Keep positives, zero out negatives
-    return np.maximum(0, x)
+  const topicLink = ({ topic, number }: { topic: NoteTopic; number: number }) => <li key={topic.slug}>
+    <Link to={topicHref(subject, topic)} aria-current={current?.slug === topic.slug ? 'page' : undefined} className={done.has(topic.slug) ? 'is-done' : undefined} onClick={onNavigate} title={`Note ${number}`}>
+      {done.has(topic.slug) ? <span className="nt-nav-check"><CheckIcon size={12} /></span> : <DocIcon />}<span>{topic.title}</span>
+    </Link>
+  </li>
+  const matches = tokens.length ? sections.flatMap(section => section.topics).filter(item => topicMatches(tokens, item.topic)) : []
 
-z = np.array([-2.0, 0.5, 3.0])
-print(relu(z))`,
-  },
-  'agentic-ai': {
-    file: 'agent_step.py', language: 'python', output: "{'tool': 'add', 'observation': 5}",
-    code: `tools = {"add": lambda a, b: a + b}
-
-def act(tool, *args):
-    # One agent step: call a tool, observe the result
-    observation = tools[tool](*args)
-    return {"tool": tool, "observation": observation}
-
-print(act("add", 2, 3))`,
-  },
-  html: {
-    file: 'index.html', language: 'html',
-    code: `<article class="note">
-  <h2>Semantic HTML</h2>
-  <p>Use the element that <em>means</em> what it shows.</p>
-  <a href="/notes/html/">Keep learning</a>
-</article>`,
-  },
-  'generative-ai': {
-    file: 'prompt.py', language: 'python', output: 'Explain embeddings in two sentences.',
-    code: `template = "Explain {topic} in two sentences."
-
-def build_prompt(topic: str) -> str:
-    # Fill the template before calling a model
-    return template.format(topic=topic)
-
-print(build_prompt("embeddings"))`,
-  },
-}
-
-/** A realistic, decorative editor window. Its numbers come from the catalog. */
-function CodeVisual({ snippet, stats }: { snippet: Snippet; stats: [string, string][] }) {
-  const lines = useMemo(() => snippet.code.split('\n').map(line => highlight(line, snippet.language)), [snippet])
-  return <div className="nt-visual" aria-hidden="true">
-    <div className="nt-editor">
-      <div className="nt-editor-bar"><span className="nt-dots"><i /><i /><i /></span><span className="nt-editor-file">{snippet.file}</span><span className="nt-editor-lang">{snippet.language === 'html' ? 'HTML' : snippet.language === 'sql' ? 'SQL' : 'Python 3'}</span></div>
-      <pre className="nt-editor-code"><code>{lines.map((line, index) => <span className="nt-line" key={index} dangerouslySetInnerHTML={{ __html: line || ' ' }} />)}</code></pre>
-      {snippet.output && <div className="nt-editor-out"><span>Output</span><code>{snippet.output}</code></div>}
+  return <div className="nt-nav">
+    <Link className="nt-nav-back" to="/notes/" onClick={onNavigate}><BackIcon /> All notes</Link>
+    <Link className="nt-nav-title" to={`/notes/${subject.slug}/`} onClick={onNavigate}>{subject.title} Notes</Link>
+    <div className="nt-nav-progress"><span><b>{percent}</b>%</span><span>{done.size}/{subject.topics.length} done</span></div>
+    <Bar value={percent} />
+    <label className="nt-filter"><SearchIcon /><span className="sr-only">Search topics</span>
+      <input type="search" value={query} placeholder="Search topics…" onChange={event => setQuery(event.target.value)}
+        onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); event.stopPropagation(); setQuery('') } }} />
+    </label>
+    <div className="nt-nav-list" ref={list} data-lenis-prevent>
+      <nav aria-label={`${subject.title} chapters`}>
+        {tokens.length ? <>
+          <p className="nt-nav-count" role="status">{matches.length} of {subject.topics.length} topics</p>
+          <ol className="nt-nav-topics nt-nav-topics--flat">{matches.map(topicLink)}</ol>
+          {matches.length === 0 && <div className="nt-nav-empty"><p>No topics found.</p><button type="button" onClick={() => setQuery('')}>Clear search</button></div>}
+        </> : <ol className="nt-nav-sections">
+          {sections.map(section => {
+            const open = isOpen(section)
+            const finished = section.topics.filter(item => done.has(item.topic.slug)).length
+            return <li key={section.number}>
+              <button type="button" className="nt-nav-section" aria-expanded={open} onClick={() => setToggled(map => new Map(map).set(section.number, !open))}>
+                <ChevronIcon /><span className="nt-nav-num">{pad(section.number)}.</span><span className="nt-nav-name">{section.title}</span><span className="nt-nav-done">{finished}/{section.topics.length}</span>
+              </button>
+              {open && <ol className="nt-nav-topics">{section.topics.map(topicLink)}</ol>}
+            </li>
+          })}
+        </ol>}
+      </nav>
     </div>
-    <div className="nt-float nt-float--a"><b>{stats[0][0]}</b><span>{stats[0][1]}</span></div>
-    <div className="nt-float nt-float--b"><span className="nt-float-dot" /><span>{stats[1][1]}</span><b>{stats[1][0]}</b></div>
   </div>
 }
 
-function NotesHero({ crumbs, eyebrow, title, lead, search, actions, facts, visual }: { crumbs?: ReactNode; eyebrow: string; title: string; lead: string; search: ReactNode; actions: ReactNode; facts: string[]; visual: ReactNode }) {
-  return <header className="nt-hero">
-    <div className="nt-hero-in">
-      <div className="nt-hero-copy">
-        {crumbs}
-        <p className="nt-eyebrow">{eyebrow}</p>
-        <h1 id="nt-title">{title}</h1>
-        <p className="nt-lead">{lead}</p>
-        {search}
-        <div className="nt-actions">{actions}</div>
-        <ul className="nt-facts" aria-label="At a glance">{facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
+/* ---------- Library ---------- */
+
+function LibraryView() {
+  const { hash } = useLocation()
+  const [query, setQuery] = useState('')
+  const entries = useMemo(() => NOTE_SUBJECTS.flatMap(subject => subject.topics.map((topic, index) => ({ subject, topic, number: index + 1 }))), [])
+  const totalMinutes = useMemo(() => NOTE_SUBJECTS.reduce((total, subject) => total + subjectMinutes(subject), 0), [])
+  const visible = NOTE_SUBJECTS.filter(item => `${item.title} ${item.description} ${item.topics.map(topic => topic.title).join(' ')}`.toLowerCase().includes(query.trim().toLowerCase()))
+  useSeo(useMemo(() => pageSeo(notesMeta()), []))
+
+  useEffect(() => {
+    if (!hash.startsWith('#subject-')) return
+    const card = document.getElementById(hash.slice(1))
+    card?.focus({ preventScroll: true })
+    card?.scrollIntoView({ block: 'center' })
+  }, [hash])
+
+  return <div className="nt-library">
+    <header className="nt-library-head">
+      <p className="nt-eyebrow">The Coding Hub notebook</p>
+      <h1 id="nt-title">Free Programming & AI Notes Library</h1>
+      <p className="nt-lead">Learn Python, SQL, machine learning, deep learning and generative AI through practical explanations, structured examples and hands-on code.</p>
+      <TopicSearch entries={entries} label="Search all notes" placeholder={`Search ${NOTE_COUNT.toLocaleString('en-IN')} notes…`} />
+      <ul className="nt-facts" aria-label="At a glance">
+        <li>{NOTE_SUBJECTS.length} notebooks</li><li>{NOTE_COUNT.toLocaleString('en-IN')} learning notes</li><li>{hours(totalMinutes)} of reading</li><li>Always free</li>
+      </ul>
+    </header>
+    <section className="nt-library-grid" id="notebooks" aria-labelledby="nt-library-title">
+      <div className="nt-section-head">
+        <h2 id="nt-library-title">Pick a subject. Open a notebook.</h2>
+        <label className="nt-filter"><SearchIcon /><span className="sr-only">Search notebooks</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Python, SQL, neural networks…"
+            onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); setQuery('') } }} />
+        </label>
       </div>
-      {visual}
-    </div>
-  </header>
+      <div className="nt-subjects">
+        {visible.map(item => <SubjectCard key={item.slug} subject={item} index={NOTE_SUBJECTS.indexOf(item)} />)}
+      </div>
+      {visible.length === 0 && <div className="nt-empty" role="status"><h3>No notebooks found.</h3><p>Try a subject or topic like Python, SQL or AI.</p><button className="nt-btn nt-btn--ghost" type="button" onClick={() => setQuery('')}>Show all notebooks</button></div>}
+    </section>
+  </div>
 }
 
-/* ---------- Subject page: topic explorer ---------- */
+function SubjectCard({ subject, index }: { subject: NoteSubject; index: number }) {
+  const { done } = useNotesProgress(subject.slug)
+  const chapters = subjectSections(subject).length
+  const percent = percentOf(done.size, subject.topics.length)
+  return <Link className={`nt-card nt-subject nt-tone-${index % 4}`} id={`subject-${subject.slug}`} to={`/notes/${subject.slug}/`}>
+    <span className="nt-card-art"><span className="nt-card-num">{pad(index + 1)}</span><NoteArt title={SUBJECT_ART[subject.slug] ?? subject.title} seed={subject.slug} tone={index} /></span>
+    <span className="nt-card-body">
+      <h3>{subject.title}</h3>
+      <p>{subject.description}</p>
+      <span className="nt-card-meta">{subject.topics.length} notes{chapters > 1 ? ` · ${chapters} chapters` : ''} · {hours(subjectMinutes(subject))}</span>
+      {done.size > 0 && <span className="nt-card-progress"><Bar value={percent} />{percent}%</span>}
+    </span>
+  </Link>
+}
 
-function TopicExplorer({ subject }: { subject: NoteSubject }) {
+/* ---------- Course roadmap ---------- */
+
+/**
+ * A card's cover drawn once it nears the viewport. Big notebooks have hundreds of covers, so the first chapter draws
+ * at once and the rest wait; the slot keeps its size either way, so nothing shifts.
+ */
+function LazyArt({ title, seed, tone: shade, eager }: { title: string; seed: string; tone: number; eager: boolean }) {
+  const slot = useRef<HTMLSpanElement>(null)
+  const [shown, setShown] = useState(eager)
+  useEffect(() => {
+    const element = slot.current
+    if (shown || !element) return
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setShown(true); observer.disconnect() }
+    }, { rootMargin: '600px 0px' })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [shown])
+  return <span className="nt-art-slot" ref={slot}>{shown && <NoteArt title={title} seed={seed} tone={shade} />}</span>
+}
+
+function TopicCard({ subject, topic, position, finished, resume, section }: { subject: NoteSubject; topic: NoteTopic; position: number; finished: boolean; resume: boolean; section: NoteSection }) {
+  return <Link className={`nt-card nt-topic${finished ? ' is-done' : ''}${resume ? ' is-resume' : ''}`} to={topicHref(subject, topic)}>
+    <span className="nt-card-art">
+      <span className="nt-card-num">{pad(position)}</span>
+      {finished && <span className="nt-card-flag"><CheckIcon size={12} /> Done</span>}
+      <LazyArt title={topic.title} seed={topic.slug} tone={tone(section)} eager={section.number === 1} />
+    </span>
+    <span className="nt-card-body">
+      <h3>{topic.title}</h3>
+      <span className="nt-card-meta"><ClockIcon />{readMinutes(topic.wordCount)} min read{resume && <span className="nt-badge">Continue</span>}</span>
+    </span>
+  </Link>
+}
+
+function Roadmap({ subject }: { subject: NoteSubject }) {
+  const sections = useMemo(() => subjectSections(subject), [subject])
+  const { done, last } = useNotesProgress(subject.slug)
   const [query, setQuery] = useState('')
-  const [expanded, setExpanded] = useState(false)
-  const tokens = tokensOf(query)
-  const matching = subject.topics.map((topic, index) => ({ topic, number: index + 1 })).filter(item => topicMatches(tokens, item.topic))
-  const shown = tokens.length || expanded ? matching : matching.slice(0, FIRST_TOPICS)
-  const field = subject.slug === 'python' ? 'programming' : 'topics'
+  const [view, setView] = useState<'grid' | 'list'>(() => stored('ch-notes-view') === 'list' ? 'list' : 'grid')
+  const [chapter, setChapter] = useState(0)
+  useSeo(useMemo(() => pageSeo(notesMeta(subject)), [subject]))
 
-  return <section className="nt-explorer" id="topics" aria-labelledby="nt-topics-title">
-    <div className="nt-section-head">
-      <div>
-        <p className="nt-eyebrow">{subject.topics.length} topics · {subject.description}</p>
-        <h2 id="nt-topics-title">Explore {subject.title} Topics</h2>
-        <p>Everything you need to learn {subject.title}, from fundamentals to advanced {field}.</p>
+  const lastTopic = subject.topics.find(topic => topic.slug === last)
+  const resume = lastTopic ?? subject.topics.find(topic => !done.has(topic.slug)) ?? subject.topics[0]
+  const percent = percentOf(done.size, subject.topics.length)
+  const tokens = tokensOf(query)
+  const shown = sections
+    .filter(section => !chapter || section.number === chapter)
+    .map(section => ({ section, topics: section.topics.filter(item => topicMatches(tokens, item.topic)) }))
+    .filter(group => group.topics.length)
+  const matching = shown.reduce((total, group) => total + group.topics.length, 0)
+  const choose = (next: 'grid' | 'list') => { setView(next); store('ch-notes-view', next) }
+
+  return <div className="nt-layout">
+    <aside className="nt-side" aria-label="Chapters"><SubjectNav subject={subject} sections={sections} /></aside>
+    <div className="nt-roadmap">
+      <header className="nt-roadmap-head">
+        <nav className="nt-crumbs" aria-label="Breadcrumb"><ol><li><Link to="/notes/">Notes</Link></li><li><span aria-current="page">{subject.title}</span></li></ol></nav>
+        <p className="nt-eyebrow">Course roadmap</p>
+        <h1 id="nt-title">{subject.title} Notes</h1>
+        <p className="nt-lead">{subject.description}. {subject.topics.length} free notes{sections.length > 1 ? ` in ${sections.length} chapters` : ''} · {hours(subjectMinutes(subject))} of reading.</p>
+      </header>
+
+      <div className="nt-panel">
+        <div className="nt-resume-row">
+          <Link className="nt-resume" to={topicHref(subject, resume)}>
+            <span className="nt-resume-play"><PlayIcon /></span>
+            <span className="nt-resume-text"><small>{lastTopic ? 'Continue where you left off' : 'Start with'}</small><strong>{resume.title}</strong></span>
+            <ArrowIcon />
+          </Link>
+          <div className="nt-overall">
+            <p><b>{percent}%</b> complete <span>{done.size} of {subject.topics.length} notes done</span></p>
+            <Bar value={percent} label={`${subject.title} notes completed`} />
+          </div>
+        </div>
+
+        <div className="nt-toolbar">
+          <label className="nt-filter nt-filter--wide"><SearchIcon /><span className="sr-only">Search topics</span>
+            <input type="search" value={query} placeholder="Search chapters and topics…" onChange={event => setQuery(event.target.value)}
+              onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); setQuery('') } }} />
+          </label>
+          <div className="nt-toggle" role="group" aria-label="Layout">
+            <button type="button" aria-pressed={view === 'list'} onClick={() => choose('list')}><ListIcon /> List</button>
+            <button type="button" aria-pressed={view === 'grid'} onClick={() => choose('grid')}><GridIcon /> Grid</button>
+          </div>
+        </div>
+        <div className="nt-toolbar nt-toolbar--meta">
+          {sections.length > 1 && <label className="nt-select"><span className="sr-only">Chapter</span>
+            <select value={chapter} onChange={event => setChapter(Number(event.target.value))}>
+              <option value={0}>All chapters</option>
+              {sections.map(section => <option key={section.number} value={section.number}>{pad(section.number)}. {section.title}</option>)}
+            </select>
+          </label>}
+          <p className="nt-count" role="status">{tokens.length || chapter ? `${matching} of ${subject.topics.length} topics` : `${subject.topics.length} topics`}</p>
+        </div>
+
+        {shown.map(({ section, topics }) => {
+          const finished = section.topics.filter(item => done.has(item.topic.slug)).length
+          return <section key={section.number} className={`nt-chapter nt-tone-${tone(section)}`} aria-labelledby={`chapter-${section.number}`}>
+            <div className="nt-chapter-head">
+              <span className="nt-chapter-icon" aria-hidden="true"><BookIcon /></span>
+              <h2 id={`chapter-${section.number}`}>{sections.length > 1 && <span className="nt-chapter-num">{pad(section.number)}</span>}{section.title}</h2>
+              <span className="nt-chapter-progress"><Bar value={percentOf(finished, section.topics.length)} /><span>{finished}/{section.topics.length}</span></span>
+            </div>
+            {view === 'grid'
+              ? <ol className="nt-cards">{topics.map(item => <li key={item.topic.slug}><TopicCard subject={subject} topic={item.topic} section={section}
+                position={section.topics.indexOf(item) + 1} finished={done.has(item.topic.slug)} resume={item.topic === lastTopic} /></li>)}</ol>
+              : <ol className="nt-rows">{topics.map(item => <li key={item.topic.slug}>
+                <Link className={`nt-row${done.has(item.topic.slug) ? ' is-done' : ''}`} to={topicHref(subject, item.topic)}>
+                  <span className="nt-row-num">{pad(section.topics.indexOf(item) + 1)}</span>
+                  <span className="nt-row-title">{item.topic.title}{item.topic === lastTopic && <span className="nt-badge">Continue</span>}</span>
+                  <span className="nt-row-time">{readMinutes(item.topic.wordCount)} min</span>
+                  <span className="nt-row-state" aria-label={done.has(item.topic.slug) ? 'Completed' : undefined}>{done.has(item.topic.slug) ? <CheckIcon /> : <ArrowIcon />}</span>
+                </Link>
+              </li>)}</ol>}
+          </section>
+        })}
+        {shown.length === 0 && <div className="nt-empty" role="status"><h3>No topics match “{query.trim()}”.</h3><p>Try a different keyword or show every chapter.</p>
+          <button className="nt-btn nt-btn--ghost" type="button" onClick={() => { setQuery(''); setChapter(0) }}>Clear search</button></div>}
       </div>
-      <label className="nt-filter"><SearchIcon /><span className="sr-only">Search topics</span>
-        <input type="search" value={query} placeholder="Filter topics by keyword…" onChange={event => setQuery(event.target.value)}
-          onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); setQuery('') } }} />
-      </label>
     </div>
-    <p className="nt-count" role="status">{tokens.length ? `${matching.length} of ${subject.topics.length} topics match` : `Showing ${shown.length} of ${subject.topics.length} topics`}</p>
-    {shown.length > 0 && <ol className="nt-topic-grid">
-      {shown.map(({ topic, number }) => <li key={topic.slug}>
-        <Link className="nt-topic-card" to={topicHref(subject, topic)}>
-          <span className="nt-topic-top"><span className="nt-topic-num" aria-hidden="true">{pad(number)}</span><span className="nt-topic-time"><ClockIcon />{readMinutes(topic.wordCount)} min read</span></span>
-          <h3>{topic.title}</h3>
-          {topic.description && <p>{topic.description}</p>}
-          <span className="nt-topic-go">Read note <ArrowIcon /></span>
-        </Link>
-      </li>)}
-    </ol>}
-    {matching.length === 0 && <div className="nt-empty" role="status"><h3>No topics match “{query.trim()}”.</h3><p>Try a different keyword or browse every topic.</p><button className="nt-btn nt-btn--ghost" type="button" onClick={() => setQuery('')}>Clear search</button></div>}
-    {!tokens.length && !expanded && matching.length > FIRST_TOPICS && <div className="nt-more"><button className="nt-btn nt-btn--ghost" type="button" onClick={() => setExpanded(true)}>Show all {subject.topics.length} topics</button></div>}
-  </section>
+  </div>
 }
 
 /* ---------- Reader ---------- */
@@ -296,8 +411,8 @@ function useScrollTo() {
   return (target: HTMLElement | 0) => {
     const immediate = reducedMotion()
     // Lenis may still hold the page height from before the note loaded; refresh it first.
-    // Headings keep clear of the sticky site header (its height plus breathing room).
     // An absolute position is used because Lenis measured element targets short of the heading here.
+    // Headings keep clear of the sticky site header (its height plus breathing room).
     if (lenis.current) {
       lenis.current.resize()
       lenis.current.scrollTo(target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY - 92, { immediate })
@@ -305,54 +420,6 @@ function useScrollTo() {
     else if (target === 0) window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' })
     else target.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth', block: 'start' })
   }
-}
-
-/** An in-page link that scrolls with the same header offset as the reader's table of contents. */
-function JumpLink({ to, children }: { to: string; children: ReactNode }) {
-  const scrollTo = useScrollTo()
-  return <a className="nt-btn" href={`#${to}`} onClick={event => {
-    const target = document.getElementById(to)
-    if (!target) return
-    event.preventDefault()
-    scrollTo(target)
-  }}>{children}</a>
-}
-
-function DocNav({ subject, current, onNavigate }: { subject: NoteSubject; current?: NoteTopic; onNavigate?: () => void }) {
-  const [query, setQuery] = useState('')
-  const list = useRef<HTMLDivElement>(null)
-  const tokens = tokensOf(query)
-  const visible = subject.topics.map((topic, index) => ({ topic, number: index + 1 })).filter(item => topicMatches(tokens, item.topic))
-
-  useEffect(() => {
-    const box = list.current
-    const active = box?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (box && active) box.scrollTop = Math.max(0, active.offsetTop - box.clientHeight / 2 + active.offsetHeight / 2)
-  }, [current?.slug])
-
-  return <div className="nt-nav">
-    <Link className="nt-nav-subject" to={`/notes/${subject.slug}/`} onClick={onNavigate}>
-      <span className={`nt-glyph nt-glyph--${subject.slug}`} aria-hidden="true">{GLYPHS[subject.slug]}</span>
-      <span><strong>{subject.title} Notes</strong><small>{subject.topics.length} topics · All topics</small></span>
-    </Link>
-    <label className="nt-filter nt-filter--nav"><SearchIcon /><span className="sr-only">Search topics</span>
-      <input type="search" value={query} placeholder="Search topics…" onChange={event => setQuery(event.target.value)}
-        onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); event.stopPropagation(); setQuery('') } }} />
-    </label>
-    <p className="nt-nav-count" role="status">{tokens.length ? `${visible.length} of ${subject.topics.length} topics` : `${subject.topics.length} topics`}</p>
-    <div className="nt-nav-list" ref={list} data-lenis-prevent>
-      <nav aria-label={`${subject.title} topics`}>
-        <ol>
-          {visible.map(({ topic, number }) => <li key={topic.slug}>
-            <Link to={topicHref(subject, topic)} aria-current={current?.slug === topic.slug ? 'page' : undefined} onClick={onNavigate}>
-              <span aria-hidden="true">{pad(number)}</span><span>{topic.title}</span>
-            </Link>
-          </li>)}
-        </ol>
-      </nav>
-      {visible.length === 0 && <div className="nt-nav-empty"><p>No topics found.</p><button type="button" onClick={() => setQuery('')}>Clear search</button></div>}
-    </div>
-  </div>
 }
 
 function PageToc({ headings, active, onJump }: { headings: ArticleHeading[]; active: string; onJump: (id: string) => void }) {
@@ -363,24 +430,43 @@ function PageToc({ headings, active, onJump }: { headings: ArticleHeading[]; act
   </ol>
 }
 
+/** The note's own sections drawn as a numbered flow, which doubles as in-page navigation. */
+function NoteMap({ headings, onJump }: { headings: ArticleHeading[]; onJump: (id: string) => void }) {
+  const steps = headings.filter(heading => heading.level === 2)
+  if (steps.length < 2) return null
+  return <nav className="nt-map" aria-label="What this note covers">
+    <p className="nt-map-title">In this note · {steps.length} sections</p>
+    <ol>{steps.map((heading, index) => <li key={heading.id}><a href={`#${heading.id}`} onClick={event => { event.preventDefault(); onJump(heading.id) }}><span>{pad(index + 1)}</span>{heading.text}</a></li>)}</ol>
+  </nav>
+}
+
 function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) {
+  const sections = useMemo(() => subjectSections(subject), [subject])
+  const section = sections.find(item => item.topics.some(entry => entry.topic === topic))
   const index = subject.topics.indexOf(topic)
   const { article, failed, retry } = useArticle(subject.slug, topic.slug)
   const enhanced = useMemo(() => article ? enhanceArticle(article.html, subject.slug, isPublishedNote) : null, [article, subject.slug])
   useSeo(useMemo(() => pageSeo(notesMeta(subject, topic, article?.html)), [subject, topic, article]))
   const headings = enhanced?.headings ?? NO_HEADINGS
+  const minutes = readMinutes(article?.wordCount ?? topic.wordCount)
+  const { done } = useNotesProgress(subject.slug)
+  const finished = done.has(topic.slug)
   const [active, setActive] = useState('')
+  const [left, setLeft] = useState(minutes)
   const [message, setMessage] = useState({ topic: '', text: '' })
   const status = message.topic === topic.slug ? message.text : ''
   const setStatus = (text: string) => setMessage({ topic: topic.slug, text })
+  const [collapsed, setCollapsed] = useState(() => stored('ch-notes-sidebar') === 'collapsed')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const drawer = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
-  const inlineToc = useRef<HTMLDetailsElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const scrollTo = useScrollTo()
   const previous = index > 0 ? subject.topics[index - 1] : undefined
   const next = index < subject.topics.length - 1 ? subject.topics[index + 1] : undefined
+
+  useEffect(() => { rememberNote(subject.slug, topic.slug) }, [subject.slug, topic.slug])
 
   // Moving to another note inside the app puts screen-reader focus on its title; a direct visit keeps the default.
   const shownTopic = useRef(topic.slug)
@@ -400,32 +486,40 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
     if (target) requestAnimationFrame(() => target.scrollIntoView())
   }, [enhanced])
 
+  // The section being read, and the reading time left from the scroll position through the note's body.
   useEffect(() => {
-    if (!headings.length) return
     let frame = 0
     const update = () => {
       frame = 0
-      let current = headings[0].id
+      let current = headings[0]?.id ?? ''
       for (const heading of headings) {
         const element = document.getElementById(heading.id)
         if (element && element.getBoundingClientRect().top <= 140) current = heading.id
         else break
       }
       setActive(current)
+      const box = body.current?.getBoundingClientRect()
+      if (box && box.height > 0) {
+        const read = Math.min(1, Math.max(0, (innerHeight * 0.4 - box.top) / box.height))
+        setLeft(Math.max(0, Math.ceil(minutes * (1 - read))))
+      }
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame) }
-  }, [headings])
+  }, [headings, minutes, enhanced])
 
   function jump(id: string) {
     const target = document.getElementById(id)
     if (!target) return
-    if (inlineToc.current) inlineToc.current.open = false
     scrollTo(target)
     window.history.replaceState(window.history.state, '', `#${id}`)
     setActive(id)
+  }
+
+  function toggleSidebar() {
+    setCollapsed(value => { store('ch-notes-sidebar', value ? 'open' : 'collapsed'); return !value })
   }
 
   async function copyLink() {
@@ -435,19 +529,24 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
     } catch { setStatus('Copy this page’s address to share the note.') }
   }
 
+  function toggleDone() {
+    setNoteDone(subject.slug, topic.slug, !finished)
+    setStatus(finished ? 'Marked as not complete' : 'Marked complete')
+  }
+
   function onBodyClick(event: ReactMouseEvent<HTMLDivElement>) {
     const target = event.target as HTMLElement
     const copy = target.closest<HTMLButtonElement>('[data-copy-code]')
     if (copy) {
       const pre = copy.closest('.nt-code')?.querySelector('pre')
-      const done = (label: string) => {
+      const flash = (label: string) => {
         copy.textContent = label
         copy.classList.add('is-done')
         window.setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('is-done') }, 1800)
       }
-      navigator.clipboard.writeText(pre?.textContent ?? '').then(() => { done('Copied'); setStatus('Code copied to clipboard') }, () => {
+      navigator.clipboard.writeText(pre?.textContent ?? '').then(() => { flash('Copied'); setStatus('Code copied to clipboard') }, () => {
         if (pre) window.getSelection()?.selectAllChildren(pre)
-        done('Press Ctrl+C')
+        flash('Press Ctrl+C')
       })
       return
     }
@@ -462,13 +561,16 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
 
   const closeDrawer = () => drawer.current?.close()
 
-  return <div className="nt-doc">
-    <aside className="nt-doc-nav" aria-label="Notebook navigation"><DocNav subject={subject} current={topic} /></aside>
+  return <div className={`nt-layout nt-doc${collapsed ? ' is-collapsed' : ''}`}>
+    <aside className="nt-side" aria-label="Notebook navigation">
+      <button type="button" className="nt-side-toggle" aria-expanded={!collapsed} aria-label={collapsed ? 'Show chapters' : 'Hide chapters'} onClick={toggleSidebar}><PanelIcon /></button>
+      {!collapsed && <SubjectNav subject={subject} sections={sections} current={topic} />}
+    </aside>
 
     <dialog className="nt-drawer" ref={drawer} aria-label={`${subject.title} topics`} onClose={() => setDrawerOpen(false)} onClick={event => { if (event.target === event.currentTarget) closeDrawer() }}>
       {drawerOpen && <div className="nt-drawer-in">
-        <div className="nt-drawer-head"><strong>Topics</strong><button type="button" className="nt-icon-btn" aria-label="Close topics" onClick={closeDrawer}><CloseIcon /></button></div>
-        <DocNav subject={subject} current={topic} onNavigate={closeDrawer} />
+        <div className="nt-drawer-head"><strong>Chapters</strong><button type="button" className="nt-icon-btn" aria-label="Close topics" onClick={closeDrawer}><CloseIcon /></button></div>
+        <SubjectNav subject={subject} sections={sections} current={topic} onNavigate={closeDrawer} />
       </div>}
     </dialog>
 
@@ -486,120 +588,51 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
       </nav>
 
       <header className="nt-doc-head">
-          <p className="nt-eyebrow">Note {pad(index + 1)} · {subject.title}</p>
-          <h1 id="nt-title" ref={title} tabIndex={-1}>{topic.title}</h1>
-          {topic.description && <p className="nt-doc-lead">{topic.description}</p>}
-          <div className="nt-doc-meta">
-            <span><ClockIcon /> {readMinutes(article?.wordCount ?? topic.wordCount)} min read</span>
-            <span>Note {index + 1} of {subject.topics.length}</span>
-            <span>Free learning note</span>
-            <button type="button" onClick={copyLink}><LinkIcon /> Copy link</button>
-          </div>
-          <span className="nt-status" role="status">{status}</span>
-        </header>
+        <p className="nt-eyebrow">{section && sections.length > 1 ? `Chapter ${pad(section.number)} · ${section.title}` : `${subject.title} notes`}</p>
+        <h1 id="nt-title" ref={title} tabIndex={-1}>{topic.title}</h1>
+        {topic.description && <p className="nt-doc-lead">{topic.description}</p>}
+        <div className="nt-doc-meta">
+          <span><ClockIcon /> {minutes} min read</span>
+          <span>Note {index + 1} of {subject.topics.length}</span>
+          {finished && <span className="nt-done-tag"><CheckIcon /> Completed</span>}
+          <button type="button" onClick={copyLink}><LinkIcon /> Copy link</button>
+        </div>
+        <span className="nt-status" role="status">{status}</span>
+      </header>
 
-        {headings.length > 1 && <details className="nt-toc-inline" ref={inlineToc}>
-          <summary>On this page <span>{headings.length} sections</span></summary>
-          <PageToc headings={headings} active={active} onJump={jump} />
-        </details>}
+      <div className={`nt-cover nt-tone-${tone(section)}`}><NoteArt title={topic.title} seed={topic.slug} tone={tone(section)} /></div>
+      <NoteMap headings={headings} onJump={jump} />
 
-        {failed ? <div className="nt-empty" role="alert">
-          <h3>This note couldn’t be loaded.</h3>
-          <p>Check your connection and try again. Your place in the notebook is saved.</p>
-          <button className="nt-btn" type="button" onClick={retry}>Try again</button>
-        </div> : enhanced ? <div className="nt-article-body" onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: enhanced.html }} />
-          : <div className="nt-loading" role="status"><span>Opening your note…</span><i /><i /><i /><i /></div>}
+      {failed ? <div className="nt-empty" role="alert">
+        <h3>This note couldn’t be loaded.</h3>
+        <p>Check your connection and try again. Your place in the notebook is saved.</p>
+        <button className="nt-btn" type="button" onClick={retry}>Try again</button>
+      </div> : enhanced ? <div className="nt-article-body" ref={body} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: enhanced.html }} />
+        : <div className="nt-loading" role="status"><span>Opening your note…</span><i /><i /><i /><i /></div>}
 
-        <nav className="nt-pager" aria-label="Adjacent notes">
-          {previous ? <Link className="nt-pager-link" to={topicHref(subject, previous)}><small><BackIcon /> Previous</small><span>{previous.title}</span></Link> : <span />}
-          {next && <Link className="nt-pager-link nt-pager-link--next" to={topicHref(subject, next)}><small>Next <ArrowIcon /></small><span>{next.title}</span></Link>}
-        </nav>
+      <nav className="nt-pager" aria-label="Adjacent notes">
+        {previous ? <Link className="nt-pager-link" to={topicHref(subject, previous)}><small><BackIcon /> Previous</small><span>{previous.title}</span></Link> : <span />}
+        {next && <Link className="nt-pager-link nt-pager-link--next" to={topicHref(subject, next)}><small>Next <ArrowIcon /></small><span>{next.title}</span></Link>}
+      </nav>
+
+      <div className="nt-actions" role="group" aria-label="Note actions">
+        {previous ? <Link className="nt-action" to={topicHref(subject, previous)} aria-label={`Previous: ${previous.title}`}><BackIcon /><span>Previous</span></Link> : <span className="nt-action is-disabled" aria-hidden="true"><BackIcon /><span>Previous</span></span>}
+        <button type="button" className={`nt-action nt-action--done${finished ? ' is-done' : ''}`} aria-pressed={finished} onClick={toggleDone}><CircleCheckIcon /><span className="nt-long">{finished ? 'Completed' : 'Mark complete'}</span><span className="nt-short">{finished ? 'Done' : 'Complete'}</span></button>
+        {next ? <Link className="nt-action nt-action--next" to={topicHref(subject, next)} aria-label={`Next: ${next.title}`}><span className="nt-long">{next.title}</span><span className="nt-short">Next</span><ArrowIcon /></Link> : <Link className="nt-action nt-action--next" to={`/notes/${subject.slug}/`}><span>Back to roadmap</span><ArrowIcon /></Link>}
+      </div>
     </article>
 
     <aside className="nt-doc-toc" aria-label="On this page">
-      {headings.length > 0 && <>
-        <p className="nt-toc-title">On this page</p>
+      {headings.length > 0 && <div className="nt-toc-card">
+        <div className="nt-toc-head"><p className="nt-toc-title">Table of contents</p><span>{left ? `${left} min left` : 'Done reading'}</span></div>
         <PageToc headings={headings} active={active} onJump={jump} />
-      </>}
+      </div>}
       <button type="button" className="nt-top" onClick={() => scrollTo(0)}><UpIcon /> Back to top</button>
     </aside>
   </div>
 }
 
 /* ---------- Page ---------- */
-
-function SubjectView({ subject }: { subject: NoteSubject }) {
-  const entries = useMemo(() => subject.topics.map((topic, index) => ({ subject, topic, number: index + 1 })), [subject])
-  useSeo(useMemo(() => pageSeo(notesMeta(subject)), [subject]))
-  const minutes = subjectMinutes(subject)
-  return <>
-    <NotesHero
-      crumbs={<nav className="nt-crumbs nt-crumbs--hero" aria-label="Breadcrumb"><ol><li><Link to="/notes/">Notes</Link></li><li><span aria-current="page">{subject.title}</span></li></ol></nav>}
-      eyebrow={`The ${subject.title} notebook`}
-      title={`${subject.title} Notes`}
-      lead={`Learn ${subject.title} through practical explanations, structured examples and hands-on coding concepts.`}
-      search={<TopicSearch entries={entries} label={`Search ${subject.title} topics`} placeholder={`Search ${subject.topics.length} ${subject.title} topics…`} />}
-      actions={<>
-        <JumpLink to="topics">Explore {subject.title} Notes <ArrowIcon /></JumpLink>
-        <Link className="nt-btn nt-btn--ghost" to="/notes/">Explore All Notes</Link>
-      </>}
-      facts={[`${subject.topics.length} topics`, `${hours(minutes)} of reading`, 'Free · No signup']}
-      visual={<CodeVisual snippet={SNIPPETS[subject.slug] ?? PYTHON_SNIPPET} stats={[[String(subject.topics.length), 'topics'], [`${hours(minutes)}`, 'Reading time']]} />} />
-    <TopicExplorer key={subject.slug} subject={subject} />
-  </>
-}
-
-function LibraryView() {
-  const { hash } = useLocation()
-  const [query, setQuery] = useState('')
-  const entries = useMemo(() => NOTE_SUBJECTS.flatMap(subject => subject.topics.map((topic, index) => ({ subject, topic, number: index + 1 }))), [])
-  const totalMinutes = useMemo(() => NOTE_SUBJECTS.reduce((total, subject) => total + subjectMinutes(subject), 0), [])
-  useSeo(useMemo(() => pageSeo(notesMeta()), []))
-  const visible = NOTE_SUBJECTS.filter(item => `${item.title} ${item.description} ${item.topics.map(topic => topic.title).join(' ')}`.toLowerCase().includes(query.trim().toLowerCase()))
-
-  useEffect(() => {
-    if (!hash.startsWith('#subject-')) return
-    const card = document.getElementById(hash.slice(1))
-    card?.focus({ preventScroll: true })
-    card?.scrollIntoView({ block: 'center' })
-  }, [hash])
-
-  return <>
-    <NotesHero
-      eyebrow="The Coding Hub notebook"
-      title="Free Programming & AI Notes Library"
-      lead="Learn Python, SQL, machine learning, deep learning and generative AI through practical explanations, structured examples and hands-on code."
-      search={<TopicSearch entries={entries} label="Search all notes" placeholder={`Search ${NOTE_COUNT.toLocaleString('en-IN')} notes…`} showSubject />}
-      actions={<>
-        <JumpLink to="notebooks">Find your notebook <ArrowIcon /></JumpLink>
-        <a className="nt-btn nt-btn--ghost" href="/#register">Book free demo</a>
-      </>}
-      facts={[`${NOTE_SUBJECTS.length} notebooks`, `${NOTE_COUNT.toLocaleString('en-IN')} learning notes`, 'Always free', 'No signup']}
-      visual={<CodeVisual snippet={PYTHON_SNIPPET} stats={[[NOTE_COUNT.toLocaleString('en-IN'), 'notes'], [hours(totalMinutes), 'Reading time']]} />} />
-    <section className="nt-explorer" id="notebooks" aria-labelledby="nt-library-title">
-      <div className="nt-section-head">
-        <div>
-          <p className="nt-eyebrow">The library</p>
-          <h2 id="nt-library-title">Pick a subject. Open a notebook.</h2>
-          <p>{NOTE_SUBJECTS.length} notebooks · {NOTE_COUNT.toLocaleString('en-IN')} learning notes · Always free</p>
-        </div>
-        <label className="nt-filter"><SearchIcon /><span className="sr-only">Search notebooks</span>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Python, SQL, neural networks…"
-            onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); setQuery('') } }} />
-        </label>
-      </div>
-      <div className="nt-cards">
-        {visible.map(item => <Link className={`nt-card nt-card--${item.slug}`} key={item.slug} id={`subject-${item.slug}`} to={`/notes/${item.slug}/`}>
-          <span className="nt-card-top"><span className={`nt-glyph nt-glyph--${item.slug}`} aria-hidden="true">{GLYPHS[item.slug]}</span><span className="nt-topic-num" aria-hidden="true">{pad(NOTE_SUBJECTS.indexOf(item) + 1)}</span></span>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-          <span className="nt-card-bottom"><span>{item.topics.length} notes · {hours(subjectMinutes(item))}</span><span className="nt-topic-go">Open notebook <ArrowIcon /></span></span>
-        </Link>)}
-      </div>
-      {visible.length === 0 && <div className="nt-empty" role="status"><h3>No notebooks found.</h3><p>Try a subject or topic like Python, SQL or AI.</p><button className="nt-btn nt-btn--ghost" type="button" onClick={() => setQuery('')}>Show all notebooks</button></div>}
-    </section>
-  </>
-}
 
 export function NotesPage() {
   const { subject: slug, topic: topicSlug } = useParams()
@@ -611,7 +644,7 @@ export function NotesPage() {
   const lenis = useLenisRef()
   const view = useRef('')
 
-  // Moving between the library, a topic grid and a note starts each view at its top.
+  // Moving between the library, a roadmap and a note starts each view at its top.
   useEffect(() => {
     const key = `${slug}/${topicSlug}`
     if (view.current && view.current !== key) {
@@ -627,7 +660,8 @@ export function NotesPage() {
     return <Navigate replace to={(/^[a-z0-9-]+$/.test(legacyTopic) ? notePath(subject.slug, legacyTopic) : `/notes/${subject.slug}/`) + hash} />
   }
   if (topicSlug && !topic) return <NotFound />
-  return <div className={`ch-home nt-page${topic ? ' nt-page--reader' : ''}`}><PageFrame wide>
-    {subject && topic ? <Reader subject={subject} topic={topic} /> : subject ? <SubjectView subject={subject} /> : <LibraryView />}
+  const mode = topic ? 'reader' : subject ? 'roadmap' : 'library'
+  return <div className={`ch-home nt-page nt-page--${mode}`}><PageFrame wide>
+    {subject && topic ? <Reader subject={subject} topic={topic} /> : subject ? <Roadmap subject={subject} /> : <LibraryView />}
   </PageFrame></div>
 }

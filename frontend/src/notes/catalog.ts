@@ -13,6 +13,18 @@ export const NOTE_COUNT = NOTE_SUBJECTS.reduce((count, subject) => count + subje
 export const readMinutes = (wordCount: number) => Math.max(1, Math.ceil(wordCount / 220))
 export const subjectMinutes = (subject: NoteSubject) => subject.topics.reduce((total, topic) => total + readMinutes(topic.wordCount), 0)
 
+export type NoteSection = { number: number; title: string; topics: { topic: NoteTopic; number: number }[] }
+/** The notebook's chapters from the source site, in topic order; a notebook without chapters is one group. */
+export function subjectSections(subject: NoteSubject): NoteSection[] {
+  const chapters: { title: string; count: number }[] = subject.sections.length ? subject.sections : [{ title: `${subject.title} topics`, count: subject.topics.length }]
+  let start = 0
+  return chapters.map((chapter, index) => {
+    const topics = subject.topics.slice(start, start + chapter.count).map((topic, offset) => ({ topic, number: start + offset + 1 }))
+    start += chapter.count
+    return { number: index + 1, title: chapter.title, topics }
+  })
+}
+
 /** True when a note is published in the catalog, so a link to it has a page. */
 export const isPublishedNote = (subject: string, topic: string) =>
   NOTE_SUBJECTS.some(item => item.slug === subject && item.topics.some(entry => entry.slug === topic))

@@ -110,7 +110,8 @@
         "sourceUrl": "https://codingnowai.in/notes/python/exception-handling-in-python",
         "wordCount": 303
       }
-    ]
+    ],
+    "sections": []
   },
   {
     "slug": "sql",
@@ -376,6 +377,20 @@
         "description": "Chaining three or more joins together to build real, multi-table reports.",
         "sourceUrl": "https://codingnowai.in/notes/sql/multiple-table-joins",
         "wordCount": 401
+      }
+    ],
+    "sections": [
+      {
+        "title": "SQL Basics",
+        "count": 14
+      },
+      {
+        "title": "SQL Queries",
+        "count": 13
+      },
+      {
+        "title": "SQL Joins",
+        "count": 10
       }
     ]
   },
@@ -2057,6 +2072,108 @@
         "description": "The three C's of ML CI/CD, and a complete GitHub Actions workflow.",
         "sourceUrl": "https://codingnowai.in/notes/machine-learning/ml-ci-cd",
         "wordCount": 530
+      }
+    ],
+    "sections": [
+      {
+        "title": "ML Fundamentals",
+        "count": 14
+      },
+      {
+        "title": "Python for ML",
+        "count": 10
+      },
+      {
+        "title": "Mathematics for ML",
+        "count": 13
+      },
+      {
+        "title": "Statistics for ML",
+        "count": 6
+      },
+      {
+        "title": "Data Preprocessing",
+        "count": 16
+      },
+      {
+        "title": "Exploratory Data Analysis",
+        "count": 7
+      },
+      {
+        "title": "Feature Engineering",
+        "count": 15
+      },
+      {
+        "title": "Linear Regression",
+        "count": 9
+      },
+      {
+        "title": "Logistic Regression",
+        "count": 7
+      },
+      {
+        "title": "K-Nearest Neighbors",
+        "count": 8
+      },
+      {
+        "title": "Decision Trees",
+        "count": 9
+      },
+      {
+        "title": "Random Forest",
+        "count": 7
+      },
+      {
+        "title": "Support Vector Machines",
+        "count": 9
+      },
+      {
+        "title": "Naive Bayes",
+        "count": 6
+      },
+      {
+        "title": "Clustering & Unsupervised Learning",
+        "count": 10
+      },
+      {
+        "title": "Dimensionality Reduction",
+        "count": 8
+      },
+      {
+        "title": "Ensemble Learning",
+        "count": 11
+      },
+      {
+        "title": "Model Evaluation",
+        "count": 19
+      },
+      {
+        "title": "Overfitting & Regularization",
+        "count": 9
+      },
+      {
+        "title": "Hyperparameter Tuning",
+        "count": 7
+      },
+      {
+        "title": "Imbalanced Data",
+        "count": 6
+      },
+      {
+        "title": "ML Pipelines",
+        "count": 6
+      },
+      {
+        "title": "Explainable ML",
+        "count": 6
+      },
+      {
+        "title": "ML Model Deployment",
+        "count": 10
+      },
+      {
+        "title": "MLOps Fundamentals",
+        "count": 11
       }
     ]
   },
@@ -5496,6 +5613,164 @@
         "sourceUrl": "https://codingnowai.in/notes/dl/deployment-project",
         "wordCount": 614
       }
+    ],
+    "sections": [
+      {
+        "title": "Foundations of Deep Learning",
+        "count": 11
+      },
+      {
+        "title": "Linear Algebra for DL",
+        "count": 14
+      },
+      {
+        "title": "Calculus for DL",
+        "count": 10
+      },
+      {
+        "title": "Probability & Statistics for DL",
+        "count": 13
+      },
+      {
+        "title": "Neural Network Fundamentals",
+        "count": 16
+      },
+      {
+        "title": "Activation Functions",
+        "count": 16
+      },
+      {
+        "title": "Loss Functions",
+        "count": 12
+      },
+      {
+        "title": "Optimization & LR Scheduling",
+        "count": 17
+      },
+      {
+        "title": "Backpropagation",
+        "count": 10
+      },
+      {
+        "title": "Training Deep Networks",
+        "count": 11
+      },
+      {
+        "title": "Regularization",
+        "count": 7
+      },
+      {
+        "title": "Normalization Techniques",
+        "count": 6
+      },
+      {
+        "title": "Evaluation Metrics",
+        "count": 16
+      },
+      {
+        "title": "CNN Fundamentals",
+        "count": 17
+      },
+      {
+        "title": "CNN Architectures",
+        "count": 11
+      },
+      {
+        "title": "Computer Vision",
+        "count": 18
+      },
+      {
+        "title": "Recurrent Neural Networks",
+        "count": 11
+      },
+      {
+        "title": "LSTM & GRU",
+        "count": 17
+      },
+      {
+        "title": "Seq2Seq & Attention",
+        "count": 13
+      },
+      {
+        "title": "Transformers",
+        "count": 10
+      },
+      {
+        "title": "NLP with Deep Learning",
+        "count": 14
+      },
+      {
+        "title": "LLM Fundamentals",
+        "count": 19
+      },
+      {
+        "title": "Generative Deep Learning",
+        "count": 9
+      },
+      {
+        "title": "Diffusion Models",
+        "count": 10
+      },
+      {
+        "title": "Transfer Learning",
+        "count": 7
+      },
+      {
+        "title": "Modern Fine-Tuning (PEFT)",
+        "count": 10
+      },
+      {
+        "title": "Self-Supervised Learning",
+        "count": 8
+      },
+      {
+        "title": "Advanced Deep Learning",
+        "count": 10
+      },
+      {
+        "title": "PyTorch",
+        "count": 21
+      },
+      {
+        "title": "TensorFlow & Keras",
+        "count": 11
+      },
+      {
+        "title": "Hyperparameter Tuning",
+        "count": 14
+      },
+      {
+        "title": "DL Project Development",
+        "count": 15
+      },
+      {
+        "title": "Deployment",
+        "count": 13
+      },
+      {
+        "title": "Production DL & MLOps",
+        "count": 16
+      },
+      {
+        "title": "Modern AI",
+        "count": 12
+      },
+      {
+        "title": "Research Concepts",
+        "count": 14
+      },
+      {
+        "title": "Interview Questions",
+        "count": 10
+      },
+      {
+        "title": "Practice Questions",
+        "count": 8
+      },
+      {
+        "title": "Deep Learning Projects",
+        "count": 13
+      }
     ]
   },
   {
@@ -5643,6 +5918,16 @@
         "description": "Plain loops vs state machines vs graph-based frameworks for running an agent.",
         "sourceUrl": "https://codingnowai.in/notes/agentic-ai/agent-control-flow",
         "wordCount": 407
+      }
+    ],
+    "sections": [
+      {
+        "title": "Agentic AI Fundamentals",
+        "count": 10
+      },
+      {
+        "title": "Agent Architecture",
+        "count": 10
       }
     ]
   },
@@ -6519,6 +6804,40 @@
         "description": "Accessible, SEO-friendly navigation habits — labeling, lists, and current-page marking.",
         "sourceUrl": "https://codingnowai.in/notes/html/nav-best-practices",
         "wordCount": 293
+      }
+    ],
+    "sections": [
+      {
+        "title": "HTML Basics",
+        "count": 17
+      },
+      {
+        "title": "Text & Content",
+        "count": 19
+      },
+      {
+        "title": "Links",
+        "count": 12
+      },
+      {
+        "title": "Images",
+        "count": 10
+      },
+      {
+        "title": "Lists",
+        "count": 6
+      },
+      {
+        "title": "Tables",
+        "count": 13
+      },
+      {
+        "title": "HTML Forms",
+        "count": 31
+      },
+      {
+        "title": "Semantic HTML",
+        "count": 16
       }
     ]
   },
@@ -7598,6 +7917,60 @@
         "description": "A single tool call vs an adaptive, multi-step agentic loop.",
         "sourceUrl": "https://codingnowai.in/notes/generative-ai/tool-calling-vs-agent",
         "wordCount": 511
+      }
+    ],
+    "sections": [
+      {
+        "title": "AI Fundamentals",
+        "count": 8
+      },
+      {
+        "title": "LLMs",
+        "count": 13
+      },
+      {
+        "title": "Tokens",
+        "count": 8
+      },
+      {
+        "title": "Transformers",
+        "count": 12
+      },
+      {
+        "title": "Prompt Engineering",
+        "count": 19
+      },
+      {
+        "title": "LLM APIs",
+        "count": 13
+      },
+      {
+        "title": "Structured Output",
+        "count": 7
+      },
+      {
+        "title": "Embeddings",
+        "count": 9
+      },
+      {
+        "title": "Vector Databases",
+        "count": 9
+      },
+      {
+        "title": "RAG",
+        "count": 27
+      },
+      {
+        "title": "Fine-tuning",
+        "count": 9
+      },
+      {
+        "title": "Multimodal AI",
+        "count": 10
+      },
+      {
+        "title": "Tool Calling",
+        "count": 9
       }
     ]
   }
