@@ -154,30 +154,40 @@ export function enhanceArticle(html: string, subject: string, published: (subjec
   return { html: output, headings }
 }
 
-/** A 25–70 character page title; long topic names drop the brand, then the subject, then get shortened. */
+/**
+ * A page title of at most 60 characters, so search results show it whole: "<Topic> – <Subject> Notes with Examples |
+ * Coding Hubs", dropping words from the end of that pattern for long topics and shortening only the longest names.
+ * The subject always stays, so the same topic in two notebooks never shares a title.
+ */
 export function noteTitle(topic: string, subject: string) {
-  const fits = (title: string) => title.length >= 25 && title.length <= 70
-  for (const title of [`${topic} | ${subject} Notes | Coding Hubs`, `${topic} | ${subject} Notes`, `${topic} | Coding Hubs`, topic]) if (fits(title)) return title
-  const suffix = ` | ${subject} Notes`
-  const room = 70 - suffix.length - 1
-  return `${topic.slice(0, topic.lastIndexOf(' ', room)).replace(/[\s,:;–-]+$/, '')}…${suffix}`
+  const candidates = [`${topic} – ${subject} Notes with Examples | Coding Hubs`, `${topic} – ${subject} Notes | Coding Hubs`, `${topic} – ${subject} Notes`]
+  const fitting = candidates.find(title => title.length >= 25 && title.length <= 60)
+  if (fitting) return fitting
+  const suffix = ` – ${subject} Notes`
+  const room = 60 - suffix.length - 1
+  const space = topic.lastIndexOf(' ', room)
+  return `${topic.slice(0, space > 10 ? space : room).replace(/[\s,:;–-]+$/, '')}…${suffix}`
 }
 
 /**
- * A 70–160 character meta description: the note's own summary when it is long enough, otherwise extended with its
- * opening paragraphs, so every description is specific to the note.
+ * A 140–160 character meta description: the note's own summary, extended with its opening paragraphs until it is
+ * long enough, so every description is specific to the note. Very short notes end with a note about the notebook.
  */
 export function noteDescription(summary: string, html: string, subject: string) {
   const join = (a: string, b: string) => a ? `${a}${/[.!?:]$/.test(a) ? '' : '.'} ${b}` : b
   let text = summary.replace(/\s+/g, ' ').trim()
-  if (text.length >= 70 && text.length <= 160) return text
+  if (text.length >= 140 && text.length <= 160) return text
   for (const match of html.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
-    if (text.length >= 110) break
+    if (text.length >= 140) break
     const paragraph = plainText(match[1])
     if (paragraph && !text.includes(paragraph)) text = join(text, paragraph)
   }
-  if (text.length < 70) text = join(text, `Free ${subject} notes with clear explanations and code examples from Coding Hubs.`)
+  for (const closing of [`Free ${subject} notes with clear explanations and code examples from Coding Hubs.`, `Part of the complete ${subject} notebook.`, 'Read it free, with no signup.']) {
+    if (text.length < 140) text = join(text, closing)
+  }
   if (text.length <= 160) return text
+  // Cut at the last word boundary that still leaves at least 140 characters.
   const cut = text.slice(0, 157)
-  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}…`
+  const space = cut.lastIndexOf(' ')
+  return `${(space >= 140 ? cut.slice(0, space) : cut).replace(/[\s,;:.–-]+$/, '')}…`
 }

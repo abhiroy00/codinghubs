@@ -44,7 +44,8 @@ assert.deepEqual([...urls].sort(),expected.sort(),'Missing or ineligible intervi
 for(const [,url,modified] of rows){
   const u=new URL(url);assert.equal(u.origin,site);assert.equal(u.search,'')
   if(modified)assert.ok(validContentDate(modified),'Invalid/future content date: '+url)
-  if(expectedDates.has(url))assert.equal(modified,expectedDates.get(url),'Date differs from actual authored content update: '+url)
+  if(expectedDates.has(url))assert.equal(modified,String(expectedDates.get(url)).slice(0,10),'Date differs from actual authored content update: '+url)
+  if(modified)assert.match(modified,/^\d{4}-\d{2}-\d{2}$/,'lastmod must be a calendar date: '+url)
   assert.ok(!redirects.split('\n').some(line=>line.startsWith(u.pathname+' ')),'Redirect in sitemap: '+url)
   const file=path.join(dist,u.pathname.slice(1),'index.html')
   assert.ok(fs.existsSync(file),'Missing public HTML: '+url)

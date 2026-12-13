@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { FS_CSS } from '../lib/fs-css'
 import { useScopedStylesheet } from '../hooks/useScopedStylesheet'
 import { INSTITUTE } from '../pages/free-session/data'
@@ -40,16 +40,18 @@ export function LocationsIndex() {
 
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<LocationGroup | 'all'>('all')
+  const { hash } = useLocation()
+  // A region is a filter on this one page, so it lives in the fragment (#delhi), which crawlers treat as /locations/.
+  // Older ?region= links still open the filtered view; their canonical remains /locations/.
   useEffect(() => {
-    const h = new URLSearchParams(window.location.search).get('region') || ''
-    if ((GROUP_ORDER as string[]).includes(h)) setGroup(h as LocationGroup)
-  }, [])
-  // Keep ?region= in the address bar so a filtered view can be shared and the footer's region links keep working.
+    const wanted = hash.slice(1) || new URLSearchParams(window.location.search).get('region') || ''
+    if ((GROUP_ORDER as string[]).includes(wanted)) setGroup(wanted as LocationGroup)
+  }, [hash])
   function chooseGroup(next: LocationGroup | 'all') {
     setGroup(next)
     const url = new URL(window.location.href)
-    if (next === 'all') url.searchParams.delete('region')
-    else url.searchParams.set('region', next)
+    url.searchParams.delete('region')
+    url.hash = next === 'all' ? '' : next
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
   }
 

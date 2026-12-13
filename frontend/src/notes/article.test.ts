@@ -63,21 +63,23 @@ describe('enhanceArticle', () => {
 })
 
 describe('note metadata', () => {
-  it('keeps titles within 25–70 characters', () => {
-    expect(noteTitle('Loops in Python', 'Python')).toBe('Loops in Python | Python Notes | Coding Hubs')
-    expect(noteTitle('IN', 'SQL')).toBe('IN | SQL Notes | Coding Hubs')
+  it('keeps titles to 60 characters, dropping the end of the pattern before shortening a name', () => {
+    expect(noteTitle('Loops in Python', 'Python')).toBe('Loops in Python – Python Notes with Examples | Coding Hubs')
+    expect(noteTitle('IN', 'SQL')).toBe('IN – SQL Notes with Examples | Coding Hubs')
+    expect(noteTitle('Multi-Head Attention', 'Generative AI')).toBe('Multi-Head Attention – Generative AI Notes | Coding Hubs')
     const long = noteTitle('Generative AI Engineer Roadmap 2026: How to Start a Career in GenAI and Beyond', 'Python')
-    expect(long.length).toBeLessThanOrEqual(70)
-    expect(long).toMatch(/… \| Python Notes$/)
+    expect(long.length).toBeLessThanOrEqual(60)
+    expect(long).toMatch(/… – Python Notes$/)
   })
 
-  it('uses a long-enough summary as is and extends short ones with the opening paragraphs', () => {
-    const summary = 'Learn how Python variables work and explore its core data types with clear examples.'
+  it('writes 140–160 character descriptions from the summary and opening paragraphs', () => {
+    const summary = 'Learn how Python variables work and explore its core data types — int, float, str, bool, list, tuple, set and dict — with clear, practical examples.'
     expect(noteDescription(summary, '', 'Python')).toBe(summary)
-    const extended = noteDescription('The IN operator.', '<p>It matches any value in a list.</p><p>Use it instead of many OR conditions &amp; keep queries short.</p>', 'SQL')
-    expect(extended).toBe('The IN operator. It matches any value in a list. Use it instead of many OR conditions & keep queries short.')
+    const extended = noteDescription('The IN operator.', '<p>It matches any value in a list.</p><p>Use it instead of many OR conditions &amp; keep queries short and readable for the next person.</p><p>Unused.</p>', 'SQL')
+    expect(extended).toBe('The IN operator. It matches any value in a list. Use it instead of many OR conditions & keep queries short and readable for the next person.')
     const fallback = noteDescription('', '<p>Short.</p>', 'SQL')
-    expect(fallback.length).toBeGreaterThanOrEqual(70)
+    expect(fallback.length).toBeGreaterThanOrEqual(140)
+    expect(fallback.length).toBeLessThanOrEqual(160)
     const capped = noteDescription('', `<p>${'word '.repeat(80)}</p>`, 'SQL')
     expect(capped.length).toBeLessThanOrEqual(160)
     expect(capped.endsWith('…')).toBe(true)

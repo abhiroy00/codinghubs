@@ -135,7 +135,7 @@ test('every note has its own URL, metadata, and old ?topic= links still arrive',
   await page.goto('/notes/python/?topic=functions-in-python#parameters-and-arguments')
   await expect(page).toHaveURL(/\/notes\/python\/functions-in-python\/#parameters-and-arguments$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Functions in Python' })).toBeVisible()
-  await expect(page).toHaveTitle('Functions in Python | Python Notes | Coding Hubs')
+  await expect(page).toHaveTitle('Functions in Python – Python Notes | Coding Hubs')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://codinghubs.in/notes/python/functions-in-python/')
   await page.getByRole('button', { name: 'Copy link' }).click()
   await expect(page.getByText('Link copied')).toBeVisible()

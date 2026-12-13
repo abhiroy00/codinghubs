@@ -14,8 +14,19 @@ function PopupStyles() {
 }
 
 const KEY = 'ch_registered'
-/** How long after page load, and after each close, the free demo form opens by itself. */
+/** How long after page load the free demo form opens by itself. */
 export const AUTO_OPEN_MS = 25_000
+/**
+ * Set once any popup has opened by itself (this demo form or the offer modal). A visitor sees one automatic popup in
+ * total, on whichever page it first appears; the Book Free Demo buttons still open the form whenever they are used.
+ */
+const AUTO_POPUP_KEY = 'ch_popup_shown'
+export function autoPopupShown() {
+  return readFlag(AUTO_POPUP_KEY)
+}
+export function markAutoPopupShown() {
+  try { localStorage.setItem(AUTO_POPUP_KEY, '1') } catch { /* storage blocked: this page view still shows it once */ }
+}
 /** Sign-in, account and working screens, where an uninvited popup would get in the way. */
 const NO_AUTO_OPEN = /^\/(login|register|forgot-password|reset-password|dashboard|my-account|admin|enroll\/|ai\/|interview-studio\/.|gigs\/workspace|certificates\/verify|newsletter\/(confirm|unsubscribe)|policies)/
 
@@ -29,8 +40,8 @@ function visitorIsBusy() {
 
 interface PopupApi {
   /**
-   * Opens the "Reserve your free seat" form (it also opens by itself every AUTO_OPEN_MS for visitors who have not
-   * registered or signed in). After the visitor has registered it takes them to the courses instead. `campaignId` records the offer that led here.
+   * Opens the "Reserve your free seat" form (it also opens by itself once, AUTO_OPEN_MS after a page loads, for
+   * visitors who have not registered, signed in or already seen an automatic popup). After the visitor has registered it takes them to the courses instead. `campaignId` records the offer that led here.
    */
   open: (course?: string, campaignId?: number) => void
   /** Enrollment enquiries remain available after a previous demo registration. */
@@ -100,13 +111,14 @@ export function RegisterPopupProvider({ children }: { children: ReactNode }) {
 
   const openEnrollment = useCallback((c: string) => { openedByItself.current = false; showPopup('enrollment', c) }, [showPopup])
 
-  // The timer restarts each time the popup closes. It is not tied to the route, so browsing does not postpone it.
+  // Opens by itself at most once per visitor. The timer is not tied to the route, so browsing does not postpone it.
   useEffect(() => {
     if (isOpen || registered || signedInOrChecking) return
     let timer = window.setTimeout(function tryOpen() {
-      if (readFlag() || readFlag(ENQUIRED_KEY)) return
+      if (readFlag() || readFlag(ENQUIRED_KEY) || autoPopupShown()) return
       if (visitorIsBusy()) { timer = window.setTimeout(tryOpen, AUTO_OPEN_MS); return }
       openedByItself.current = true
+      markAutoPopupShown()
       showPopup('demo')
     }, AUTO_OPEN_MS)
     return () => window.clearTimeout(timer)

@@ -53,9 +53,10 @@ export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): 
           inLanguage: 'en-IN', isAccessibleForFree: true, wordCount: topic.wordCount, about: subject.title,
           author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } },
         { '@type': 'BreadcrumbList', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Notes', item: `${SITE_URL}/notes/` },
-          { '@type': 'ListItem', position: 2, name: `${subject.title} Notes`, item: `${SITE_URL}/notes/${subject.slug}/` },
-          { '@type': 'ListItem', position: 3, name: topic.title, item: url },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Notes', item: `${SITE_URL}/notes/` },
+          { '@type': 'ListItem', position: 3, name: `${subject.title} Notes`, item: `${SITE_URL}/notes/${subject.slug}/` },
+          { '@type': 'ListItem', position: 4, name: topic.title, item: url },
         ] },
       ] },
     }

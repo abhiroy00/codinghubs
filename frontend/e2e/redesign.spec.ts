@@ -115,13 +115,19 @@ test('interview hub filters roadmaps by role and links to Interview Studio pract
 })
 
 test('locations keep region deep links in the URL and show availability', async ({ page }) => {
+  // Older ?region= links still filter; the region now lives in the fragment, which adds no crawlable URL.
   await page.goto('/locations/?region=noida')
   await expect(page.getByRole('button', { name: /^Noida/ })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: /^Gurugram/ }).click()
-  await expect(page).toHaveURL(/region=gurugram/)
+  await expect(page).toHaveURL(/\/locations\/#gurugram$/)
   await expect(page.locator('.lx-avail')).toContainText('Online live')
   const thumb = page.locator('.lx-card img').first()
   await expect.poll(() => thumb.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/-w(400|640)\.avif$/)
+  await page.goto('/locations/#delhi')
+  await expect(page.getByRole('button', { name: /^Delhi/ })).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('.fx-loc-regions').getByRole('link', { name: /^Faridabad/ }).click()
+  await expect(page.getByRole('button', { name: /^Faridabad/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(await page.locator('a[href*="region="]').count()).toBe(0)
 })
 
 test('AI tools search narrows results and offers a reset', async ({ page }) => {

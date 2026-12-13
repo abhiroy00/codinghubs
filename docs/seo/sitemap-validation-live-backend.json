@@ -1,0 +1,19 @@
+{
+  "base": "https://codinghubs.in",
+  "checkedAt": "2026-12-13T06:09:52.604Z",
+  "summary": {
+    "sitemap-content.xml": {
+      "urls": 113,
+      "problems": 0
+    },
+    "sitemap-shop.xml": {
+      "urls": 0,
+      "problems": 0
+    },
+    "sitemap-directory.xml": {
+      "urls": 3,
+      "problems": 0
+    }
+  },
+  "problems": []
+}

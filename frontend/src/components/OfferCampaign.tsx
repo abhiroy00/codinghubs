@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../lib/api'
 import { track } from '../lib/analytics'
-import { useRegisterPopup } from '../lib/register-popup'
+import { autoPopupShown, markAutoPopupShown, useRegisterPopup } from '../lib/register-popup'
 import { COURSE_BY_SLUG } from '../learning/catalog'
 import { useLenisRef } from '../lib/lenis-context'
 import { OfferClaimForm } from './OfferClaimForm'
@@ -86,7 +86,11 @@ export function OfferCampaign() {
     if (PRIVATE.test(pathname)) return
     let live = true
     api.get<{ campaign: Campaign | null }>('/leads/campaigns/active/', { params: { path: pathname, course: course.slug, category: course.category } })
-      .then(({ data }) => { if (live && data.campaign && !wasDismissed(data.campaign)) setCampaign(data.campaign) })
+      .then(({ data }) => {
+        const offer = data.campaign
+        // The modal is a popup: it appears once per visitor, like the demo form. Bars and cards follow their frequency.
+        if (live && offer && !wasDismissed(offer) && !(offer.presentation === 'modal' && autoPopupShown())) setCampaign(offer)
+      })
       .catch(() => undefined)
     return () => { live = false }
   }, [pathname, course.slug, course.category])
@@ -103,6 +107,7 @@ export function OfferCampaign() {
   useEffect(() => {
     if (visible && viewed.current !== visible.id) {
       viewed.current = visible.id
+      if (visible.presentation === 'modal') markAutoPopupShown()
       track('offer_view', { campaign_id: String(visible.id), presentation: visible.presentation })
     }
   }, [visible])
