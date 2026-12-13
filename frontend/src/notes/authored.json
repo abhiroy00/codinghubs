@@ -45,12 +45,58 @@
         "slug": "lab-trace-a-web-request",
         "title": "Lab: Trace a Web Request",
         "description": "A step-by-step hands-on lab that follows one real web request through DNS, TCP, TLS and HTTP with dig, curl, traceroute, openssl and Wireshark, and measures where the time goes.",
-        "wordCount": 1581
+        "wordCount": 1582
+      },
+      {
+        "slug": "load-balancing",
+        "title": "Load Balancing",
+        "description": "How a load balancer spreads traffic across many servers — algorithms, health checks, L4 vs L7, sticky sessions, global balancing, and how to avoid making the balancer a single point of failure.",
+        "wordCount": 2248
+      },
+      {
+        "slug": "clustering",
+        "title": "Clustering",
+        "description": "How a group of servers works as one system — high-availability and load-balancing clusters, heartbeats and failure detection, quorum, leader election, split brain and fencing, with real examples like Redis, PostgreSQL, Kafka and Kubernetes.",
+        "wordCount": 1941
+      },
+      {
+        "slug": "caching",
+        "title": "Caching",
+        "description": "Keeping frequently used data in fast memory — where caches live, hit ratios, cache-aside and write strategies, invalidation, eviction, stampedes and hot keys, Redis vs Memcached, and HTTP caching.",
+        "wordCount": 2466
+      },
+      {
+        "slug": "cdn",
+        "title": "Content Delivery Network (CDN)",
+        "description": "How CDNs serve images, video and web pages from servers near every user — edge locations, pull vs push, cache keys and purging, origin shields, security, video delivery and the bandwidth maths.",
+        "wordCount": 1942
+      },
+      {
+        "slug": "availability-and-scalability",
+        "title": "Availability and Scalability",
+        "description": "What \"highly available\" and \"scalable\" really mean — the nines and downtime budgets, availability maths for chains and redundancy, failure domains, vertical vs horizontal scaling, the scale cube, percentiles and capacity planning.",
+        "wordCount": 2142
+      },
+      {
+        "slug": "storage",
+        "title": "Storage",
+        "description": "Where data physically lives — HDD, SSD and NVMe, RAID levels, block vs file vs object storage, storage tiers and lifecycle rules, and how to choose storage for uploads, databases and backups.",
+        "wordCount": 2238
+      },
+      {
+        "slug": "lab-load-balancer-and-redis-cache",
+        "title": "Lab: Load Balancer and Redis Cache",
+        "description": "A hands-on lab with Docker Compose — put Nginx in front of three API replicas, add a Redis cache-aside layer over PostgreSQL, load-test each step with k6, and watch failover and a cold cache happen.",
+        "wordCount": 1843
       }
     ],
     "sections": [
       {
         "title": "Getting Started & Networking",
+        "count": 7
+      },
+      {
+        "title": "Scalability Building Blocks",
         "count": 7
       }
     ]

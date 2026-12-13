@@ -5688,7 +5688,7 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "1302a952e86ff550",
+  "hash": "4fd169ef601b3c3a",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/": {
@@ -10032,35 +10032,63 @@
   "date": "2026-12-13"
  },
  "/notes/system-design/": {
-  "hash": "9497b38e01aacfb7",
+  "hash": "46b6f87ca993ef10",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/availability-and-scalability/": {
+  "hash": "49d55000001e6297",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/caching/": {
+  "hash": "64fd135d0df7934d",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/cdn/": {
+  "hash": "7d320513e5450eef",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/clustering/": {
+  "hash": "86d53f86eb6b28b8",
   "date": "2026-12-13"
  },
  "/notes/system-design/dns/": {
-  "hash": "e959163f13a1363a",
+  "hash": "2833dd25ba03190d",
   "date": "2026-12-13"
  },
  "/notes/system-design/ip-addressing/": {
-  "hash": "6d86981ffb0ca071",
+  "hash": "a37c1972b56ed53c",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/lab-load-balancer-and-redis-cache/": {
+  "hash": "a4309203c256be9a",
   "date": "2026-12-13"
  },
  "/notes/system-design/lab-trace-a-web-request/": {
-  "hash": "e40e213a809e6e12",
+  "hash": "1478dec65825a3fa",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/load-balancing/": {
+  "hash": "ad520730c8ddfaec",
   "date": "2026-12-13"
  },
  "/notes/system-design/osi-model/": {
-  "hash": "faee332521e20418",
+  "hash": "ca40db1ca50d7725",
   "date": "2026-12-13"
  },
  "/notes/system-design/proxies/": {
-  "hash": "fef26d0cebf90f9f",
+  "hash": "12d52e6d6e2240c4",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/storage/": {
+  "hash": "39200592fef6bec1",
   "date": "2026-12-13"
  },
  "/notes/system-design/tcp-and-udp/": {
-  "hash": "d032c105f31f3fdd",
+  "hash": "ddd720438c4889af",
   "date": "2026-12-13"
  },
  "/notes/system-design/what-is-system-design/": {
-  "hash": "285f7d08d2ff24c1",
+  "hash": "1e15ebeeae38d2b8",
   "date": "2026-12-13"
  },
  "/policies": {

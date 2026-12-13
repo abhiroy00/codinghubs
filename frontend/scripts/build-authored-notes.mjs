@@ -37,9 +37,11 @@ export function markdownToHtml(markdown) {
     const line = lines[i]
     if (/^```/.test(line)) {
       flush()
+      const language = line.slice(3).trim().toLowerCase()
+      if (language && !/^[a-z0-9+-]+$/.test(language)) throw new Error('Unsupported code fence language: ' + language)
       const code = []
       while (++i < lines.length && !/^```/.test(lines[i])) code.push(lines[i])
-      out.push(`<pre><code>${escape(code.join('\n'))}\n</code></pre>`)
+      out.push(`<pre><code${language ? ` class="language-${language}"` : ''}>${escape(code.join('\n'))}\n</code></pre>`)
     } else if (/^#{2,4} /.test(line)) {
       flush()
       const level = line.match(/^#+/)[0].length

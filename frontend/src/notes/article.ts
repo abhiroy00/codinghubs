@@ -99,6 +99,16 @@ export function detectLanguage(code: string, subject: string): CodeLanguage {
   return PYTHON_SIGNS.test(source) ? 'python' : 'text'
 }
 
+// Fence languages used in authored Markdown (```yaml …), as [highlighter, label]. Config formats are shown unwrapped
+// without highlighting; `text` is left to detection so ASCII diagrams are still recognised.
+const FENCE_LANGUAGES: Record<string, [CodeLanguage, string]> = {
+  python: ['python', 'Python'], py: ['python', 'Python'], sql: ['sql', 'SQL'], javascript: ['javascript', 'JavaScript'],
+  js: ['javascript', 'JavaScript'], typescript: ['javascript', 'TypeScript'], ts: ['javascript', 'TypeScript'],
+  bash: ['bash', 'Shell'], sh: ['bash', 'Shell'], shell: ['bash', 'Shell'], html: ['html', 'HTML'], css: ['css', 'CSS'],
+  json: ['diagram', 'JSON'], yaml: ['diagram', 'YAML'], nginx: ['diagram', 'Nginx'], dockerfile: ['diagram', 'Dockerfile'],
+  http: ['diagram', 'HTTP'], ini: ['diagram', 'Config'], toml: ['diagram', 'TOML'], go: ['diagram', 'Go'], java: ['diagram', 'Java'],
+}
+
 const RESERVED_IDS = new Set(['main', 'root', 'topics', 'notebooks', 'nt-title'])
 
 function slugify(text: string) {
@@ -144,10 +154,12 @@ export function enhanceArticle(html: string, subject: string, published: (subjec
       headings.push({ id, text, level })
       return `<h${level} id="${id}">${inner}</h${level}>`
     })
-    .replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, inner: string) => {
+    .replace(/<pre><code(?: class="language-([a-z0-9+-]+)")?>([\s\S]*?)<\/code><\/pre>/g, (_, hint: string | undefined, inner: string) => {
       const code = decodeHtml(inner.replace(/<[^>]+>/g, '')).replace(/\n+$/, '')
-      const language = detectLanguage(code, subject)
-      const label = LANGUAGE_LABELS[language]
+      // Authored notes name each block's language; imported notes are detected from their content.
+      const named = hint ? FENCE_LANGUAGES[hint] : undefined
+      const language = named?.[0] ?? detectLanguage(code, subject)
+      const label = named?.[1] ?? LANGUAGE_LABELS[language]
       return `<div class="nt-code nt-code--${language}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
     })
     .replace(/<table\b/g, '<div class="nt-table" tabindex="0"><table')

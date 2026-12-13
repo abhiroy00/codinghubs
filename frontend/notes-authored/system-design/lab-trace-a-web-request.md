@@ -199,4 +199,4 @@ Submit or keep these in your notes:
 - Measuring with `dig`, `traceroute`, `openssl` and `curl -w` turns theory into numbers you can reason about.
 - Round-trip time is the unit of web latency: caching DNS, reusing connections, TLS 1.3 and serving users from nearby locations all work by removing or shortening round trips.
 
-**Next module:** with the network understood, Module 2 introduces the building blocks that keep systems fast under load, starting with load balancing.
+**Next module:** with the network understood, Module 2 introduces the building blocks that keep systems fast under load, starting with [load balancing](/notes/system-design/load-balancing/).
