@@ -1,7 +1,7 @@
 import { act, cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AUTO_OPEN_MS, RegisterPopupProvider } from './register-popup'
+import { AUTO_OPEN_MS, markAutoPopupShown, RegisterPopupProvider } from './register-popup'
 import { trackLead } from './analytics'
 
 const dialog = () => screen.queryByRole('dialog', { name: 'Free demo registration' })
@@ -12,7 +12,7 @@ describe('automatic free demo popup', () => {
   beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); window.history.replaceState(null, '', '/courses/') })
   afterEach(() => { cleanup(); vi.useRealTimers() })
 
-  it('opens after 25 seconds and again 25 seconds after it is closed', () => {
+  it('opens once after 25 seconds and never again, on this page or the next', () => {
     mount()
     act(() => { vi.advanceTimersByTime(AUTO_OPEN_MS - 1) })
     expect(dialog()).toBeNull()
@@ -20,8 +20,17 @@ describe('automatic free demo popup', () => {
     expect(dialog()).not.toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(dialog()).toBeNull()
-    wait()
-    expect(dialog()).not.toBeNull()
+    wait(); wait()
+    expect(dialog()).toBeNull()
+    cleanup()
+    mount(); wait(); wait()
+    expect(dialog()).toBeNull()
+  })
+
+  it('stays closed once the offer popup has been shown', () => {
+    markAutoPopupShown()
+    mount(); wait()
+    expect(dialog()).toBeNull()
   })
 
   it('stays away from visitors who registered or sent an enquiry', () => {
