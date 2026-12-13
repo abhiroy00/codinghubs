@@ -21,6 +21,7 @@
     "validate:genai": "node scripts/validate-genai.mjs",
     "seo:smoke": "node scripts/seo-smoke.mjs",
     "seo:verify-indexing": "node scripts/verify-indexing.mjs",
+    "seo:validate-sitemaps": "node scripts/validate-sitemaps.mjs",
     "seo:lastmod": "node scripts/seo-lastmod.mjs",
     "seo:audit": "node ../seo/content-audit.mjs",
     "seo:check-urls": "node ../seo/check-urls.mjs",

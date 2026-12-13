@@ -291,8 +291,9 @@ for (const [name, group] of [
     const entry=ledger[page.path]
     const modified=page.contentUpdatedAt??(entry?.hash===hashes[page.path]?entry?.date:undefined)
     if(modified&&!validContentDate(modified))throw new Error('Invalid content update date: '+page.path)
-    // Undated public study plans omit lastmod; never invent a publication date.
-    return `  <url><loc>${SITE+page.path}</loc>${modified?`<lastmod>${modified}</lastmod>`:''}</url>`
+    // Undated public study plans omit lastmod; never invent a publication date. Every sitemap uses one W3C format,
+    // the calendar date (YYYY-MM-DD): authored timestamps keep their own date.
+    return `  <url><loc>${SITE+page.path}</loc>${modified?`<lastmod>${String(modified).slice(0,10)}</lastmod>`:''}</url>`
   })
   await writeFile(path.join(dist,name),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`)
 }
