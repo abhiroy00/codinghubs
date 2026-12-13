@@ -88,6 +88,48 @@
         "title": "Lab: Load Balancer and Redis Cache",
         "description": "A hands-on lab with Docker Compose — put Nginx in front of three API replicas, add a Redis cache-aside layer over PostgreSQL, load-test each step with k6, and watch failover and a cold cache happen.",
         "wordCount": 1843
+      },
+      {
+        "slug": "databases-and-dbms",
+        "title": "Databases and DBMS",
+        "description": "What a database and a database management system are, what happens inside one (storage engine, buffer pool, write-ahead log, query planner), OLTP vs OLAP, and how to think about the data layer of any system.",
+        "wordCount": 1874
+      },
+      {
+        "slug": "sql-databases",
+        "title": "SQL Databases",
+        "description": "Relational databases explained from scratch — tables, keys and relationships, constraints, SQL queries and joins, transactions, how to scale them, and why PostgreSQL and MySQL are the default choice for most systems.",
+        "wordCount": 1811
+      },
+      {
+        "slug": "nosql-databases",
+        "title": "NoSQL Databases",
+        "description": "Key-value, document, wide-column and graph databases explained with examples — why NoSQL exists, how each type models data, query-first design, tunable consistency, and what you give up compared with SQL.",
+        "wordCount": 2008
+      },
+      {
+        "slug": "sql-vs-nosql",
+        "title": "SQL vs NoSQL",
+        "description": "How to choose the right database for a job — a practical decision framework, side-by-side comparison, worked scenarios (shop, chat, IoT, social, LMS), polyglot persistence, and the myths to avoid.",
+        "wordCount": 1713
+      },
+      {
+        "slug": "database-replication",
+        "title": "Database Replication",
+        "description": "Keeping copies of data on several servers — primary-replica, synchronous vs asynchronous replication, replication lag and read-your-writes, failover, multi-leader and leaderless (quorum) replication, with PostgreSQL examples.",
+        "wordCount": 2116
+      },
+      {
+        "slug": "indexes-and-normalization",
+        "title": "Indexes and Normalization",
+        "description": "How indexes make queries fast (B-trees, composite and covering indexes, EXPLAIN, when indexes are ignored) and how normalization removes duplicate data — 1NF to 3NF with examples — plus when and how to denormalize for speed.",
+        "wordCount": 2200
+      },
+      {
+        "slug": "lab-postgresql-vs-mongodb",
+        "title": "Lab: PostgreSQL vs MongoDB",
+        "description": "Model the same learning-platform app in PostgreSQL (normalized) and MongoDB (embedded documents), load realistic data, run six real access patterns in both, add indexes, read query plans, and compare updates and transactions.",
+        "wordCount": 2345
       }
     ],
     "sections": [
@@ -97,6 +139,10 @@
       },
       {
         "title": "Scalability Building Blocks",
+        "count": 7
+      },
+      {
+        "title": "Databases & Data Modelling",
         "count": 7
       }
     ]
