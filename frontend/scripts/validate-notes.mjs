@@ -42,7 +42,38 @@ for (const subject of subjects) {
   }
   assert.equal(readdirSync(path.join(root, 'public/notes-content', subject.slug)).filter(file => file.endsWith('.json')).length, topicSlugs.size)
 }
+// Notebooks written in-house (notes-authored/): the same safety and consistency rules, without an import source.
+const authored = read('src/notes/authored.json')
+let authoredNotes = 0
+for (const subject of authored) {
+  assert.match(subject.slug, /^[a-z0-9-]+$/)
+  assert.ok(!slugs.has(subject.slug), `Duplicate subject: ${subject.slug}`)
+  slugs.add(subject.slug)
+  assert.equal(subject.sections.reduce((total, section) => total + section.count, 0), subject.topics.length, `Sections do not cover ${subject.slug}`)
+  const topicSlugs = new Set()
+  for (const topic of subject.topics) {
+    assert.ok(!topicSlugs.has(topic.slug), `Duplicate topic: ${topic.slug}`)
+    topicSlugs.add(topic.slug)
+    const article = read(`public/notes-content/${subject.slug}/${topic.slug}.json`)
+    assert.equal(article.title, topic.title)
+    assert.equal(article.subject, subject.slug)
+    assert.equal(article.wordCount, topic.wordCount)
+    assert.ok(article.wordCount > 300, `Authored note too short: ${topic.slug}`)
+    assert.doesNotMatch(article.html, /<(script|iframe|object|embed|form|input|button|style|svg)/i, topic.slug)
+    for (const match of article.html.matchAll(/<[a-z][^>]*>/gi)) {
+      assert.doesNotMatch(match[0], /\s(?:on[a-z]+|style|srcdoc)\s*=/i, topic.slug)
+      assert.doesNotMatch(match[0], /(?:href|src)\s*=\s*["']\s*(?:javascript|data|vbscript):/i, topic.slug)
+    }
+    for (const match of article.html.matchAll(/href="(\/notes\/[^"#]*)/g)) {
+      const [, notebook, note] = match[1].match(/^\/notes\/([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?$/) ?? []
+      assert.ok(notebook, `Malformed notes link in ${topic.slug}: ${match[1]}`)
+      if (notebook === subject.slug && note) assert.ok(subject.topics.some(other => other.slug === note), `Link to an unwritten note in ${topic.slug}: ${match[1]}`)
+    }
+    authoredNotes++
+  }
+  assert.equal(readdirSync(path.join(root, 'public/notes-content', subject.slug)).filter(file => file.endsWith('.json')).length, topicSlugs.size)
+}
 assert.equal(subjects.length, report.subjects)
 assert.equal(count, report.articles)
 assert.equal(words, report.words)
-console.log(`PASS: ${subjects.length} subjects, ${count} complete imported notes, ${words.toLocaleString('en-IN')} words; content files, source URLs, counts and safe HTML verified.`)
+console.log(`PASS: ${authoredNotes} authored notes; ${subjects.length} subjects, ${count} complete imported notes, ${words.toLocaleString('en-IN')} words; content files, source URLs, counts and safe HTML verified.`)

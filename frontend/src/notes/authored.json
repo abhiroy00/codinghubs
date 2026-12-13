@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "system-design",
+    "title": "System Design with AI",
+    "description": "Networking, databases, distributed systems, architecture, LLMs, RAG and AI agents, explained from zero",
+    "icon": "🏗️",
+    "topics": [
+      {
+        "slug": "what-is-system-design",
+        "title": "What Is System Design?",
+        "description": "What system design means, the requirements and qualities every design balances, how one server grows to millions of users, and how to estimate load.",
+        "wordCount": 2539
+      },
+      {
+        "slug": "ip-addressing",
+        "title": "IP Addressing",
+        "description": "How every device on a network gets an address — IPv4, IPv6, subnets and CIDR, public vs private addresses, NAT, ports, and how cloud systems use them.",
+        "wordCount": 2462
+      },
+      {
+        "slug": "osi-model",
+        "title": "The OSI Model",
+        "description": "The seven layers data passes through between two computers, what each layer adds, how it maps to TCP/IP, and why \"layer 4\" and \"layer 7\" matter in system design.",
+        "wordCount": 2275
+      },
+      {
+        "slug": "tcp-and-udp",
+        "title": "TCP and UDP",
+        "description": "The two main ways programs send data over the internet — how TCP makes delivery reliable and ordered, why UDP is faster, QUIC, and what it all means for latency and scale.",
+        "wordCount": 2493
+      },
+      {
+        "slug": "dns",
+        "title": "Domain Name System (DNS)",
+        "description": "How the internet's phonebook turns names into IP addresses — the resolver chain, record types, TTL and caching, and how DNS is used for load balancing, failover and migrations.",
+        "wordCount": 2190
+      },
+      {
+        "slug": "proxies",
+        "title": "Proxies",
+        "description": "Forward and reverse proxies explained simply — what sits between users and servers, what each kind does (TLS, caching, routing, security), and how Nginx, API gateways and sidecars fit in.",
+        "wordCount": 1837
+      },
+      {
+        "slug": "lab-trace-a-web-request",
+        "title": "Lab: Trace a Web Request",
+        "description": "A step-by-step hands-on lab that follows one real web request through DNS, TCP, TLS and HTTP with dig, curl, traceroute, openssl and Wireshark, and measures where the time goes.",
+        "wordCount": 1581
+      }
+    ],
+    "sections": [
+      {
+        "title": "Getting Started & Networking",
+        "count": 7
+      }
+    ]
+  }
+]

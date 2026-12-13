@@ -1,9 +1,11 @@
 import catalog from './catalog.json'
+import authored from './authored.json'
 import { SITE_URL } from '../locations/registry'
 import { LOGO_URL, ORG_ID, organizationNode, type PageMeta } from '../seo/site'
 import { noteDescription, notePath, noteTitle } from './article'
 
-export const NOTE_SUBJECTS = catalog
+// Imported notebooks first, then notebooks written in-house (notes-authored/, built by scripts/build-authored-notes.mjs).
+export const NOTE_SUBJECTS = [...catalog, ...authored]
 export type NoteSubject = (typeof NOTE_SUBJECTS)[number]
 export type NoteTopic = NoteSubject['topics'][number]
 export type NoteArticle = NoteTopic & { subject: string; html: string; wordCount: number }

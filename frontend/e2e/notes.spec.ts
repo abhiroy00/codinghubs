@@ -5,8 +5,8 @@ test('library opens a course roadmap with chapters, filters and list or grid lay
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/notes/')
   await expect(page.getByRole('heading', { level: 1, name: 'Free Programming & AI Notes Library' })).toBeVisible()
-  await expect(page.locator('.nt-subject')).toHaveCount(7)
-  await expect(page.locator('.nt-subject svg')).toHaveCount(7)
+  await expect(page.locator('.nt-subject')).toHaveCount(8)
+  await expect(page.locator('.nt-subject svg')).toHaveCount(8)
   await page.getByRole('searchbox', { name: 'Search notebooks' }).fill('Python')
   await page.locator('#subject-python').click()
   await expect(page).toHaveURL(/\/notes\/python\/$/)
@@ -105,8 +105,8 @@ test('library search finds notes across every notebook from the keyboard', async
   await expect(page.locator('.nt-article-body .nt-code-lang').first()).toHaveText('SQL')
 })
 
-test('all seven notebooks list every note and open it', async ({ page }) => {
-  for (const [slug, count] of [['python', 15], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153]] as const) {
+test('all notebooks list every note and open it', async ({ page }) => {
+  for (const [slug, count] of [['python', 15], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 7]] as const) {
     await page.goto(`/notes/${slug}/`)
     await expect(page.locator('.nt-topic')).toHaveCount(count)
     await page.locator('.nt-topic').first().click()
@@ -154,7 +154,7 @@ test('notes and the redesigned demo fit mobile, tablet and desktop', async ({ pa
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('/notes/')
-    await expect(page.locator('.nt-subject')).toHaveCount(7)
+    await expect(page.locator('.nt-subject')).toHaveCount(8)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.goto('/notes/python/')
     await expect(page.locator('.nt-topic')).toHaveCount(15)

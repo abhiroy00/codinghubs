@@ -1,0 +1,20 @@
+{
+  "slug": "system-design",
+  "title": "System Design with AI",
+  "description": "Networking, databases, distributed systems, architecture, LLMs, RAG and AI agents, explained from zero",
+  "icon": "🏗️",
+  "modules": [
+    { "title": "Getting Started & Networking", "topics": ["what-is-system-design", "ip-addressing", "osi-model", "tcp-and-udp", "dns", "proxies", "lab-trace-a-web-request"] },
+    { "title": "Scalability Building Blocks", "topics": ["load-balancing", "clustering", "caching", "cdn", "availability-and-scalability", "storage", "lab-load-balancer-and-redis-cache"] },
+    { "title": "Databases & Data Modelling", "topics": ["databases-and-dbms", "sql-databases", "nosql-databases", "sql-vs-nosql", "database-replication", "indexes-and-normalization", "lab-postgresql-vs-mongodb"] },
+    { "title": "Distributed Data & Consistency", "topics": ["acid-and-base", "cap-theorem", "pacelc-theorem", "transactions", "distributed-transactions", "sharding-and-consistent-hashing", "database-federation", "lab-consistent-hashing"] },
+    { "title": "Architecture Patterns", "topics": ["n-tier-architecture", "monoliths-and-microservices", "event-driven-architecture", "event-sourcing", "cqrs", "enterprise-service-bus", "lab-monolith-to-services"] },
+    { "title": "Messaging & APIs", "topics": ["message-brokers", "message-queues", "publish-subscribe", "api-gateway", "rest-graphql-grpc", "long-polling-websockets-sse", "lab-kafka-websocket-notifications"] },
+    { "title": "Reliability & Resilience", "topics": ["circuit-breaker", "rate-limiting", "idempotency", "service-discovery", "sla-slo-sli", "disaster-recovery", "lab-rate-limiter-circuit-breaker"] },
+    { "title": "Infrastructure, Security & Geo", "topics": ["vms-and-containers", "oauth2-and-openid-connect", "single-sign-on", "ssl-tls-mtls", "geohashing-and-quadtrees", "service-to-service-security", "lab-oauth-and-mtls"] },
+    { "title": "System Design Interviews & Case Studies", "topics": ["interview-framework", "design-url-shortener", "design-chat-app", "design-social-feed", "design-video-streaming", "design-ride-hailing", "lab-mock-interviews"] },
+    { "title": "AI Foundations for System Designers", "topics": ["what-is-an-llm", "tokens-and-context-windows", "embeddings", "prompt-engineering", "model-apis", "ai-cost-and-latency", "lab-streaming-ai-assistant"] },
+    { "title": "Designing AI Systems: RAG & Agents", "topics": ["retrieval-augmented-generation", "vector-databases", "retrieval-reranking-hybrid-search", "ai-agents-and-tools", "model-context-protocol", "agent-memory-and-multi-agent", "lab-document-qa-with-mcp"] },
+    { "title": "Production AI Systems & Case Studies", "topics": ["ai-gateway-and-model-routing", "caching-and-queues-for-ai", "guardrails-and-ai-security", "ai-evaluation-and-monitoring", "design-chatgpt-style-assistant", "design-ai-customer-support", "lab-ai-support-assistant", "capstone-ride-hailing-platform"] }
+  ]
+}
