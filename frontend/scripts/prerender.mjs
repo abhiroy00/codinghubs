@@ -249,13 +249,16 @@ for (const page of pages) {
 }
 // Content fingerprints for <lastmod>: the ledger (src/seo/lastmod.json, maintained by `npm run seo:lastmod`)
 // records when each page's main content last changed. A page whose content no longer matches gets no date.
+const interviewLesson = p => /^\/interview\/[^/]+\/levels\/\d+\/(articles\/[^/]+|days\/\d+)\/$/.test(p.path)
+// Individual notes (/notes/<subject>/<topic>/) have their own sitemap; the library and notebooks stay in sitemap.xml.
+const notesTopic = p => /^\/notes\/[^/]+\/[^/]+\/$/.test(p.path)
 const ledger = JSON.parse(await readFile(path.join(root, 'src/seo/lastmod.json'), 'utf8').catch(() => '{}'))
 const contentHash = html => createHash('sha256').update((html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html.replace(/^[\s\S]*?<body[^>]*>/, '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16)
 const hashes = {}
 for (const page of pages) {
   const file = path.join(dist, page.file)
   await mkdir(path.dirname(file), { recursive: true })
-  const html = render(page)
+  let html = render(page)
   if (page.indexable) {
     const seo = inspectSeoHtml(html)
     if (seo.noindex || seo.canonicals.length !== 1 || seo.canonicals[0] !== `${SITE}${page.path}`) {
@@ -263,6 +266,12 @@ for (const page of pages) {
     }
   }
   if (page.indexable) hashes[page.path] = contentHash(html)
+  // A note's article data says when it last changed: the ledger's date, only while it matches the current content.
+  const dated = hashes[page.path] && ledger[page.path]?.hash === hashes[page.path] ? ledger[page.path].date : undefined
+  if (notesTopic(page) && dated) {
+    for (const node of page.jsonLd?.['@graph'] ?? []) if (node['@type'] === 'TechArticle') node.dateModified = dated
+    html = render(page)
+  }
   const courseDetail = /^\/courses\/[^/]+\/$/.test(page.path)
   await writeFile(file, page.path === '/' ? await inlineHomeCriticalCss(html, dist) : courseDetail ? await inlineCourseCriticalCss(html, dist) : html)
 }
@@ -273,8 +282,11 @@ if (new Set(urls).size !== urls.length) throw new Error('Duplicate sitemap URLs'
 for (const page of pages.filter(p => p.indexable)) {
   if (page.canonical && page.canonical !== `${SITE}${page.path}`) throw new Error('Noncanonical page in sitemap: ' + page.path)
 }
-const interviewLesson = p => /^\/interview\/[^/]+\/levels\/\d+\/(articles\/[^/]+|days\/\d+)\/$/.test(p.path)
-for (const [name, group] of [['sitemap.xml',pages.filter(p=>p.indexable&&!interviewLesson(p))],['sitemap-interview.xml',pages.filter(p=>p.indexable&&interviewLesson(p))]]) {
+for (const [name, group] of [
+  ['sitemap.xml', pages.filter(p => p.indexable && !interviewLesson(p) && !notesTopic(p))],
+  ['sitemap-interview.xml', pages.filter(p => p.indexable && interviewLesson(p))],
+  ['sitemap-notes.xml', pages.filter(p => p.indexable && notesTopic(p))],
+]) {
   const rows=group.map(page=>{
     const entry=ledger[page.path]
     const modified=page.contentUpdatedAt??(entry?.hash===hashes[page.path]?entry?.date:undefined)

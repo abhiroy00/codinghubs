@@ -465,6 +465,12 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
   const scrollTo = useScrollTo()
   const previous = index > 0 ? subject.topics[index - 1] : undefined
   const next = index < subject.topics.length - 1 ? subject.topics[index + 1] : undefined
+  // Other notes in this chapter (previous and next are linked below already), nearest first.
+  const related = (section?.topics ?? [])
+    .map(item => item.topic)
+    .filter(item => item !== topic && item !== previous && item !== next)
+    .sort((a, b) => Math.abs(subject.topics.indexOf(a) - index) - Math.abs(subject.topics.indexOf(b) - index))
+    .slice(0, 6)
 
   useEffect(() => { rememberNote(subject.slug, topic.slug) }, [subject.slug, topic.slug])
 
@@ -609,6 +615,11 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
         <button className="nt-btn" type="button" onClick={retry}>Try again</button>
       </div> : enhanced ? <div className="nt-article-body" ref={body} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: enhanced.html }} />
         : <div className="nt-loading" role="status"><span>Opening your note…</span><i /><i /><i /><i /></div>}
+
+      {related.length > 0 && <section className="nt-related" aria-labelledby="nt-related-title">
+        <h2 id="nt-related-title">Related {section && sections.length > 1 ? section.title : subject.title} notes</h2>
+        <ul>{related.map(item => <li key={item.slug}><Link to={topicHref(subject, item)}><DocIcon /><span>{item.title}</span><small>{readMinutes(item.wordCount)} min</small></Link></li>)}</ul>
+      </section>}
 
       <nav className="nt-pager" aria-label="Adjacent notes">
         {previous ? <Link className="nt-pager-link" to={topicHref(subject, previous)}><small><BackIcon /> Previous</small><span>{previous.title}</span></Link> : <span />}

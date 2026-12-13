@@ -44,7 +44,7 @@ function resolveUrl(urlPath) {
 }
 
 // ---------- sitemap ----------
-const sitemapXml = (await read('sitemap.xml'))+(await read('sitemap-interview.xml'))
+const sitemapXml = (await read('sitemap.xml'))+(await read('sitemap-interview.xml'))+(await read('sitemap-notes.xml'))
 if (!sitemapXml.startsWith('<?xml') || !sitemapXml.includes('<urlset') || !sitemapXml.trim().endsWith('</urlset>')) fail('sitemap.xml is not a well-formed urlset')
 const urls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 if (new Set(urls).size !== urls.length) fail('sitemap.xml contains duplicate URLs')
@@ -56,8 +56,8 @@ const sitemapIndex = await read('sitemap-index.xml')
 if (!sitemapIndex.startsWith('<?xml') || !/<sitemapindex\s+xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/.test(sitemapIndex) || !sitemapIndex.trim().endsWith('</sitemapindex>')) fail('sitemap-index.xml is not a sitemap index')
 const children = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 // /learn/ workspaces remain noindex and never enter the sitemap index.
-const expectedChildren = ['sitemap.xml', 'sitemap-interview.xml', 'sitemap-content.xml', 'sitemap-shop.xml', 'sitemap-directory.xml'].map(name => `${SITE}/${name}`)
-if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference all five public child sitemaps')
+const expectedChildren = ['sitemap.xml', 'sitemap-interview.xml', 'sitemap-notes.xml', 'sitemap-content.xml', 'sitemap-shop.xml', 'sitemap-directory.xml'].map(name => `${SITE}/${name}`)
+if (children.length !== expectedChildren.length || new Set(children).size !== children.length || expectedChildren.some(url => !children.includes(url))) fail('sitemap index must reference every public child sitemap')
 if (/<lastmod>/.test(sitemapIndex)) fail('Sitemap index must not invent child modification dates')
 const contentShell = await read('content-shell.html')
 if (!contentShell.includes('<!--SEO_HEAD-->') || !contentShell.includes('<!--SSR_ROOT-->')) fail('content-shell.html is missing its SEO_HEAD / SSR_ROOT markers (the backend fills them)')
