@@ -5688,7 +5688,7 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "adf4566a18b1d11d",
+  "hash": "8fd3d4239ceb22c7",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/": {
@@ -10032,91 +10032,123 @@
   "date": "2026-12-13"
  },
  "/notes/system-design/": {
-  "hash": "267be95285dfa07b",
+  "hash": "2803714141451aea",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/acid-and-base/": {
+  "hash": "f4e00e54e112a2c4",
   "date": "2026-12-13"
  },
  "/notes/system-design/availability-and-scalability/": {
-  "hash": "0159377523e9e85d",
+  "hash": "cf94e35bbdd13270",
   "date": "2026-12-13"
  },
  "/notes/system-design/caching/": {
-  "hash": "f1aa03b4747b787e",
+  "hash": "ee23ea288a4f0a17",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/cap-theorem/": {
+  "hash": "49a59dceb0cca4a2",
   "date": "2026-12-13"
  },
  "/notes/system-design/cdn/": {
-  "hash": "da3048748c72c808",
+  "hash": "e479eead5fdf65ca",
   "date": "2026-12-13"
  },
  "/notes/system-design/clustering/": {
-  "hash": "950abb7f78282d5f",
+  "hash": "0a9a36aed52ff138",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/database-federation/": {
+  "hash": "1e1b0fe506c76741",
   "date": "2026-12-13"
  },
  "/notes/system-design/database-replication/": {
-  "hash": "95e0304639e6b877",
+  "hash": "53da195dc22b106d",
   "date": "2026-12-13"
  },
  "/notes/system-design/databases-and-dbms/": {
-  "hash": "d7a2859480033112",
+  "hash": "37f7dd7126e4632c",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/distributed-transactions/": {
+  "hash": "9129ff0767f861f1",
   "date": "2026-12-13"
  },
  "/notes/system-design/dns/": {
-  "hash": "eb1aa5aca221bec4",
+  "hash": "8ff9c151f54f8b7f",
   "date": "2026-12-13"
  },
  "/notes/system-design/indexes-and-normalization/": {
-  "hash": "a836ee545ef652e0",
+  "hash": "92d7b46deb43544d",
   "date": "2026-12-13"
  },
  "/notes/system-design/ip-addressing/": {
-  "hash": "efb8b2eb173aa087",
+  "hash": "ecf22edb685b862f",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/lab-consistent-hashing/": {
+  "hash": "9feeee572d4cfb71",
   "date": "2026-12-13"
  },
  "/notes/system-design/lab-load-balancer-and-redis-cache/": {
-  "hash": "b8d4d8bc032e9cda",
+  "hash": "27028bd04165a92a",
   "date": "2026-12-13"
  },
  "/notes/system-design/lab-postgresql-vs-mongodb/": {
-  "hash": "d9474424ea2f3ab8",
+  "hash": "858f41d0b44f3537",
   "date": "2026-12-13"
  },
  "/notes/system-design/lab-trace-a-web-request/": {
-  "hash": "0e82032ed45380e1",
+  "hash": "5d40500fe42d97ac",
   "date": "2026-12-13"
  },
  "/notes/system-design/load-balancing/": {
-  "hash": "3fcc3c76e4c4238f",
+  "hash": "074905ee5e70a0d9",
   "date": "2026-12-13"
  },
  "/notes/system-design/nosql-databases/": {
-  "hash": "9cf4ee3f014a34dd",
+  "hash": "961dbefe10485738",
   "date": "2026-12-13"
  },
  "/notes/system-design/osi-model/": {
-  "hash": "5ecac78593846ef5",
+  "hash": "7f21c37af0af89b3",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/pacelc-theorem/": {
+  "hash": "2f05a85d9a3fd23b",
   "date": "2026-12-13"
  },
  "/notes/system-design/proxies/": {
-  "hash": "d04977d6656a3393",
+  "hash": "5ea94900e4d9085f",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/sharding-and-consistent-hashing/": {
+  "hash": "3d459725303cd539",
   "date": "2026-12-13"
  },
  "/notes/system-design/sql-databases/": {
-  "hash": "a5fe5f37313732c9",
+  "hash": "a739e71f56d92361",
   "date": "2026-12-13"
  },
  "/notes/system-design/sql-vs-nosql/": {
-  "hash": "dce195f27bf642ed",
+  "hash": "92bb5a0e25e7b6e9",
   "date": "2026-12-13"
  },
  "/notes/system-design/storage/": {
-  "hash": "f9dbe27f4eef0572",
+  "hash": "35ab675b6e7fb5c7",
   "date": "2026-12-13"
  },
  "/notes/system-design/tcp-and-udp/": {
-  "hash": "5de3cda8e8e830ce",
+  "hash": "a86a5fdf89afc14b",
+  "date": "2026-12-13"
+ },
+ "/notes/system-design/transactions/": {
+  "hash": "1a3836ffa3497037",
   "date": "2026-12-13"
  },
  "/notes/system-design/what-is-system-design/": {
-  "hash": "51dadcb35593147e",
+  "hash": "0df720fe0dffe41d",
   "date": "2026-12-13"
  },
  "/policies": {

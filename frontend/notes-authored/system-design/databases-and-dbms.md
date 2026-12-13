@@ -84,7 +84,7 @@ Different engines organise data differently:
 
 ### 4. Transactions and concurrency control
 
-Many users change data at the same time. The DBMS groups changes into **transactions** and makes sure they do not corrupt each other, using locks and/or **MVCC** (multi-version concurrency control, used by PostgreSQL, MySQL InnoDB, Oracle): readers see a consistent snapshot while writers create new versions, so reads do not block writes. Module 4 covers transactions and ACID in depth.
+Many users change data at the same time. The DBMS groups changes into **transactions** and makes sure they do not corrupt each other, using locks and/or **MVCC** (multi-version concurrency control, used by PostgreSQL, MySQL InnoDB, Oracle): readers see a consistent snapshot while writers create new versions, so reads do not block writes. Module 4 covers [transactions](/notes/system-design/transactions/) and [ACID](/notes/system-design/acid-and-base/) in depth.
 
 ## Families of databases
 

@@ -130,6 +130,54 @@
         "title": "Lab: PostgreSQL vs MongoDB",
         "description": "Model the same learning-platform app in PostgreSQL (normalized) and MongoDB (embedded documents), load realistic data, run six real access patterns in both, add indexes, read query plans, and compare updates and transactions.",
         "wordCount": 2345
+      },
+      {
+        "slug": "acid-and-base",
+        "title": "ACID and BASE",
+        "description": "The two philosophies of data correctness — ACID's atomicity, consistency, isolation and durability explained letter by letter, BASE's basically-available, soft-state, eventually-consistent approach, and how to choose per feature.",
+        "wordCount": 1941
+      },
+      {
+        "slug": "cap-theorem",
+        "title": "The CAP Theorem",
+        "description": "Why a distributed data system cannot be both perfectly consistent and always available when the network splits — what C, A and P really mean, CP vs AP systems with real examples, common misconceptions, and how to use CAP in a design.",
+        "wordCount": 1607
+      },
+      {
+        "slug": "pacelc-theorem",
+        "title": "The PACELC Theorem",
+        "description": "CAP's missing half — even with no failures, replicated systems trade latency against consistency. PACELC explained, how real databases are classified (PA/EL, PC/EC), the spectrum of consistency models, and how to choose with real latency numbers.",
+        "wordCount": 1419
+      },
+      {
+        "slug": "transactions",
+        "title": "Transactions",
+        "description": "Database transactions in depth — the life of a transaction, commit and rollback, savepoints, locking vs MVCC, deadlocks, optimistic vs pessimistic concurrency, idempotent retries, and practical patterns like transfers, bookings and the outbox.",
+        "wordCount": 1813
+      },
+      {
+        "slug": "distributed-transactions",
+        "title": "Distributed Transactions",
+        "description": "Keeping a business operation correct when it spans several services or databases — two-phase commit and its blocking problem, sagas with compensating actions (orchestration vs choreography), TCC, the outbox, idempotency, and how to design boundaries that need fewer of them.",
+        "wordCount": 1946
+      },
+      {
+        "slug": "sharding-and-consistent-hashing",
+        "title": "Sharding and Consistent Hashing",
+        "description": "Splitting a large database across many machines — choosing a shard key, range vs hash vs directory sharding, hot spots, cross-shard queries, resharding, global IDs, and how consistent hashing with virtual nodes moves only a small share of data when machines change.",
+        "wordCount": 2126
+      },
+      {
+        "slug": "database-federation",
+        "title": "Database Federation",
+        "description": "Splitting one big database into several by business function — users, catalogue, orders, payments — why teams do it, what breaks (joins, transactions, reporting), how to migrate step by step, and how it compares with sharding.",
+        "wordCount": 1510
+      },
+      {
+        "slug": "lab-consistent-hashing",
+        "title": "Lab: Shard a Database with Consistent Hashing",
+        "description": "Build a sharded users table across four PostgreSQL containers with a Python consistent-hash router, measure balance with and without virtual nodes, compare hash-mod-N with the ring, add a fifth shard and rebalance live data, and run scatter-gather queries.",
+        "wordCount": 1846
       }
     ],
     "sections": [
@@ -144,6 +192,10 @@
       {
         "title": "Databases & Data Modelling",
         "count": 7
+      },
+      {
+        "title": "Distributed Data & Consistency",
+        "count": 8
       }
     ]
   }
