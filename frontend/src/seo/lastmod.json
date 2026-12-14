@@ -5688,8 +5688,8 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "8fd3d4239ceb22c7",
-  "date": "2026-12-13"
+  "hash": "a808bcf282894a3e",
+  "date": "2026-12-14"
  },
  "/notes/agentic-ai/": {
   "hash": "87d270ace378ec90",
@@ -10032,124 +10032,152 @@
   "date": "2026-12-13"
  },
  "/notes/system-design/": {
-  "hash": "2803714141451aea",
-  "date": "2026-12-13"
+  "hash": "11ad750097db43f0",
+  "date": "2026-12-14"
  },
  "/notes/system-design/acid-and-base/": {
-  "hash": "f4e00e54e112a2c4",
-  "date": "2026-12-13"
+  "hash": "ce5671976ba4a6d0",
+  "date": "2026-12-14"
  },
  "/notes/system-design/availability-and-scalability/": {
-  "hash": "cf94e35bbdd13270",
-  "date": "2026-12-13"
+  "hash": "8672350686deeeab",
+  "date": "2026-12-14"
  },
  "/notes/system-design/caching/": {
-  "hash": "ee23ea288a4f0a17",
-  "date": "2026-12-13"
+  "hash": "ab9b58991a886ca4",
+  "date": "2026-12-14"
  },
  "/notes/system-design/cap-theorem/": {
-  "hash": "49a59dceb0cca4a2",
-  "date": "2026-12-13"
+  "hash": "cf844c710689378e",
+  "date": "2026-12-14"
  },
  "/notes/system-design/cdn/": {
-  "hash": "e479eead5fdf65ca",
-  "date": "2026-12-13"
+  "hash": "b376731407cedfcc",
+  "date": "2026-12-14"
  },
  "/notes/system-design/clustering/": {
-  "hash": "0a9a36aed52ff138",
-  "date": "2026-12-13"
+  "hash": "8a8231b19f184499",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/cqrs/": {
+  "hash": "b563b6ef4c2759de",
+  "date": "2026-12-14"
  },
  "/notes/system-design/database-federation/": {
-  "hash": "1e1b0fe506c76741",
-  "date": "2026-12-13"
+  "hash": "6380742f503bb0eb",
+  "date": "2026-12-14"
  },
  "/notes/system-design/database-replication/": {
-  "hash": "53da195dc22b106d",
-  "date": "2026-12-13"
+  "hash": "64a7fbce7b6bee7d",
+  "date": "2026-12-14"
  },
  "/notes/system-design/databases-and-dbms/": {
-  "hash": "37f7dd7126e4632c",
-  "date": "2026-12-13"
+  "hash": "79bf186647b5f221",
+  "date": "2026-12-14"
  },
  "/notes/system-design/distributed-transactions/": {
-  "hash": "9129ff0767f861f1",
-  "date": "2026-12-13"
+  "hash": "bd2a9ca8976438c4",
+  "date": "2026-12-14"
  },
  "/notes/system-design/dns/": {
-  "hash": "8ff9c151f54f8b7f",
-  "date": "2026-12-13"
+  "hash": "74fcf192d4f554ea",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/enterprise-service-bus/": {
+  "hash": "1e4d3fc97f9d983c",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/event-driven-architecture/": {
+  "hash": "e87688438b52d7d4",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/event-sourcing/": {
+  "hash": "c221059137bc56cc",
+  "date": "2026-12-14"
  },
  "/notes/system-design/indexes-and-normalization/": {
-  "hash": "92d7b46deb43544d",
-  "date": "2026-12-13"
+  "hash": "4908e4d265f06edc",
+  "date": "2026-12-14"
  },
  "/notes/system-design/ip-addressing/": {
-  "hash": "ecf22edb685b862f",
-  "date": "2026-12-13"
+  "hash": "7c4b3546a330b94f",
+  "date": "2026-12-14"
  },
  "/notes/system-design/lab-consistent-hashing/": {
-  "hash": "9feeee572d4cfb71",
-  "date": "2026-12-13"
+  "hash": "3f4fffaac2a498dd",
+  "date": "2026-12-14"
  },
  "/notes/system-design/lab-load-balancer-and-redis-cache/": {
-  "hash": "27028bd04165a92a",
-  "date": "2026-12-13"
+  "hash": "3de2b30f8540beeb",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-monolith-to-services/": {
+  "hash": "9bd57eb8132ce43e",
+  "date": "2026-12-14"
  },
  "/notes/system-design/lab-postgresql-vs-mongodb/": {
-  "hash": "858f41d0b44f3537",
-  "date": "2026-12-13"
+  "hash": "301a5e3170866cc4",
+  "date": "2026-12-14"
  },
  "/notes/system-design/lab-trace-a-web-request/": {
-  "hash": "5d40500fe42d97ac",
-  "date": "2026-12-13"
+  "hash": "8948bbd9534a29e9",
+  "date": "2026-12-14"
  },
  "/notes/system-design/load-balancing/": {
-  "hash": "074905ee5e70a0d9",
-  "date": "2026-12-13"
+  "hash": "1400b8abe96dec47",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/monoliths-and-microservices/": {
+  "hash": "3e991a20336a9534",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/n-tier-architecture/": {
+  "hash": "f76872e1ecf9e0c4",
+  "date": "2026-12-14"
  },
  "/notes/system-design/nosql-databases/": {
-  "hash": "961dbefe10485738",
-  "date": "2026-12-13"
+  "hash": "ee95d17bd1c9ff15",
+  "date": "2026-12-14"
  },
  "/notes/system-design/osi-model/": {
-  "hash": "7f21c37af0af89b3",
-  "date": "2026-12-13"
+  "hash": "82623c2d45544119",
+  "date": "2026-12-14"
  },
  "/notes/system-design/pacelc-theorem/": {
-  "hash": "2f05a85d9a3fd23b",
-  "date": "2026-12-13"
+  "hash": "0ee78bb5cbbe328c",
+  "date": "2026-12-14"
  },
  "/notes/system-design/proxies/": {
-  "hash": "5ea94900e4d9085f",
-  "date": "2026-12-13"
+  "hash": "6396b69176bff809",
+  "date": "2026-12-14"
  },
  "/notes/system-design/sharding-and-consistent-hashing/": {
-  "hash": "3d459725303cd539",
-  "date": "2026-12-13"
+  "hash": "40b98e59f3b14343",
+  "date": "2026-12-14"
  },
  "/notes/system-design/sql-databases/": {
-  "hash": "a739e71f56d92361",
-  "date": "2026-12-13"
+  "hash": "bf34df6d97f957e6",
+  "date": "2026-12-14"
  },
  "/notes/system-design/sql-vs-nosql/": {
-  "hash": "92bb5a0e25e7b6e9",
-  "date": "2026-12-13"
+  "hash": "f8ffe8165597b5d1",
+  "date": "2026-12-14"
  },
  "/notes/system-design/storage/": {
-  "hash": "35ab675b6e7fb5c7",
-  "date": "2026-12-13"
+  "hash": "6657716736a0090c",
+  "date": "2026-12-14"
  },
  "/notes/system-design/tcp-and-udp/": {
-  "hash": "a86a5fdf89afc14b",
-  "date": "2026-12-13"
+  "hash": "65703882b2f3254d",
+  "date": "2026-12-14"
  },
  "/notes/system-design/transactions/": {
-  "hash": "1a3836ffa3497037",
-  "date": "2026-12-13"
+  "hash": "f619a6c7250c26c8",
+  "date": "2026-12-14"
  },
  "/notes/system-design/what-is-system-design/": {
-  "hash": "0df720fe0dffe41d",
-  "date": "2026-12-13"
+  "hash": "29e3deb984fd81f5",
+  "date": "2026-12-14"
  },
  "/policies": {
   "hash": "0b03904cf7b17add",

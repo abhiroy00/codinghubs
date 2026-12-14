@@ -177,7 +177,49 @@
         "slug": "lab-consistent-hashing",
         "title": "Lab: Shard a Database with Consistent Hashing",
         "description": "Build a sharded users table across four PostgreSQL containers with a Python consistent-hash router, measure balance with and without virtual nodes, compare hash-mod-N with the ring, add a fifth shard and rebalance live data, and run scatter-gather queries.",
-        "wordCount": 1846
+        "wordCount": 1850
+      },
+      {
+        "slug": "n-tier-architecture",
+        "title": "N-Tier Architecture",
+        "description": "How applications are split into layers and tiers — presentation, application and data — the difference between a logical layer and a physical tier, 1-tier to N-tier designs, layered and hexagonal code structure, and how tiers scale and fail.",
+        "wordCount": 2083
+      },
+      {
+        "slug": "monoliths-and-microservices",
+        "title": "Monoliths and Microservices",
+        "description": "Monoliths, modular monoliths and microservices compared in depth — what each really costs, how to find service boundaries with domain-driven design, how services communicate and own data, the distributed monolith trap, and when (and how) to migrate.",
+        "wordCount": 2430
+      },
+      {
+        "slug": "event-driven-architecture",
+        "title": "Event-Driven Architecture",
+        "description": "Building systems where services react to events instead of calling each other — events vs commands, event notification vs event-carried state transfer, brokers and delivery guarantees, ordering, idempotent consumers, schema evolution, and how to debug and operate event flows.",
+        "wordCount": 2109
+      },
+      {
+        "slug": "event-sourcing",
+        "title": "Event Sourcing",
+        "description": "Storing every change as an immutable event and rebuilding state from them — aggregates, the event store, optimistic concurrency, projections, snapshots, replay, schema upcasting, deleting personal data, and when event sourcing is worth its considerable cost.",
+        "wordCount": 2135
+      },
+      {
+        "slug": "cqrs",
+        "title": "CQRS",
+        "description": "Command Query Responsibility Segregation explained from the ground up — separate write and read models, levels from code separation to separate databases, keeping read models in sync, handling eventual consistency in the UI, CQRS with and without event sourcing, and when it is overkill.",
+        "wordCount": 1905
+      },
+      {
+        "slug": "enterprise-service-bus",
+        "title": "Enterprise Service Bus",
+        "description": "What an enterprise service bus is and what it does — routing, transformation, protocol bridging and orchestration — the SOA era it came from, why \"smart pipes\" fell out of favour, how it compares with API gateways, message brokers and service meshes, and where integration hubs still make sense today.",
+        "wordCount": 1841
+      },
+      {
+        "slug": "lab-monolith-to-services",
+        "title": "Lab: From Monolith to Services",
+        "description": "Extract a notification service from a small enrolment monolith with the strangler fig pattern — measure the cost of a slow call inside a transaction, add a transactional outbox and Redis Streams, build an idempotent consumer with its own database, migrate data, switch routing at an Nginx proxy, and test failures and duplicates.",
+        "wordCount": 2929
       }
     ],
     "sections": [
@@ -196,6 +238,10 @@
       {
         "title": "Distributed Data & Consistency",
         "count": 8
+      },
+      {
+        "title": "Architecture Patterns",
+        "count": 7
       }
     ]
   }

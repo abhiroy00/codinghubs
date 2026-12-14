@@ -339,4 +339,4 @@ $ docker compose down -v
 - Rebalancing safely means copy, verify, then delete — and live systems need more care than an offline script.
 - Queries without the shard key touch every shard: design shard keys around your main access pattern and serve the rest another way.
 
-**Next module:** Module 5 moves from data to architecture — tiers, monoliths and microservices, events, event sourcing and CQRS.
+**Next module:** Module 5 moves from data to architecture, starting with [N-tier architecture](/notes/system-design/n-tier-architecture/) — then monoliths and microservices, events, event sourcing and CQRS.
