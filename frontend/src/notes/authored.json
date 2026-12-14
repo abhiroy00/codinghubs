@@ -405,7 +405,7 @@
         "slug": "embeddings",
         "title": "Embeddings",
         "description": "How embeddings turn text into vectors that capture meaning — what a vector space is, cosine similarity with code, semantic search vs keyword search, chunking documents, choosing embedding models, storing and indexing vectors, approximate nearest neighbour search, and uses beyond search such as deduplication, clustering and classification.",
-        "wordCount": 1880
+        "wordCount": 1878
       },
       {
         "slug": "prompt-engineering",
@@ -429,7 +429,97 @@
         "slug": "lab-streaming-ai-assistant",
         "title": "Lab: Build a Streaming AI Assistant",
         "description": "Build a production-shaped AI tutor backend with FastAPI — server-sent event streaming to the browser, a provider-agnostic model interface with a free practice model and an optional real model, conversation history in Redis, per-student daily quotas, cancellation, mid-stream error handling, usage logging, a cost report and a small latency test.",
-        "wordCount": 2945
+        "wordCount": 2946
+      },
+      {
+        "slug": "retrieval-augmented-generation",
+        "title": "Retrieval-Augmented Generation (RAG)",
+        "description": "How to make a language model answer from your own documents — the RAG pipeline end to end, ingestion and chunking, retrieval, prompt assembly with citations, access control, keeping indexes fresh, evaluating retrieval and answers separately, common failure modes, and when to use RAG, long context or fine-tuning.",
+        "wordCount": 2251
+      },
+      {
+        "slug": "vector-databases",
+        "title": "Vector Databases",
+        "description": "How vectors are stored and searched at scale — exact vs approximate nearest neighbour search, HNSW and IVF indexes explained, recall vs speed trade-offs, quantisation, metadata filtering, pgvector with real SQL, dedicated vector databases compared, sizing memory, updates and deletes, multi-tenancy, sharding and replication.",
+        "wordCount": 2155
+      },
+      {
+        "slug": "retrieval-reranking-hybrid-search",
+        "title": "Retrieval, Reranking and Hybrid Search",
+        "description": "Getting the right passages into the prompt — keyword search with BM25, dense vector search, combining them with reciprocal rank fusion, cross-encoder and LLM rerankers, query rewriting, multi-query and HyDE, metadata boosts, deduplication and diversity, the two-stage retrieve-then-rerank architecture, and measuring retrieval quality.",
+        "wordCount": 1765
+      },
+      {
+        "slug": "ai-agents-and-tools",
+        "title": "AI Agents and Tools",
+        "description": "What makes an AI system an agent — the tool-use loop with working code, designing good tools, workflows vs agents and when to use each, planning and reflection, guarding against runaway loops and costs, permissions and human approval, prompt injection through tool results, observability, and evaluating agents.",
+        "wordCount": 2124
+      },
+      {
+        "slug": "model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "description": "The open standard for connecting AI applications to tools and data — hosts, clients and servers, tools, resources and prompts, JSON-RPC messages and the lifecycle, stdio and Streamable HTTP transports, building an MCP server and client in Python, authorisation, security risks such as tool poisoning, and where MCP fits in a system design.",
+        "wordCount": 2079
+      },
+      {
+        "slug": "agent-memory-and-multi-agent",
+        "title": "Agent Memory and Multi-Agent Systems",
+        "description": "How AI agents remember and how several agents cooperate — working, short-term and long-term memory, episodic, semantic and procedural memory, storing and retrieving memories with privacy controls, context compaction, and multi-agent patterns such as orchestrator–workers, pipelines, parallel fan-out and critic loops, with their costs and failure modes.",
+        "wordCount": 2145
+      },
+      {
+        "slug": "lab-document-qa-with-mcp",
+        "title": "Lab: Document Q&A with RAG and MCP",
+        "description": "Build a course-notes question-answering assistant — chunk Markdown notes, embed them with a free local model into pgvector, add PostgreSQL full-text search and reciprocal rank fusion for hybrid retrieval, measure recall on an evaluation set, expose search as an MCP server, and connect an agent host that answers with validated citations.",
+        "wordCount": 2601
+      },
+      {
+        "slug": "ai-gateway-and-model-routing",
+        "title": "AI Gateway and Model Routing",
+        "description": "Putting one control point in front of every model call — what an AI gateway does (unified API, keys, quotas, budgets, logging, caching, fallbacks, redaction), model routing strategies from rules to classifiers to cascades, fallbacks across providers, A/B testing models and prompts, and how to build or adopt a gateway.",
+        "wordCount": 1757
+      },
+      {
+        "slug": "caching-and-queues-for-ai",
+        "title": "Caching and Queues for AI",
+        "description": "Applying classic caching and queueing to AI workloads — prompt caching, exact response caching, semantic caching with embeddings and its risks, caching embeddings and retrieval results, invalidation and personalisation rules, moving slow AI work to queues and workers, batch APIs, priorities, backpressure against provider rate limits, and idempotent AI jobs.",
+        "wordCount": 1944
+      },
+      {
+        "slug": "guardrails-and-ai-security",
+        "title": "Guardrails and AI Security",
+        "description": "Protecting users, data and systems in AI applications — the threat model (prompt injection, data leakage, insecure output handling, excessive agency, abuse, cost attacks), input and output guardrails, personal-data redaction, grounding checks, tool permissions and approvals, sandboxing, content moderation for young learners, red teaming, logging and incident response.",
+        "wordCount": 1895
+      },
+      {
+        "slug": "ai-evaluation-and-monitoring",
+        "title": "AI Evaluation and Monitoring",
+        "description": "How to know whether an AI feature is good and stays good — why exact tests are not enough, building evaluation datasets, code-based checks, LLM-as-judge with rubrics and calibration, human review, regression gates in CI, online metrics and user feedback, tracing, drift, A/B tests, and dashboards that combine quality, safety, cost and latency.",
+        "wordCount": 2050
+      },
+      {
+        "slug": "design-chatgpt-style-assistant",
+        "title": "Case Study: Design a ChatGPT-Style Assistant",
+        "description": "An interview-style design of a large-scale AI chat assistant — requirements and estimates in tokens and GPUs, the request path from client to model, streaming at scale, conversation storage and context management, file uploads and tools, model serving and capacity, quotas and tiers, safety, caching, multi-region reliability and cost control.",
+        "wordCount": 2056
+      },
+      {
+        "slug": "design-ai-customer-support",
+        "title": "Case Study: Design an AI Customer Support System",
+        "description": "An interview-style design of AI-assisted customer support for an online learning platform — channels and ticket intake, intent triage, grounded answers from a policy knowledge base, account actions through permissioned tools, human handoff with full context, agent assist for staff, guardrails, metrics such as resolution and escalation rates, and rollout strategy.",
+        "wordCount": 1883
+      },
+      {
+        "slug": "lab-ai-support-assistant",
+        "title": "Lab: Build an AI Support Assistant",
+        "description": "Build a small but realistic AI support assistant for a learning platform — seeded account data in SQLite, an approved policy knowledge base with citations, intent triage, tools scoped to the verified learner, refund proposals computed by a policy engine and approved by staff, human handoff with summaries, an audit log, and an evaluation suite with security attacks.",
+        "wordCount": 3804
+      },
+      {
+        "slug": "capstone-ride-hailing-platform",
+        "title": "Capstone: Design and Build a Ride-Hailing Platform with AI",
+        "description": "The course capstone project brief — design and build a scaled-down ride-hailing platform with real-time driver tracking, geospatial matching without double booking, a trip state machine, idempotent payments, notifications, reliability patterns, an AI support assistant and an AI trip-insights feature, with milestones, deliverables, a design document template, load and failure tests, and a grading rubric.",
+        "wordCount": 2201
       }
     ],
     "sections": [
@@ -472,6 +562,14 @@
       {
         "title": "AI Foundations for System Designers",
         "count": 7
+      },
+      {
+        "title": "Designing AI Systems: RAG & Agents",
+        "count": 7
+      },
+      {
+        "title": "Production AI Systems & Case Studies",
+        "count": 8
       }
     ]
   }

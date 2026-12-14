@@ -518,4 +518,4 @@ $ docker rm -f tutor-redis
 - Log tokens per request with prompt version and outcome, and turn them into cost per answer.
 - A provider-agnostic interface lets you develop for free and switch models by configuration.
 
-**Next module:** Module 11 connects models to your own knowledge and tools — retrieval-augmented generation, vector databases, hybrid search and reranking, agents and tools, the Model Context Protocol, and agent memory.
+**Next module:** Module 11 connects models to your own knowledge and tools — [retrieval-augmented generation](/notes/system-design/retrieval-augmented-generation/), vector databases, hybrid search and reranking, agents and tools, the Model Context Protocol, and agent memory.

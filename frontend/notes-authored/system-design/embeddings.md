@@ -175,7 +175,7 @@ Comparing a query with every vector (brute force) is fine for tens of thousands 
 - **HNSW** (Hierarchical Navigable Small World graphs): very popular, fast and accurate, memory-hungry.
 - **IVF** (inverted file with clustering) and **product quantisation**: smaller memory, slightly lower accuracy.
 
-Where to store them: **pgvector** in PostgreSQL (a great default if you already run PostgreSQL), dedicated vector databases (Qdrant, Weaviate, Milvus, Pinecone), or search engines with vector support (OpenSearch, Elasticsearch). Module 11 compares them in its note on vector databases.
+Where to store them: **pgvector** in PostgreSQL (a great default if you already run PostgreSQL), dedicated vector databases (Qdrant, Weaviate, Milvus, Pinecone), or search engines with vector support (OpenSearch, Elasticsearch). Module 11 compares them in [vector databases](/notes/system-design/vector-databases/).
 
 ## Keeping embeddings fresh
 

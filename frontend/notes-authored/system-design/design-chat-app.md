@@ -51,8 +51,7 @@ Clients keep a **WebSocket** connection open while the app is in the foreground 
 ```json
 {"type": "send", "client_msg_id": "c-7f3a-91", "conversation_id": "conv-204", "body": "Is the class at 7 pm?"}
 {"type": "ack", "client_msg_id": "c-7f3a-91", "message_id": "1840391827364103", "seq": 5821}
-{"type": "message", "conversation_id": "conv-204", "message_id": "1840391827364103", "seq": 5821,
- "sender": "u-5012", "body": "Is the class at 7 pm?", "sent_at": "2026-12-14T18:02:11Z"}
+{"type": "message", "conversation_id": "conv-204", "message_id": "1840391827364103", "seq": 5821, "sender": "u-5012", "body": "Is the class at 7 pm?", "sent_at": "2026-12-14T18:02:11Z"}
 {"type": "delivered", "conversation_id": "conv-204", "up_to_seq": 5821}
 {"type": "read", "conversation_id": "conv-204", "up_to_seq": 5821}
 {"type": "sync", "conversation_id": "conv-204", "after_seq": 5790}

@@ -106,7 +106,7 @@ test('library search finds notes across every notebook from the keyboard', async
 })
 
 test('all notebooks list every note and open it', async ({ page }) => {
-  for (const [slug, count] of [['python', 15], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 71]] as const) {
+  for (const [slug, count] of [['python', 15], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 86]] as const) {
     await page.goto(`/notes/${slug}/`)
     await expect(page.locator('.nt-topic')).toHaveCount(count)
     await page.locator('.nt-topic').first().click()
