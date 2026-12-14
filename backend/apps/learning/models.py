@@ -474,14 +474,30 @@ class LearningDay(models.Model):
         constraints = [models.UniqueConstraint(fields=['user', 'day'], name='learning_day_once')]
 
 
+DISCUSSION_CATEGORIES = (
+    ('general', 'General learning'), ('python', 'Python'), ('java', 'Java'),
+    ('javascript', 'JavaScript'), ('sql', 'SQL & databases'),
+    ('data_science', 'Data science & ML'), ('ai_genai', 'AI & GenAI'),
+    ('projects', 'Projects'), ('career', 'Career guidance'),
+    ('interview', 'Interview preparation'), ('other', 'Other'),
+)
+
+
 class LessonDoubt(models.Model):
     """A private learner question tied to the published lesson they actually studied."""
+    class Kind(models.TextChoices):
+        COMMUNITY = 'community', 'Community discussion'
+        COURSE_DOUBT = 'course_doubt', 'Course doubt'
+
     class Visibility(models.TextChoices):
         PRIVATE = 'private', 'Private'
         PUBLIC = 'public', 'Public discussion'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='lesson_doubts')
+    kind = models.CharField(max_length=16, choices=Kind.choices, default=Kind.COMMUNITY, db_index=True)
+    category = models.CharField(max_length=20, choices=DISCUSSION_CATEGORIES, default='general', db_index=True)
+    course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, related_name='discussions', null=True, blank=True)
     concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts', null=True, blank=True)
     concept_version = models.PositiveIntegerField()
     lesson_title = models.CharField(max_length=180)
@@ -494,6 +510,9 @@ class LessonDoubt(models.Model):
     answered_at = models.DateTimeField(null=True, blank=True)
     answered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
     reply_version = models.PositiveIntegerField(default=0, editable=False)
+    accepted_message = models.ForeignKey('DoubtMessage', on_delete=models.SET_NULL, null=True, blank=True, related_name='accepted_for')
+    is_closed = models.BooleanField(default=False)
+    closed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['-created_at', '-pk']
@@ -543,6 +562,8 @@ class DoubtMessage(models.Model):
     kind = models.CharField(max_length=20, choices=Kind.choices)
     body = models.TextField(max_length=4000)
     is_pinned = models.BooleanField(default=False)
+    parent = models.ForeignKey('self', on_delete=models.PROTECT, null=True, blank=True, related_name='children')
+    is_deleted = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now, editable=False)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -562,24 +583,153 @@ class DoubtMessageVote(models.Model):
         indexes = [models.Index(fields=['user', 'created_at'], name='learning_dvote_user_time')]
 
 
+class DoubtMessageRevision(models.Model):
+    message = models.ForeignKey(DoubtMessage, on_delete=models.CASCADE, related_name='edit_history')
+    editor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
+    body = models.TextField(max_length=4000)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering = ['created_at', 'pk']
+
+
+class DiscussionFollow(models.Model):
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='followers')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='discussion_follows')
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['doubt', 'user'], name='learning_discussion_follow_once')]
+        indexes = [models.Index(fields=['user', 'created_at'], name='learning_dfollow_user_time')]
+
+
+class DiscussionBookmark(models.Model):
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='bookmarks')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='discussion_bookmarks')
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['doubt', 'user'], name='learning_discussion_bookmark_once')]
+
+
+class DiscussionReport(models.Model):
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Pending review'
+        RESOLVED = 'resolved', 'Resolved'
+        DISMISSED = 'dismissed', 'Dismissed'
+
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='reports')
+    reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='discussion_reports')
+    reason = models.CharField(max_length=32)
+    details = models.CharField(max_length=1000, blank=True)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.PENDING, db_index=True)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['doubt', 'reporter'], name='learning_discussion_report_once')]
+        indexes = [models.Index(fields=['status', '-created_at'], name='learning_dreport_queue')]
+        permissions = [('moderate_discussionreport', 'Can moderate learner discussion reports')]
+
+
+def discussion_attachment_path(instance, filename):
+    suffix = Path(filename).suffix.lower()
+    return f'learning-discussions/{uuid.uuid4().hex}{suffix}'
+
+
+class DiscussionAttachment(models.Model):
+    message = models.ForeignKey(DoubtMessage, on_delete=models.CASCADE, related_name='attachments', null=True, blank=True)
+    announcement = models.ForeignKey('LearningAnnouncement', on_delete=models.CASCADE, related_name='attachments', null=True, blank=True)
+    uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
+    file = models.FileField(storage=ReferenceStorage(), upload_to=discussion_attachment_path, max_length=240)
+    original_filename = models.CharField(max_length=255)
+    file_size = models.PositiveBigIntegerField()
+    content_type = models.CharField(max_length=100)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        constraints = [models.CheckConstraint(
+            condition=(models.Q(message__isnull=False, announcement__isnull=True) |
+                       models.Q(message__isnull=True, announcement__isnull=False)),
+            name='learning_discussion_attachment_owner',
+        )]
+
+
+class LearningAnnouncement(models.Model):
+    class Audience(models.TextChoices):
+        ALL = 'all', 'All students'
+        COURSE = 'course', 'Course'
+        BATCH = 'batch', 'Batch'
+
+    title = models.CharField(max_length=180)
+    body = models.TextField(max_length=12000)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='learning_announcements')
+    audience = models.CharField(max_length=8, choices=Audience.choices, default=Audience.ALL)
+    course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, null=True, blank=True, related_name='announcements')
+    batch = models.ForeignKey('batches.Batch', on_delete=models.PROTECT, null=True, blank=True, related_name='learning_announcements')
+    published_at = models.DateTimeField(null=True, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    is_pinned = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-is_pinned', '-published_at', '-pk']
+        permissions = [('manage_learningannouncement', 'Can create and manage learning announcements')]
+        constraints = [models.CheckConstraint(
+            condition=(models.Q(audience='all', course__isnull=True, batch__isnull=True) |
+                       models.Q(audience='course', course__isnull=False, batch__isnull=True) |
+                       models.Q(audience='batch', course__isnull=True, batch__isnull=False)),
+            name='learning_announcement_audience_target',
+        )]
+        indexes = [models.Index(fields=['published_at', 'expires_at'], name='learning_announce_live')]
+
+    def clean(self):
+        if self.expires_at and self.published_at and self.expires_at <= self.published_at:
+            raise ValidationError({'expires_at': 'Expiry must be after publishing.'})
+
+
+class AnnouncementRead(models.Model):
+    announcement = models.ForeignKey(LearningAnnouncement, on_delete=models.CASCADE, related_name='reads')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='announcement_reads')
+    read_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['announcement', 'user'], name='learning_announcement_read_once')]
+        indexes = [models.Index(fields=['user', 'read_at'], name='learning_announce_user_read')]
+
+
 class LearningNotification(models.Model):
     """An in-app notification for the LMS web doubt workflow."""
     class Kind(models.TextChoices):
         NEW_DOUBT = 'new_doubt', 'New student doubt'
         EDUCATOR_REPLY = 'educator_reply', 'Educator replied'
         STUDENT_FOLLOW_UP = 'student_follow_up', 'Student follow-up'
+        MENTION = 'mention', 'Mentioned in discussion'
+        ACCEPTED_ANSWER = 'accepted_answer', 'Answer accepted'
+        NEW_ANNOUNCEMENT = 'new_announcement', 'New announcement'
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='learning_notifications')
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
-    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='notifications')
-    message = models.ForeignKey(DoubtMessage, on_delete=models.CASCADE, related_name='notifications')
-    kind = models.CharField(max_length=24, choices=Kind.choices)
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='notifications', null=True, blank=True)
+    message = models.ForeignKey(DoubtMessage, on_delete=models.CASCADE, related_name='notifications', null=True, blank=True)
+    announcement = models.ForeignKey(LearningAnnouncement, on_delete=models.CASCADE, null=True, blank=True, related_name='notifications')
+    kind = models.CharField(max_length=32, choices=Kind.choices)
     created_at = models.DateTimeField(default=timezone.now, editable=False)
     read_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['-created_at', '-pk']
-        constraints = [models.UniqueConstraint(fields=['recipient', 'message'], name='learning_doubt_notice_once')]
+        constraints = [
+            models.UniqueConstraint(fields=['recipient', 'message', 'kind'], condition=models.Q(message__isnull=False), name='learning_doubt_notice_kind_once'),
+            models.UniqueConstraint(fields=['recipient', 'announcement'], condition=models.Q(announcement__isnull=False), name='learning_announce_notice_once'),
+            models.CheckConstraint(
+                condition=(models.Q(announcement__isnull=False, doubt__isnull=True, message__isnull=True) |
+                           models.Q(announcement__isnull=True, doubt__isnull=False, message__isnull=False)),
+                name='learning_notification_target',
+            ),
+        ]
         indexes = [models.Index(fields=['recipient', '-created_at'], name='learning_dnotice_inbox')]
 
 

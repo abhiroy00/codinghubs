@@ -10,7 +10,7 @@ vi.mock('../../../lms/src/portal-data', () => ({
   usePortalData: () => ({ data: portalData.value, loading: false, error: false, retry: vi.fn() }),
 }))
 
-vi.mock('../../../lms/src/Dashboard', () => ({ plural: (count: number, label: string) => `${count} ${label}${count === 1 ? '' : 's'}`, RecentActivity: () => null }))
+vi.mock('../../../lms/src/Dashboard', () => ({ plural: (count: number, label: string) => `${count} ${label}${count === 1 ? '' : 's'}` }))
 vi.mock('../../../lms/src/DashboardHome', () => ({ enrollmentProgress: (entry: Enrollment) => {
   const total = (entry.progress?.published_lessons ?? 0) + (entry.video_series?.published_videos ?? 0)
   const done = (entry.progress?.completed_lessons ?? 0) + (entry.video_series?.completed_videos ?? 0)
@@ -36,7 +36,7 @@ function enrollment(overrides: Partial<Enrollment> = {}): Enrollment {
 
 function renderMyLearning() {
   return render(<MemoryRouter initialEntries={['/lms/my-learning']}>
-    <MyLearning dashboard={{ data: undefined } as never} />
+    <MyLearning />
   </MemoryRouter>)
 }
 
@@ -49,13 +49,14 @@ describe('My courses', () => {
     ] }
   })
 
-  it('shows course artwork, real completion totals, and recent learning activity', () => {
-    renderMyLearning()
+  it('shows each enrolled course once with artwork, progress, and activity details', () => {
+    const {container}=renderMyLearning()
     expect(screen.getAllByRole('heading', { name: 'Python for Engineers' }).length).toBeGreaterThan(0)
     expect(screen.getByText('2 of 8 lessons complete')).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Recently accessed' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Recently accessed' })).toBeNull()
+    expect(container.querySelectorAll('.lp-my-course')).toHaveLength(3)
     expect(screen.getAllByText(/Last activity/)).toHaveLength(2)
-    expect(screen.getAllByRole('link', { name: 'Continue learning' }).some(link => link.getAttribute('href') === '/lms/learn/python-engineers/python-intro/')).toBe(true)
+    expect(screen.getAllByRole('link', { name: 'Continue' }).some(link => link.getAttribute('href') === '/lms/learn/python-engineers/python-intro/')).toBe(true)
   })
 
   it('searches course names and filters by their backend-derived status', () => {

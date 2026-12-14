@@ -6,7 +6,11 @@ from .mentor import LessonMentorView
 from .banners import LearningBannerView
 from .doubts import (DiscussionsView, DoubtDetailView, DoubtMessageDetailView, DoubtMessagePinView,
                      DoubtMessageVoteView, DoubtNotificationListView, DoubtReviewQueueView,
-                     DoubtThreadMessagesView, LessonDoubtsView)
+                     DoubtThreadMessagesView, LessonDoubtsView, DiscussionOptionsView,
+                     DiscussionFollowView, DiscussionBookmarkView, DiscussionReportView,
+                     DoubtMessageAcceptView, DiscussionAttachmentDownloadView, DiscussionReportReviewView)
+from .announcements import (AnnouncementView, AnnouncementDetailView, AnnouncementManagementSummaryView,
+                           AnnouncementOptionsView)
 from .video_series import PublicVideoSeriesView, VideoProgressView, VideoSeriesView
 from .video_workspace import (VideoBookmarkCollectionView, VideoBookmarkDetailView, VideoBookmarksView,
                               VideoCourseResourcesView, VideoNoteCollectionView, VideoNoteDetailView, VideoNotesView)
@@ -22,7 +26,18 @@ router.register('research/claims', ClaimViewSet)
 urlpatterns = [
     path('banners/', LearningBannerView.as_view(), name='learning-banners'),
     path('doubts/review/', DoubtReviewQueueView.as_view(), name='lesson-doubt-review'),
+    path('doubts/reports/', DiscussionReportReviewView.as_view(), name='learning-discussion-reports'),
+    path('doubts/reports/<int:pk>/', DiscussionReportReviewView.as_view(), name='learning-discussion-report-review'),
     path('discussions/', DiscussionsView.as_view(), name='learning-discussions'),
+    path('discussion-options/', DiscussionOptionsView.as_view(), name='learning-discussion-options'),
+    path('discussions/<uuid:pk>/follow/', DiscussionFollowView.as_view(), name='learning-discussion-follow'),
+    path('discussions/<uuid:pk>/bookmark/', DiscussionBookmarkView.as_view(), name='learning-discussion-bookmark'),
+    path('discussions/<uuid:pk>/report/', DiscussionReportView.as_view(), name='learning-discussion-report'),
+    path('announcements/', AnnouncementView.as_view(), name='learning-announcements'),
+    path('announcements/options/', AnnouncementOptionsView.as_view(), name='learning-announcement-options'),
+    path('announcements/summary/', AnnouncementManagementSummaryView.as_view(), name='learning-announcement-summary'),
+    path('announcements/<int:pk>/', AnnouncementDetailView.as_view(), name='learning-announcement-detail'),
+    path('discussion-attachments/<int:pk>/download/', DiscussionAttachmentDownloadView.as_view(), name='learning-discussion-attachment'),
     path('doubt-notifications/', DoubtNotificationListView.as_view(), name='learning-doubt-notifications'),
     path('doubt-notifications/<int:notification_id>/read/', DoubtNotificationListView.as_view(), name='learning-doubt-notification-read'),
     path('doubts/<uuid:pk>/messages/', DoubtThreadMessagesView.as_view(), name='lesson-doubt-messages'),
@@ -30,6 +45,7 @@ urlpatterns = [
     path('doubt-messages/<int:pk>/', DoubtMessageDetailView.as_view(), name='lesson-doubt-message-detail'),
     path('doubt-messages/<int:pk>/pin/', DoubtMessagePinView.as_view(), name='lesson-doubt-message-pin'),
     path('doubt-messages/<int:pk>/vote/', DoubtMessageVoteView.as_view(), name='lesson-doubt-message-vote'),
+    path('doubt-messages/<int:pk>/accept/', DoubtMessageAcceptView.as_view(), name='lesson-doubt-message-accept'),
     path('concepts/<slug:slug>/doubts/', LessonDoubtsView.as_view(), name='lesson-doubts'),
     path('concepts/<slug:slug>/resources/', LessonResourceListView.as_view(), name='lesson-resources'),
     path('concepts/<slug:slug>/resources/<int:pk>/download/', LessonResourceDownloadView.as_view(), name='lesson-resource-download'),

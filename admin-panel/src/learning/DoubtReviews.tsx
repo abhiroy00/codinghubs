@@ -5,7 +5,7 @@ import './learning-admin.css'
 
 type Doubt = {
   id: string; concept: string; title: string; question_title: string; question: string
-  visibility: 'private' | 'public'; status: 'open' | 'answered'; created_at: string
+  visibility: 'private' | 'public'; status: string; created_at: string
   reply_version: number; course?: { slug: string; title: string } | null; learner: string
   replies?: { version: number; answer: string; reviewer: string | null; created_at: string }[]
 }
@@ -13,6 +13,7 @@ type Message = {
   id: number; kind: string; body: string; author_name: string | null; author_role: string
   created_at: string; is_pinned: boolean; helpful_count: number; can_edit: boolean; can_pin: boolean
 }
+type Report = {id:number;doubt_id:string;title:string;reporter:string;reason:string;details:string;status:string;created_at:string}
 
 function errorText(error: unknown) {
   const data = (error as { response?: { data?: unknown } })?.response?.data
@@ -27,6 +28,8 @@ function errorText(error: unknown) {
 export function DoubtReviewQueue() {
   const [params, setParams] = useSearchParams()
   const [rows, setRows] = useState<Doubt[]>([])
+  const [summary,setSummary]=useState<{total:number;pending:number;unanswered:number;resolved:number;active:number;reported:number;educator_replies:number}>()
+  const [reports,setReports]=useState<Report[]>([])
   const [selected, setSelected] = useState<Doubt | null>(null)
   const [messages, setMessages] = useState<Message[]>([])
   const [query, setQuery] = useState('')
@@ -45,14 +48,16 @@ export function DoubtReviewQueue() {
   const loadQueue = useCallback(async () => {
     setLoading(true); setError('')
     try {
-      const { data } = await learningApi.get<Paged<Doubt>>('/learning/doubts/review/', { q: query, status, course, lesson, page })
+      const { data } = await learningApi.get<Paged<Doubt> & {summary?:typeof summary}>('/learning/doubts/review/', { q: query, status, course, lesson, page })
       setRows(data.results)
+      if(data.summary)setSummary(data.summary)
       const requested = data.results.find(row => row.id === requestedId)
       setSelected(current => current ? data.results.find(row => row.id === current.id) || requested || null : requested || data.results[0] || null)
     } catch (cause) { setError(errorText(cause)) } finally { setLoading(false) }
   }, [course, lesson, page, query, requestedId, status])
 
   useEffect(() => { void loadQueue() }, [loadQueue])
+  useEffect(()=>{learningApi.get<Paged<Report>>('/learning/doubts/reports/').then(({data})=>setReports(data.results)).catch(()=>undefined)},[rows.length])
   useEffect(() => {
     if (!selected) { setMessages([]); return }
     let active = true
@@ -99,13 +104,21 @@ export function DoubtReviewQueue() {
     } catch (cause) { setError(errorText(cause)) } finally { setBusy(false) }
   }
 
+  async function reviewReport(report:Report,status:'resolved'|'dismissed'){
+    try{await learningApi.patch(`/learning/doubts/reports/${report.id}/`,{status});setReports(current=>current.filter(item=>item.id!==report.id));await loadQueue()}
+    catch(cause){setError(errorText(cause))}
+  }
+  async function toggleClosed(){if(!selected)return;try{await learningApi.patch(`/learning/doubts/${selected.id}/`,{is_closed:selected.status!=='closed'});await loadQueue()}catch(cause){setError(errorText(cause))}}
+
   return <div className="la-workspace la-doubt-admin">
     <h1>Doubt discussions</h1>
     <p>Review community questions and reply as an educator. Signed-in learners can join the same discussion.</p>
+    {summary&&<div className="la-doubt-summary">{[['Total discussions',summary.total],['Pending questions',summary.pending],['Unanswered',summary.unanswered],['Resolved',summary.resolved],['Active this week',summary.active],['Reported posts',summary.reported],['Educator replies',summary.educator_replies]].map(([label,value])=><article key={label}><span>{label}</span><strong>{value}</strong></article>)}</div>}
     {error && <p className="ad-error" role="alert">{error}</p>}
+    {reports.length>0&&<section className="la-report-queue"><h2>Reported discussions</h2>{reports.map(report=><article key={report.id}><div><strong>{report.title}</strong><p>{report.reason} · {report.reporter} · {report.details}</p></div><div><button className="ad-btn" type="button" onClick={()=>void reviewReport(report,'dismissed')}>Dismiss</button><button className="ad-btn ad-btn-primary" type="button" onClick={()=>void reviewReport(report,'resolved')}>Resolve</button></div></article>)}</section>}
     <div className="la-filters">
       <label>Search<input className="ad-input" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} placeholder="Question, lesson or reply" /></label>
-      <label>Status<select className="ad-input" value={status} onChange={event => { setStatus(event.target.value); setPage(1) }}><option value="">All statuses</option><option value="open">Needs an educator reply</option><option value="answered">Answered</option></select></label>
+      <label>Status<select className="ad-input" value={status} onChange={event => { setStatus(event.target.value); setPage(1) }}><option value="">All statuses</option><option value="unanswered">Unanswered</option><option value="open">Needs a reply</option><option value="answered">Answered</option><option value="solved">Solved</option><option value="closed">Closed</option></select></label>
       <label>Course slug<input className="ad-input" value={course} onChange={event => { setCourse(event.target.value); setPage(1) }} /></label>
       <label>Lesson slug<input className="ad-input" value={lesson} onChange={event => { setLesson(event.target.value); setPage(1) }} /></label>
     </div>
@@ -119,7 +132,7 @@ export function DoubtReviewQueue() {
         <nav className="la-actions" aria-label="Doubt queue pages"><button type="button" className="ad-btn" disabled={page <= 1 || loading} onClick={() => setPage(value => value - 1)}>Previous</button><span>Page {page}</span><button type="button" className="ad-btn" disabled={rows.length < 25 || loading} onClick={() => setPage(value => value + 1)}>Next</button></nav>
       </section>
       <section className="la-doubt-thread" aria-label="Selected discussion">
-        {selected ? <><p className="ad-hint">{selected.learner} · {selected.course?.title || selected.concept} / {selected.title}</p><h2>{selected.question_title || selected.title}</h2><p className="la-doubt-question">{selected.question}</p>
+        {selected ? <><p className="ad-hint">{selected.learner} · {selected.course?.title || selected.concept} / {selected.title}</p><h2>{selected.question_title || selected.title}</h2><p className="la-doubt-question">{selected.question}</p><button type="button" className="ad-btn" onClick={()=>void toggleClosed()}>{selected.status==='closed'?'Reopen discussion':'Close discussion'}</button>
           <div className="la-doubt-messages">{messages.map(message => <article className={message.author_role === 'educator' ? 'is-educator' : ''} key={message.id}>
             <header><strong>{message.author_name || (message.author_role === 'educator' ? 'Educator' : 'Learner')}</strong><time>{new Date(message.created_at).toLocaleString()}</time>{message.is_pinned && <em>Pinned answer</em>}</header>
             {editingMessage === message.id ? <div className="la-doubt-edit"><label>Edit educator answer<textarea className="ad-input" rows={4} minLength={10} maxLength={4000} value={editBody} onChange={event => setEditBody(event.target.value)} /></label><button type="button" className="ad-btn ad-btn-primary" disabled={busy} onClick={() => void saveEdit(message)}>Save revision</button><button type="button" className="ad-btn" onClick={() => setEditingMessage(null)}>Cancel</button></div> : <p>{message.body}</p>}
