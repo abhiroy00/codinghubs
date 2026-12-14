@@ -451,8 +451,7 @@ class DiscussionsView(PrivateLearningView):
         courses = LearningCourse.objects.filter(commerce_course_id__in=enrolled_course_ids, is_archived=False)
         rows = LessonDoubt.objects.filter(
             Q(concept__in=concepts) & Q(user=request.user) |
-            Q(concept__in=concepts, visibility=LessonDoubt.Visibility.PUBLIC,
-              course__commerce_course_id__in=enrolled_course_ids) |
+            Q(concept__in=concepts, visibility=LessonDoubt.Visibility.PUBLIC) |
             Q(course__in=courses, visibility=LessonDoubt.Visibility.PUBLIC) |
             Q(course__isnull=True, concept__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),
         ).select_related('course', 'concept__chapter__module__course', 'answered_by', 'user').distinct()
@@ -507,7 +506,8 @@ class DiscussionsView(PrivateLearningView):
                     concept_version=concept.version if concept else 1,
                     lesson_title=concept.published.get('title', concept.title) if concept else (course.title if course else 'Community discussion'),
                     request_key=values['request_key'], question=values['question'], title=title,
-                    visibility=LessonDoubt.Visibility.PUBLIC,
+                    visibility=(LessonDoubt.Visibility.PUBLIC if kind == LessonDoubt.Kind.COMMUNITY
+                                else LessonDoubt.Visibility.PRIVATE),
                 )
         except IntegrityError:
             return Response({'detail': 'Another question was saved. Refresh your discussions before retrying.'}, status=409)
@@ -909,7 +909,7 @@ class DoubtNotificationListView(PrivateLearningView):
         else:
             discussions = LessonDoubt.objects.filter(user=user).filter(
                 Q(concept__in=Concept.objects.filter(accessible_concepts(user), version__gt=0)) |
-                Q(course__in=accessible_courses(user)) |
+                accessible_courses(user, 'course__') |
                 Q(concept__isnull=True, course__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),
             )
             announcements = student_visible_rows(user)
