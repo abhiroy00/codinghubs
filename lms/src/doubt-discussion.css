@@ -34,7 +34,7 @@
 .lp-community-filter-drawer > label:not(.lp-filter-check) { display: grid; gap: 5px; color: #475467; font-size: .76rem; font-weight: 500; }
 .lp-community-filter-drawer select { width: 100%; }
 .lp-community-filter-drawer .lp-filter-check { display: flex; align-items: center; gap: 8px; min-height: 38px; color: #475467; font-size: .79rem; }
-.lp-filter-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--learn-action); }
+.lp-community-filter-drawer .lp-filter-check input[type="checkbox"] { flex: 0 0 16px; width: 16px; min-width: 16px; height: 16px; min-height: 16px; margin: 0; padding: 0; border-radius: 3px; accent-color: var(--learn-action); }
 .lp-community-feed { display: grid; gap: 12px; min-width: 0; }
 .lp-community-post { display: grid; gap: 12px; min-width: 0; padding: clamp(16px, 2.5vw, 22px); border: 1px solid var(--community-border); border-radius: 15px; background: #fff; box-shadow: 0 4px 14px -12px rgba(20, 38, 71, .32); transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
 .lp-community-post:hover { transform: translateY(-1px); border-color: #d2dcef; box-shadow: var(--learn-shadow-sm); }
