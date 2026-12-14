@@ -474,4 +474,4 @@ $ docker compose down -v
 - Breakers recover on their own through half-open trials.
 - Measure every reliability change under load. Intuition is not enough.
 
-**Next module:** Module 8 covers infrastructure and security — virtual machines and containers, OAuth 2.0 and OpenID Connect, single sign-on, TLS and mTLS, geospatial indexing, and securing service-to-service communication.
+**Next module:** Module 8 covers infrastructure and security — [virtual machines and containers](/notes/system-design/vms-and-containers/), OAuth 2.0 and OpenID Connect, single sign-on, TLS and mTLS, geospatial indexing, and securing service-to-service communication.

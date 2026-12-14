@@ -303,7 +303,49 @@
         "slug": "lab-rate-limiter-circuit-breaker",
         "title": "Lab: Rate Limiter and Circuit Breaker",
         "description": "Build a Redis token-bucket rate limiter with an atomic Lua script and HTTP 429 responses, then make a slow pricing dependency take down an unrelated endpoint — and fix it step by step with timeouts, a circuit breaker and a cached fallback, measuring each stage under load.",
-        "wordCount": 2302
+        "wordCount": 2303
+      },
+      {
+        "slug": "vms-and-containers",
+        "title": "Virtual Machines and Containers",
+        "description": "How applications are packaged and isolated — bare metal, hypervisors and virtual machines, containers with namespaces and cgroups, images and layers, Dockerfiles done well, registries, orchestration with Kubernetes, serverless, security and isolation trade-offs, and how to choose for a given system.",
+        "wordCount": 2090
+      },
+      {
+        "slug": "oauth2-and-openid-connect",
+        "title": "OAuth 2.0 and OpenID Connect",
+        "description": "Delegated authorisation and login explained clearly — the roles in OAuth 2.0, the authorization code flow with PKCE step by step, client credentials and device flows, access, refresh and ID tokens, JWT structure and validation, scopes, OpenID Connect for identity, token storage in browsers and mobile apps, and the security mistakes to avoid.",
+        "wordCount": 2119
+      },
+      {
+        "slug": "single-sign-on",
+        "title": "Single Sign-On",
+        "description": "How one login gives access to many applications — identity providers and service providers, the SSO session, OIDC-based and SAML-based SSO step by step, social login, enterprise and college SSO, just-in-time provisioning and SCIM, single logout, multi-factor authentication, and the risks of putting all access behind one door.",
+        "wordCount": 1682
+      },
+      {
+        "slug": "ssl-tls-mtls",
+        "title": "SSL, TLS and mTLS",
+        "description": "How encryption in transit works — the goals of TLS, symmetric and asymmetric cryptography, certificates and the chain of trust, the TLS 1.3 handshake step by step, forward secrecy, Let's Encrypt and certificate automation, TLS termination choices, HSTS, mutual TLS for service identity, and common misconfigurations.",
+        "wordCount": 1848
+      },
+      {
+        "slug": "geohashing-and-quadtrees",
+        "title": "Geohashing and Quadtrees",
+        "description": "How systems answer \"what is near me?\" at scale — why ordinary indexes fail for 2-D location, distance with the haversine formula, geohash encoding with code, prefix searches and the neighbour problem, quadtrees with a working implementation, Google S2 and Uber H3, Redis GEO and PostGIS, and designing nearby search for ride-hailing and delivery.",
+        "wordCount": 2351
+      },
+      {
+        "slug": "service-to-service-security",
+        "title": "Service-to-Service Security",
+        "description": "Securing the calls between your own services — zero trust instead of a trusted network, workload identity with mTLS and SPIFFE, service tokens with OAuth client credentials, propagating user identity safely, token exchange, authorisation policies, secrets management, network policies, and audit logging.",
+        "wordCount": 2002
+      },
+      {
+        "slug": "lab-oauth-and-mtls",
+        "title": "Lab: OAuth 2.0 with PKCE and Mutual TLS",
+        "description": "Run Keycloak as an identity provider, log in with the authorization code flow and PKCE from a script, protect a FastAPI resource server with full JWT validation, use client credentials for a service, try tampered tokens and missing verifiers, then build your own certificate authority and secure a service with mutual TLS and identity-based authorisation.",
+        "wordCount": 2651
       }
     ],
     "sections": [
@@ -333,6 +375,10 @@
       },
       {
         "title": "Reliability & Resilience",
+        "count": 7
+      },
+      {
+        "title": "Infrastructure, Security & Geo",
         "count": 7
       }
     ]
