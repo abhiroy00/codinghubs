@@ -9,14 +9,21 @@ User = get_user_model()
 
 class UserSerializer(serializers.ModelSerializer):
     has_password = serializers.SerializerMethodField()
+    can_review_doubts = serializers.SerializerMethodField()
 
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'phone', 'first_name', 'last_name', 'date_joined', 'avatar_url', 'has_password')
+        fields = ('id', 'username', 'email', 'phone', 'first_name', 'last_name', 'date_joined', 'avatar_url', 'has_password', 'can_review_doubts')
         read_only_fields = fields
 
     def get_has_password(self, user):
         return user.has_usable_password()
+
+    def get_can_review_doubts(self, user):
+        from .roles import is_educator
+        return is_educator(user) or (user.is_active and user.is_staff and (
+            user.has_perm('learning.answer_lessondoubt') or user.has_perm('learning.view_lessondoubt')
+        ))
 
 
 PHONE_RE = re.compile(r'^\+?[0-9][0-9 ()-]{6,18}$')

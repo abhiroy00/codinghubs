@@ -14,7 +14,8 @@ from apps.certificates.models import Certificate
 from .access import accessible_concepts, accessible_courses
 from .activity import streaks
 from .assessments import passed_assignments
-from .models import AssignmentSubmission, Concept, LearningDay, Progress, QuizAttempt, VideoCourseCompletion, VideoProgress
+from .models import (AssignmentSubmission, Concept, LearningDay, LearningNotification, Progress, QuizAttempt,
+                     VideoCourseCompletion, VideoProgress)
 from .views import PrivateLearningView
 
 CLASS_WINDOW_DAYS = 14
@@ -111,5 +112,6 @@ class DashboardView(PrivateLearningView):
             'upcoming_classes': [session_payload(session, now, include_link=False) for session in sessions],
             'recent_activity': recent_activity(user),
             'certificates': Certificate.objects.filter(user=user, status=Certificate.VALID).count(),
-            'unread_notifications': ClassNotification.objects.filter(user=user, read_at__isnull=True).count(),
+            'unread_notifications': (ClassNotification.objects.filter(user=user, read_at__isnull=True).count()
+                                     + LearningNotification.objects.filter(recipient=user, read_at__isnull=True).count()),
         })

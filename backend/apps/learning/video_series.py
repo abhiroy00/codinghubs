@@ -170,16 +170,23 @@ class VideoProgressView(PrivateLearningView):
             now = timezone.now()
             gap = max(0, min((now - row.reported_at).total_seconds(), MAX_GAP)) if row.reported_at else 0
             position = min(int(data.validated_data['position']), video.duration_seconds)
-            watched_before = row.watched_seconds
+            position_before = row.last_position
+            was_completed = row.completed_at is not None
+            accepted = False
             if position <= row.watched_seconds + gap * MAX_RATE + GRACE:
                 row.watched_seconds = max(row.watched_seconds, position)
                 row.last_position = position
+                accepted = True
             row.reported_at = now
             if not row.completed_at and row.watched_seconds >= video.duration_seconds * COMPLETE_RATIO:
                 row.completed_at = now
             row.save(update_fields=['watched_seconds', 'last_position', 'reported_at', 'completed_at'])
-            if row.watched_seconds > watched_before:
-                record_learning(request.user)
+            # Count elapsed playback time only when an accepted sample advances the playhead.
+            # `watched_seconds` is content position and would overstate time spent at 2x speed.
+            study_delta = int(gap) if accepted and position > position_before else 0
+            completion_delta = int(not was_completed and row.completed_at is not None)
+            if study_delta or completion_delta:
+                record_learning(request.user, study_seconds=study_delta, lessons_completed=completion_delta)
             if row.completed_at:
                 issue_completion_certificate(request.user, video.course)
         return Response(series_state(request.user, video.course))

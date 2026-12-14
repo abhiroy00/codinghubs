@@ -1,5 +1,6 @@
 from copy import deepcopy
 import uuid
+from pathlib import Path
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
@@ -151,6 +152,40 @@ class Concept(models.Model):
         if not changed:
             raise EditConflict('This lesson changed. Reload before publishing.')
         Revision.objects.create(concept=current, version=current.version, snapshot=snapshot, reviewer=reviewer)
+
+
+def lesson_resource_path(instance, filename):
+    suffix = Path(filename).suffix.lower()
+    return f'learning-resources/{uuid.uuid4().hex}{suffix}'
+
+
+class LessonResource(models.Model):
+    """Private downloadable material attached to a reviewed lesson."""
+    ALLOWED_EXTENSIONS = {'.pdf', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.csv', '.txt', '.md', '.json', '.zip', '.ipynb'}
+    MAX_SIZE = 25 * 1024 * 1024
+
+    concept = models.ForeignKey(Concept, on_delete=models.CASCADE, related_name='resources')
+    title = models.CharField(max_length=180)
+    file = models.FileField(storage=ReferenceStorage(), upload_to=lesson_resource_path)
+    original_filename = models.CharField(max_length=255)
+    file_size = models.PositiveBigIntegerField(default=0)
+    is_published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering = ['title', 'pk']
+
+    def clean(self):
+        super().clean()
+        name = self.original_filename or getattr(self.file, 'name', '')
+        if Path(name).suffix.lower() not in self.ALLOWED_EXTENSIONS:
+            raise ValidationError({'file': 'Use a PDF, Office document, CSV, text, JSON, notebook or ZIP resource.'})
+        size = getattr(self.file, 'size', self.file_size)
+        if size > self.MAX_SIZE:
+            raise ValidationError({'file': 'Lesson resources must be 25 MB or smaller.'})
+
+    def __str__(self):
+        return f'{self.concept.title}: {self.title}'
 
 
 class Revision(models.Model):
@@ -431,6 +466,8 @@ class LearningDay(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='learning_days')
     day = models.DateField()
     actions = models.PositiveIntegerField(default=1)
+    study_seconds = models.PositiveIntegerField(default=0)
+    lessons_completed = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
         ordering = ['-day']
@@ -439,11 +476,17 @@ class LearningDay(models.Model):
 
 class LessonDoubt(models.Model):
     """A private learner question tied to the published lesson they actually studied."""
+    class Visibility(models.TextChoices):
+        PRIVATE = 'private', 'Private'
+        PUBLIC = 'public', 'Public discussion'
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='lesson_doubts')
-    concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts')
+    concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts', null=True, blank=True)
     concept_version = models.PositiveIntegerField()
     lesson_title = models.CharField(max_length=180)
+    title = models.CharField(max_length=180, blank=True)
+    visibility = models.CharField(max_length=8, choices=Visibility.choices, default=Visibility.PRIVATE)
     request_key = models.UUIDField()
     question = models.TextField(max_length=2000)
     created_at = models.DateTimeField(default=timezone.now, editable=False)
@@ -472,6 +515,7 @@ class LessonDoubt(models.Model):
 class DoubtReply(models.Model):
     """Append-only answer revisions; an edit never erases earlier educator guidance."""
     doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='replies')
+    message = models.ForeignKey('DoubtMessage', null=True, blank=True, on_delete=models.SET_NULL, related_name='revisions')
     version = models.PositiveIntegerField()
     answer = models.TextField(max_length=4000)
     reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
@@ -483,6 +527,60 @@ class DoubtReply(models.Model):
             models.UniqueConstraint(fields=['doubt', 'version'], name='learning_doubt_reply_version'),
             models.CheckConstraint(condition=models.Q(version__gte=1), name='learning_doubt_reply_positive'),
         ]
+
+
+class DoubtMessage(models.Model):
+    """Chronological student and educator messages within a private or public lesson doubt."""
+    class Kind(models.TextChoices):
+        QUESTION = 'question', 'Student question'
+        EDUCATOR_REPLY = 'educator_reply', 'Educator reply'
+        FOLLOW_UP = 'follow_up', 'Student follow-up'
+        EDUCATOR_RESPONSE = 'educator_response', 'Educator response'
+
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='messages')
+    # Nullable for migrated legacy answers whose original author was not recorded.
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='doubt_messages')
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    body = models.TextField(max_length=4000)
+    is_pinned = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['created_at', 'pk']
+        indexes = [models.Index(fields=['doubt', 'created_at', 'id'], name='learning_dmsg_thread_time')]
+
+
+class DoubtMessageVote(models.Model):
+    """One helpful vote per learner per visible educator message."""
+    message = models.ForeignKey(DoubtMessage, on_delete=models.CASCADE, related_name='votes')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='doubt_message_votes')
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['message', 'user'], name='learning_doubt_vote_once')]
+        indexes = [models.Index(fields=['user', 'created_at'], name='learning_dvote_user_time')]
+
+
+class LearningNotification(models.Model):
+    """An in-app notification for the LMS web doubt workflow."""
+    class Kind(models.TextChoices):
+        NEW_DOUBT = 'new_doubt', 'New student doubt'
+        EDUCATOR_REPLY = 'educator_reply', 'Educator replied'
+        STUDENT_FOLLOW_UP = 'student_follow_up', 'Student follow-up'
+
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='learning_notifications')
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
+    doubt = models.ForeignKey(LessonDoubt, on_delete=models.CASCADE, related_name='notifications')
+    message = models.ForeignKey(DoubtMessage, on_delete=models.CASCADE, related_name='notifications')
+    kind = models.CharField(max_length=24, choices=Kind.choices)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at', '-pk']
+        constraints = [models.UniqueConstraint(fields=['recipient', 'message'], name='learning_doubt_notice_once')]
+        indexes = [models.Index(fields=['recipient', '-created_at'], name='learning_dnotice_inbox')]
 
 
 LEARNING_BANNER_DESTINATIONS = ('catalog', 'practice', 'my_learning', 'projects', 'certificates', 'course')

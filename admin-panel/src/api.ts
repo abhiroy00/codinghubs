@@ -95,6 +95,13 @@ export const workspaceApi = {
   put: <T>(url: string, data: unknown) => adminApi.put<T>(url, data, { baseURL: workspaceBase }),
 }
 
+// Learning API routes use the same staff/educator bearer token as the admin panel.
+export const learningApi = {
+  get: <T>(url: string, params?: Record<string, string | number>) => adminApi.get<T>(url, { baseURL: BASE, params }),
+  post: <T>(url: string, data: unknown) => adminApi.post<T>(url, data, { baseURL: BASE }),
+  patch: <T>(url: string, data: unknown) => adminApi.patch<T>(url, data, { baseURL: BASE }),
+}
+
 export interface Paged<T> {
   count: number
   next: string | null
