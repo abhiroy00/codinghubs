@@ -107,6 +107,7 @@ const FENCE_LANGUAGES: Record<string, [CodeLanguage, string]> = {
   bash: ['bash', 'Shell'], sh: ['bash', 'Shell'], shell: ['bash', 'Shell'], html: ['html', 'HTML'], css: ['css', 'CSS'],
   json: ['diagram', 'JSON'], yaml: ['diagram', 'YAML'], nginx: ['diagram', 'Nginx'], dockerfile: ['diagram', 'Dockerfile'],
   http: ['diagram', 'HTTP'], ini: ['diagram', 'Config'], toml: ['diagram', 'TOML'], go: ['diagram', 'Go'], java: ['diagram', 'Java'],
+  graphql: ['diagram', 'GraphQL'], protobuf: ['diagram', 'Protobuf'],
 }
 
 const RESERVED_IDS = new Set(['main', 'root', 'topics', 'notebooks', 'nt-title'])

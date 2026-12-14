@@ -638,4 +638,4 @@ $ docker compose down -v
 - A broker lets producers keep working while consumers are down, and consumer lag tells you how far behind they are.
 - Dead-letter queues stop one bad event from blocking all the others.
 
-**Next module:** Module 6 goes deeper into the plumbing used here — message brokers, queues, publish–subscribe, API gateways, REST, GraphQL and gRPC, and real-time connections.
+**Next module:** Module 6 goes deeper into the plumbing used here — [message brokers](/notes/system-design/message-brokers/), queues, publish–subscribe, API gateways, REST, GraphQL and gRPC, and real-time connections.

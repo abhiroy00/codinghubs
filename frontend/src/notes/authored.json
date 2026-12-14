@@ -219,7 +219,49 @@
         "slug": "lab-monolith-to-services",
         "title": "Lab: From Monolith to Services",
         "description": "Extract a notification service from a small enrolment monolith with the strangler fig pattern — measure the cost of a slow call inside a transaction, add a transactional outbox and Redis Streams, build an idempotent consumer with its own database, migrate data, switch routing at an Nginx proxy, and test failures and duplicates.",
-        "wordCount": 2929
+        "wordCount": 2930
+      },
+      {
+        "slug": "message-brokers",
+        "title": "Message Brokers",
+        "description": "What a message broker is and how it works inside — producers, consumers, acknowledgements, persistence, queue-based brokers like RabbitMQ vs log-based brokers like Kafka, partitions and consumer groups, delivery guarantees, back-pressure, and how to choose and operate one.",
+        "wordCount": 2194
+      },
+      {
+        "slug": "message-queues",
+        "title": "Message Queues",
+        "description": "Point-to-point message queues in depth — work queues and competing consumers, visibility timeouts and acknowledgements, retries with backoff, dead-letter queues, delayed and priority jobs, FIFO ordering, background job frameworks like Celery, sizing workers with Little's law, and typical use cases.",
+        "wordCount": 1988
+      },
+      {
+        "slug": "publish-subscribe",
+        "title": "Publish–Subscribe",
+        "description": "The publish–subscribe pattern in depth — topics and subscriptions, fan-out, push vs pull delivery, topic design and filtering, the topic-plus-queue pattern, durable vs ephemeral subscribers, Redis Pub/Sub vs Kafka vs SNS/SQS vs Google Pub/Sub, ordering, slow subscribers and real-world use cases.",
+        "wordCount": 1878
+      },
+      {
+        "slug": "api-gateway",
+        "title": "API Gateway",
+        "description": "The single entry point in front of your services — routing, authentication, rate limiting, request shaping, aggregation and observability; API gateway vs load balancer vs reverse proxy vs service mesh; backends for frontends; high availability; and how to keep business logic out of the gateway.",
+        "wordCount": 1910
+      },
+      {
+        "slug": "rest-graphql-grpc",
+        "title": "REST, GraphQL and gRPC",
+        "description": "The three main API styles compared in depth — REST resources, methods, status codes, pagination, versioning and idempotency; GraphQL schemas, resolvers, the N+1 problem and query limits; gRPC with Protocol Buffers, HTTP/2 and streaming — and how to choose between them for public, mobile and internal APIs.",
+        "wordCount": 2429
+      },
+      {
+        "slug": "long-polling-websockets-sse",
+        "title": "Long Polling, WebSockets and SSE",
+        "description": "How servers push real-time updates to browsers and apps — short polling, long polling, Server-Sent Events and WebSockets compared, how each works on the wire, scaling stateful connections with pub/sub fan-out, reconnection and missed messages, load balancers and proxies, mobile push, and when to use which.",
+        "wordCount": 2120
+      },
+      {
+        "slug": "lab-kafka-websocket-notifications",
+        "title": "Lab: Live Notifications with Kafka and WebSockets",
+        "description": "Build a real-time notification system — a FastAPI producer publishing keyed events to a Kafka-compatible broker (Redpanda), a history consumer group in Redis, two WebSocket gateways behind Nginx fanning out to browsers, reconnect with backoff and replay of missed messages, and experiments with partitions, consumer groups and lag.",
+        "wordCount": 2285
       }
     ],
     "sections": [
@@ -241,6 +283,10 @@
       },
       {
         "title": "Architecture Patterns",
+        "count": 7
+      },
+      {
+        "title": "Messaging & APIs",
         "count": 7
       }
     ]
