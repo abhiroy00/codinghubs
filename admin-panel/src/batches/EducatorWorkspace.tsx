@@ -1,6 +1,7 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AssignmentReviewEditor, AssignmentReviewQueue } from '../learning/AssignmentReviews'
 import { DoubtReviewQueue } from '../learning/DoubtReviews'
+import { Announcements } from '../learning/Announcements'
 import { BatchDirectory, BatchTimetable, SessionRoster } from './BatchWorkspace'
 
 const batchRoot = '/educator/batches'
@@ -14,6 +15,7 @@ export function EducatorWorkspace({ name, onLogout, staff }: { name: string; onL
         <NavLink to={batchRoot}>Batches</NavLink>
         <NavLink to="/educator/reviews">Assignment reviews</NavLink>
         <NavLink to="/educator/doubts">Doubt discussions</NavLink>
+        <NavLink to="/educator/announcements">Announcements</NavLink>
         {staff && <NavLink to="/">Admin panel</NavLink>}
       </nav>
       <button className="ad-btn" onClick={onLogout}>Sign out</button>
@@ -26,6 +28,7 @@ export function EducatorWorkspace({ name, onLogout, staff }: { name: string; onL
         <Route path="educator/reviews" element={<AssignmentReviewQueue educator />} />
         <Route path="educator/reviews/:id" element={<AssignmentReviewEditor educator key={location.pathname} />} />
         <Route path="educator/doubts" element={<DoubtReviewQueue />} />
+        <Route path="educator/announcements" element={<Announcements />} />
         <Route path="*" element={<Navigate replace to={batchRoot} />} />
       </Routes>
     </main>

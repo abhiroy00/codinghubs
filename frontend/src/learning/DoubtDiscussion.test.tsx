@@ -8,23 +8,42 @@ vi.mock('../lib/api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn(
 
 describe('LMS doubt discussions', () => {
   beforeEach(() => {
-    vi.mocked(api.get).mockResolvedValue({ data: { count: 0, results: [], next: null, previous: null } } as never)
-    vi.mocked(api.post).mockResolvedValue({ data: {} } as never)
+    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? [] : { count: 0, results: [], next: null, previous: null } } as never))
+    vi.mocked(api.post).mockResolvedValue({ data: {
+      id:'new-discussion',kind:'community',category:'general',title:'Community discussion',question_title:'Why?',
+      question:'I have a community question with sufficient details.',visibility:'public',status:'open',created_at:new Date().toISOString(),
+      last_activity:new Date().toISOString(),author_name:'Learner',reply_count:0,helpful_count:0,is_following:false,
+      is_bookmarked:false,is_resolved:false,is_pinned:false,answer:'',reply_version:0,can_reply:true,
+    } } as never)
     Object.defineProperty(globalThis, 'crypto', { configurable: true, value: { randomUUID: () => 'request-key' } })
   })
 
   it('submits a general community question without requiring a course or lesson', async () => {
     render(<MemoryRouter initialEntries={['/lms/discussions']}><StudentDiscussions /></MemoryRouter>)
-    expect(screen.getByRole('heading', { name: 'Ask the community' })).toBeTruthy()
-    expect(screen.queryByLabelText('Course')).toBeNull()
-    expect(screen.queryByLabelText('Lesson')).toBeNull()
-    fireEvent.change(screen.getByLabelText('Question title'), { target: { value: 'Why does this return None?' } })
-    fireEvent.change(screen.getByLabelText('Details'), { target: { value: 'I tried returning the value but do not understand this output.' } })
-    expect(screen.queryByLabelText(/Who can see this/)).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Submit question' }))
-    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/learning/discussions/', {
-      request_key: 'request-key', title: 'Why does this return None?',
-      question: 'I tried returning the value but do not understand this output.',
-    }))
+    fireEvent.click(screen.getByRole('button', { name: /Start discussion/ }))
+    expect(screen.getByRole('heading', { name: 'Start a discussion' })).toBeTruthy()
+    expect(screen.queryByLabelText('Enrolled course')).toBeNull()
+    expect(screen.queryByLabelText('Lesson (optional)')).toBeNull()
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Why does this return None?' } })
+    fireEvent.input(screen.getByRole('textbox', { name: 'Details' }), { target: { innerHTML: '<p>I tried returning the value but do not understand this output.</p>' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Post discussion' }))
+    await waitFor(() => expect(api.post).toHaveBeenCalled())
+    const [path, payload] = vi.mocked(api.post).mock.calls.find(([url]) => url === '/learning/discussions/')!
+    expect(path).toBe('/learning/discussions/')
+    expect((payload as FormData).get('request_key')).toBe('request-key')
+    expect((payload as FormData).get('title')).toBe('Why does this return None?')
+    expect((payload as FormData).get('question')).toContain('I tried returning the value')
+    expect((payload as FormData).get('kind')).toBe('community')
+  })
+
+  it('shows official announcements in their tab and marks one as read when opened', async () => {
+    const announcement={id:4,title:'Batch timetable update',body:'<p>Class begins at 10 AM.</p>',author:'Educator',author_role:'educator',audience:'batch',batch:{id:2,name:'Python A'},published_at:new Date().toISOString(),expires_at:null,is_pinned:true,is_read:false,attachments:[]}
+    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? [] : url.includes('/announcements/') ? {count:1,results:[announcement],next:null,previous:null} : { count: 0, results: [], next: null, previous: null } } as never))
+    render(<MemoryRouter initialEntries={['/lms/discussions']}><StudentDiscussions /></MemoryRouter>)
+    fireEvent.click(await screen.findByRole('button', {name:/Announcements/}))
+    const card=await screen.findByRole('button',{name:/Batch timetable update/})
+    fireEvent.click(card)
+    await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/learning/announcements/4/',{}))
+    expect(await screen.findByRole('heading',{name:'Batch timetable update'})).toBeTruthy()
   })
 })

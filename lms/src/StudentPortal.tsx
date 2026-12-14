@@ -380,16 +380,17 @@ function NotificationMenu({ unread }: { unread: number }) {
 
 function NotificationList() {
   const notices = usePortalData<Inbox>('/lms/v1/notifications/')
-  const doubtNotices = usePortalData<Page<{ id: number; kind: string; title: string; lesson: string; doubt_id: string; created_at: string; read_at: string | null }>>('/learning/doubt-notifications/')
+  const doubtNotices = usePortalData<Page<{ id: number; kind: string; title: string; lesson: string; doubt_id: string; announcement_id?: number | null; created_at: string; read_at: string | null }> & {unread_count?:number}>('/learning/doubt-notifications/')
   const { user } = useAuth()
   const combined = [
     ...(notices.data?.results ?? []).map(notice => ({ key: `class-${notice.id}`, title: notice.title, at: notice.starts_at, read: !!notice.read_at, to: '/lms/classes' })),
-    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `${user?.can_review_doubts ? '/admin-panel/doubt-discussions' : '/lms/discussions'}?doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
+    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: notice.announcement_id ? `/lms/discussions?tab=announcements&announcement=${notice.announcement_id}` : `${user?.can_review_doubts ? '/admin-panel/doubt-discussions' : '/lms/discussions'}?tab=discussions&doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
   ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5)
   return <div className="lp-account-menu lp-notice-list">
     <strong>Notifications</strong>
     <RequestStatus {...notices} />
     <RequestStatus {...doubtNotices} />
+    {!!doubtNotices.data?.unread_count&&<small>{doubtNotices.data.unread_count} unread learning notification{doubtNotices.data.unread_count===1?'':'s'}</small>}
     {combined.length ? combined.map(notice => <Link key={notice.key} to={notice.to} onClick={() => {
       if ('id' in notice) void api.post(`/learning/doubt-notifications/${notice.id}/read/`)
     }}>{notice.title}{!notice.read && <small>Unread</small>}</Link>) : <p>No notifications yet.</p>}
