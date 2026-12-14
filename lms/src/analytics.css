@@ -16,7 +16,7 @@
 .lp-analytics-range-tabs button[aria-pressed="true"] { background: #fff; color: var(--learn-brand); box-shadow: 0 1px 4px rgba(25, 46, 83, .12); }
 .lp-analytics-range-caption { color: var(--learn-muted); font-size: .72rem; }
 .lp-analytics-preview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-.lp-analytics-highlight { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 15px 13px; border: 1px solid transparent; border-radius: 15px; transition: transform .18s, box-shadow .18s; }
+.lp-analytics-highlight { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 15px 13px; border: 1px solid transparent; border-radius: 15px; box-shadow: var(--learn-shadow); transition: transform .18s, box-shadow .18s; }
 .lp-analytics-highlight:hover { transform: translateY(-2px); box-shadow: var(--learn-shadow-sm); }
 .lp-highlight-blue { border-color: #d9e6ff; background: linear-gradient(135deg, #f0f5ff, #f8faff); }
 .lp-highlight-green { border-color: #d5eee1; background: linear-gradient(135deg, #eefaf3, #f8fcf9); }
@@ -33,7 +33,7 @@
 .lp-analytics-highlight strong i { color: var(--learn-muted); font-size: .74rem; font-style: normal; font-weight: 500; }
 .lp-analytics-highlight > div > span { color: var(--learn-muted); font-size: .65rem; line-height: 1.4; }
 .lp-analytics-preview-lower { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .9fr); gap: 13px; }
-.lp-analytics-preview-chart, .lp-analytics-course-peek { min-width: 0; padding: 17px; border: 1px solid var(--learn-divider); border-radius: 16px; background: #fff; }
+.lp-analytics-preview-chart, .lp-analytics-course-peek { min-width: 0; padding: 17px; border: 1px solid var(--learn-divider); border-radius: 16px; background: #fff; box-shadow: var(--learn-shadow); }
 .lp-analytics-mini-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .lp-analytics-mini-heading h3 { color: var(--learn-ink); font-size: .88rem; }
 .lp-analytics-mini-heading p { margin-top: 3px; font-size: .68rem; }

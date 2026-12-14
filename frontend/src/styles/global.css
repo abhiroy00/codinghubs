@@ -3,7 +3,7 @@
      navy ink and the blue accent, so account pages no longer render on the old cream theme. */
   --color-bg:#fff;--color-surface:#fff;--color-surface-2:#F4F7FB;--color-soft:#F4F7FB;
   --color-line:#E4E9F2;--color-line-strong:#D2DAE8;--color-ink:#0B1220;--color-ink-deep:#0B1220;
-  --color-muted:#363636;--color-faint:#64748b;--color-brand:#1D4ED8;--color-electric:#111B33;
+  --color-muted:#363636;--color-faint:#64748b;--color-brand:#0062fa;--color-electric:#111B33;
   --color-success:#16a34a;--color-lime:#d6f24b;--color-lime-strong:#c6e42d;--color-lime-deep:#4d7c0f;
   --font-sans:"Poppins";
   --font-display:"Poppins";
@@ -67,11 +67,11 @@ h2{font-size:var(--t-h2);line-height:1.25}
 .btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
 .btn-sm{height:2.25rem;padding-inline:1rem;font-size:.8125rem}
-.btn-lime{background:var(--color-lime);color:var(--color-ink-deep);box-shadow:0 1px 2px rgba(17,18,24,.14)}
+.btn-lime{background:var(--ui-primary);border-color:var(--ui-primary);color:#fff;box-shadow:0 1px 2px rgba(0,98,250,.2)}
 .btn-lime .shine{background:linear-gradient(to right,transparent,rgba(255,255,255,.6),transparent)}
-.btn-lime:hover{background:var(--color-lime-strong);box-shadow:0 10px 30px -10px rgba(170,205,45,.85)}
-.btn-ink{background:var(--color-ink);color:#fff;box-shadow:0 1px 2px rgba(17,18,24,.16)}
-.btn-ink:hover{background:var(--color-brand);box-shadow:0 8px 24px -8px rgba(79,70,229,.55)}
+.btn-lime:hover{background:var(--ui-primary-strong);border-color:var(--ui-primary-strong);box-shadow:0 10px 30px -10px rgba(0,98,250,.45)}
+.btn-ink{background:var(--ui-primary);border-color:var(--ui-primary);color:#fff;box-shadow:0 1px 2px rgba(0,98,250,.2)}
+.btn-ink:hover{background:var(--ui-primary-strong);border-color:var(--ui-primary-strong);box-shadow:0 8px 24px -8px rgba(0,98,250,.45)}
 .btn-ghost{border:1px solid var(--color-line-strong);background:var(--color-surface);color:var(--color-ink)}
 .btn-ghost:hover{border-color:var(--color-ink)}
 .btn-row{display:flex;flex-direction:column;gap:.75rem}

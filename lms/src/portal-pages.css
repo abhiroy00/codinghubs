@@ -1,4 +1,5 @@
 /* Classes, payments and shared portal pieces in the brand system. Every value comes from lms/design/tokens.css. */
+.lp-shell :is(article, [class*="card"], [class*="panel"], [class*="tile"], [class*="row"], [class*="message"], [class*="composer"]) :is(h2, h3, strong) { font-weight: 600; }
 .lp-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lp-page .lp-subhead { display: flex; align-items: center; gap: var(--learn-space-2); font-size: 1.05rem; color: var(--learn-ink); }
 .lp-error-panel { border-color: #f3c3c3; background: #fff7f7; }
@@ -10,11 +11,11 @@
 
 /* Summary chips */
 .lp-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--learn-space-3); margin: 0; }
-.lp-chips > div { display: grid; grid-template-columns: auto 1fr; column-gap: var(--learn-space-3); align-items: center; padding: var(--learn-space-4); border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); }
+.lp-chips > div { display: grid; grid-template-columns: auto 1fr; column-gap: var(--learn-space-3); align-items: center; padding: var(--learn-space-4); border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); box-shadow: var(--learn-shadow); }
 .lp-chip-icon { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--learn-radius); background: var(--learn-action-soft); color: var(--learn-action); }
 .lp-chip-icon svg { width: 22px; height: 22px; }
 .lp-chips > .lp-tone-1 .lp-chip-icon { background: #fdf3d3; color: #8a5a00; }
-.lp-chips dd { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--learn-brand); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lp-chips dd { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.3rem; font-weight: 600; color: var(--learn-brand); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .lp-chips dt { grid-column: 2; grid-row: 2; color: var(--learn-muted); font-size: .78rem; }
 
 /* Badges */
@@ -28,7 +29,7 @@
 .lp-pager { display: flex; align-items: center; justify-content: center; gap: var(--learn-space-3); color: var(--learn-muted); }
 
 /* Rows (notifications, orders) */
-.lp-item-rows { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); overflow: hidden; }
+.lp-item-rows { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); box-shadow: var(--learn-shadow); overflow: hidden; }
 .lp-item-rows > li { display: flex; align-items: center; gap: var(--learn-space-4); padding: var(--learn-space-4); border-top: 1px solid var(--learn-divider); }
 .lp-item-rows > li:first-child { border-top: 0; }
 .lp-item-rows > li > span:not(.lp-row-icon, .lp-badge, .lp-order-side) { display: grid; gap: 2px; flex: 1; min-width: 0; color: var(--learn-muted); overflow-wrap: anywhere; }
@@ -44,8 +45,8 @@
 
 /* Classes */
 .lp-class-list { display: grid; gap: var(--learn-space-3); }
-.lp-class-card { display: flex; gap: var(--learn-space-4); align-items: flex-start; padding: var(--learn-space-4); border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); transition: border-color .15s, box-shadow .15s; }
-.lp-class-card:hover { border-color: #b9cdf2; box-shadow: 0 10px 24px -20px var(--learn-brand); }
+.lp-class-card { display: flex; gap: var(--learn-space-4); align-items: flex-start; padding: var(--learn-space-4); border: 1px solid var(--learn-divider); border-radius: var(--learn-panel-radius); background: var(--learn-surface); box-shadow: var(--learn-shadow); transition: border-color .15s, box-shadow .15s; }
+.lp-class-card:hover { border-color: #b9cdf2; box-shadow: var(--learn-shadow-hover); }
 .lp-class-card:has(.lp-badge-success) { border-color: #8fdcb7; background: linear-gradient(100deg, #f0fbf5, var(--learn-surface) 45%); }
 .lp-class-card .lp-badge-success::before { content: ""; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #12a36a; animation: lp-pulse 1.4s infinite; }
 @keyframes lp-pulse { 50% { box-shadow: 0 0 0 5px #12a36a2e; } }

@@ -3,8 +3,8 @@
 :root {
   --learn-brand: #153b73;          /* navy: sidebar, headings on light surfaces */
   --learn-brand-deep: #0d2350;     /* deepest navy for the sidebar background */
-  --learn-action: #1d4ed8;         /* royal blue: primary buttons, links, progress */
-  --learn-action-strong: #1e40af;
+  --learn-action: #0062fa;         /* Coding Hubs logo blue: primary buttons, links, progress */
+  --learn-action-strong: #004bd6;
   --learn-action-soft: #e8efff;
   --learn-accent: #f4c542;         /* yellow accent: active markers, highlights */
   --learn-accent-soft: #fff6d6;
@@ -36,9 +36,9 @@
   --learn-panel-radius: 14px;      /* cards */
   --learn-radius-lg: 18px;         /* large panels */
 
-  --learn-shadow-sm: 0 1px 2px rgba(11, 18, 32, .06);
-  --learn-shadow: 0 6px 20px -12px rgba(11, 18, 32, .25);
-  --learn-shadow-hover: 0 14px 30px -16px rgba(29, 78, 216, .35);
+  --learn-shadow-sm: rgba(50, 50, 93, .25) 0px 13px 27px -5px, rgba(0, 0, 0, .3) 0px 8px 16px -8px;
+  --learn-shadow: rgba(50, 50, 93, .25) 0px 13px 27px -5px, rgba(0, 0, 0, .3) 0px 8px 16px -8px;
+  --learn-shadow-hover: rgba(50, 50, 93, .25) 0px 13px 27px -5px, rgba(0, 0, 0, .3) 0px 8px 16px -8px;
 
   --learn-target: 44px;
   --learn-font: "Poppins", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -84,9 +84,9 @@
 
 .csx-cta .ui-head{margin:0}
 .csx-cta-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.csx-cta .ui-btn-primary{background:#fff;color:var(--ui-ink);box-shadow:0 10px 24px -14px #000}
-.csx-cta .ui-btn-primary:hover{color:var(--ui-ink)}
-.csx-cta .ui-btn-primary::after{background:linear-gradient(110deg,transparent 30%,rgba(0,98,250,.18) 50%,transparent 70%)}
+.csx-cta .ui-btn-primary{background:var(--ui-primary);color:#fff;box-shadow:0 10px 24px -14px rgba(0,98,250,.55)}
+.csx-cta .ui-btn-primary:hover{background:var(--ui-primary-strong);color:#fff}
+.csx-cta .ui-btn-primary::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%)}
 @media (max-width:380px){.csx-pactions{grid-template-columns:1fr}}
 
 

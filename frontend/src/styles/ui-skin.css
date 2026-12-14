@@ -1,9 +1,9 @@
 /* Site-wide skin that brings older page markup in line with the shared UI kit (src/components/ui).
    Selectors start with `html body` so page stylesheets loaded later (/free-session.css) cannot undo them. */
 
-/* ---------- buttons: gradient primary with hover shine, pill shape everywhere ---------- */
+/* ---------- buttons: logo-blue primary with hover shine, pill shape everywhere ---------- */
 html body .btn{border-radius:999px}
-html body .btn.btn-yellow{position:relative;isolation:isolate;overflow:hidden;border-color:transparent;background-color:var(--ui-primary);background-image:var(--ui-gradient);color:#fff;box-shadow:0 10px 22px -12px rgba(0,98,250,.8);transition:transform var(--ui-dur) var(--ease,ease),box-shadow var(--ui-dur),color var(--ui-dur)}
+html body .btn.btn-yellow{position:relative;isolation:isolate;overflow:hidden;border-color:var(--ui-primary);background-color:var(--ui-primary);background-image:none;color:#fff;box-shadow:0 10px 22px -12px rgba(0,98,250,.8);transition:transform var(--ui-dur) var(--ease,ease),box-shadow var(--ui-dur),color var(--ui-dur)}
 html body .btn.btn-yellow::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease,ease);pointer-events:none}
 html body .btn.btn-yellow:hover{color:#fff;transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,98,250,.9)}
 html body .btn.btn-yellow:hover::after{transform:translateX(120%)}

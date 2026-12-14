@@ -38,8 +38,8 @@
 /* CTA band */
 .cd-cta .ui-head{margin-bottom:0}
 .cd-cta-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.cd-cta .ui-btn-primary{background:#fff;color:var(--ui-ink)}
-.cd-cta .ui-btn-primary:hover{color:var(--ui-ink)}
+.cd-cta .ui-btn-primary{background:var(--ui-primary);color:#fff}
+.cd-cta .ui-btn-primary:hover{background:var(--ui-primary-strong);color:#fff}
 .cd-levels:has(nav){margin-top:1.5rem}
 .cd-levels nav{display:flex;flex-wrap:wrap;gap:.5rem}
 .cd-levels a{display:inline-flex;align-items:center;min-height:40px;padding:.375rem .875rem;border:1px solid #ffffff40;border-radius:999px;color:#e6eefc;font:500 .875rem var(--f-body,Poppins,sans-serif);text-decoration:none;transition:background var(--ui-dur)}

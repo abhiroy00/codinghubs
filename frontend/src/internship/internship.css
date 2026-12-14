@@ -1,10 +1,10 @@
 .ip {
   --f-head: 'Poppins', 'Poppins Fallback', 'Noto Sans Devanagari', system-ui, sans-serif;
   --f-body: var(--f-head);
-  --ui-primary-strong: #2563eb;
+  --ui-primary-strong: #004bd6;
   --ui-ink: #0b1f3a;
   --ip-ink: #0b1f3a;
-  --ip-accent: #2563eb;
+  --ip-accent: #0062fa;
   --ip-muted: #475569;
   --ip-line: var(--ui-line, #e2e8f0);
   --ip-paper: #f4f7ff;

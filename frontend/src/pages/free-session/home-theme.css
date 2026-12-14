@@ -91,7 +91,7 @@
   box-shadow: none;
 }
 .ch-home .btn-yellow:hover {
-  background: #1d4ed8;
+  background: var(--ch-brand-strong);
 }
 .ch-home .btn-lg {
   padding: 1rem 1.3rem;
@@ -1290,11 +1290,11 @@
 }
 .ch-home.fs-page .marker::after { display: none; }
 
-/* Buttons: ink pill primary, white pill secondary. */
+/* Primary actions use the blue badge colour from the logo. */
 .ch-home.fs-page .btn { border-radius: 999px; }
 .ch-home.fs-page .btn:hover { transform: none; }
-.ch-home.fs-page :is(.btn-yellow, .join .btn-yellow) { background: var(--ch-ink); border-color: var(--ch-ink); color: #fff; }
-.ch-home.fs-page :is(.btn-yellow, .join .btn-yellow):hover { background: var(--ch-brand); border-color: var(--ch-brand); }
+.ch-home.fs-page :is(.btn-yellow, .join .btn-yellow) { background: var(--ch-brand); border-color: var(--ch-brand); color: #fff; }
+.ch-home.fs-page :is(.btn-yellow, .join .btn-yellow):hover { background: var(--ch-brand-strong); border-color: var(--ch-brand-strong); }
 .ch-home.fs-page .btn-ghost { background: #fff; border-color: var(--ch-line-2); color: var(--ch-ink); }
 .ch-home.fs-page .btn-ghost:hover { background: var(--ch-brand-soft); border-color: var(--ch-brand); }
 
@@ -1334,8 +1334,8 @@
 .ch-home.fs-page .sc-note { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #e3ebfa; }
 .ch-home.fs-page .t-f .t-f-sub { color: rgba(255, 255, 255, 0.82); }
 .ch-home.fs-page .t-f-big > span { color: #9cc0ff; }
-.ch-home.fs-page :is(.session-card, .t-f, .fx-cta-sec .fx-cta) :is(.btn-yellow, .btn-navy) { background: #fff !important; border-color: #fff !important; color: var(--ch-ink) !important; }
-.ch-home.fs-page :is(.session-card, .t-f, .fx-cta-sec .fx-cta) :is(.btn-yellow, .btn-navy):hover { background: var(--ch-brand-soft) !important; }
+.ch-home.fs-page :is(.session-card, .t-f, .fx-cta-sec .fx-cta) :is(.btn-yellow, .btn-navy) { background: var(--ch-brand) !important; border-color: var(--ch-brand) !important; color: #fff !important; }
+.ch-home.fs-page :is(.session-card, .t-f, .fx-cta-sec .fx-cta) :is(.btn-yellow, .btn-navy):hover { background: var(--ch-brand-strong) !important; border-color: var(--ch-brand-strong) !important; }
 .ch-home.fs-page .fx-cta-sec .fx-cta :is(h2, p) { color: #fff !important; }
 .ch-home.fs-page .fx-cta-sec .fx-cta p { opacity: 0.85; }
 .ch-home.fs-page .fx-cta-sec .btn-ghost { background: transparent; border-color: rgba(255, 255, 255, 0.5); color: #fff; }

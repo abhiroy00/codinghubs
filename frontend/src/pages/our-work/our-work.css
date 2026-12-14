@@ -53,6 +53,6 @@ a.ow-card:hover .ow-go svg{transform:translate(2px,-2px)}
 .ow-view{position:relative;z-index:2;align-self:flex-start;margin-top:.375rem}
 .ow-private{margin:.375rem 0 0;padding-top:.75rem;border-top:1px solid var(--ui-line);color:#6b7891;font:600 .875rem var(--f-body,Poppins,sans-serif)}
 .ow-cta .ui-head{margin:0}
-.ow-cta .ui-btn-primary{background:#fff;color:var(--ui-ink)}
-.ow-cta .ui-btn-primary:hover{color:var(--ui-ink)}
+.ow-cta .ui-btn-primary{background:var(--ui-primary);color:#fff}
+.ow-cta .ui-btn-primary:hover{background:var(--ui-primary-strong);color:#fff}
 

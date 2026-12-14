@@ -8,8 +8,8 @@
 .lp-doubt-list > h2 { margin: 1.2rem 0 .65rem; font-size: 1.15rem; }
 .lp-doubt-form { display: grid; gap: .85rem; margin-bottom: 1rem; }
 .lp-doubt-form h2, .lp-doubt-thread h2 { margin: 0; }
-.lp-doubt-row { display: grid; width: 100%; gap: .35rem; padding: .9rem; margin: .55rem 0; text-align: left; border: 1px solid #e1e7f0; border-radius: 14px; color: #344054; background: #fff; cursor: pointer; }
-.lp-doubt-row:hover, .lp-doubt-row.is-selected { border-color: #2563eb; box-shadow: 0 4px 18px #153b7314; }
+.lp-doubt-row { display: grid; width: 100%; gap: .35rem; padding: .9rem; margin: .55rem 0; text-align: left; border: 1px solid #e1e7f0; border-radius: 14px; color: #344054; background: #fff; box-shadow: var(--learn-shadow); cursor: pointer; }
+.lp-doubt-row:hover, .lp-doubt-row.is-selected { border-color: #2563eb; box-shadow: var(--learn-shadow-hover); }
 .lp-doubt-row-top, .lp-doubt-row-bottom, .lp-thread-meta { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
 .lp-doubt-row-top strong { color: #172033; }
 .lp-doubt-row-bottom, .lp-thread-meta time { color: #667085; font-size: .78rem; }
@@ -18,10 +18,10 @@
 .lp-doubt-answered { background: #dcf5e8; color: #17683d; }
 .lp-doubt-thread { position: sticky; top: 1rem; display: grid; gap: 1rem; }
 .lp-message-thread { display: grid; gap: .8rem; max-height: 55vh; overflow: auto; padding-right: .25rem; }
-.lp-thread-message { border: 1px solid #e1e7f0; border-radius: 14px; padding: .85rem 1rem; background: #fff; overflow-wrap: anywhere; }
+.lp-thread-message { border: 1px solid #e1e7f0; border-radius: 14px; padding: .85rem 1rem; background: #fff; box-shadow: var(--learn-shadow); overflow-wrap: anywhere; }
 .lp-thread-message p { white-space: pre-wrap; margin: .6rem 0; color: #344054; }
 .lp-message-educator { background: #f3f6ff; border-color: #d9e3ff; }
-.lp-thread-message.is-pinned { box-shadow: inset 3px 0 #f4c542; }
+.lp-thread-message.is-pinned { box-shadow: var(--learn-shadow), inset 3px 0 #f4c542; }
 .lp-doubt-reply { display: grid; gap: .7rem; border-top: 1px solid #e5e9f1; padding-top: 1rem; }
 .lp-doubt-edit { display: grid; gap: .6rem; }
 .lp-doubt-edit label { display: grid; gap: .35rem; font-weight: 700; }
@@ -40,7 +40,7 @@
 .lp-community-tabs button { border: 0; border-bottom: 3px solid transparent; padding: .85rem 1rem; color: #667085; background: transparent; font: inherit; font-weight: 750; cursor: pointer; }
 .lp-community-tabs button.active { color: #153b73; border-color: #2563eb; }
 .lp-community-tabs span { margin-left: .45rem; padding: .1rem .45rem; border-radius: 99px; background: #fff4d6; color: #805700; font-size: .75rem; }
-.lp-community-composer { padding: 1.2rem; border: 1px solid #d9e2f1; box-shadow: 0 10px 30px #153b730d; }
+.lp-community-composer { padding: 1.2rem; border: 1px solid #d9e2f1; box-shadow: var(--learn-shadow); }
 .lp-composer-heading { display: flex; justify-content: space-between; align-items: center; }
 .lp-composer-heading h2 { color: #172033; }
 .lp-composer-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; }
@@ -50,8 +50,8 @@
 .lp-community-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .lp-community-tags i { padding: .25rem .55rem; border-radius: 99px; background: #eef3fb; color: #38557e; font-size: .74rem; font-style: normal; font-weight: 700; }
 .lp-community-loading { padding: 1.3rem; color: #526078; }
-.lp-announcement-card { display: grid; width: 100%; gap: .55rem; margin: .55rem 0; padding: 1rem; border: 1px solid #eadcae; border-radius: 16px; text-align: left; color: #344054; background: linear-gradient(110deg,#fffaf0,#fff); cursor: pointer; }
-.lp-announcement-card:hover { border-color: #e9be35; box-shadow: 0 6px 20px #80570012; }
+.lp-announcement-card { display: grid; width: 100%; gap: .55rem; margin: .55rem 0; padding: 1rem; border: 1px solid #eadcae; border-radius: 16px; text-align: left; color: #344054; background: linear-gradient(110deg,#fffaf0,#fff); box-shadow: var(--learn-shadow); cursor: pointer; }
+.lp-announcement-card:hover { border-color: #e9be35; box-shadow: var(--learn-shadow-hover); }
 .lp-announcement-card.unread { border-left: 4px solid #f4c542; }
 .lp-announcement-card.pinned { background: linear-gradient(110deg,#fff6d9,#fff); }
 .lp-announcement-card strong { color: #172033; font-size: 1.02rem; }
@@ -64,7 +64,7 @@
 .lp-thread-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .lp-thread-actions button { padding: .4rem .7rem; border: 1px solid #dce4f0; border-radius: 9px; color: #244b83; background: #fff; font: inherit; font-size: .82rem; cursor: pointer; }
 .lp-thread-actions span { margin-left: auto; color: #667085; font-size: .82rem; }
-.lp-thread-message.is-accepted { border-color: #26a269; box-shadow: inset 3px 0 #26a269; }
+.lp-thread-message.is-accepted { border-color: #26a269; box-shadow: var(--learn-shadow), inset 3px 0 #26a269; }
 .lp-doubt-solved { background: #ddf5e9; color: #17683d; }
 .lp-doubt-closed { background: #eef0f4; color: #5c6574; }
 .lp-doubt-filters .lp-filter-check { display:flex; align-items:center; gap:.45rem; }

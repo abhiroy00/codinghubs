@@ -2,8 +2,8 @@
    navigation and prerendered pages without changing route wrappers or page content. */
 html:not(:has(.ch-homepage)) body {
   --ui-ink: #0b1f3a;
-  --ui-primary: #2563eb;
-  --ui-primary-strong: #2563eb;
+  --ui-primary: #0062fa;
+  --ui-primary-strong: #004bd6;
   --ui-primary-soft: #f4f7ff;
   --ui-text: #363636;
   --ui-line: #e2e8f0;
@@ -68,7 +68,7 @@ html:not(:has(.ch-homepage)) body main :is(.btn, .ui-btn, .csx-pill):not(#_) {
   border-radius: 10px !important;
 }
 html:not(:has(.ch-homepage)) body main :is(.btn.btn-yellow, .btn.btn-lime, .ui-btn-primary):not(.ui-tone-dark *, .ui-on-dark *, .csx-cta *, .pj-cta-band *, #_) {
-  background: #2563eb !important;
+  background: #0062fa !important;
   color: #fff !important;
   box-shadow: 0 2px 4px #0b1f3a12;
 }
@@ -76,7 +76,7 @@ html:not(:has(.ch-homepage)) body main :is(.btn.btn-yellow, .ui-btn-primary)::af
   display: none;
 }
 html:not(:has(.ch-homepage)) main :is(a, button, input, select, textarea):focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid #0062fa;
   outline-offset: 3px;
 }
 html:not(:has(.ch-homepage)) main .breadcrumb {
