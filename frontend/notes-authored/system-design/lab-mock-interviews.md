@@ -241,4 +241,4 @@ Treat its feedback as a second opinion, not a verdict — compare it with the ru
 - New problems reuse the same building blocks: queues, caches, idempotency, rate limits, state machines, partitioning.
 - Track scores over weeks and study the weakest dimension deliberately.
 
-**Next module:** Module 10 begins the AI half of the course — what large language models are, tokens and context windows, embeddings, prompt engineering, model APIs, and the cost and latency of AI features.
+**Next module:** Module 10 begins the AI half of the course — [what large language models are](/notes/system-design/what-is-an-llm/), tokens and context windows, embeddings, prompt engineering, model APIs, and the cost and latency of AI features.

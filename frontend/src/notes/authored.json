@@ -387,7 +387,49 @@
         "slug": "lab-mock-interviews",
         "title": "Lab: Mock System Design Interviews",
         "description": "A structured practice lab for system design interviews — how to run mock interviews in pairs or alone, a timed plan, interviewer scripts and follow-up questions for five new problems, a scoring rubric, a worked example for a notification system, self-review templates, and a four-week practice plan.",
-        "wordCount": 2145
+        "wordCount": 2146
+      },
+      {
+        "slug": "what-is-an-llm",
+        "title": "What Is a Large Language Model?",
+        "description": "A clear engineer's explanation of large language models — next-token prediction, neural networks and transformers, attention, pre-training, instruction tuning and reinforcement learning from feedback, reasoning models, what LLMs are good and bad at, hallucination, and how an LLM fits into a system as just another (unusual) component.",
+        "wordCount": 2019
+      },
+      {
+        "slug": "tokens-and-context-windows",
+        "title": "Tokens and Context Windows",
+        "description": "The unit every AI system is measured in — what tokens are, how tokenisation works and why Hindi and code cost differently, counting tokens before sending, the context window and what fills it, input vs output tokens, managing long conversations and documents, truncation, summarisation, retrieval and caching.",
+        "wordCount": 1801
+      },
+      {
+        "slug": "embeddings",
+        "title": "Embeddings",
+        "description": "How embeddings turn text into vectors that capture meaning — what a vector space is, cosine similarity with code, semantic search vs keyword search, chunking documents, choosing embedding models, storing and indexing vectors, approximate nearest neighbour search, and uses beyond search such as deduplication, clustering and classification.",
+        "wordCount": 1880
+      },
+      {
+        "slug": "prompt-engineering",
+        "title": "Prompt Engineering",
+        "description": "Writing prompts as clear specifications — system vs user messages, role, context, task, constraints and output format, examples (few-shot), structuring with sections and tags, asking for reasoning, structured JSON outputs, grounding in sources, prompt chaining, prompt injection risks, versioning and testing prompts like code.",
+        "wordCount": 2153
+      },
+      {
+        "slug": "model-apis",
+        "title": "Model APIs",
+        "description": "How applications call language models — the request and response shape of chat-style model APIs, messages and roles, streaming with server-sent events, stop reasons, usage fields, tool calling, errors and rate limits, retries and timeouts, a provider-agnostic client interface, keeping API keys on the server, and hosted vs self-hosted models.",
+        "wordCount": 2138
+      },
+      {
+        "slug": "ai-cost-and-latency",
+        "title": "AI Cost and Latency",
+        "description": "Estimating and controlling the cost and speed of AI features — per-token pricing math with worked examples in rupees, cost per completed task, time to first token and output speed, the levers (model choice, effort, prompt size, caching, output length, batching, routing), per-user quotas and budgets, monitoring, and designing UX around latency.",
+        "wordCount": 2101
+      },
+      {
+        "slug": "lab-streaming-ai-assistant",
+        "title": "Lab: Build a Streaming AI Assistant",
+        "description": "Build a production-shaped AI tutor backend with FastAPI — server-sent event streaming to the browser, a provider-agnostic model interface with a free practice model and an optional real model, conversation history in Redis, per-student daily quotas, cancellation, mid-stream error handling, usage logging, a cost report and a small latency test.",
+        "wordCount": 2945
       }
     ],
     "sections": [
@@ -425,6 +467,10 @@
       },
       {
         "title": "System Design Interviews & Case Studies",
+        "count": 7
+      },
+      {
+        "title": "AI Foundations for System Designers",
         "count": 7
       }
     ]

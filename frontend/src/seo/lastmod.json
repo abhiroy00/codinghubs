@@ -5688,7 +5688,7 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "0878ed82df69ddbb",
+  "hash": "b227d434ee85555e",
   "date": "2026-12-14"
  },
  "/notes/agentic-ai/": {
@@ -10032,263 +10032,291 @@
   "date": "2026-12-13"
  },
  "/notes/system-design/": {
-  "hash": "7bf3ef2dde4159a1",
+  "hash": "d30689c490ab2806",
   "date": "2026-12-14"
  },
  "/notes/system-design/acid-and-base/": {
-  "hash": "963bb30c8786d205",
+  "hash": "a207ec6fc7ad8c52",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ai-cost-and-latency/": {
+  "hash": "69894d22ac4f0eae",
   "date": "2026-12-14"
  },
  "/notes/system-design/api-gateway/": {
-  "hash": "ecf6c25183d4d078",
+  "hash": "cdf071b6ff5672fa",
   "date": "2026-12-14"
  },
  "/notes/system-design/availability-and-scalability/": {
-  "hash": "72e6c1a96d3dcc20",
+  "hash": "ab81a41b24cb7b43",
   "date": "2026-12-14"
  },
  "/notes/system-design/caching/": {
-  "hash": "cb2d53639d8737d3",
+  "hash": "452dace7437fa0c2",
   "date": "2026-12-14"
  },
  "/notes/system-design/cap-theorem/": {
-  "hash": "e2c867c280d154dd",
+  "hash": "a801ce6a7215cd3a",
   "date": "2026-12-14"
  },
  "/notes/system-design/cdn/": {
-  "hash": "695daab747cf52d9",
+  "hash": "2d3941e10612282a",
   "date": "2026-12-14"
  },
  "/notes/system-design/circuit-breaker/": {
-  "hash": "6a85e57ec88afacf",
+  "hash": "626494a404247101",
   "date": "2026-12-14"
  },
  "/notes/system-design/clustering/": {
-  "hash": "77dfcd948a025a84",
+  "hash": "0bc5b19761db17ae",
   "date": "2026-12-14"
  },
  "/notes/system-design/cqrs/": {
-  "hash": "27cf8b56beeb90fc",
+  "hash": "257c322cb04aae51",
   "date": "2026-12-14"
  },
  "/notes/system-design/database-federation/": {
-  "hash": "bb21dd568415900e",
+  "hash": "3f227e36dd48e43d",
   "date": "2026-12-14"
  },
  "/notes/system-design/database-replication/": {
-  "hash": "9c0c25ad81f2a4a5",
+  "hash": "fce14d1927eef2bd",
   "date": "2026-12-14"
  },
  "/notes/system-design/databases-and-dbms/": {
-  "hash": "3c14307b6414d116",
+  "hash": "d4bb30677b3d4930",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-chat-app/": {
-  "hash": "6a788d3aa19c0c13",
+  "hash": "e3c9d8562be6988d",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-ride-hailing/": {
-  "hash": "b951cf6be4f572ef",
+  "hash": "bbdb4ecaaf7442bb",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-social-feed/": {
-  "hash": "ce247e5f95183747",
+  "hash": "38922e84d39862bb",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-url-shortener/": {
-  "hash": "fdb11d1547d5210a",
+  "hash": "b6c89c76e9eb2672",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-video-streaming/": {
-  "hash": "c207eda68845206f",
+  "hash": "c8316a6c34003bd7",
   "date": "2026-12-14"
  },
  "/notes/system-design/disaster-recovery/": {
-  "hash": "e7f5cf8c587c7836",
+  "hash": "4f512e6110c2091e",
   "date": "2026-12-14"
  },
  "/notes/system-design/distributed-transactions/": {
-  "hash": "f0ff6df528c15a43",
+  "hash": "928eb481468fda6d",
   "date": "2026-12-14"
  },
  "/notes/system-design/dns/": {
-  "hash": "d65b3e95a1dd4d2d",
+  "hash": "c81c87bfbcb71baa",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/embeddings/": {
+  "hash": "9d900bb0671020d6",
   "date": "2026-12-14"
  },
  "/notes/system-design/enterprise-service-bus/": {
-  "hash": "ddf44694b46a48e4",
+  "hash": "4bc891fe9ccbb460",
   "date": "2026-12-14"
  },
  "/notes/system-design/event-driven-architecture/": {
-  "hash": "8a74446c43282e5b",
+  "hash": "0053b1f2480af616",
   "date": "2026-12-14"
  },
  "/notes/system-design/event-sourcing/": {
-  "hash": "7f2dbd4e308511a9",
+  "hash": "5f73b0bbd597e6c5",
   "date": "2026-12-14"
  },
  "/notes/system-design/geohashing-and-quadtrees/": {
-  "hash": "7d4970c0387965a5",
+  "hash": "9af1b5ea179e1074",
   "date": "2026-12-14"
  },
  "/notes/system-design/idempotency/": {
-  "hash": "98bdd4976db7b5bd",
+  "hash": "2c211f66a238e15c",
   "date": "2026-12-14"
  },
  "/notes/system-design/indexes-and-normalization/": {
-  "hash": "c5a941f1afbc865e",
+  "hash": "0ee47c893d3f42f2",
   "date": "2026-12-14"
  },
  "/notes/system-design/interview-framework/": {
-  "hash": "e49aebe0f694af63",
+  "hash": "fcdf429e78c6696f",
   "date": "2026-12-14"
  },
  "/notes/system-design/ip-addressing/": {
-  "hash": "40de553ad8ceafde",
+  "hash": "8820e819fc1e1f99",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-consistent-hashing/": {
-  "hash": "5995528548d4be63",
+  "hash": "852c9d7a898c3c99",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-kafka-websocket-notifications/": {
-  "hash": "2628bc4b4051f6cc",
+  "hash": "5760dfb2361d864c",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-load-balancer-and-redis-cache/": {
-  "hash": "00b755605ce75d26",
+  "hash": "d9692c6a84074da7",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-mock-interviews/": {
-  "hash": "016349283d2fe233",
+  "hash": "5aa593487c5e1b3c",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-monolith-to-services/": {
-  "hash": "c99468d91b648c0e",
+  "hash": "1b0e3ba679c6e63d",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-oauth-and-mtls/": {
-  "hash": "fe1173b3363d2ee2",
+  "hash": "0a7bdd8b26bdd43f",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-postgresql-vs-mongodb/": {
-  "hash": "90ffb2cf295d4ed0",
+  "hash": "b12629ab26b6ad9b",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-rate-limiter-circuit-breaker/": {
-  "hash": "b3f62304de0515c7",
+  "hash": "e4ca09a2d76a2a20",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-streaming-ai-assistant/": {
+  "hash": "ffd34cfbabd2df1c",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-trace-a-web-request/": {
-  "hash": "a284a9210e68166e",
+  "hash": "7c3e3336e9ca2eb2",
   "date": "2026-12-14"
  },
  "/notes/system-design/load-balancing/": {
-  "hash": "2b76d6c168231b1a",
+  "hash": "ef7709bf6dae29e9",
   "date": "2026-12-14"
  },
  "/notes/system-design/long-polling-websockets-sse/": {
-  "hash": "65531e1bd28e58c1",
+  "hash": "54713b4d0ddc0876",
   "date": "2026-12-14"
  },
  "/notes/system-design/message-brokers/": {
-  "hash": "3f8d37c596afa069",
+  "hash": "c4cbf096f5046cb9",
   "date": "2026-12-14"
  },
  "/notes/system-design/message-queues/": {
-  "hash": "060dbe6f91415b27",
+  "hash": "b4d31d9dff32470f",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/model-apis/": {
+  "hash": "52650a909b63540a",
   "date": "2026-12-14"
  },
  "/notes/system-design/monoliths-and-microservices/": {
-  "hash": "827c6d0318f27aff",
+  "hash": "b136178f22f73629",
   "date": "2026-12-14"
  },
  "/notes/system-design/n-tier-architecture/": {
-  "hash": "698769e96beeab3c",
+  "hash": "9577f2a951951549",
   "date": "2026-12-14"
  },
  "/notes/system-design/nosql-databases/": {
-  "hash": "1f00bbb9ecffe0d4",
+  "hash": "14f7f6766556f01b",
   "date": "2026-12-14"
  },
  "/notes/system-design/oauth2-and-openid-connect/": {
-  "hash": "005e5a379f003b77",
+  "hash": "5ebbee6d8ac0d0e8",
   "date": "2026-12-14"
  },
  "/notes/system-design/osi-model/": {
-  "hash": "3518f7f943a4a7c2",
+  "hash": "a6870d0825294e64",
   "date": "2026-12-14"
  },
  "/notes/system-design/pacelc-theorem/": {
-  "hash": "7570692b011294a9",
+  "hash": "e3cfc7ef77a3eb20",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/prompt-engineering/": {
+  "hash": "11d40d43fba53739",
   "date": "2026-12-14"
  },
  "/notes/system-design/proxies/": {
-  "hash": "e195cf379cf3daca",
+  "hash": "549941d596a4244b",
   "date": "2026-12-14"
  },
  "/notes/system-design/publish-subscribe/": {
-  "hash": "5c691a3daaccaf05",
+  "hash": "1725786e800231b5",
   "date": "2026-12-14"
  },
  "/notes/system-design/rate-limiting/": {
-  "hash": "835c5644e0624cda",
+  "hash": "3db8f85f4851d980",
   "date": "2026-12-14"
  },
  "/notes/system-design/rest-graphql-grpc/": {
-  "hash": "532de61c92a0fb49",
+  "hash": "8562ae7125d59b6b",
   "date": "2026-12-14"
  },
  "/notes/system-design/service-discovery/": {
-  "hash": "a26f3efa5de6df5b",
+  "hash": "3f575b84dba46683",
   "date": "2026-12-14"
  },
  "/notes/system-design/service-to-service-security/": {
-  "hash": "fdfc4ad8f29cf501",
+  "hash": "4e78351d1194ae36",
   "date": "2026-12-14"
  },
  "/notes/system-design/sharding-and-consistent-hashing/": {
-  "hash": "0bed812726571539",
+  "hash": "b37d461394167740",
   "date": "2026-12-14"
  },
  "/notes/system-design/single-sign-on/": {
-  "hash": "db17f2ff7a6081fb",
+  "hash": "aed18227ac930e29",
   "date": "2026-12-14"
  },
  "/notes/system-design/sla-slo-sli/": {
-  "hash": "88e434f2766ffa51",
+  "hash": "110958142d64dec4",
   "date": "2026-12-14"
  },
  "/notes/system-design/sql-databases/": {
-  "hash": "cc80f5e3b1d44f8c",
+  "hash": "033ae4a2c9d4a1f9",
   "date": "2026-12-14"
  },
  "/notes/system-design/sql-vs-nosql/": {
-  "hash": "eb3d93207a3d3396",
+  "hash": "c839eabf40f56fd5",
   "date": "2026-12-14"
  },
  "/notes/system-design/ssl-tls-mtls/": {
-  "hash": "24e64db22adf10fd",
+  "hash": "b1dd88844e90e781",
   "date": "2026-12-14"
  },
  "/notes/system-design/storage/": {
-  "hash": "9349c43416bf43ff",
+  "hash": "a393955c5d0f47a3",
   "date": "2026-12-14"
  },
  "/notes/system-design/tcp-and-udp/": {
-  "hash": "edef1a5b9e4c19c3",
+  "hash": "c3abc2b1ae892c3c",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/tokens-and-context-windows/": {
+  "hash": "9273841c6cc9e89f",
   "date": "2026-12-14"
  },
  "/notes/system-design/transactions/": {
-  "hash": "54ffe5500ca53c27",
+  "hash": "93c84bb59fc72004",
   "date": "2026-12-14"
  },
  "/notes/system-design/vms-and-containers/": {
-  "hash": "98373c1494838c14",
+  "hash": "595ac5fe68617db3",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/what-is-an-llm/": {
+  "hash": "33f806ce4b904603",
   "date": "2026-12-14"
  },
  "/notes/system-design/what-is-system-design/": {
-  "hash": "1215ca4bf9dbee84",
+  "hash": "19988d1c40caf0be",
   "date": "2026-12-14"
  },
  "/policies": {
