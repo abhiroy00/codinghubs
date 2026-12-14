@@ -1,4 +1,5 @@
-import { api, change, list, publicAdminCourseCatalog, publicCourseCatalog, publicVideoSeries, remove, usingDemoSession } from './api'
+import { randomUUID } from 'expo-crypto'
+import { api, change, list, publicAdminCourseCatalog, publicCourseCatalog, publicVideoSeries, remove, usingDemoSession, type Page } from './api'
 import { course as sampleCourse } from './demo-content'
 import { demoPublicLibrary } from './public-library'
 import type { Lesson as WebLesson, Part, Progress as WebProgress } from '../../frontend/src/learning/types'
@@ -133,3 +134,54 @@ export const updateVideoBookmark = (id: number, body: Pick<VideoBookmark, 'times
   change<VideoBookmark>(`/learning/video-bookmarks/${id}/`, 'PATCH', body)
 export const deleteVideoBookmark = (id: number) => remove(`/learning/video-bookmarks/${id}/`)
 export const videoResources = (course: string) => api<VideoResource[]>(`/learning/courses/${encodeURIComponent(course)}/video-resources/`)
+
+export type AnalyticsInterval = 'day' | 'week' | 'month'
+export type AnalyticsBucket = {
+  start: string; end: string; label: string
+  study_seconds: number; lessons_completed: number; quiz_attempts: number; average_score: number | null
+}
+export type StudentAnalytics = {
+  range: { from: string; to: string; interval: AnalyticsInterval }
+  overview: {
+    total_study_seconds: number; study_time_source: string
+    lessons_completed: number; total_lessons: number; overall_progress: number
+    quiz_average: number | null; quiz_highest: number | null; quiz_attempts: number
+    active_courses: number; active_days: number; consistency_percent: number
+    current_streak: number; longest_streak: number; certificates: number
+  }
+  activity: AnalyticsBucket[]
+  courses: { slug: string | null; title: string; completed_lessons: number; total_lessons: number; progress_percent: number; last_activity: string | null }[]
+  assessment_history: { id: number; score: number; lesson_slug: string; lesson_title: string; course_slug: string | null; course_title: string; created_at: string }[]
+  assessment_history_count: number
+  weak_topics: { slug: string; title: string; course_slug: string | null; attempts: number; average_score: number; highest_score: number }[]
+  insights: string[]
+  tracking_note: string
+}
+export const learningAnalytics = (interval: AnalyticsInterval = 'day') => api<StudentAnalytics>(`/learning/analytics/?interval=${interval}`)
+
+export type Discussion = {
+  id: string; concept: string; title: string; question_title: string; question: string
+  visibility: 'private' | 'public'; status: 'open' | 'answered'; created_at: string
+  answer: string; reply_version: number; answered_by?: string | null
+  course?: { slug: string; title: string } | null
+  can_reply?: boolean
+  replies?: { version: number; answer: string; reviewer?: string | null; created_at: string }[]
+}
+export type DiscussionMessage = {
+  id: number; kind: string; body: string; author_name?: string | null; author_role: string
+  created_at: string; updated_at: string; is_pinned: boolean; helpful_count: number
+  helpful_by_me: boolean; can_edit: boolean; can_pin: boolean; can_vote: boolean
+}
+export const discussions = (params: { q?: string; status?: string; page?: number } = {}) => {
+  const query = new URLSearchParams({ q: params.q ?? '', status: params.status ?? '', page: String(params.page ?? 1) }).toString()
+  return api<Page<Discussion>>(`/learning/discussions/?${query}`)
+}
+export const askCommunityQuestion = (title: string, question: string) =>
+  change<Discussion>('/learning/discussions/', 'POST', { request_key: randomUUID(), title, question })
+export const discussionDetail = (id: string) => api<Discussion>(`/learning/doubts/${id}/`)
+export const discussionMessages = (id: string, page = 1) => api<Page<DiscussionMessage>>(`/learning/doubts/${id}/messages/?page=${page}`)
+export const postDiscussionMessage = (id: string, body: string) =>
+  change<DiscussionMessage>(`/learning/doubts/${id}/messages/`, 'POST', { body })
+export const voteDiscussionMessage = (id: number, voted: boolean) => voted
+  ? api<DiscussionMessage>(`/learning/doubt-messages/${id}/vote/`, { method: 'DELETE' })
+  : change<DiscussionMessage>(`/learning/doubt-messages/${id}/vote/`, 'POST', {})
