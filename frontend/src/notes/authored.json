@@ -345,7 +345,49 @@
         "slug": "lab-oauth-and-mtls",
         "title": "Lab: OAuth 2.0 with PKCE and Mutual TLS",
         "description": "Run Keycloak as an identity provider, log in with the authorization code flow and PKCE from a script, protect a FastAPI resource server with full JWT validation, use client credentials for a service, try tampered tokens and missing verifiers, then build your own certificate authority and secure a service with mutual TLS and identity-based authorisation.",
-        "wordCount": 2651
+        "wordCount": 2656
+      },
+      {
+        "slug": "interview-framework",
+        "title": "The System Design Interview Framework",
+        "description": "A step-by-step method for any system design interview — clarifying requirements, back-of-the-envelope estimation with worked numbers, API and data model design, the high-level diagram, deep dives, bottlenecks and trade-offs, time management for 45 minutes, what interviewers score, and common mistakes.",
+        "wordCount": 1988
+      },
+      {
+        "slug": "design-url-shortener",
+        "title": "Case Study: Design a URL Shortener",
+        "description": "A complete interview-style design of a URL shortener like a link-sharing service — requirements, estimates, API, short-code generation with base 62 and ID ranges, storage and sharding, caching redirects, 301 vs 302, click analytics through a stream, custom aliases, expiry, abuse prevention and failure handling.",
+        "wordCount": 2202
+      },
+      {
+        "slug": "design-chat-app",
+        "title": "Case Study: Design a Chat Application",
+        "description": "An interview-style design of a messaging app with one-to-one and group chats — requirements and estimates, WebSocket gateways and connection routing, message flow with IDs and acknowledgements, ordering per conversation, storage in a wide-column store, offline delivery and push, group fan-out, presence, read receipts, media, end-to-end encryption and failure handling.",
+        "wordCount": 2280
+      },
+      {
+        "slug": "design-social-feed",
+        "title": "Case Study: Design a Social Media Feed",
+        "description": "An interview-style design of a news feed — requirements and estimates, the post and follow data model, fan-out on write vs fan-out on read, the hybrid approach for celebrity accounts, feed storage in Redis, ranking with candidate generation and scoring, pagination with cursors, media, counters, and handling spikes and failures.",
+        "wordCount": 1979
+      },
+      {
+        "slug": "design-video-streaming",
+        "title": "Case Study: Design a Video Streaming Platform",
+        "description": "An interview-style design of a video platform for recorded lessons and public videos — requirements and estimates, resumable uploads to object storage, the transcoding pipeline as a DAG of parallel jobs, adaptive bitrate streaming with HLS and DASH, CDN delivery and cost, watch progress, metadata and search, DRM and signed URLs, and live streaming differences.",
+        "wordCount": 2083
+      },
+      {
+        "slug": "design-ride-hailing",
+        "title": "Case Study: Design a Ride-Hailing Service",
+        "description": "An interview-style design of a ride-hailing platform like Uber or Ola — requirements and estimates, ingesting millions of driver location updates, geospatial indexing, matching riders with drivers without double booking, the trip state machine, ETAs and pricing, real-time tracking, payments, surge pricing and regional failure handling.",
+        "wordCount": 2117
+      },
+      {
+        "slug": "lab-mock-interviews",
+        "title": "Lab: Mock System Design Interviews",
+        "description": "A structured practice lab for system design interviews — how to run mock interviews in pairs or alone, a timed plan, interviewer scripts and follow-up questions for five new problems, a scoring rubric, a worked example for a notification system, self-review templates, and a four-week practice plan.",
+        "wordCount": 2145
       }
     ],
     "sections": [
@@ -379,6 +421,10 @@
       },
       {
         "title": "Infrastructure, Security & Geo",
+        "count": 7
+      },
+      {
+        "title": "System Design Interviews & Case Studies",
         "count": 7
       }
     ]

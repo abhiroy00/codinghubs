@@ -528,4 +528,4 @@ Stop `uvicorn` and `payments_server.py` with Ctrl+C, and delete the `certs` fold
 - mTLS proves both sides' identities using certificates from a CA you trust; names without trusted signatures mean nothing.
 - Authentication is not authorisation: an identified caller still needs permission for each action.
 
-**Next module:** Module 9 puts everything together in classic interview case studies — a URL shortener, a chat app, a social feed, video streaming and ride-hailing.
+**Next module:** Module 9 puts everything together in classic interview case studies, starting with [the interview framework](/notes/system-design/interview-framework/) — a URL shortener, a chat app, a social feed, video streaming and ride-hailing.
