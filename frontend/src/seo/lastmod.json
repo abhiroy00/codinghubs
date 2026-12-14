@@ -10032,7 +10032,7 @@
   "date": "2026-12-13"
  },
  "/notes/system-design/": {
-  "hash": "d2f3de6a1eb1d772",
+  "hash": "db171150f78224d8",
   "date": "2026-12-14"
  },
  "/notes/system-design/acid-and-base/": {
@@ -10052,11 +10052,11 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/ai-evaluation-and-monitoring/": {
-  "hash": "30bae3114493a728",
+  "hash": "d83690150d39eb3e",
   "date": "2026-12-14"
  },
  "/notes/system-design/ai-gateway-and-model-routing/": {
-  "hash": "834e67e824f04b70",
+  "hash": "95751302525ec615",
   "date": "2026-12-14"
  },
  "/notes/system-design/api-gateway/": {
@@ -10068,7 +10068,7 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/caching-and-queues-for-ai/": {
-  "hash": "bfb88d7c53ca2232",
+  "hash": "64ee447ed82f5d17",
   "date": "2026-12-14"
  },
  "/notes/system-design/caching/": {
@@ -10080,7 +10080,7 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/capstone-ride-hailing-platform/": {
-  "hash": "73af476038ddeff2",
+  "hash": "e9a151aebf5426c2",
   "date": "2026-12-14"
  },
  "/notes/system-design/cdn/": {
@@ -10112,31 +10112,31 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/design-ai-customer-support/": {
-  "hash": "822493c9490ae3aa",
+  "hash": "58d28770ea447964",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-chat-app/": {
-  "hash": "cccc193ec90acac7",
+  "hash": "5b0c11ee5c06d8c7",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-chatgpt-style-assistant/": {
-  "hash": "4ff0efa0a131c45b",
+  "hash": "1179c3b489bb885a",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-ride-hailing/": {
-  "hash": "8be161eac70925b7",
+  "hash": "0a9d95d6f55206b0",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-social-feed/": {
-  "hash": "dd14da3052a3f5ba",
+  "hash": "fca0834930879d69",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-url-shortener/": {
-  "hash": "57588ae88c8fcdd6",
+  "hash": "9a4316c959735f88",
   "date": "2026-12-14"
  },
  "/notes/system-design/design-video-streaming/": {
-  "hash": "f2b9796ddd54562a",
+  "hash": "4a883b7788f12fe3",
   "date": "2026-12-14"
  },
  "/notes/system-design/disaster-recovery/": {
@@ -10172,7 +10172,7 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/guardrails-and-ai-security/": {
-  "hash": "674bb1af5e381cf7",
+  "hash": "42e48e733eb73832",
   "date": "2026-12-14"
  },
  "/notes/system-design/idempotency/": {
@@ -10184,7 +10184,7 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/interview-framework/": {
-  "hash": "75d8d1f2fc275608",
+  "hash": "e6ebd872171bb723",
   "date": "2026-12-14"
  },
  "/notes/system-design/ip-addressing/": {
@@ -10192,7 +10192,7 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-ai-support-assistant/": {
-  "hash": "d7b693c19cb530ee",
+  "hash": "122f25c6884d79a1",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-consistent-hashing/": {
@@ -10212,7 +10212,7 @@
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-mock-interviews/": {
-  "hash": "1cb33409051e0be6",
+  "hash": "5f79838ebf5cfb9b",
   "date": "2026-12-14"
  },
  "/notes/system-design/lab-monolith-to-services/": {

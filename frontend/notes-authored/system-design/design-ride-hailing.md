@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design a Ride-Hailing Service"
+title: "Design a Ride-Hailing App"
 description: An interview-style design of a ride-hailing platform like Uber or Ola — requirements and estimates, ingesting millions of driver location updates, geospatial indexing, matching riders with drivers without double booking, the trip state machine, ETAs and pricing, real-time tracking, payments, surge pricing and regional failure handling.
 ---
 

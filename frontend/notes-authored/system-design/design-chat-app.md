@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design a Chat Application"
+title: "Design a Chat App"
 description: An interview-style design of a messaging app with one-to-one and group chats — requirements and estimates, WebSocket gateways and connection routing, message flow with IDs and acknowledgements, ordering per conversation, storage in a wide-column store, offline delivery and push, group fan-out, presence, read receipts, media, end-to-end encryption and failure handling.
 ---
 

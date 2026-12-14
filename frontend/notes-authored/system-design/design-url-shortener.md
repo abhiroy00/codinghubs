@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design a URL Shortener"
+title: "Design a URL Shortener"
 description: A complete interview-style design of a URL shortener like a link-sharing service — requirements, estimates, API, short-code generation with base 62 and ID ranges, storage and sharding, caching redirects, 301 vs 302, click analytics through a stream, custom aliases, expiry, abuse prevention and failure handling.
 ---
 

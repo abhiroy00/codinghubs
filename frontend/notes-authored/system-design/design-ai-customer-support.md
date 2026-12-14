@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design an AI Customer Support System"
+title: "Design AI Customer Support"
 description: An interview-style design of AI-assisted customer support for an online learning platform — channels and ticket intake, intent triage, grounded answers from a policy knowledge base, account actions through permissioned tools, human handoff with full context, agent assist for staff, guardrails, metrics such as resolution and escalation rates, and rollout strategy.
 ---
 

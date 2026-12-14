@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design a Social Media Feed"
+title: "Design a Social Media Feed"
 description: An interview-style design of a news feed — requirements and estimates, the post and follow data model, fan-out on write vs fan-out on read, the hybrid approach for celebrity accounts, feed storage in Redis, ranking with candidate generation and scoring, pagination with cursors, media, counters, and handling spikes and failures.
 ---
 

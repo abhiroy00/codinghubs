@@ -1,5 +1,5 @@
 ---
-title: "Capstone: Design and Build a Ride-Hailing Platform with AI"
+title: "Capstone: Ride-Hailing + AI"
 description: The course capstone project brief — design and build a scaled-down ride-hailing platform with real-time driver tracking, geospatial matching without double booking, a trip state machine, idempotent payments, notifications, reliability patterns, an AI support assistant and an AI trip-insights feature, with milestones, deliverables, a design document template, load and failure tests, and a grading rubric.
 ---
 

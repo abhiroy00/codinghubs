@@ -355,31 +355,31 @@
       },
       {
         "slug": "design-url-shortener",
-        "title": "Case Study: Design a URL Shortener",
+        "title": "Design a URL Shortener",
         "description": "A complete interview-style design of a URL shortener like a link-sharing service — requirements, estimates, API, short-code generation with base 62 and ID ranges, storage and sharding, caching redirects, 301 vs 302, click analytics through a stream, custom aliases, expiry, abuse prevention and failure handling.",
         "wordCount": 2202
       },
       {
         "slug": "design-chat-app",
-        "title": "Case Study: Design a Chat Application",
+        "title": "Design a Chat App",
         "description": "An interview-style design of a messaging app with one-to-one and group chats — requirements and estimates, WebSocket gateways and connection routing, message flow with IDs and acknowledgements, ordering per conversation, storage in a wide-column store, offline delivery and push, group fan-out, presence, read receipts, media, end-to-end encryption and failure handling.",
         "wordCount": 2280
       },
       {
         "slug": "design-social-feed",
-        "title": "Case Study: Design a Social Media Feed",
+        "title": "Design a Social Media Feed",
         "description": "An interview-style design of a news feed — requirements and estimates, the post and follow data model, fan-out on write vs fan-out on read, the hybrid approach for celebrity accounts, feed storage in Redis, ranking with candidate generation and scoring, pagination with cursors, media, counters, and handling spikes and failures.",
         "wordCount": 1979
       },
       {
         "slug": "design-video-streaming",
-        "title": "Case Study: Design a Video Streaming Platform",
+        "title": "Design Video Streaming",
         "description": "An interview-style design of a video platform for recorded lessons and public videos — requirements and estimates, resumable uploads to object storage, the transcoding pipeline as a DAG of parallel jobs, adaptive bitrate streaming with HLS and DASH, CDN delivery and cost, watch progress, metadata and search, DRM and signed URLs, and live streaming differences.",
         "wordCount": 2083
       },
       {
         "slug": "design-ride-hailing",
-        "title": "Case Study: Design a Ride-Hailing Service",
+        "title": "Design a Ride-Hailing App",
         "description": "An interview-style design of a ride-hailing platform like Uber or Ola — requirements and estimates, ingesting millions of driver location updates, geospatial indexing, matching riders with drivers without double booking, the trip state machine, ETAs and pricing, real-time tracking, payments, surge pricing and regional failure handling.",
         "wordCount": 2117
       },
@@ -499,13 +499,13 @@
       },
       {
         "slug": "design-chatgpt-style-assistant",
-        "title": "Case Study: Design a ChatGPT-Style Assistant",
+        "title": "Design an AI Chat Assistant",
         "description": "An interview-style design of a large-scale AI chat assistant — requirements and estimates in tokens and GPUs, the request path from client to model, streaming at scale, conversation storage and context management, file uploads and tools, model serving and capacity, quotas and tiers, safety, caching, multi-region reliability and cost control.",
         "wordCount": 2056
       },
       {
         "slug": "design-ai-customer-support",
-        "title": "Case Study: Design an AI Customer Support System",
+        "title": "Design AI Customer Support",
         "description": "An interview-style design of AI-assisted customer support for an online learning platform — channels and ticket intake, intent triage, grounded answers from a policy knowledge base, account actions through permissioned tools, human handoff with full context, agent assist for staff, guardrails, metrics such as resolution and escalation rates, and rollout strategy.",
         "wordCount": 1883
       },
@@ -517,7 +517,7 @@
       },
       {
         "slug": "capstone-ride-hailing-platform",
-        "title": "Capstone: Design and Build a Ride-Hailing Platform with AI",
+        "title": "Capstone: Ride-Hailing + AI",
         "description": "The course capstone project brief — design and build a scaled-down ride-hailing platform with real-time driver tracking, geospatial matching without double booking, a trip state machine, idempotent payments, notifications, reliability patterns, an AI support assistant and an AI trip-insights feature, with milestones, deliverables, a design document template, load and failure tests, and a grading rubric.",
         "wordCount": 2201
       }

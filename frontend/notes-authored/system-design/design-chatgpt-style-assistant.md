@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design a ChatGPT-Style Assistant"
+title: "Design an AI Chat Assistant"
 description: An interview-style design of a large-scale AI chat assistant — requirements and estimates in tokens and GPUs, the request path from client to model, streaming at scale, conversation storage and context management, file uploads and tools, model serving and capacity, quotas and tiers, safety, caching, multi-region reliability and cost control.
 ---
 

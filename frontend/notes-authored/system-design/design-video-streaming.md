@@ -1,5 +1,5 @@
 ---
-title: "Case Study: Design a Video Streaming Platform"
+title: "Design Video Streaming"
 description: An interview-style design of a video platform for recorded lessons and public videos — requirements and estimates, resumable uploads to object storage, the transcoding pipeline as a DAG of parallel jobs, adaptive bitrate streaming with HLS and DASH, CDN delivery and cost, watch progress, metadata and search, DRM and signed URLs, and live streaming differences.
 ---
 
