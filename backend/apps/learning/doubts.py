@@ -90,7 +90,12 @@ def reviewable_doubts(user, *, write=False):
         return LessonDoubt.objects.all()
     if not is_educator(user):
         return LessonDoubt.objects.none()
-    course_id = Coalesce('course__commerce_course_id', 'concept__chapter__module__course__commerce_course_id')
+    # These expressions are evaluated inside the BatchMembership subquery, so
+    # explicitly reference the enclosing LessonDoubt row.
+    course_id = Coalesce(
+        OuterRef('course__commerce_course_id'),
+        OuterRef('concept__chapter__module__course__commerce_course_id'),
+    )
     memberships = BatchMembership.objects.filter(
         during_session(OuterRef('created_at')),
         Q(enrollment__revoked_at__isnull=True) | Q(enrollment__revoked_at__gt=OuterRef('created_at')),
@@ -526,7 +531,7 @@ class DiscussionOptionsView(PrivateLearningView):
         lesson_map = {}
         concepts = Concept.objects.filter(
             chapter__module__course_id__in=[row['id'] for row in course_rows], version__gt=0,
-        ).select_related('chapter__module').order_by('chapter__module__position', 'chapter__position', 'position', 'pk')
+        ).select_related('chapter__module').order_by('chapter__module__number', 'chapter__position', 'position', 'pk')
         for concept in concepts:
             lesson_map.setdefault(concept.chapter.module.course_id, []).append({
                 'slug': concept.slug, 'title': concept.published.get('title') or concept.title,

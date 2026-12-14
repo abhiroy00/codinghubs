@@ -8,7 +8,7 @@ import { siteRoutes } from '../../frontend/src/App'
 import { PortalEmbedContext, portalLinkClick } from '../../frontend/src/lib/portal-embed'
 import { LiveClasses, type Inbox } from './LiveClasses'
 import { MyLearningNotebook, SavedVideoBookmarks } from './Notebook'
-import { plural, RecentActivity, type Dashboard } from './Dashboard'
+import { plural, type Dashboard } from './Dashboard'
 import { categoryIcon, DashboardHome, enrollmentProgress } from './DashboardHome'
 import { BrandMark, CourseArtwork, courseImage, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
 import { Payments } from './Payments'
@@ -96,17 +96,18 @@ function MyCourseCard({ entry }: { entry: Enrollment }) {
   const { done, total, percent } = enrollmentProgress(entry)
   const videos = !!entry.video_series?.published_videos
   return <article className="lp-my-course">
-    <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} />
+    {destination ? <Link className="lp-my-course-art-link" to={destination} aria-label={`Open ${entry.course_title}`}><CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} /></Link>
+      : <CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} />}
     <div className="lp-my-course-body">
-      <span className={`lp-status lp-status-${status}`}>{STATUS_LABEL[status]}</span>
+      <div className="lp-my-course-meta"><span className={`lp-status lp-status-${status}`}>{STATUS_LABEL[status]}</span>{entry.category && <span className="lp-course-category">{entry.category}</span>}</div>
       <h2>{destination ? <Link to={destination}>{entry.course_title}</Link> : entry.course_title}</h2>
       {entry.availability === 'ready' ? <>
         <p className="lp-course-facts">
-          {entry.category && <span>{entry.category}</span>}
           {entry.effort_hours ? <span>About {entry.effort_hours} hours</span> : null}
           <span>{done} of {plural(total, videos ? 'item' : 'lesson')} complete</span>
         </p>
-        <progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} />
+        <div className="lp-course-progress"><span>{percent}% complete</span><progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} /></div>
+        {entry.last_activity_at && <p className="lp-course-last-activity">Last activity · {formatActivityDate(entry.last_activity_at)}</p>}
       </> : <p className="lp-muted">{entry.availability === 'access_unavailable' ? 'Your access to this course is not active.' : 'Course materials are being prepared.'}</p>}
     </div>
     {destination && <Link className={`lp-button${status === 'completed' ? ' lp-secondary' : ''}`} to={destination}>
@@ -114,23 +115,22 @@ function MyCourseCard({ entry }: { entry: Enrollment }) {
   </article>
 }
 
-export function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePortalData<Dashboard>> }) {
+export function MyLearning() {
   const [page, setPage] = useState(1)
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<CourseStatus | ''>('')
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const courses = usePortalData<Page<Enrollment>>(`/lms/v1/my-learning/?page=${page}`)
   const rows = (courses.data?.results ?? []).filter(entry => (!status || courseStatus(entry) === status)
-    && entry.course_title.toLowerCase().includes(query.trim().toLowerCase()))
-  const recentlyActive = rows.filter(entry => entry.last_activity_at && enrollmentStudyLink(entry))
-    .sort((a, b) => Date.parse(b.last_activity_at!) - Date.parse(a.last_activity_at!)).slice(0, 3)
-  return <div className="lp-page">
-    <div className="lp-heading">
-      <div><h1>My courses</h1><p className="lp-muted">Everything you are enrolled in, with your progress.</p></div>
+    && `${entry.course_title} ${entry.category}`.toLowerCase().includes(query.trim().toLowerCase()))
+  return <div className="lp-page lp-my-learning-page">
+    <div className="lp-heading lp-my-learning-heading">
+      <div><p className="lp-eyebrow">YOUR LEARNING SPACE</p><h1>My courses</h1><p className="lp-muted">Everything you are enrolled in, with your progress.</p></div>
       <Link to="/lms/catalog" className="lp-button lp-secondary"><PortalIcon name="compass" /> Explore courses</Link>
     </div>
     <RequestStatus {...courses} />
     {courses.data && (courses.data.count ? <>
+      <div className="lp-my-learning-summary"><span><PortalIcon name="book" /> <strong>{courses.data.count}</strong> enrolled {courses.data.count === 1 ? 'course' : 'courses'}</span><span>Pick up where you left off, or explore a new learning path.</span></div>
       <div className="lp-toolbar">
         <label className="lp-search-field"><PortalIcon name="search" /><span className="sr-only">Search my courses</span>
           <input type="search" placeholder="Search my courses" value={query} onChange={event => setQuery(event.target.value)} /></label>
@@ -146,24 +146,7 @@ export function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePort
           <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} title="List"><PortalIcon name="list" /><span className="sr-only">List view</span></button>
         </div>
       </div>
-      {recentlyActive.length > 0 && <section className="lp-recent-learning" aria-labelledby="lp-recent-heading">
-        <div className="lp-recent-heading"><div><h2 id="lp-recent-heading">Recently accessed</h2><p className="lp-muted">Pick up from your latest saved learning activity.</p></div></div>
-        <div className="lp-recent-grid">{recentlyActive.map(entry => {
-          const destination = enrollmentStudyLink(entry)!
-          const { done, total, percent } = enrollmentProgress(entry)
-          const videos = !!entry.video_series?.published_videos
-          return <article className="lp-recent-course" key={entry.enrollment_id}>
-            <img src={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} alt="" loading="lazy" />
-            <div className="lp-recent-course-body">
-              <span className="lp-status">{STATUS_LABEL[courseStatus(entry)]}</span>
-              <h3><Link to={destination}>{entry.course_title}</Link></h3>
-              <p className="lp-muted">Last activity · <time dateTime={entry.last_activity_at!}>{formatActivityDate(entry.last_activity_at!)}</time></p>
-              <div className="lp-recent-progress"><span>{done} of {plural(total, videos ? 'video' : 'lesson')} · {percent}%</span><progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} /></div>
-              <Link className="lp-course-cta" to={destination}>{done ? 'Continue learning' : 'Start learning'} <PortalIcon name="arrow" /></Link>
-            </div>
-          </article>
-        })}</div>
-      </section>}
+      <div className="lp-my-course-section-heading"><div><h2>Your learning paths</h2><p className="lp-muted">Progress updates as you complete lessons and videos.</p></div><span>{rows.length} shown</span></div>
       {rows.length ? <div className={view === 'grid' ? 'lp-my-grid' : 'lp-my-list'}>{rows.map(entry => <MyCourseCard key={entry.enrollment_id} entry={entry} />)}</div>
         : <p className="lp-empty-line">No courses match these filters.</p>}
       {(courses.data.previous || courses.data.next) && <nav className="lp-actions" aria-label="Course pages">
@@ -177,7 +160,6 @@ export function MyLearning({ dashboard }: { dashboard: ReturnType<typeof usePort
       <p className="lp-muted">Start a free course or enroll in a program, and it will appear here with your progress.</p>
       <Link className="lp-button" to="/lms/catalog">Explore courses</Link>
     </section>)}
-    {dashboard.data && <RecentActivity data={dashboard.data} />}
   </div>
 }
 
@@ -463,7 +445,7 @@ export function StudentPortal() {
       <PortalEmbedContext.Provider value={true}>
       <Routes>
         <Route index element={<DashboardHome user={user} dashboard={dashboard} />} />
-        <Route path="my-learning" element={<main><MyLearning dashboard={dashboard} /></main>} />
+        <Route path="my-learning" element={<main><MyLearning /></main>} />
         <Route path="analytics" element={<Navigate to="/lms/" replace />} />
         <Route path="notebook" element={<MyLearningNotebook />} />
         <Route path="bookmarks" element={<SavedVideoBookmarks />} />
