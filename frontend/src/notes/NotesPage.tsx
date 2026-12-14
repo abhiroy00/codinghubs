@@ -24,7 +24,7 @@ const stored = (key: string) => { try { return localStorage.getItem(key) } catch
 const store = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch { /* not remembered */ } }
 
 // The motif a notebook's cover shows, described the way a note title would be.
-const SUBJECT_ART: Record<string, string> = { python: 'def function class', sql: 'select table rows', 'machine-learning': 'accuracy score curve', dl: 'neural network layers', 'agentic-ai': 'search tool memory', html: 'tag element attribute', 'generative-ai': 'prompt tokens' }
+const SUBJECT_ART: Record<string, string> = { python: 'def function class', sql: 'select table rows', 'machine-learning': 'accuracy score curve', dl: 'neural network layers', 'agentic-ai': 'search tool memory', html: 'tag element attribute', 'generative-ai': 'prompt tokens', 'system-design': 'system architecture layers' }
 
 /* ---------- Icons ---------- */
 

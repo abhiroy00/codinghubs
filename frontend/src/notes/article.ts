@@ -1,16 +1,16 @@
 /** Reader enhancements for imported note HTML: heading anchors, labelled code blocks and syntax highlighting. */
 
-export type CodeLanguage = 'python' | 'sql' | 'html' | 'css' | 'javascript' | 'bash' | 'text'
+export type CodeLanguage = 'python' | 'sql' | 'html' | 'css' | 'javascript' | 'bash' | 'diagram' | 'text'
 export type ArticleHeading = { id: string; text: string; level: 2 | 3 }
 
-export const LANGUAGE_LABELS: Record<CodeLanguage, string> = { python: 'Python', sql: 'SQL', html: 'HTML', css: 'CSS', javascript: 'JavaScript', bash: 'Shell', text: 'Text' }
+export const LANGUAGE_LABELS: Record<CodeLanguage, string> = { python: 'Python', sql: 'SQL', html: 'HTML', css: 'CSS', javascript: 'JavaScript', bash: 'Shell', diagram: 'Diagram', text: 'Text' }
 
 type Rule = [token: string, pattern: RegExp]
 
 const NUMBER: Rule = ['number', /\b(?:0[xob][\da-f_]+|\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?j?)\b/iy]
 const CALL: Rule = ['function', /[A-Za-z_]\w*(?=\()/y]
 
-const RULES: Record<Exclude<CodeLanguage, 'text'>, Rule[]> = {
+const RULES: Record<Exclude<CodeLanguage, 'text' | 'diagram'>, Rule[]> = {
   python: [
     ['comment', /#[^\n]*/y],
     ['string', /(?:\b[rbuf]{1,2})?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/iy],
@@ -58,7 +58,7 @@ const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g,
 
 /** Returns escaped HTML with `tk-*` spans; unknown text passes through escaped. */
 export function highlight(code: string, language: CodeLanguage) {
-  if (language === 'text') return escapeHtml(code)
+  if (language === 'text' || language === 'diagram') return escapeHtml(code)
   const rules = RULES[language]
   let html = ''
   let index = 0
@@ -86,6 +86,8 @@ const SQL_SIGNS = /^\s*(?:select|insert\s+into|update\s+\w+\s+set|delete\s+from|
 /** Picks a language from the code itself, using the notebook's subject only to break ties. */
 export function detectLanguage(code: string, subject: string): CodeLanguage {
   const source = code.trim()
+  // Box-drawing characters and arrows mean an ASCII diagram, whose layout must be kept exactly.
+  if (/[─-╿▲-◄←-⇿]/.test(source)) return 'diagram'
   if (/^(?:\$\s|pip3? install|npm (?:install|run)|npx |conda |python3? -m )/m.test(source)) return 'bash'
   if (/^<(?:!--|!doctype|\/?[a-z][\w-]*[\s>/])/i.test(source)) return 'html'
   if (SQL_SIGNS.test(source)) return 'sql'
@@ -95,6 +97,17 @@ export function detectLanguage(code: string, subject: string): CodeLanguage {
     return 'text'
   }
   return PYTHON_SIGNS.test(source) ? 'python' : 'text'
+}
+
+// Fence languages used in authored Markdown (```yaml …), as [highlighter, label]. Config formats are shown unwrapped
+// without highlighting; `text` is left to detection so ASCII diagrams are still recognised.
+const FENCE_LANGUAGES: Record<string, [CodeLanguage, string]> = {
+  python: ['python', 'Python'], py: ['python', 'Python'], sql: ['sql', 'SQL'], javascript: ['javascript', 'JavaScript'],
+  js: ['javascript', 'JavaScript'], typescript: ['javascript', 'TypeScript'], ts: ['javascript', 'TypeScript'],
+  bash: ['bash', 'Shell'], sh: ['bash', 'Shell'], shell: ['bash', 'Shell'], html: ['html', 'HTML'], css: ['css', 'CSS'],
+  json: ['diagram', 'JSON'], yaml: ['diagram', 'YAML'], nginx: ['diagram', 'Nginx'], dockerfile: ['diagram', 'Dockerfile'],
+  http: ['diagram', 'HTTP'], ini: ['diagram', 'Config'], toml: ['diagram', 'TOML'], go: ['diagram', 'Go'], java: ['diagram', 'Java'],
+  graphql: ['diagram', 'GraphQL'], protobuf: ['diagram', 'Protobuf'],
 }
 
 const RESERVED_IDS = new Set(['main', 'root', 'topics', 'notebooks', 'nt-title'])
@@ -142,10 +155,12 @@ export function enhanceArticle(html: string, subject: string, published: (subjec
       headings.push({ id, text, level })
       return `<h${level} id="${id}">${inner}</h${level}>`
     })
-    .replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, inner: string) => {
+    .replace(/<pre><code(?: class="language-([a-z0-9+-]+)")?>([\s\S]*?)<\/code><\/pre>/g, (_, hint: string | undefined, inner: string) => {
       const code = decodeHtml(inner.replace(/<[^>]+>/g, '')).replace(/\n+$/, '')
-      const language = detectLanguage(code, subject)
-      const label = LANGUAGE_LABELS[language]
+      // Authored notes name each block's language; imported notes are detected from their content.
+      const named = hint ? FENCE_LANGUAGES[hint] : undefined
+      const language = named?.[0] ?? detectLanguage(code, subject)
+      const label = named?.[1] ?? LANGUAGE_LABELS[language]
       return `<div class="nt-code nt-code--${language}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
     })
     .replace(/<table\b/g, '<div class="nt-table" tabindex="0"><table')

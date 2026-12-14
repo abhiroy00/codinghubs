@@ -1,0 +1,576 @@
+[
+  {
+    "slug": "system-design",
+    "title": "System Design with AI",
+    "description": "Networking, databases, distributed systems, architecture, LLMs, RAG and AI agents, explained from zero",
+    "icon": "🏗️",
+    "topics": [
+      {
+        "slug": "what-is-system-design",
+        "title": "What Is System Design?",
+        "description": "What system design means, the requirements and qualities every design balances, how one server grows to millions of users, and how to estimate load.",
+        "wordCount": 2539
+      },
+      {
+        "slug": "ip-addressing",
+        "title": "IP Addressing",
+        "description": "How every device on a network gets an address — IPv4, IPv6, subnets and CIDR, public vs private addresses, NAT, ports, and how cloud systems use them.",
+        "wordCount": 2462
+      },
+      {
+        "slug": "osi-model",
+        "title": "The OSI Model",
+        "description": "The seven layers data passes through between two computers, what each layer adds, how it maps to TCP/IP, and why \"layer 4\" and \"layer 7\" matter in system design.",
+        "wordCount": 2275
+      },
+      {
+        "slug": "tcp-and-udp",
+        "title": "TCP and UDP",
+        "description": "The two main ways programs send data over the internet — how TCP makes delivery reliable and ordered, why UDP is faster, QUIC, and what it all means for latency and scale.",
+        "wordCount": 2493
+      },
+      {
+        "slug": "dns",
+        "title": "Domain Name System (DNS)",
+        "description": "How the internet's phonebook turns names into IP addresses — the resolver chain, record types, TTL and caching, and how DNS is used for load balancing, failover and migrations.",
+        "wordCount": 2190
+      },
+      {
+        "slug": "proxies",
+        "title": "Proxies",
+        "description": "Forward and reverse proxies explained simply — what sits between users and servers, what each kind does (TLS, caching, routing, security), and how Nginx, API gateways and sidecars fit in.",
+        "wordCount": 1837
+      },
+      {
+        "slug": "lab-trace-a-web-request",
+        "title": "Lab: Trace a Web Request",
+        "description": "A step-by-step hands-on lab that follows one real web request through DNS, TCP, TLS and HTTP with dig, curl, traceroute, openssl and Wireshark, and measures where the time goes.",
+        "wordCount": 1582
+      },
+      {
+        "slug": "load-balancing",
+        "title": "Load Balancing",
+        "description": "How a load balancer spreads traffic across many servers — algorithms, health checks, L4 vs L7, sticky sessions, global balancing, and how to avoid making the balancer a single point of failure.",
+        "wordCount": 2248
+      },
+      {
+        "slug": "clustering",
+        "title": "Clustering",
+        "description": "How a group of servers works as one system — high-availability and load-balancing clusters, heartbeats and failure detection, quorum, leader election, split brain and fencing, with real examples like Redis, PostgreSQL, Kafka and Kubernetes.",
+        "wordCount": 1941
+      },
+      {
+        "slug": "caching",
+        "title": "Caching",
+        "description": "Keeping frequently used data in fast memory — where caches live, hit ratios, cache-aside and write strategies, invalidation, eviction, stampedes and hot keys, Redis vs Memcached, and HTTP caching.",
+        "wordCount": 2466
+      },
+      {
+        "slug": "cdn",
+        "title": "Content Delivery Network (CDN)",
+        "description": "How CDNs serve images, video and web pages from servers near every user — edge locations, pull vs push, cache keys and purging, origin shields, security, video delivery and the bandwidth maths.",
+        "wordCount": 1942
+      },
+      {
+        "slug": "availability-and-scalability",
+        "title": "Availability and Scalability",
+        "description": "What \"highly available\" and \"scalable\" really mean — the nines and downtime budgets, availability maths for chains and redundancy, failure domains, vertical vs horizontal scaling, the scale cube, percentiles and capacity planning.",
+        "wordCount": 2142
+      },
+      {
+        "slug": "storage",
+        "title": "Storage",
+        "description": "Where data physically lives — HDD, SSD and NVMe, RAID levels, block vs file vs object storage, storage tiers and lifecycle rules, and how to choose storage for uploads, databases and backups.",
+        "wordCount": 2238
+      },
+      {
+        "slug": "lab-load-balancer-and-redis-cache",
+        "title": "Lab: Load Balancer and Redis Cache",
+        "description": "A hands-on lab with Docker Compose — put Nginx in front of three API replicas, add a Redis cache-aside layer over PostgreSQL, load-test each step with k6, and watch failover and a cold cache happen.",
+        "wordCount": 1843
+      },
+      {
+        "slug": "databases-and-dbms",
+        "title": "Databases and DBMS",
+        "description": "What a database and a database management system are, what happens inside one (storage engine, buffer pool, write-ahead log, query planner), OLTP vs OLAP, and how to think about the data layer of any system.",
+        "wordCount": 1874
+      },
+      {
+        "slug": "sql-databases",
+        "title": "SQL Databases",
+        "description": "Relational databases explained from scratch — tables, keys and relationships, constraints, SQL queries and joins, transactions, how to scale them, and why PostgreSQL and MySQL are the default choice for most systems.",
+        "wordCount": 1811
+      },
+      {
+        "slug": "nosql-databases",
+        "title": "NoSQL Databases",
+        "description": "Key-value, document, wide-column and graph databases explained with examples — why NoSQL exists, how each type models data, query-first design, tunable consistency, and what you give up compared with SQL.",
+        "wordCount": 2008
+      },
+      {
+        "slug": "sql-vs-nosql",
+        "title": "SQL vs NoSQL",
+        "description": "How to choose the right database for a job — a practical decision framework, side-by-side comparison, worked scenarios (shop, chat, IoT, social, LMS), polyglot persistence, and the myths to avoid.",
+        "wordCount": 1713
+      },
+      {
+        "slug": "database-replication",
+        "title": "Database Replication",
+        "description": "Keeping copies of data on several servers — primary-replica, synchronous vs asynchronous replication, replication lag and read-your-writes, failover, multi-leader and leaderless (quorum) replication, with PostgreSQL examples.",
+        "wordCount": 2116
+      },
+      {
+        "slug": "indexes-and-normalization",
+        "title": "Indexes and Normalization",
+        "description": "How indexes make queries fast (B-trees, composite and covering indexes, EXPLAIN, when indexes are ignored) and how normalization removes duplicate data — 1NF to 3NF with examples — plus when and how to denormalize for speed.",
+        "wordCount": 2200
+      },
+      {
+        "slug": "lab-postgresql-vs-mongodb",
+        "title": "Lab: PostgreSQL vs MongoDB",
+        "description": "Model the same learning-platform app in PostgreSQL (normalized) and MongoDB (embedded documents), load realistic data, run six real access patterns in both, add indexes, read query plans, and compare updates and transactions.",
+        "wordCount": 2345
+      },
+      {
+        "slug": "acid-and-base",
+        "title": "ACID and BASE",
+        "description": "The two philosophies of data correctness — ACID's atomicity, consistency, isolation and durability explained letter by letter, BASE's basically-available, soft-state, eventually-consistent approach, and how to choose per feature.",
+        "wordCount": 1941
+      },
+      {
+        "slug": "cap-theorem",
+        "title": "The CAP Theorem",
+        "description": "Why a distributed data system cannot be both perfectly consistent and always available when the network splits — what C, A and P really mean, CP vs AP systems with real examples, common misconceptions, and how to use CAP in a design.",
+        "wordCount": 1607
+      },
+      {
+        "slug": "pacelc-theorem",
+        "title": "The PACELC Theorem",
+        "description": "CAP's missing half — even with no failures, replicated systems trade latency against consistency. PACELC explained, how real databases are classified (PA/EL, PC/EC), the spectrum of consistency models, and how to choose with real latency numbers.",
+        "wordCount": 1419
+      },
+      {
+        "slug": "transactions",
+        "title": "Transactions",
+        "description": "Database transactions in depth — the life of a transaction, commit and rollback, savepoints, locking vs MVCC, deadlocks, optimistic vs pessimistic concurrency, idempotent retries, and practical patterns like transfers, bookings and the outbox.",
+        "wordCount": 1813
+      },
+      {
+        "slug": "distributed-transactions",
+        "title": "Distributed Transactions",
+        "description": "Keeping a business operation correct when it spans several services or databases — two-phase commit and its blocking problem, sagas with compensating actions (orchestration vs choreography), TCC, the outbox, idempotency, and how to design boundaries that need fewer of them.",
+        "wordCount": 1946
+      },
+      {
+        "slug": "sharding-and-consistent-hashing",
+        "title": "Sharding and Consistent Hashing",
+        "description": "Splitting a large database across many machines — choosing a shard key, range vs hash vs directory sharding, hot spots, cross-shard queries, resharding, global IDs, and how consistent hashing with virtual nodes moves only a small share of data when machines change.",
+        "wordCount": 2126
+      },
+      {
+        "slug": "database-federation",
+        "title": "Database Federation",
+        "description": "Splitting one big database into several by business function — users, catalogue, orders, payments — why teams do it, what breaks (joins, transactions, reporting), how to migrate step by step, and how it compares with sharding.",
+        "wordCount": 1510
+      },
+      {
+        "slug": "lab-consistent-hashing",
+        "title": "Lab: Shard a Database with Consistent Hashing",
+        "description": "Build a sharded users table across four PostgreSQL containers with a Python consistent-hash router, measure balance with and without virtual nodes, compare hash-mod-N with the ring, add a fifth shard and rebalance live data, and run scatter-gather queries.",
+        "wordCount": 1850
+      },
+      {
+        "slug": "n-tier-architecture",
+        "title": "N-Tier Architecture",
+        "description": "How applications are split into layers and tiers — presentation, application and data — the difference between a logical layer and a physical tier, 1-tier to N-tier designs, layered and hexagonal code structure, and how tiers scale and fail.",
+        "wordCount": 2083
+      },
+      {
+        "slug": "monoliths-and-microservices",
+        "title": "Monoliths and Microservices",
+        "description": "Monoliths, modular monoliths and microservices compared in depth — what each really costs, how to find service boundaries with domain-driven design, how services communicate and own data, the distributed monolith trap, and when (and how) to migrate.",
+        "wordCount": 2430
+      },
+      {
+        "slug": "event-driven-architecture",
+        "title": "Event-Driven Architecture",
+        "description": "Building systems where services react to events instead of calling each other — events vs commands, event notification vs event-carried state transfer, brokers and delivery guarantees, ordering, idempotent consumers, schema evolution, and how to debug and operate event flows.",
+        "wordCount": 2109
+      },
+      {
+        "slug": "event-sourcing",
+        "title": "Event Sourcing",
+        "description": "Storing every change as an immutable event and rebuilding state from them — aggregates, the event store, optimistic concurrency, projections, snapshots, replay, schema upcasting, deleting personal data, and when event sourcing is worth its considerable cost.",
+        "wordCount": 2135
+      },
+      {
+        "slug": "cqrs",
+        "title": "CQRS",
+        "description": "Command Query Responsibility Segregation explained from the ground up — separate write and read models, levels from code separation to separate databases, keeping read models in sync, handling eventual consistency in the UI, CQRS with and without event sourcing, and when it is overkill.",
+        "wordCount": 1905
+      },
+      {
+        "slug": "enterprise-service-bus",
+        "title": "Enterprise Service Bus",
+        "description": "What an enterprise service bus is and what it does — routing, transformation, protocol bridging and orchestration — the SOA era it came from, why \"smart pipes\" fell out of favour, how it compares with API gateways, message brokers and service meshes, and where integration hubs still make sense today.",
+        "wordCount": 1841
+      },
+      {
+        "slug": "lab-monolith-to-services",
+        "title": "Lab: From Monolith to Services",
+        "description": "Extract a notification service from a small enrolment monolith with the strangler fig pattern — measure the cost of a slow call inside a transaction, add a transactional outbox and Redis Streams, build an idempotent consumer with its own database, migrate data, switch routing at an Nginx proxy, and test failures and duplicates.",
+        "wordCount": 2930
+      },
+      {
+        "slug": "message-brokers",
+        "title": "Message Brokers",
+        "description": "What a message broker is and how it works inside — producers, consumers, acknowledgements, persistence, queue-based brokers like RabbitMQ vs log-based brokers like Kafka, partitions and consumer groups, delivery guarantees, back-pressure, and how to choose and operate one.",
+        "wordCount": 2194
+      },
+      {
+        "slug": "message-queues",
+        "title": "Message Queues",
+        "description": "Point-to-point message queues in depth — work queues and competing consumers, visibility timeouts and acknowledgements, retries with backoff, dead-letter queues, delayed and priority jobs, FIFO ordering, background job frameworks like Celery, sizing workers with Little's law, and typical use cases.",
+        "wordCount": 1988
+      },
+      {
+        "slug": "publish-subscribe",
+        "title": "Publish–Subscribe",
+        "description": "The publish–subscribe pattern in depth — topics and subscriptions, fan-out, push vs pull delivery, topic design and filtering, the topic-plus-queue pattern, durable vs ephemeral subscribers, Redis Pub/Sub vs Kafka vs SNS/SQS vs Google Pub/Sub, ordering, slow subscribers and real-world use cases.",
+        "wordCount": 1878
+      },
+      {
+        "slug": "api-gateway",
+        "title": "API Gateway",
+        "description": "The single entry point in front of your services — routing, authentication, rate limiting, request shaping, aggregation and observability; API gateway vs load balancer vs reverse proxy vs service mesh; backends for frontends; high availability; and how to keep business logic out of the gateway.",
+        "wordCount": 1910
+      },
+      {
+        "slug": "rest-graphql-grpc",
+        "title": "REST, GraphQL and gRPC",
+        "description": "The three main API styles compared in depth — REST resources, methods, status codes, pagination, versioning and idempotency; GraphQL schemas, resolvers, the N+1 problem and query limits; gRPC with Protocol Buffers, HTTP/2 and streaming — and how to choose between them for public, mobile and internal APIs.",
+        "wordCount": 2429
+      },
+      {
+        "slug": "long-polling-websockets-sse",
+        "title": "Long Polling, WebSockets and SSE",
+        "description": "How servers push real-time updates to browsers and apps — short polling, long polling, Server-Sent Events and WebSockets compared, how each works on the wire, scaling stateful connections with pub/sub fan-out, reconnection and missed messages, load balancers and proxies, mobile push, and when to use which.",
+        "wordCount": 2120
+      },
+      {
+        "slug": "lab-kafka-websocket-notifications",
+        "title": "Lab: Live Notifications with Kafka and WebSockets",
+        "description": "Build a real-time notification system — a FastAPI producer publishing keyed events to a Kafka-compatible broker (Redpanda), a history consumer group in Redis, two WebSocket gateways behind Nginx fanning out to browsers, reconnect with backoff and replay of missed messages, and experiments with partitions, consumer groups and lag.",
+        "wordCount": 2285
+      },
+      {
+        "slug": "circuit-breaker",
+        "title": "Circuit Breaker",
+        "description": "How the circuit breaker pattern stops cascading failures — the closed, open and half-open states, failure thresholds and windows, timeouts, retries with backoff, fallbacks, bulkheads and load shedding, a working Python implementation, and how to tune and monitor breakers in production.",
+        "wordCount": 2123
+      },
+      {
+        "slug": "rate-limiting",
+        "title": "Rate Limiting",
+        "description": "Rate limiting from first principles — why limit, what to key on, the fixed window, sliding log, sliding window counter, token bucket and leaky bucket algorithms with code, distributed limits in Redis with atomic Lua scripts, HTTP 429 and rate-limit headers, where to enforce limits, and how to design a rate limiter in an interview.",
+        "wordCount": 2262
+      },
+      {
+        "slug": "idempotency",
+        "title": "Idempotency",
+        "description": "Making operations safe to repeat — why duplicates happen in distributed systems, naturally idempotent operations, idempotency keys with a complete database-backed implementation, handling concurrent duplicates, idempotent consumers, payment gateway webhooks, and how idempotency gives exactly-once effects.",
+        "wordCount": 2136
+      },
+      {
+        "slug": "service-discovery",
+        "title": "Service Discovery",
+        "description": "How services find each other when instances start, stop and move — the service registry, self-registration and third-party registration, client-side vs server-side discovery, DNS-based discovery and its caching problems, health checks, Kubernetes Services, Consul and etcd, and how a service mesh builds on discovery.",
+        "wordCount": 1913
+      },
+      {
+        "slug": "sla-slo-sli",
+        "title": "SLA, SLO and SLI",
+        "description": "How to define, measure and manage reliability — service level indicators, objectives and agreements, choosing good SLIs, the nines and downtime budgets, error budgets and policies, burn-rate alerting, latency percentiles, composite availability, and a worked SLO set for a learning platform.",
+        "wordCount": 2085
+      },
+      {
+        "slug": "disaster-recovery",
+        "title": "Disaster Recovery",
+        "description": "Planning for the day things go badly wrong — RPO and RTO, the kinds of disaster (including human error and ransomware), backup strategies and the 3-2-1 rule, point-in-time recovery, the four DR strategies from backup-and-restore to multi-site active-active, failover and failback, runbooks, DR drills and chaos engineering.",
+        "wordCount": 2578
+      },
+      {
+        "slug": "lab-rate-limiter-circuit-breaker",
+        "title": "Lab: Rate Limiter and Circuit Breaker",
+        "description": "Build a Redis token-bucket rate limiter with an atomic Lua script and HTTP 429 responses, then make a slow pricing dependency take down an unrelated endpoint — and fix it step by step with timeouts, a circuit breaker and a cached fallback, measuring each stage under load.",
+        "wordCount": 2303
+      },
+      {
+        "slug": "vms-and-containers",
+        "title": "Virtual Machines and Containers",
+        "description": "How applications are packaged and isolated — bare metal, hypervisors and virtual machines, containers with namespaces and cgroups, images and layers, Dockerfiles done well, registries, orchestration with Kubernetes, serverless, security and isolation trade-offs, and how to choose for a given system.",
+        "wordCount": 2090
+      },
+      {
+        "slug": "oauth2-and-openid-connect",
+        "title": "OAuth 2.0 and OpenID Connect",
+        "description": "Delegated authorisation and login explained clearly — the roles in OAuth 2.0, the authorization code flow with PKCE step by step, client credentials and device flows, access, refresh and ID tokens, JWT structure and validation, scopes, OpenID Connect for identity, token storage in browsers and mobile apps, and the security mistakes to avoid.",
+        "wordCount": 2119
+      },
+      {
+        "slug": "single-sign-on",
+        "title": "Single Sign-On",
+        "description": "How one login gives access to many applications — identity providers and service providers, the SSO session, OIDC-based and SAML-based SSO step by step, social login, enterprise and college SSO, just-in-time provisioning and SCIM, single logout, multi-factor authentication, and the risks of putting all access behind one door.",
+        "wordCount": 1682
+      },
+      {
+        "slug": "ssl-tls-mtls",
+        "title": "SSL, TLS and mTLS",
+        "description": "How encryption in transit works — the goals of TLS, symmetric and asymmetric cryptography, certificates and the chain of trust, the TLS 1.3 handshake step by step, forward secrecy, Let's Encrypt and certificate automation, TLS termination choices, HSTS, mutual TLS for service identity, and common misconfigurations.",
+        "wordCount": 1848
+      },
+      {
+        "slug": "geohashing-and-quadtrees",
+        "title": "Geohashing and Quadtrees",
+        "description": "How systems answer \"what is near me?\" at scale — why ordinary indexes fail for 2-D location, distance with the haversine formula, geohash encoding with code, prefix searches and the neighbour problem, quadtrees with a working implementation, Google S2 and Uber H3, Redis GEO and PostGIS, and designing nearby search for ride-hailing and delivery.",
+        "wordCount": 2351
+      },
+      {
+        "slug": "service-to-service-security",
+        "title": "Service-to-Service Security",
+        "description": "Securing the calls between your own services — zero trust instead of a trusted network, workload identity with mTLS and SPIFFE, service tokens with OAuth client credentials, propagating user identity safely, token exchange, authorisation policies, secrets management, network policies, and audit logging.",
+        "wordCount": 2002
+      },
+      {
+        "slug": "lab-oauth-and-mtls",
+        "title": "Lab: OAuth 2.0 with PKCE and Mutual TLS",
+        "description": "Run Keycloak as an identity provider, log in with the authorization code flow and PKCE from a script, protect a FastAPI resource server with full JWT validation, use client credentials for a service, try tampered tokens and missing verifiers, then build your own certificate authority and secure a service with mutual TLS and identity-based authorisation.",
+        "wordCount": 2656
+      },
+      {
+        "slug": "interview-framework",
+        "title": "The System Design Interview Framework",
+        "description": "A step-by-step method for any system design interview — clarifying requirements, back-of-the-envelope estimation with worked numbers, API and data model design, the high-level diagram, deep dives, bottlenecks and trade-offs, time management for 45 minutes, what interviewers score, and common mistakes.",
+        "wordCount": 1988
+      },
+      {
+        "slug": "design-url-shortener",
+        "title": "Design a URL Shortener",
+        "description": "A complete interview-style design of a URL shortener like a link-sharing service — requirements, estimates, API, short-code generation with base 62 and ID ranges, storage and sharding, caching redirects, 301 vs 302, click analytics through a stream, custom aliases, expiry, abuse prevention and failure handling.",
+        "wordCount": 2202
+      },
+      {
+        "slug": "design-chat-app",
+        "title": "Design a Chat App",
+        "description": "An interview-style design of a messaging app with one-to-one and group chats — requirements and estimates, WebSocket gateways and connection routing, message flow with IDs and acknowledgements, ordering per conversation, storage in a wide-column store, offline delivery and push, group fan-out, presence, read receipts, media, end-to-end encryption and failure handling.",
+        "wordCount": 2280
+      },
+      {
+        "slug": "design-social-feed",
+        "title": "Design a Social Media Feed",
+        "description": "An interview-style design of a news feed — requirements and estimates, the post and follow data model, fan-out on write vs fan-out on read, the hybrid approach for celebrity accounts, feed storage in Redis, ranking with candidate generation and scoring, pagination with cursors, media, counters, and handling spikes and failures.",
+        "wordCount": 1979
+      },
+      {
+        "slug": "design-video-streaming",
+        "title": "Design Video Streaming",
+        "description": "An interview-style design of a video platform for recorded lessons and public videos — requirements and estimates, resumable uploads to object storage, the transcoding pipeline as a DAG of parallel jobs, adaptive bitrate streaming with HLS and DASH, CDN delivery and cost, watch progress, metadata and search, DRM and signed URLs, and live streaming differences.",
+        "wordCount": 2083
+      },
+      {
+        "slug": "design-ride-hailing",
+        "title": "Design a Ride-Hailing App",
+        "description": "An interview-style design of a ride-hailing platform like Uber or Ola — requirements and estimates, ingesting millions of driver location updates, geospatial indexing, matching riders with drivers without double booking, the trip state machine, ETAs and pricing, real-time tracking, payments, surge pricing and regional failure handling.",
+        "wordCount": 2117
+      },
+      {
+        "slug": "lab-mock-interviews",
+        "title": "Lab: Mock System Design Interviews",
+        "description": "A structured practice lab for system design interviews — how to run mock interviews in pairs or alone, a timed plan, interviewer scripts and follow-up questions for five new problems, a scoring rubric, a worked example for a notification system, self-review templates, and a four-week practice plan.",
+        "wordCount": 2146
+      },
+      {
+        "slug": "what-is-an-llm",
+        "title": "What Is a Large Language Model?",
+        "description": "A clear engineer's explanation of large language models — next-token prediction, neural networks and transformers, attention, pre-training, instruction tuning and reinforcement learning from feedback, reasoning models, what LLMs are good and bad at, hallucination, and how an LLM fits into a system as just another (unusual) component.",
+        "wordCount": 2019
+      },
+      {
+        "slug": "tokens-and-context-windows",
+        "title": "Tokens and Context Windows",
+        "description": "The unit every AI system is measured in — what tokens are, how tokenisation works and why Hindi and code cost differently, counting tokens before sending, the context window and what fills it, input vs output tokens, managing long conversations and documents, truncation, summarisation, retrieval and caching.",
+        "wordCount": 1801
+      },
+      {
+        "slug": "embeddings",
+        "title": "Embeddings",
+        "description": "How embeddings turn text into vectors that capture meaning — what a vector space is, cosine similarity with code, semantic search vs keyword search, chunking documents, choosing embedding models, storing and indexing vectors, approximate nearest neighbour search, and uses beyond search such as deduplication, clustering and classification.",
+        "wordCount": 1878
+      },
+      {
+        "slug": "prompt-engineering",
+        "title": "Prompt Engineering",
+        "description": "Writing prompts as clear specifications — system vs user messages, role, context, task, constraints and output format, examples (few-shot), structuring with sections and tags, asking for reasoning, structured JSON outputs, grounding in sources, prompt chaining, prompt injection risks, versioning and testing prompts like code.",
+        "wordCount": 2153
+      },
+      {
+        "slug": "model-apis",
+        "title": "Model APIs",
+        "description": "How applications call language models — the request and response shape of chat-style model APIs, messages and roles, streaming with server-sent events, stop reasons, usage fields, tool calling, errors and rate limits, retries and timeouts, a provider-agnostic client interface, keeping API keys on the server, and hosted vs self-hosted models.",
+        "wordCount": 2138
+      },
+      {
+        "slug": "ai-cost-and-latency",
+        "title": "AI Cost and Latency",
+        "description": "Estimating and controlling the cost and speed of AI features — per-token pricing math with worked examples in rupees, cost per completed task, time to first token and output speed, the levers (model choice, effort, prompt size, caching, output length, batching, routing), per-user quotas and budgets, monitoring, and designing UX around latency.",
+        "wordCount": 2101
+      },
+      {
+        "slug": "lab-streaming-ai-assistant",
+        "title": "Lab: Build a Streaming AI Assistant",
+        "description": "Build a production-shaped AI tutor backend with FastAPI — server-sent event streaming to the browser, a provider-agnostic model interface with a free practice model and an optional real model, conversation history in Redis, per-student daily quotas, cancellation, mid-stream error handling, usage logging, a cost report and a small latency test.",
+        "wordCount": 2946
+      },
+      {
+        "slug": "retrieval-augmented-generation",
+        "title": "Retrieval-Augmented Generation (RAG)",
+        "description": "How to make a language model answer from your own documents — the RAG pipeline end to end, ingestion and chunking, retrieval, prompt assembly with citations, access control, keeping indexes fresh, evaluating retrieval and answers separately, common failure modes, and when to use RAG, long context or fine-tuning.",
+        "wordCount": 2251
+      },
+      {
+        "slug": "vector-databases",
+        "title": "Vector Databases",
+        "description": "How vectors are stored and searched at scale — exact vs approximate nearest neighbour search, HNSW and IVF indexes explained, recall vs speed trade-offs, quantisation, metadata filtering, pgvector with real SQL, dedicated vector databases compared, sizing memory, updates and deletes, multi-tenancy, sharding and replication.",
+        "wordCount": 2155
+      },
+      {
+        "slug": "retrieval-reranking-hybrid-search",
+        "title": "Retrieval, Reranking and Hybrid Search",
+        "description": "Getting the right passages into the prompt — keyword search with BM25, dense vector search, combining them with reciprocal rank fusion, cross-encoder and LLM rerankers, query rewriting, multi-query and HyDE, metadata boosts, deduplication and diversity, the two-stage retrieve-then-rerank architecture, and measuring retrieval quality.",
+        "wordCount": 1765
+      },
+      {
+        "slug": "ai-agents-and-tools",
+        "title": "AI Agents and Tools",
+        "description": "What makes an AI system an agent — the tool-use loop with working code, designing good tools, workflows vs agents and when to use each, planning and reflection, guarding against runaway loops and costs, permissions and human approval, prompt injection through tool results, observability, and evaluating agents.",
+        "wordCount": 2124
+      },
+      {
+        "slug": "model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "description": "The open standard for connecting AI applications to tools and data — hosts, clients and servers, tools, resources and prompts, JSON-RPC messages and the lifecycle, stdio and Streamable HTTP transports, building an MCP server and client in Python, authorisation, security risks such as tool poisoning, and where MCP fits in a system design.",
+        "wordCount": 2079
+      },
+      {
+        "slug": "agent-memory-and-multi-agent",
+        "title": "Agent Memory and Multi-Agent Systems",
+        "description": "How AI agents remember and how several agents cooperate — working, short-term and long-term memory, episodic, semantic and procedural memory, storing and retrieving memories with privacy controls, context compaction, and multi-agent patterns such as orchestrator–workers, pipelines, parallel fan-out and critic loops, with their costs and failure modes.",
+        "wordCount": 2145
+      },
+      {
+        "slug": "lab-document-qa-with-mcp",
+        "title": "Lab: Document Q&A with RAG and MCP",
+        "description": "Build a course-notes question-answering assistant — chunk Markdown notes, embed them with a free local model into pgvector, add PostgreSQL full-text search and reciprocal rank fusion for hybrid retrieval, measure recall on an evaluation set, expose search as an MCP server, and connect an agent host that answers with validated citations.",
+        "wordCount": 2601
+      },
+      {
+        "slug": "ai-gateway-and-model-routing",
+        "title": "AI Gateway and Model Routing",
+        "description": "Putting one control point in front of every model call — what an AI gateway does (unified API, keys, quotas, budgets, logging, caching, fallbacks, redaction), model routing strategies from rules to classifiers to cascades, fallbacks across providers, A/B testing models and prompts, and how to build or adopt a gateway.",
+        "wordCount": 1757
+      },
+      {
+        "slug": "caching-and-queues-for-ai",
+        "title": "Caching and Queues for AI",
+        "description": "Applying classic caching and queueing to AI workloads — prompt caching, exact response caching, semantic caching with embeddings and its risks, caching embeddings and retrieval results, invalidation and personalisation rules, moving slow AI work to queues and workers, batch APIs, priorities, backpressure against provider rate limits, and idempotent AI jobs.",
+        "wordCount": 1944
+      },
+      {
+        "slug": "guardrails-and-ai-security",
+        "title": "Guardrails and AI Security",
+        "description": "Protecting users, data and systems in AI applications — the threat model (prompt injection, data leakage, insecure output handling, excessive agency, abuse, cost attacks), input and output guardrails, personal-data redaction, grounding checks, tool permissions and approvals, sandboxing, content moderation for young learners, red teaming, logging and incident response.",
+        "wordCount": 1895
+      },
+      {
+        "slug": "ai-evaluation-and-monitoring",
+        "title": "AI Evaluation and Monitoring",
+        "description": "How to know whether an AI feature is good and stays good — why exact tests are not enough, building evaluation datasets, code-based checks, LLM-as-judge with rubrics and calibration, human review, regression gates in CI, online metrics and user feedback, tracing, drift, A/B tests, and dashboards that combine quality, safety, cost and latency.",
+        "wordCount": 2050
+      },
+      {
+        "slug": "design-chatgpt-style-assistant",
+        "title": "Design an AI Chat Assistant",
+        "description": "An interview-style design of a large-scale AI chat assistant — requirements and estimates in tokens and GPUs, the request path from client to model, streaming at scale, conversation storage and context management, file uploads and tools, model serving and capacity, quotas and tiers, safety, caching, multi-region reliability and cost control.",
+        "wordCount": 2056
+      },
+      {
+        "slug": "design-ai-customer-support",
+        "title": "Design AI Customer Support",
+        "description": "An interview-style design of AI-assisted customer support for an online learning platform — channels and ticket intake, intent triage, grounded answers from a policy knowledge base, account actions through permissioned tools, human handoff with full context, agent assist for staff, guardrails, metrics such as resolution and escalation rates, and rollout strategy.",
+        "wordCount": 1883
+      },
+      {
+        "slug": "lab-ai-support-assistant",
+        "title": "Lab: Build an AI Support Assistant",
+        "description": "Build a small but realistic AI support assistant for a learning platform — seeded account data in SQLite, an approved policy knowledge base with citations, intent triage, tools scoped to the verified learner, refund proposals computed by a policy engine and approved by staff, human handoff with summaries, an audit log, and an evaluation suite with security attacks.",
+        "wordCount": 3804
+      },
+      {
+        "slug": "capstone-ride-hailing-platform",
+        "title": "Capstone: Ride-Hailing + AI",
+        "description": "The course capstone project brief — design and build a scaled-down ride-hailing platform with real-time driver tracking, geospatial matching without double booking, a trip state machine, idempotent payments, notifications, reliability patterns, an AI support assistant and an AI trip-insights feature, with milestones, deliverables, a design document template, load and failure tests, and a grading rubric.",
+        "wordCount": 2201
+      }
+    ],
+    "sections": [
+      {
+        "title": "Getting Started & Networking",
+        "count": 7
+      },
+      {
+        "title": "Scalability Building Blocks",
+        "count": 7
+      },
+      {
+        "title": "Databases & Data Modelling",
+        "count": 7
+      },
+      {
+        "title": "Distributed Data & Consistency",
+        "count": 8
+      },
+      {
+        "title": "Architecture Patterns",
+        "count": 7
+      },
+      {
+        "title": "Messaging & APIs",
+        "count": 7
+      },
+      {
+        "title": "Reliability & Resilience",
+        "count": 7
+      },
+      {
+        "title": "Infrastructure, Security & Geo",
+        "count": 7
+      },
+      {
+        "title": "System Design Interviews & Case Studies",
+        "count": 7
+      },
+      {
+        "title": "AI Foundations for System Designers",
+        "count": 7
+      },
+      {
+        "title": "Designing AI Systems: RAG & Agents",
+        "count": 7
+      },
+      {
+        "title": "Production AI Systems & Case Studies",
+        "count": 8
+      }
+    ]
+  }
+]

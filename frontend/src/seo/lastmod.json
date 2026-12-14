@@ -5688,8 +5688,8 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "39eb8dd386460055",
-  "date": "2026-12-12"
+  "hash": "cd0158866bbd4caa",
+  "date": "2026-12-14"
  },
  "/notes/agentic-ai/": {
   "hash": "87d270ace378ec90",
@@ -5700,11 +5700,11 @@
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/agent-components/": {
-  "hash": "ea51cb9081b4a118",
+  "hash": "63b24190ba29cba2",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/agent-context/": {
-  "hash": "8155ae92f3688471",
+  "hash": "ff30005612481ce7",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/agent-control-flow/": {
@@ -5740,7 +5740,7 @@
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/agent-vs-rag/": {
-  "hash": "a36bcb024402c4ae",
+  "hash": "32762a59664caa91",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/agent-vs-workflow/": {
@@ -5756,19 +5756,19 @@
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/agentic-ai-vs-generative-ai/": {
-  "hash": "5006445d1f2eb151",
+  "hash": "06582dde6cf1fa63",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/ai-agent-architecture/": {
-  "hash": "6e11e0c6d955c8f7",
+  "hash": "be1ee09ced7db230",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/how-ai-agents-work/": {
-  "hash": "4881ac7f6cebf06b",
+  "hash": "a918674d90276ca9",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/what-is-agentic-ai/": {
-  "hash": "e7bdacd73347410e",
+  "hash": "c1f59c11fb8958bc",
   "date": "2026-12-13"
  },
  "/notes/agentic-ai/what-is-ai-agent/": {
@@ -7744,7 +7744,7 @@
   "date": "2026-12-12"
  },
  "/notes/generative-ai/advanced-rag/": {
-  "hash": "f40c41f727b1a0e0",
+  "hash": "8809b31f894ae26e",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/alignment/": {
@@ -7760,11 +7760,11 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/attention/": {
-  "hash": "81dc60bbd7c0a0b9",
+  "hash": "4caa4138bcfc4321",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/audio-ai/": {
-  "hash": "1e8bdb2f3fc6bbb6",
+  "hash": "0e2e255206c7105b",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/batch-processing/": {
@@ -7772,7 +7772,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/chain-of-thought/": {
-  "hash": "d555f2cffdfef1a9",
+  "hash": "13ac756e2e84f681",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/chat-completions/": {
@@ -7780,19 +7780,19 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/chunk-overlap/": {
-  "hash": "4b02ae59f9d53955",
+  "hash": "32bd3292e85cb7a0",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/chunk-size/": {
-  "hash": "a62fb576dc34ccc8",
+  "hash": "a49408579f8e5ba5",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/chunking-strategies/": {
-  "hash": "8a6ce8fca1dadbad",
+  "hash": "e0d79c3c80562f5c",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/context-in-prompt/": {
-  "hash": "288829d94cb8c16c",
+  "hash": "475cc403f48f3430",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/context-retrieval/": {
@@ -7808,15 +7808,15 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/cosine-similarity/": {
-  "hash": "5af621c684a69a40",
+  "hash": "e64a99fe4ca8de4c",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/decoder-only-transformers/": {
-  "hash": "c0955bdcd47f7ace",
+  "hash": "ab0b937a14921936",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/document-chunking/": {
-  "hash": "4d2b94eca5e30bd4",
+  "hash": "ed93ff2403c4a20e",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/document-cleaning/": {
@@ -7828,7 +7828,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/document-processing/": {
-  "hash": "031834068984e93c",
+  "hash": "282ddb8ea65d0573",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/document-vision/": {
@@ -7836,11 +7836,11 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/embedding-best-practices/": {
-  "hash": "d2ea2f564af36dd2",
+  "hash": "f2ef3162bc701573",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/embedding-dimensions/": {
-  "hash": "1568ad3d52766a1d",
+  "hash": "bf213a9ddbebe7aa",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/embedding-models/": {
@@ -7852,15 +7852,15 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/embeddings-in-transformers/": {
-  "hash": "a029a50c904eb651",
+  "hash": "5b6a885e5bc44d61",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/embeddings/": {
-  "hash": "cdecd32b595c3069",
+  "hash": "3cf381ffd1222b43",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/encoder-decoder/": {
-  "hash": "2ecc01c29bbdde62",
+  "hash": "bfd5268d50741a6d",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/few-shot-prompting/": {
@@ -7876,19 +7876,19 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/fine-tuning-evaluation/": {
-  "hash": "697742e96a5a7921",
+  "hash": "00bc1259d3ef1b48",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/fine-tuning-vs-prompting/": {
-  "hash": "c7c307f6255293fa",
+  "hash": "36e1d826e5a13369",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/fine-tuning/": {
-  "hash": "6a587e9c055778df",
+  "hash": "02762defba4e6969",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/function-calling-vs-structured-output/": {
-  "hash": "ecf918e05d45b372",
+  "hash": "34f6898ed70b125e",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/function-calling/": {
@@ -7904,7 +7904,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/generative-ai-vs-ai/": {
-  "hash": "255de4f8ccff45b0",
+  "hash": "6ac56163a60d9df6",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/generative-ai-vs-deep-learning/": {
@@ -7912,15 +7912,15 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/generative-ai-vs-machine-learning/": {
-  "hash": "8e59d1a1d6842af5",
+  "hash": "9b1dbcc821da5103",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/how-generative-ai-works/": {
-  "hash": "d1216e8124240d51",
+  "hash": "91f2c0e79ebe2923",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/how-llms-work/": {
-  "hash": "a8790b636418d8ab",
+  "hash": "a07a5d0dc51e379d",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/how-tool-calling-works/": {
@@ -7940,15 +7940,15 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/image-generation/": {
-  "hash": "7266c6f4b090b9b7",
+  "hash": "daacd19d636f7dce",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/image-understanding/": {
-  "hash": "0248d2f7dee75d45",
+  "hash": "a5ba76585e608b6d",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/input-tokens/": {
-  "hash": "97b0175155db32c4",
+  "hash": "e4c80532314e10f0",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/instruction-tuning/": {
@@ -7976,7 +7976,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/llm-architecture/": {
-  "hash": "be88d59d067d6db8",
+  "hash": "6dde5f879cf3428b",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/llm-hallucinations/": {
@@ -8000,7 +8000,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/lora/": {
-  "hash": "462a5d113bf4fd2e",
+  "hash": "0a45df98159c1090",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/markdown-for-rag/": {
@@ -8012,7 +8012,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/metadata-filtering/": {
-  "hash": "524ec51bef900218",
+  "hash": "fe569aaffaa17883",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/metadata-in-rag/": {
@@ -8024,11 +8024,11 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/model-size/": {
-  "hash": "cb054d5e32cd2ccc",
+  "hash": "2fdb685db95803de",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/multi-head-attention/": {
-  "hash": "11c21ae579b0d23f",
+  "hash": "4e311fbb44901798",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/multimodal-ai/": {
@@ -8064,7 +8064,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/positional-encoding/": {
-  "hash": "a256b5a1b1c87fa2",
+  "hash": "76a2b409b2e2080c",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/pretraining/": {
@@ -8096,7 +8096,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/prompt-security/": {
-  "hash": "f3a1b15b390fa208",
+  "hash": "4f99f0c3c80d46ad",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/prompt-structure/": {
@@ -8116,7 +8116,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag-architecture/": {
-  "hash": "826cc076ecf9d3c3",
+  "hash": "c6baea911e594697",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag-evaluation/": {
@@ -8136,7 +8136,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag-prompt/": {
-  "hash": "6786ccf7ef5d8dbf",
+  "hash": "64fcb1db63544f53",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag-security/": {
@@ -8144,15 +8144,15 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag-vs-fine-tuning/": {
-  "hash": "93b084ae5551d1b5",
+  "hash": "dbb3c2f85bced95d",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag-vs-long-context/": {
-  "hash": "0c90d43b747e47e8",
+  "hash": "25b34fd043d96b96",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rag/": {
-  "hash": "9943dfe2355a1c1f",
+  "hash": "605bf8c7fab24a05",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/rate-limits/": {
@@ -8164,7 +8164,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/reranking/": {
-  "hash": "d911783dd46d7cf3",
+  "hash": "77db596049c00bc8",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/retries/": {
@@ -8172,7 +8172,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/role-prompting/": {
-  "hash": "fdaf6f5053d2191a",
+  "hash": "d60d8e9d1709baa3",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/schema-validation/": {
@@ -8196,7 +8196,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/structured-generation/": {
-  "hash": "4f7c22b00e43fab3",
+  "hash": "f298e6d14fd7eb26",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/structured-output-vs-free-text/": {
@@ -8204,7 +8204,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/structured-output/": {
-  "hash": "c5f4afe76a11c772",
+  "hash": "373be9f9d8b45085",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/supervised-fine-tuning/": {
@@ -8216,11 +8216,11 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/task-decomposition/": {
-  "hash": "a1edca16a2b7c2bb",
+  "hash": "59394fc315c9ed51",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/temperature/": {
-  "hash": "0a6f59cb3eff8b16",
+  "hash": "fd42f47222728afd",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/text-embeddings/": {
@@ -8228,7 +8228,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/text-to-speech/": {
-  "hash": "1c66e00335266aef",
+  "hash": "7b721ff641af6c18",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/token-cost/": {
@@ -8244,7 +8244,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tokenization/": {
-  "hash": "a10afac400d16d16",
+  "hash": "d20d47fd8a2ab10a",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tokens/": {
@@ -8256,15 +8256,15 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tool-calling-vs-agent/": {
-  "hash": "6635b17f3c20aa67",
+  "hash": "211f8e91ee706d30",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tool-calling-vs-api/": {
-  "hash": "aa24142840911b0d",
+  "hash": "7f4e667b30adc436",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tool-calling/": {
-  "hash": "184a5cfaa703f1a0",
+  "hash": "e197bdb40db03067",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tool-result/": {
@@ -8272,7 +8272,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tool-schema/": {
-  "hash": "6d34f08068761f46",
+  "hash": "a8f287fa765f0e2f",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/tool-selection/": {
@@ -8280,11 +8280,11 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/top-p/": {
-  "hash": "dcc98778a8208b60",
+  "hash": "67a576e074477fff",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/transformer-architecture/": {
-  "hash": "093eafedd4af9358",
+  "hash": "700a906af80fb6eb",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/transformer-vs-lstm/": {
@@ -8308,7 +8308,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-database-vs-document-database/": {
-  "hash": "8c944dec5ab2a2db",
+  "hash": "7ede277c6dee90ce",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-database-vs-sql/": {
@@ -8316,19 +8316,19 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-database/": {
-  "hash": "0676a58304af1c14",
+  "hash": "0c4d1e034095b587",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-index/": {
-  "hash": "603ff1af6bb3a874",
+  "hash": "d08260ba6da057d5",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-representations/": {
-  "hash": "718d37de10ac8f21",
+  "hash": "8df6ad41d5f673d4",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-retrieval/": {
-  "hash": "651756ada4cfc9ee",
+  "hash": "a56d3adc3db573c1",
   "date": "2026-12-13"
  },
  "/notes/generative-ai/vector-search/": {
@@ -8352,7 +8352,7 @@
   "date": "2026-12-13"
  },
  "/notes/generative-ai/zero-shot-prompting/": {
-  "hash": "ec04a469ae9a6fd5",
+  "hash": "e49a32b4b67b71e3",
   "date": "2026-12-13"
  },
  "/notes/html/": {
@@ -9340,7 +9340,7 @@
   "date": "2026-12-13"
  },
  "/notes/machine-learning/machine-learning-vs-ai/": {
-  "hash": "1daf8024975889e7",
+  "hash": "867a3ad18e277f75",
   "date": "2026-12-13"
  },
  "/notes/machine-learning/machine-learning-vs-data-science/": {
@@ -9820,7 +9820,7 @@
   "date": "2026-12-12"
  },
  "/notes/python/dict-in-python/": {
-  "hash": "bdcafbaed23c06bc",
+  "hash": "0f943fe206502697",
   "date": "2026-12-13"
  },
  "/notes/python/exception-handling-in-python/": {
@@ -9832,7 +9832,7 @@
   "date": "2026-12-13"
  },
  "/notes/python/functions-in-python/": {
-  "hash": "59dde48cc9bbf47d",
+  "hash": "91cdf32373011d80",
   "date": "2026-12-13"
  },
  "/notes/python/generative-ai-engineer-roadmap-2026-how-to-start-a-career-in-genai/": {
@@ -9848,7 +9848,7 @@
   "date": "2026-12-13"
  },
  "/notes/python/list-in-python/": {
-  "hash": "bee65f8b174beca1",
+  "hash": "ff7977703a756dbd",
   "date": "2026-12-13"
  },
  "/notes/python/loops-in-python/": {
@@ -9856,11 +9856,11 @@
   "date": "2026-12-13"
  },
  "/notes/python/oops-in-python/": {
-  "hash": "2b1cd679a2b631bd",
+  "hash": "b377d5c642c06ad5",
   "date": "2026-12-13"
  },
  "/notes/python/operators-in-python/": {
-  "hash": "ad811472715f569a",
+  "hash": "7c3bc473d40827ce",
   "date": "2026-12-13"
  },
  "/notes/python/regex-in-python/": {
@@ -9868,7 +9868,7 @@
   "date": "2026-12-13"
  },
  "/notes/python/set-in-python/": {
-  "hash": "323c83ceab2ae841",
+  "hash": "0e13382e910fbff7",
   "date": "2026-12-13"
  },
  "/notes/python/tuple-in-python/": {
@@ -9876,7 +9876,7 @@
   "date": "2026-12-13"
  },
  "/notes/python/variables-and-data-types/": {
-  "hash": "e863c99164a57434",
+  "hash": "9002a597dca501ce",
   "date": "2026-12-13"
  },
  "/notes/sql/": {
@@ -10030,6 +10030,354 @@
  "/notes/sql/where/": {
   "hash": "4ce3583155c2cd7c",
   "date": "2026-12-13"
+ },
+ "/notes/system-design/": {
+  "hash": "db171150f78224d8",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/acid-and-base/": {
+  "hash": "d3ec53db04e4ce65",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/agent-memory-and-multi-agent/": {
+  "hash": "9dbf739c38888d96",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ai-agents-and-tools/": {
+  "hash": "ef154520e6fc08ef",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ai-cost-and-latency/": {
+  "hash": "2551beceb72221a3",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ai-evaluation-and-monitoring/": {
+  "hash": "d83690150d39eb3e",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ai-gateway-and-model-routing/": {
+  "hash": "95751302525ec615",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/api-gateway/": {
+  "hash": "050c228b37189969",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/availability-and-scalability/": {
+  "hash": "fa516cd368b0c54f",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/caching-and-queues-for-ai/": {
+  "hash": "64ee447ed82f5d17",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/caching/": {
+  "hash": "984ee81f6a012cb1",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/cap-theorem/": {
+  "hash": "757482010cf52edd",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/capstone-ride-hailing-platform/": {
+  "hash": "e9a151aebf5426c2",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/cdn/": {
+  "hash": "d3018a13729fbc81",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/circuit-breaker/": {
+  "hash": "79f84d9697b4c1c3",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/clustering/": {
+  "hash": "f06bde842eac6062",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/cqrs/": {
+  "hash": "0f7fe94f544cecad",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/database-federation/": {
+  "hash": "c62ca71cfa804ec3",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/database-replication/": {
+  "hash": "191095c3baa508de",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/databases-and-dbms/": {
+  "hash": "c3857221ef106bac",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-ai-customer-support/": {
+  "hash": "58d28770ea447964",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-chat-app/": {
+  "hash": "5b0c11ee5c06d8c7",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-chatgpt-style-assistant/": {
+  "hash": "1179c3b489bb885a",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-ride-hailing/": {
+  "hash": "0a9d95d6f55206b0",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-social-feed/": {
+  "hash": "fca0834930879d69",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-url-shortener/": {
+  "hash": "9a4316c959735f88",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/design-video-streaming/": {
+  "hash": "4a883b7788f12fe3",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/disaster-recovery/": {
+  "hash": "48da71289d80fbf4",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/distributed-transactions/": {
+  "hash": "6530d229a0786939",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/dns/": {
+  "hash": "84c743c71ece2db9",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/embeddings/": {
+  "hash": "2dabd55ce3cbf542",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/enterprise-service-bus/": {
+  "hash": "cfb3807cef8571c8",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/event-driven-architecture/": {
+  "hash": "d54164501e983b0c",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/event-sourcing/": {
+  "hash": "8d9cfdb2f45fee1b",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/geohashing-and-quadtrees/": {
+  "hash": "66204af98f132602",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/guardrails-and-ai-security/": {
+  "hash": "42e48e733eb73832",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/idempotency/": {
+  "hash": "d8463a7b78649848",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/indexes-and-normalization/": {
+  "hash": "4b2e9421a8855fad",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/interview-framework/": {
+  "hash": "e6ebd872171bb723",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ip-addressing/": {
+  "hash": "0d089de33545d3bf",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-ai-support-assistant/": {
+  "hash": "122f25c6884d79a1",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-consistent-hashing/": {
+  "hash": "166bfe53d4c92869",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-document-qa-with-mcp/": {
+  "hash": "a1a11ccbb3c1e476",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-kafka-websocket-notifications/": {
+  "hash": "566cc9d475f09bae",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-load-balancer-and-redis-cache/": {
+  "hash": "1dbfc549ca3339f0",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-mock-interviews/": {
+  "hash": "5f79838ebf5cfb9b",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-monolith-to-services/": {
+  "hash": "2e9028b4a997d5cc",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-oauth-and-mtls/": {
+  "hash": "c67d598d140ad8e1",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-postgresql-vs-mongodb/": {
+  "hash": "b6f550df011948a4",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-rate-limiter-circuit-breaker/": {
+  "hash": "e2d88cdbeb3a351f",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-streaming-ai-assistant/": {
+  "hash": "d306bf08611c60bd",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/lab-trace-a-web-request/": {
+  "hash": "fb67283e31790b04",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/load-balancing/": {
+  "hash": "058f3c91d7cb3e8f",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/long-polling-websockets-sse/": {
+  "hash": "50903b17d07f948a",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/message-brokers/": {
+  "hash": "1704ad1c734f0fc6",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/message-queues/": {
+  "hash": "9b3bc0d9eda964ca",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/model-apis/": {
+  "hash": "45a7df2db875a155",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/model-context-protocol/": {
+  "hash": "c1d372f42a873aeb",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/monoliths-and-microservices/": {
+  "hash": "e31057cd696eaa57",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/n-tier-architecture/": {
+  "hash": "7e338f79433ad0c0",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/nosql-databases/": {
+  "hash": "c89c4a321961e87e",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/oauth2-and-openid-connect/": {
+  "hash": "2b9c7994de9e335d",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/osi-model/": {
+  "hash": "fe53fc3fdcea7663",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/pacelc-theorem/": {
+  "hash": "ac3cdfac7b7870cf",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/prompt-engineering/": {
+  "hash": "5b4da9c6ca5b97b8",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/proxies/": {
+  "hash": "3dff17e1d39a04fb",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/publish-subscribe/": {
+  "hash": "ff2858f09e7c3133",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/rate-limiting/": {
+  "hash": "3d059a01d8c4ac63",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/rest-graphql-grpc/": {
+  "hash": "17d0c2749713aea4",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/retrieval-augmented-generation/": {
+  "hash": "3c267444966dfc3e",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/retrieval-reranking-hybrid-search/": {
+  "hash": "0bb2953e14371ef8",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/service-discovery/": {
+  "hash": "5df558fa03050fdf",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/service-to-service-security/": {
+  "hash": "d138edd8e4b43b16",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/sharding-and-consistent-hashing/": {
+  "hash": "fed73d6552e1a1ab",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/single-sign-on/": {
+  "hash": "11d73adc454e2d30",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/sla-slo-sli/": {
+  "hash": "dd5b74fd7477d1c9",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/sql-databases/": {
+  "hash": "a333526abf0251ba",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/sql-vs-nosql/": {
+  "hash": "829b8dd3c509d012",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/ssl-tls-mtls/": {
+  "hash": "b7e1757e30fc2115",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/storage/": {
+  "hash": "69b005078cb5846a",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/tcp-and-udp/": {
+  "hash": "992d0f0e3c54c0db",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/tokens-and-context-windows/": {
+  "hash": "63c4d28a319fe0ed",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/transactions/": {
+  "hash": "39eb3ee423ca41dd",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/vector-databases/": {
+  "hash": "25cbb4ac07966ded",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/vms-and-containers/": {
+  "hash": "0e9eb13f0f4491c1",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/what-is-an-llm/": {
+  "hash": "07601388017f3a46",
+  "date": "2026-12-14"
+ },
+ "/notes/system-design/what-is-system-design/": {
+  "hash": "046bff66c79a7e91",
+  "date": "2026-12-14"
  },
  "/policies": {
   "hash": "0b03904cf7b17add",

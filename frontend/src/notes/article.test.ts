@@ -50,6 +50,16 @@ describe('enhanceArticle', () => {
     expect(root.querySelector('.nt-table > table')).not.toBeNull()
   })
 
+  it('uses the language an authored code fence names, and detects the rest', () => {
+    const { html } = enhanceArticle([
+      `<pre><code class="language-javascript">import http from 'k6/http';\n</code></pre>`,
+      '<pre><code class="language-yaml">services:\n  db: {}\n</code></pre>',
+      '<pre><code>def f():\n    return 1\n</code></pre>',
+    ].join(''), 'system-design')
+    const labels = [...html.matchAll(/nt-code-lang">([^<]*)/g)].map(match => match[1])
+    expect(labels).toEqual(['JavaScript', 'YAML', 'Python'])
+  })
+
   it('promotes h3s that come before any h2, so the outline never skips a level', () => {
     const { headings } = enhanceArticle('<h3>Intro</h3><h2>Basics</h2><h3>Detail</h3>', 'python')
     expect(headings.map(heading => heading.level)).toEqual([2, 2, 3])
