@@ -478,13 +478,16 @@ class DiscussionsView(PrivateLearningView):
             raise serializers.ValidationError({'course_slug': 'Community discussions do not use course or lesson links.'})
         course, concept = None, None
         if kind == LessonDoubt.Kind.COURSE_DOUBT:
+            selected_course = get_object_or_404(
+                LearningCourse.objects.filter(is_active=True, is_archived=False), slug=course_slug,
+            ) if course_slug else None
             if lesson_slug:
                 concept = published_lesson(request.user, lesson_slug)
                 course = concept.chapter.module.course
-                if course_slug and course.slug != course_slug:
+                if selected_course and course.pk != selected_course.pk:
                     raise serializers.ValidationError({'lesson_slug': 'The selected lesson does not belong to this course.'})
-            elif course_slug:
-                course = get_object_or_404(LearningCourse.objects.filter(is_active=True, is_archived=False), slug=course_slug)
+            elif selected_course:
+                course = selected_course
             else:
                 raise serializers.ValidationError({'course_slug': 'Choose an enrolled course for a course doubt.'})
             if not course or not course.commerce_course_id or not eligible_enrollments().filter(
