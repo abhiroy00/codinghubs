@@ -15,8 +15,8 @@ export function TrainingJourney() {
     setActive(next)
     document.getElementById(`ip-stage-${next}`)?.focus()
   }
-  return <section className="ip-section ip-journey" id="journey" aria-labelledby="ip-journey-title">
-    <div className="ip-section-heading"><div><p className="ip-eyebrow">02 / THE LEARNING JOURNEY</p><h2 id="ip-journey-title">Understanding comes first.<br /><em>The building follows.</em></h2></div><p className="ip-intro">Explore the four stages of a practical learning approach. Your pace and project scope depend on the agreed training plan.</p></div>
+  return <section className="ip-section ip-journey" id="curriculum" aria-labelledby="ip-journey-title">
+    <div className="ip-section-heading"><div><p className="ip-eyebrow">A SIX-STEP LEARNING JOURNEY</p><h2 id="ip-journey-title">Understanding comes first.<br /><em>The building follows.</em></h2></div><p className="ip-intro">Explore six stages of practical learning. Your pace and project scope depend on the training plan agreed with your mentor.</p></div>
     <div className="ip-journey-tabs" role="tablist" aria-label="Training stages">{TRAINING_STAGES.map((item, index) => <button key={item.label} type="button" role="tab" id={`ip-stage-${index}`} aria-selected={active === index} aria-controls="ip-stage-panel" tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={event => navigate(event, index)}><span>{String(index + 1).padStart(2, '0')}</span>{item.label}<span className="ip-stage-dot" aria-hidden="true" /></button>)}</div>
     <div className="ip-journey-panel" role="tabpanel" id="ip-stage-panel" aria-labelledby={`ip-stage-${active}`} tabIndex={0}>
       <span className="ip-stage-number" aria-hidden="true">{String(active + 1).padStart(2, '0')}</span>

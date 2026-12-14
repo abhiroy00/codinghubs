@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Footer } from './Footer'
 import { Header } from './Header'
-import { LeadModal } from './LeadModal'
 import { LogoWide } from '../locations/FsShell'
 import { useInPortal } from '../lib/portal-embed'
 
@@ -47,7 +46,6 @@ export function Layout() {
       </main>
 
       <Footer />
-      <LeadModal />
     </>
   )
 }

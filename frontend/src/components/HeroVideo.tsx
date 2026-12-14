@@ -25,7 +25,7 @@ const POSTER_SM = homePosterSmall
 export type HeroClip =
   | 'courses' | 'course-detail' | 'interview-prep' | 'interview-prep-detail' | 'faq' | 'ai' | 'ai-tools'
   | 'blog' | 'projects' | 'project-guides' | 'book-a-tutor' | 'latest-jobs' | 'our-work'
-  | 'learn' | 'locations' | 'location-detail' | 'policies'
+  | 'learn' | 'locations' | 'location-detail' | 'policies' | 'internship'
 const VIDEO_MIN_WIDTH = 768
 const HD_MIN_WIDTH = 1100
 

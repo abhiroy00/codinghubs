@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react'
 
-const SECTIONS = [['programs', 'The tracks'], ['journey', 'The approach'], ['eligibility', 'Who it’s for'], ['apply', 'Your enquiry'], ['faq', 'FAQs']] as const
+const SECTIONS = [
+  ['partner', 'Our partner'],
+  ['projects', 'Project work'],
+  ['curriculum', 'Curriculum'],
+  ['tracks', 'Tracks'],
+  ['tools', 'Tools'],
+  ['benefits', 'Benefits'],
+  ['certificate', 'Certificate'],
+  ['apply', 'Apply'],
+  ['faq', 'FAQs'],
+] as const
 
 export function SectionNav() {
   const [active, setActive] = useState('')
