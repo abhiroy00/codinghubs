@@ -262,6 +262,48 @@
         "title": "Lab: Live Notifications with Kafka and WebSockets",
         "description": "Build a real-time notification system — a FastAPI producer publishing keyed events to a Kafka-compatible broker (Redpanda), a history consumer group in Redis, two WebSocket gateways behind Nginx fanning out to browsers, reconnect with backoff and replay of missed messages, and experiments with partitions, consumer groups and lag.",
         "wordCount": 2285
+      },
+      {
+        "slug": "circuit-breaker",
+        "title": "Circuit Breaker",
+        "description": "How the circuit breaker pattern stops cascading failures — the closed, open and half-open states, failure thresholds and windows, timeouts, retries with backoff, fallbacks, bulkheads and load shedding, a working Python implementation, and how to tune and monitor breakers in production.",
+        "wordCount": 2123
+      },
+      {
+        "slug": "rate-limiting",
+        "title": "Rate Limiting",
+        "description": "Rate limiting from first principles — why limit, what to key on, the fixed window, sliding log, sliding window counter, token bucket and leaky bucket algorithms with code, distributed limits in Redis with atomic Lua scripts, HTTP 429 and rate-limit headers, where to enforce limits, and how to design a rate limiter in an interview.",
+        "wordCount": 2262
+      },
+      {
+        "slug": "idempotency",
+        "title": "Idempotency",
+        "description": "Making operations safe to repeat — why duplicates happen in distributed systems, naturally idempotent operations, idempotency keys with a complete database-backed implementation, handling concurrent duplicates, idempotent consumers, payment gateway webhooks, and how idempotency gives exactly-once effects.",
+        "wordCount": 2136
+      },
+      {
+        "slug": "service-discovery",
+        "title": "Service Discovery",
+        "description": "How services find each other when instances start, stop and move — the service registry, self-registration and third-party registration, client-side vs server-side discovery, DNS-based discovery and its caching problems, health checks, Kubernetes Services, Consul and etcd, and how a service mesh builds on discovery.",
+        "wordCount": 1913
+      },
+      {
+        "slug": "sla-slo-sli",
+        "title": "SLA, SLO and SLI",
+        "description": "How to define, measure and manage reliability — service level indicators, objectives and agreements, choosing good SLIs, the nines and downtime budgets, error budgets and policies, burn-rate alerting, latency percentiles, composite availability, and a worked SLO set for a learning platform.",
+        "wordCount": 2085
+      },
+      {
+        "slug": "disaster-recovery",
+        "title": "Disaster Recovery",
+        "description": "Planning for the day things go badly wrong — RPO and RTO, the kinds of disaster (including human error and ransomware), backup strategies and the 3-2-1 rule, point-in-time recovery, the four DR strategies from backup-and-restore to multi-site active-active, failover and failback, runbooks, DR drills and chaos engineering.",
+        "wordCount": 2578
+      },
+      {
+        "slug": "lab-rate-limiter-circuit-breaker",
+        "title": "Lab: Rate Limiter and Circuit Breaker",
+        "description": "Build a Redis token-bucket rate limiter with an atomic Lua script and HTTP 429 responses, then make a slow pricing dependency take down an unrelated endpoint — and fix it step by step with timeouts, a circuit breaker and a cached fallback, measuring each stage under load.",
+        "wordCount": 2302
       }
     ],
     "sections": [
@@ -287,6 +329,10 @@
       },
       {
         "title": "Messaging & APIs",
+        "count": 7
+      },
+      {
+        "title": "Reliability & Resilience",
         "count": 7
       }
     ]
