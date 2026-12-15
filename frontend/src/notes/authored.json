@@ -203,7 +203,7 @@
         "slug": "http-dns-and-browser-requests",
         "title": "HTTP, DNS and Browser Requests",
         "description": "Trace a browser request from DNS and HTTPS to page rendering. Read HTTP status codes, redirects, cache responses and timing data in a local course-page lab.",
-        "wordCount": 1679
+        "wordCount": 1682
       },
       {
         "slug": "html-document-structure",

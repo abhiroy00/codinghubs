@@ -96,7 +96,7 @@ Cache-Control: max-age=60
 ETag: "evening-v4"
 
 <h1>Evening Python</h1>
-<img src="/assets/lab.webp" alt="Classroom lab">
+<img src="/notes-covers/python-full-stack.webp" alt="Python Full Stack notebook cover">
 ```
 
 The blank line separates the message headers from the example body. Content-Type tells the browser how to interpret the returned bytes. The image tag contains a reference, so the browser needs a separate source of image data. It may issue an additional request or reuse a suitable cached response.
