@@ -43,7 +43,8 @@ function sources(p) {
 const gitDate = files => {
   try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: repo, encoding: 'utf8' }).trim() || null } catch { return null }
 }
-const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
+// UTC, because CI (which rejects dates in the future) runs in UTC; an IST date would be tomorrow for 5.5 hours each day.
+const today = new Date().toISOString().slice(0, 10)
 
 const next = {}
 let changed = 0
