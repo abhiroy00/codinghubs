@@ -26,6 +26,7 @@ const NOTE_COVERS: Record<string, string> = {
   'python/loops-in-python': '/notes-images/python/loops-in-python-cover.webp',
   'python/if-else-in-python': '/notes-images/python/if-else-in-python-cover.webp',
   'python/transfer-statements-in-python': '/notes-images/python/transfer-statements-in-python-cover.webp',
+  'python/functions-in-python': '/notes-images/python/functions-in-python-cover.webp',
 }
 const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`

@@ -355,6 +355,9 @@ html body .nt-page #main p:not(#_){font-size:var(--nt-p-size,inherit)!important;
 .nt-article-body a:hover{text-decoration-color:currentColor}
 .nt-article-body :not(pre)>code{padding:2px 6px;border:1px solid var(--nt-line);border-radius:6px;background:#f6f8fb;color:#be185d;font-size:.86em;overflow-wrap:anywhere}
 .nt-article-body img{max-width:100%;height:auto;border-radius:12px}
+.nt-article-body figure.nt-figure{margin:22px 0}
+.nt-article-body figure.nt-figure img{display:block;margin:0 auto}
+.nt-article-body figcaption{margin-top:8px;text-align:center;font-size:13px;line-height:1.5;color:#5b6b86}
 .nt-article-body blockquote{margin:24px 0;padding:16px 20px;border:1px solid #c7d7fb;border-left:4px solid var(--nt-blue);border-radius:0 12px 12px 0;background:var(--nt-tint)}
 .nt-article-body blockquote>:first-child{margin-top:0}.nt-article-body blockquote>:last-child{margin-bottom:0}
 .nt-article-body>div:not(.nt-code):not(.nt-table){margin:24px 0;padding:16px 20px;border:1px solid var(--nt-line);border-radius:12px;background:#fff;overflow-x:auto}

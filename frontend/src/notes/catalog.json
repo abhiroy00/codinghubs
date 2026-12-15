@@ -78,9 +78,30 @@
       {
         "slug": "functions-in-python",
         "title": "Functions in Python",
-        "description": "Learn how to define reusable blocks of code with def, parameters, return values, and default arguments.",
+        "description": "Learn Python functions: def, parameters and arguments, return versus print, function types, 35 built-in functions, default, keyword, *args and **kwargs arguments, nested functions and recursion.",
         "sourceUrl": "https://codingnowai.in/notes/python/functions-in-python",
-        "wordCount": 358
+        "wordCount": 3324
+      },
+      {
+        "slug": "data-type-methods-in-python",
+        "title": "Data Type Methods in Python",
+        "description": "Learn the methods of strings, lists, tuples, sets and dictionaries, how methods differ from built-in functions, and which methods change the object, including list.sort() versus sorted().",
+        "sourceUrl": "https://codingnowai.in/notes/python/data-type-methods-in-python",
+        "wordCount": 2208
+      },
+      {
+        "slug": "comprehensions-lambda-and-higher-order-functions",
+        "title": "Comprehensions, Lambda and Higher-Order Functions",
+        "description": "Learn list, set and dictionary comprehensions, generator expressions, lambda functions, sorted with a key, map, filter and functools.reduce with diagrams and examples.",
+        "sourceUrl": "https://codingnowai.in/notes/python/comprehensions-lambda-and-higher-order-functions",
+        "wordCount": 2022
+      },
+      {
+        "slug": "modules-packages-and-libraries",
+        "title": "Python Modules, Packages and Libraries",
+        "description": "Understand modules, packages and libraries, import forms, the standard library (math, statistics, pathlib), your own module, __name__ == \"__main__\", pip and virtual environments.",
+        "sourceUrl": "https://codingnowai.in/notes/python/modules-packages-and-libraries",
+        "wordCount": 1744
       },
       {
         "slug": "list-in-python",
