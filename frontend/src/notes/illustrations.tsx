@@ -255,7 +255,9 @@ function pickMotif(title: string, seed: string): Draw {
 export function NoteArt({ title, seed, tone, className }: { title: string; seed: string; tone: number; className?: string }) {
   const palette = PALETTES[((tone % PALETTES.length) + PALETTES.length) % PALETTES.length]
   const draw = pickMotif(title, seed)
-  return <svg className={className} viewBox={`0 0 ${W} ${H}`} role="presentation" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
-    {draw(palette, seeded(seed), labelWords(title), title)}
-  </svg>
+  return <span className="nt-notebook" aria-hidden="true">
+    <svg className={className} viewBox={`0 0 ${W} ${H}`} focusable="false">
+      {draw(palette, seeded(seed), labelWords(title), title)}
+    </svg>
+  </span>
 }

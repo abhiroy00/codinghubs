@@ -36,6 +36,7 @@ export const isPublishedNote = (subject: string, topic: string) =>
  * available (always at build time); without it, the summary alone is extended with a generic sentence.
  */
 export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): PageMeta {
+  const image = subject?.slug === 'python-full-stack' ? `${SITE_URL}/notes-covers/python-full-stack.webp` : LOGO_URL
   if (subject && topic) {
     const path = notePath(subject.slug, topic.slug)
     const url = `${SITE_URL}${path}`
@@ -47,11 +48,11 @@ export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): 
       path,
       title: noteTitle(repeated ? `${topic.title} (Note ${index + 1})` : topic.title, subject.title),
       description,
-      image: LOGO_URL,
+      image,
       indexable: true,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
         organizationNode(),
-        { '@type': 'TechArticle', '@id': `${url}#article`, headline: topic.title, description, url, mainEntityOfPage: url, image: LOGO_URL,
+        { '@type': 'TechArticle', '@id': `${url}#article`, headline: topic.title, description, url, mainEntityOfPage: url, image,
           inLanguage: 'en-IN', isAccessibleForFree: true, wordCount: topic.wordCount, about: subject.title,
           author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } },
         { '@type': 'BreadcrumbList', itemListElement: [
@@ -69,7 +70,7 @@ export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): 
     description: subject
       ? `Read ${subject.topics.length} free ${subject.title} notes from Coding Hubs. Search topics and explore practical explanations and code examples in your subject notebook.`
       : `Explore ${NOTE_COUNT.toLocaleString('en-IN')} free notes across Python, SQL, AI, HTML and more. Open a subject notebook, find a topic and keep learning with Coding Hubs.`,
-    image: LOGO_URL,
+    image,
     indexable: true,
     jsonLd: { '@context': 'https://schema.org', '@graph': [organizationNode()] },
   }

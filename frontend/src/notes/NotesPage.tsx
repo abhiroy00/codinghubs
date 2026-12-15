@@ -23,9 +23,6 @@ const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(pre
 const stored = (key: string) => { try { return localStorage.getItem(key) } catch { return null } }
 const store = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch { /* not remembered */ } }
 
-// The motif a notebook's cover shows, described the way a note title would be.
-const SUBJECT_ART: Record<string, string> = { python: 'def function class', sql: 'select table rows', 'machine-learning': 'accuracy score curve', dl: 'neural network layers', 'agentic-ai': 'search tool memory', html: 'tag element attribute', 'generative-ai': 'prompt tokens', 'system-design': 'system architecture layers' }
-
 /* ---------- Icons ---------- */
 
 const icon = (path: ReactNode, size = 16) => <svg className="ico" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{path}</svg>
@@ -248,7 +245,10 @@ function SubjectCard({ subject, index }: { subject: NoteSubject; index: number }
   const chapters = subjectSections(subject).length
   const percent = percentOf(done.size, subject.topics.length)
   return <Link className={`nt-card nt-subject nt-tone-${index % 4}`} id={`subject-${subject.slug}`} to={`/notes/${subject.slug}/`}>
-    <span className="nt-card-art"><span className="nt-card-num">{pad(index + 1)}</span><NoteArt title={SUBJECT_ART[subject.slug] ?? subject.title} seed={subject.slug} tone={index} /></span>
+    <span className="nt-subject-cover">
+      <img src={`/notes-covers/${subject.slug}.webp`} width="548" height="306" alt="" loading={index < 3 ? 'eager' : 'lazy'} />
+      <span className="nt-card-num">{pad(index + 1)}</span>
+    </span>
     <span className="nt-card-body">
       <h3>{subject.title}</h3>
       <p>{subject.description}</p>

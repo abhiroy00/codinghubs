@@ -5688,7 +5688,7 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "cd0158866bbd4caa",
+  "hash": "a28da289670c6ee6",
   "date": "2026-12-14"
  },
  "/notes/agentic-ai/": {
@@ -7738,6 +7738,38 @@
  "/notes/dl/zero-shot-learning/": {
   "hash": "c87d6e49cc1eb2d7",
   "date": "2026-12-13"
+ },
+ "/notes/generative-ai-masters/": {
+  "hash": "e5eab2fbf1e103c4",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/foundation-models-and-rlhf/": {
+  "hash": "c70a3a5517ba51a0",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/genai-use-cases-and-careers/": {
+  "hash": "7ef385b7a15b29f3",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/hallucinations-and-responsible-ai/": {
+  "hash": "23dc56c08c5aeb62",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/lab-genai-dev-setup/": {
+  "hash": "291aa701e36b76ae",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/model-families-open-vs-closed/": {
+  "hash": "c79fa38645cdc141",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/tokens-context-and-api-pricing/": {
+  "hash": "c08c505f45e6b9a1",
+  "date": "2026-12-14"
+ },
+ "/notes/generative-ai-masters/what-is-generative-ai/": {
+  "hash": "62c8acc52862a478",
+  "date": "2026-12-14"
  },
  "/notes/generative-ai/": {
   "hash": "8f94180085a2973f",
@@ -9814,6 +9846,942 @@
  "/notes/machine-learning/xgboost/": {
   "hash": "e194ee57b4a6acb0",
   "date": "2026-12-13"
+ },
+ "/notes/python-full-stack/": {
+  "hash": "c6cabfc79a06da43",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/access-and-refresh-tokens/": {
+  "hash": "500a11f96729edb4",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/advanced-python-system-design/": {
+  "hash": "48916ef93b31c01f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/async-python-network-requests/": {
+  "hash": "c14488a5a5ed5dc7",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/authentication-and-authorization/": {
+  "hash": "a3fbd9dd60dd9769",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/authentication-web-security/": {
+  "hash": "98355198b8288158",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/aws-ec2-deployment-planning/": {
+  "hash": "df776f3527946c44",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/aws-iam-least-privilege/": {
+  "hash": "32ba5d03f1e4695c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/aws-rds-for-postgresql/": {
+  "hash": "3645105db115a0fc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/aws-s3-objects-and-media/": {
+  "hash": "c112359a76b37087",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/black-isort-and-flake8/": {
+  "hash": "861ffe66ca2aeb7e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/bootstrap-grid-and-utilities/": {
+  "hash": "1cea0d1cc5208b56",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/browser-events-and-forms/": {
+  "hash": "eaff094a6548ef3c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/browser-security-headers/": {
+  "hash": "a07622155505f372",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/celery-jobs-and-redis/": {
+  "hash": "40b0fa966e140453",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/celery-queue-reliability/": {
+  "hash": "7822ae0774c6d49f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/certbot-and-https-renewal/": {
+  "hash": "b0b1b488e656996c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/claude-code-assistant-design/": {
+  "hash": "d0e009a5a2626b8c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/clean-architecture-in-python/": {
+  "hash": "85cdc3393a9e984b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/client-and-server-validation/": {
+  "hash": "f33b3b0050894b64",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/cloudwatch-and-application-logs/": {
+  "hash": "ae258f553e3b735f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/controlled-and-uncontrolled-forms/": {
+  "hash": "93f7a2322bb5095b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/csrf-protection-in-django/": {
+  "hash": "1c330ec2ee2925cf",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/css-box-model/": {
+  "hash": "72bcb8a199aaeeaa",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/css-cascade-and-specificity/": {
+  "hash": "b486b4a3164eb0ff",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/css-grid-and-responsive-tracks/": {
+  "hash": "72ddd9bdea5a7e33",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/css-variables-and-motion/": {
+  "hash": "17740d8c00a2bb5b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/custom-django-admin/": {
+  "hash": "eef768bf299be146",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/custom-react-hooks/": {
+  "hash": "3d1860e9582af689",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/database-backups-and-recovery/": {
+  "hash": "9c4fec74a83c3b20",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/database-connection-pooling/": {
+  "hash": "70dabcde272cd72f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/debugging-with-chrome-devtools/": {
+  "hash": "441261f6617fa832",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-allauth-social-login/": {
+  "hash": "fb8d3b1a97fdecfa",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-and-flask-ai-apis/": {
+  "hash": "3f56c245b50e2919",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-caching-with-redis/": {
+  "hash": "4c5f52e3ef94a18d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-channels-live-events/": {
+  "hash": "fa8cc9b1f7eac748",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-channels-websockets/": {
+  "hash": "c52dd1d846654575",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-cors-configuration/": {
+  "hash": "78d41bb63284d056",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-file-and-image-uploads/": {
+  "hash": "0791feaa37f106d2",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-forms-and-modelforms/": {
+  "hash": "34cad0a180010bed",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-function-and-class-views/": {
+  "hash": "59fe21264cf04e78",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-login-and-logout/": {
+  "hash": "6d575b0081e70648",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-middleware-order/": {
+  "hash": "837db9c7e5073189",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-model-relationships/": {
+  "hash": "c576b04ab07d2d2c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-models-and-migrations/": {
+  "hash": "9dfb25a1decf6e67",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-models-views-templates/": {
+  "hash": "598b0c2ac8bf5a00",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-mvt-architecture/": {
+  "hash": "38baf02a41afd9aa",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-pdf-question-answering/": {
+  "hash": "59f98c39f3f4408f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-projects-and-apps/": {
+  "hash": "c39c0039e4fbaaaa",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-querysets-and-aggregation/": {
+  "hash": "fa600f344e3356e3",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-rest-framework/": {
+  "hash": "d75aea75317007dc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-security-defaults/": {
+  "hash": "9e506fd0b6b8c8a1",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-sessions-and-cookies/": {
+  "hash": "755f75632d464d4a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-signals-and-commit-hooks/": {
+  "hash": "6f9d6ee823568c2c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-static-files-and-whitenoise/": {
+  "hash": "845cf0c2de8fadfd",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-template-inheritance/": {
+  "hash": "704cc9e883df4a66",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-template-tags-and-filters/": {
+  "hash": "dd9fb7ef1fbc53cc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-testcase-and-client/": {
+  "hash": "e94937d2cea4d4a7",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/django-url-routing/": {
+  "hash": "05dd44a68d0d16b8",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/dns-and-domain-routing/": {
+  "hash": "4a3dadccee0db977",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/docker-aws-deployment/": {
+  "hash": "e485da86f996eb26",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/docker-compose-networking/": {
+  "hash": "fb15ed38ddb5c7dc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/docker-images-and-containers/": {
+  "hash": "be4d74dfe9112c64",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/dom-selection-and-updates/": {
+  "hash": "68afcf1bb56f5456",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-apiclient-testing/": {
+  "hash": "b9131ce1580b4cba",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-apiview-handlers/": {
+  "hash": "d7d308c66100467b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-exception-handling/": {
+  "hash": "7991f49f5c440356",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-filtering-and-search/": {
+  "hash": "461af2d40a4cfdcb",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-generic-views/": {
+  "hash": "f03dfe5b3cf33925",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-multipart-uploads/": {
+  "hash": "af2956d329dca442",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-object-permissions/": {
+  "hash": "4642fbf3e2d3f696",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-openapi-and-swagger-ui/": {
+  "hash": "7cd8cf5aa90cec4d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-pagination-strategies/": {
+  "hash": "d6f3477ffd9a25b4",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-serializers-and-validation/": {
+  "hash": "1dad6b90aa8fdc28",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-sessions-tokens-and-jwt/": {
+  "hash": "9ee471fd28509e2c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-throttling-and-rate-limits/": {
+  "hash": "4c15adb970783c45",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/drf-viewsets-and-routers/": {
+  "hash": "a26813bba3c470e6",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/embedding-models-and-similarity/": {
+  "hash": "4b8846635445ba0f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/environment-configuration/": {
+  "hash": "5d86e0f4980916ce",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/environment-secrets-in-python/": {
+  "hash": "29501456448fa9b9",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/fastapi-request-models/": {
+  "hash": "a7a279eb2e86028b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/fetch-get-and-post-requests/": {
+  "hash": "77f4883a1fd295ae",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/fine-tuning-decisions/": {
+  "hash": "7fa360dd7a14b19e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-application-basics/": {
+  "hash": "344236d8a2b6c869",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-application-factories/": {
+  "hash": "4088f885a54edfbd",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-blueprints/": {
+  "hash": "8e64e0f3b231a45c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-crud-api-lifecycle/": {
+  "hash": "43e7e1aa833f3bf7",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-crud-microservices/": {
+  "hash": "254d4f0f351e7198",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-dynamic-url-rules/": {
+  "hash": "9c4b85686c7e4c09",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-error-handlers/": {
+  "hash": "c3cd61577c75cb4b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-http-methods/": {
+  "hash": "c956be94f873d8bf",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-jinja2-templates/": {
+  "hash": "fe928d64c88f512e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-json-requests-and-responses/": {
+  "hash": "5f7ebd4c94ae129a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-jwt-extended/": {
+  "hash": "9fac0c5c54c44e7e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-limiter-rate-policies/": {
+  "hash": "0f4f85ba82b75ec3",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-login-sessions/": {
+  "hash": "ec154c34c36664a9",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-migrate-and-alembic/": {
+  "hash": "689cd319579ce7da",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-pymongo-integration/": {
+  "hash": "2c382a17a24d7dc9",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-restful-resources/": {
+  "hash": "e46cea02c66a4fc0",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-service-communication/": {
+  "hash": "9b58d63cb87b4c4e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-sqlalchemy-models/": {
+  "hash": "280ec10f8eb8d27c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-testing-with-pytest/": {
+  "hash": "e72fa3a7c22b9c7d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flask-with-gunicorn-and-nginx/": {
+  "hash": "3ef830677879de6d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/flexbox-alignment/": {
+  "hash": "451477394371696b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/generative-ai-rag-python/": {
+  "hash": "ec6d537806e9846f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/generators-and-context-managers/": {
+  "hash": "a3b491a9e3d0c784",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/git-commits-and-branches/": {
+  "hash": "65461e3fb231933f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/github-actions-ci-and-cd/": {
+  "hash": "0c1dd4272e6e3fbf",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/github-pull-requests/": {
+  "hash": "2fad7f9eef8152f8",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/google-and-github-sign-in/": {
+  "hash": "2c3b5c5c336a6cc4",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/graphql-with-strawberry/": {
+  "hash": "54bbac5b0f753048",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/gunicorn-wsgi-workers/": {
+  "hash": "7aa3dbb6929cfed8",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/html-css-javascript/": {
+  "hash": "d2f722bf7afb0b55",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/html-document-structure/": {
+  "hash": "18814bebaf31cabc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/html-links-tables-and-forms/": {
+  "hash": "0b8916e4e0514942",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/http-dns-and-browser-requests/": {
+  "hash": "c3e5990b2d072730",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/https-and-tls-certificates/": {
+  "hash": "240c6da5e88fea7b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/inheritance-and-polymorphism/": {
+  "hash": "c7a73c793f674826",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/installing-drf-and-authentication/": {
+  "hash": "90729c7d4a3600a5",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/javascript-arrays-and-objects/": {
+  "hash": "b2b33a2ce83534fe",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/javascript-bindings-and-arrows/": {
+  "hash": "5fbe01ab771fde7e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/jwt-claims-and-signatures/": {
+  "hash": "2b3949557488ec60",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/lambda-map-filter-and-reduce/": {
+  "hash": "c11c055dea054b4f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/langchain-chains-and-tools/": {
+  "hash": "9828ee87fe5c574e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/langgraph-agent-workflows/": {
+  "hash": "4d9a2840fb268974",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/linux-files-and-permissions/": {
+  "hash": "61a1c534968f99b0",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/llamaindex-document-retrieval/": {
+  "hash": "c68f0338e6f6a9bb",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/llm-function-calling/": {
+  "hash": "1e646d72db814bf3",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/llms-and-generative-ai/": {
+  "hash": "cae6981d20e75529",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/loading-and-error-boundaries/": {
+  "hash": "1518b249b985ea9c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/locust-load-testing/": {
+  "hash": "6dee0bcfe9a2fa3f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/login-rate-limiting/": {
+  "hash": "87578ea0d2269ee1",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/managed-python-deployment/": {
+  "hash": "f9d6772e39af45fe",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/marshmallow-validation-in-flask/": {
+  "hash": "3206d4ed09b18238",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/material-ui-and-ant-design/": {
+  "hash": "6c1a3be85d7dbb51",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/mobile-first-media-queries/": {
+  "hash": "b8c904d0be756769",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/mongodb-aggregation-pipelines/": {
+  "hash": "369f0ca1af962feb",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/mongodb-crud-operations/": {
+  "hash": "07c57b443c376843",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/mongodb-documents-and-bson/": {
+  "hash": "6192f7efc38ce463",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/mongodb-index-performance/": {
+  "hash": "0093db5c6fee097b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/monoliths-and-microservices/": {
+  "hash": "d507c3f8dc444d7c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/nginx-api-gateway-patterns/": {
+  "hash": "f0e50371bef4cd71",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/nginx-reverse-proxy/": {
+  "hash": "48f2e7ccb62146f6",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/normalization-and-er-diagrams/": {
+  "hash": "8fcbe46a9f6056e6",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/npm-and-vite-basics/": {
+  "hash": "90fc7ab232a59ff2",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/oauth-authorization-flows/": {
+  "hash": "5fb975b0e028a72a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/owasp-top-10-web-risk-review/": {
+  "hash": "7a9a57d6d7f11f09",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/password-hashing-in-django/": {
+  "hash": "6de8fd78a7e5b8c3",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/postgresql-and-pgadmin-setup/": {
+  "hash": "1943487ee2b17762",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/postgresql-indexes-and-query-plans/": {
+  "hash": "f51d08884099207e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/postgresql-mongodb/": {
+  "hash": "a87c6537dd43d8e4",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/postgresql-uuid-jsonb-and-arrays/": {
+  "hash": "09873f10cedb2dbc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/production-ai-deployment/": {
+  "hash": "9829d37962d8eb4a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/promises-and-async-javascript/": {
+  "hash": "6286cf1ae196e785",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/prompt-design-and-examples/": {
+  "hash": "0cd66fdc2a7548fc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/protected-routes-in-react/": {
+  "hash": "6b4a2aeebc6dde73",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/pydantic-validation-and-settings/": {
+  "hash": "500b24c86762993a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-classes-and-objects/": {
+  "hash": "1c6bc6c1655aeee6",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-collections-and-lookups/": {
+  "hash": "6c5ff9cbc87e6d38",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-concurrency-models/": {
+  "hash": "136200b17b8fd8ae",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-core-and-oop/": {
+  "hash": "dc9e119271c6aa41",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-decorators-and-properties/": {
+  "hash": "76ed618c2997c66b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-dependency-audits/": {
+  "hash": "95d8490c5b383436",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-design-patterns/": {
+  "hash": "e878939ec6d111b8",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-dunder-methods/": {
+  "hash": "02a1e6d8cc0fe33d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-exceptions-and-cleanup/": {
+  "hash": "2dac122c3a58371b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-for-and-while-loops/": {
+  "hash": "6fd515968e49d127",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-function-arguments/": {
+  "hash": "f975fdf5d1a38e2c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-if-elif-and-else/": {
+  "hash": "acc0b77e39c0d69e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-modules-packages-and-pip/": {
+  "hash": "9ffb0a2999bc0789",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-mongodb-drivers/": {
+  "hash": "6aeed34919c647f4",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-operators-and-precedence/": {
+  "hash": "f19aea8f3be9ad5d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-profiling-with-cprofile/": {
+  "hash": "a2c50e67ea81ca9a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-regular-expressions/": {
+  "hash": "e98c3180acba2dbd",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-scope-and-closures/": {
+  "hash": "c8dd36ab2417eb19",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-sdks-for-llm-apis/": {
+  "hash": "1ad3f24d4e7e47e9",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-setup-and-running-scripts/": {
+  "hash": "cd42249cfa922bae",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-strings-and-slicing/": {
+  "hash": "556f76d774e06861",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-summarization-endpoints/": {
+  "hash": "3cd95522ae6fd2ae",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-text-csv-and-json-files/": {
+  "hash": "90a1a4aad3ced96d",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-type-hints-and-mypy/": {
+  "hash": "19f6624067767cdf",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-variables-and-data-types/": {
+  "hash": "6c3b18e781ba3aee",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/python-venv-and-pip-freeze/": {
+  "hash": "c3075d04924e4d17",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/rag-pipeline-in-python/": {
+  "hash": "a4d8619c8a912f1a",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-conditional-rendering/": {
+  "hash": "2096bdcdc4253656",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-context-api/": {
+  "hash": "1aa838aa20334b37",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-deployment-and-deep-links/": {
+  "hash": "56bd68c35bc7a944",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-effects-refs-and-memo-hooks/": {
+  "hash": "7e20ed1efed09000",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-event-handlers/": {
+  "hash": "d93ff8dcd4d422fe",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-fetch-and-axios/": {
+  "hash": "541fa2e7057c7eb0",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-functions-and-classes/": {
+  "hash": "5ebc8012dc05ba6b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-hooks-routing/": {
+  "hash": "57259646105d300e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-jsx-and-the-virtual-dom/": {
+  "hash": "a740f9dac48fb114",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-lists-and-stable-keys/": {
+  "hash": "e373dae94887f91c",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-on-s3-and-cloudfront/": {
+  "hash": "4423db211cd3763e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-project-setup-with-vite/": {
+  "hash": "1ea08f6d998678f6",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-props-and-prop-validation/": {
+  "hash": "6b45647f30a64fb5",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-router-v6-navigation/": {
+  "hash": "ca8480fa3dcdcdc9",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-streaming-chat-ui/": {
+  "hash": "2d9620ce76b2f916",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/react-usestate-and-setstate/": {
+  "hash": "dc28d890eb80359b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/redis-and-memcached-caching/": {
+  "hash": "9dfb201913c453df",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/redux-toolkit-state-flow/": {
+  "hash": "2fcc48a61e4dd29b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/relational-databases-and-acid/": {
+  "hash": "22d8038f1bdebbf2",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/relational-schema-design/": {
+  "hash": "f329c29b3e81ab0f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/responsible-ai-evaluation/": {
+  "hash": "7ad375941dfb9fc9",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/rest-api-versioning/": {
+  "hash": "7d6f28659d450195",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/rest-methods-and-status-codes/": {
+  "hash": "c5a237d56226bc15",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/role-based-access-control/": {
+  "hash": "5ad678d113eb7574",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/same-origin-policy-and-cors/": {
+  "hash": "09a7293cd8cb2589",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/scalability-availability-and-cap/": {
+  "hash": "ad05444ce9993c17",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/secure-upload-handling/": {
+  "hash": "3fc8a474cc9baf19",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/semantic-html-landmarks/": {
+  "hash": "ff51e4067abf71ad",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/session-cookies-and-logout/": {
+  "hash": "9b00f68aa0f67546",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/solid-principles-in-python/": {
+  "hash": "ce8baf011c46593f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-aggregate-functions/": {
+  "hash": "1bc0222f691de117",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-data-definition-language/": {
+  "hash": "93395b7a04492287",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-filtering-and-pagination/": {
+  "hash": "9cc4f857f662fe59",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-insert-read-update-delete/": {
+  "hash": "972ea08a11f73a5f",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-joins-explained/": {
+  "hash": "616a7daf667c4aea",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-parameters-and-safe-queries/": {
+  "hash": "86f1d469290444ac",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/sql-window-functions/": {
+  "hash": "a6aa0c26394fa155",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/ssh-keys-and-remote-access/": {
+  "hash": "9178fd1baa2f452b",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/streaming-ai-responses/": {
+  "hash": "7e79771f1efb8fbc",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/structured-logging-and-elk/": {
+  "hash": "154fff9bb3dc402e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/subqueries-and-sql-ctes/": {
+  "hash": "43dc216f98cb1eec",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/tailwind-css-in-react/": {
+  "hash": "9de22339893e5420",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/test-driven-python-with-pytest/": {
+  "hash": "443c0d8fb5b1bd67",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/token-costs-and-quotas/": {
+  "hash": "17d1bd7c3c517414",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/transactions-and-isolation-levels/": {
+  "hash": "6fec5c43190213b7",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/validation-and-sanitization/": {
+  "hash": "de199534065429bb",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/vector-database-selection/": {
+  "hash": "cd913c9622902752",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/views-procedures-and-triggers/": {
+  "hash": "24b66f7173abe204",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/writable-nested-serializers/": {
+  "hash": "3dd057a027da3f8e",
+  "date": "2026-12-14"
+ },
+ "/notes/python-full-stack/xss-prevention-and-output-encoding/": {
+  "hash": "2b135fc2e25fe571",
+  "date": "2026-12-14"
  },
  "/notes/python/": {
   "hash": "cee828d8b9b6cf8b",

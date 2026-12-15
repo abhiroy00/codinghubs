@@ -1,5 +1,1513 @@
 [
   {
+    "slug": "generative-ai-masters",
+    "title": "Generative AI Master's Program",
+    "description": "From AI fundamentals to production GenAI: transformers, prompting, RAG, LangGraph, fine-tuning, agents, diffusion, deployment and AI safety",
+    "icon": "✨",
+    "topics": [
+      {
+        "slug": "what-is-generative-ai",
+        "title": "What Is Generative AI?",
+        "description": "A beginner-friendly tour of Generative AI — how AI moved from hand-written rules to machine learning, deep learning and foundation models, the difference between generative and discriminative models, and the GenAI family tree of LLMs, diffusion models, GANs, VAEs and multimodal models.",
+        "wordCount": 1729
+      },
+      {
+        "slug": "foundation-models-and-rlhf",
+        "title": "Foundation Models and RLHF",
+        "description": "What foundation models are and why they work, the GPT vs BERT paradigms, the three ways to use a model — prompting, fine-tuning and pre-training — and how chat assistants are shaped with instruction tuning, RLHF and related alignment methods.",
+        "wordCount": 1792
+      },
+      {
+        "slug": "tokens-context-and-api-pricing",
+        "title": "Tokens, Context and API Pricing",
+        "description": "How language models see text as tokens, how byte-pair encoding (BPE) builds a vocabulary with a working toy implementation, why Hindi and code cost more tokens, what a context window is and its trade-offs, and how API pricing, rate limits, tokens per minute and latency work in practice.",
+        "wordCount": 1990
+      },
+      {
+        "slug": "model-families-open-vs-closed",
+        "title": "Model Families, Open vs Closed",
+        "description": "A practical map of today's major model families — GPT, Claude, Gemini, Llama, Mistral, Phi, Qwen, DeepSeek and others — how to compare models, what \"open weights\" really means, licences, and how to choose between closed APIs and self-hosted open models on privacy, cost, quality and customisation.",
+        "wordCount": 1585
+      },
+      {
+        "slug": "genai-use-cases-and-careers",
+        "title": "GenAI Use Cases and Careers",
+        "description": "The main categories of GenAI applications — chatbots, RAG, agents, content and media generation — real use cases across healthcare, finance, legal, retail and education, the GenAI product landscape, how to judge whether a use case is a good fit, and the career paths and skills for Prompt Engineers, LLM Engineers, AI Architects and MLOps roles.",
+        "wordCount": 1449
+      },
+      {
+        "slug": "hallucinations-and-responsible-ai",
+        "title": "Hallucinations and Responsible AI",
+        "description": "Why language models hallucinate and the main types of hallucination, practical mitigation strategies with code, and the foundations of responsible AI — bias and fairness, transparency, accountability, data privacy, intellectual property and model misuse — with a checklist for every GenAI project.",
+        "wordCount": 1651
+      },
+      {
+        "slug": "lab-genai-dev-setup",
+        "title": "Lab: Set Up Your GenAI Workbench",
+        "description": "A hands-on first lab — set up Python with a virtual environment or conda, Jupyter and the GenAI developer stack, check CPU vs GPU, run a small open model locally with Hugging Face and Ollama, make an optional hosted API call with keys kept safely in a .env file, and log tokens, latency and cost for every call.",
+        "wordCount": 1452
+      }
+    ],
+    "sections": [
+      {
+        "title": "GenAI Fundamentals & The AI Landscape",
+        "count": 7
+      }
+    ]
+  },
+  {
+    "slug": "python-full-stack",
+    "title": "Python Full Stack",
+    "description": "Study 233 Python full stack notes across 11 modules with code examples, practice tasks and interview questions on React, Django, SQL, cloud and GenAI.",
+    "icon": "",
+    "topics": [
+      {
+        "slug": "python-core-and-oop",
+        "title": "Python Core, OOP and File Handling",
+        "description": "Build a Python job application tracker with collections, functions, classes, generators and JSON. Trace duplicate entries and handle invalid records.",
+        "wordCount": 907
+      },
+      {
+        "slug": "python-setup-and-running-scripts",
+        "title": "Python Setup and Running Scripts",
+        "description": "Install Python, choose an interpreter in VS Code or PyCharm and run your first script. Diagnose path, package and working directory errors with a local lab.",
+        "wordCount": 1631
+      },
+      {
+        "slug": "python-variables-and-data-types",
+        "title": "Python Variables and Data Types",
+        "description": "Learn Python variables, int, float, str, bool and None with a student record importer. Practise safe conversions, missing scores, identity and decimal arithmetic.",
+        "wordCount": 1716
+      },
+      {
+        "slug": "python-operators-and-precedence",
+        "title": "Python Operators and Precedence",
+        "description": "Practise Python operators and precedence with worked examples for division, comparisons, short-circuit logic, bitwise flags and a tested review planner.",
+        "wordCount": 1831
+      },
+      {
+        "slug": "python-strings-and-slicing",
+        "title": "Python Strings and Slicing",
+        "description": "Learn Python string indexing, slicing, f-strings and text methods by building a ticket parser. Test invalid IDs, preserve leading zeroes and handle Unicode.",
+        "wordCount": 1607
+      },
+      {
+        "slug": "python-collections-and-lookups",
+        "title": "Python Collections and Lookups",
+        "description": "Compare Python lists, tuples, sets and dictionaries using an attendance tracker. Practise comprehensions, grouping, duplicate detection and reliable lookups.",
+        "wordCount": 1856
+      },
+      {
+        "slug": "python-if-elif-and-else",
+        "title": "Python if, elif and else",
+        "description": "Write Python if, elif and else conditions for a scholarship decision. Practise truthiness, guard clauses, nested rules and tests for exact grade boundaries.",
+        "wordCount": 1660
+      },
+      {
+        "slug": "python-for-and-while-loops",
+        "title": "Python for and while Loops",
+        "description": "Learn Python for and while loops with an attendance scanner. Trace range, enumerate, break, continue, pass and loop else, then test retry limits and duplicates.",
+        "wordCount": 1754
+      },
+      {
+        "slug": "python-function-arguments",
+        "title": "Python Function Arguments",
+        "description": "Master Python functions with positional-only and keyword-only parameters, defaults, *args and **kwargs. Build an invoice calculator and test invalid calls.",
+        "wordCount": 1746
+      },
+      {
+        "slug": "lambda-map-filter-and-reduce",
+        "title": "Lambda, Map, Filter and Reduce",
+        "description": "Understand Python lambda functions, map, filter and reduce with a bookstore inventory report. Trace lazy evaluation, sort keys and empty-input behaviour.",
+        "wordCount": 1673
+      },
+      {
+        "slug": "python-scope-and-closures",
+        "title": "Python Scope and Closures",
+        "description": "Trace Python local, enclosing, global and built-in scopes. Build independent counters, fix late binding and test nonlocal updates with closures.",
+        "wordCount": 1682
+      },
+      {
+        "slug": "python-modules-packages-and-pip",
+        "title": "Python Modules, Packages and pip",
+        "description": "Create Python modules and packages, run scripts with python -m, understand __init__.py and pip, and diagnose import errors with a two-file example.",
+        "wordCount": 1602
+      },
+      {
+        "slug": "python-text-csv-and-json-files",
+        "title": "Python Text, CSV and JSON Files",
+        "description": "Read and write UTF-8 text, CSV and JSON in Python. Build an attendance importer that handles quoted fields, rejects bad rows and safely replaces a report.",
+        "wordCount": 1663
+      },
+      {
+        "slug": "python-exceptions-and-cleanup",
+        "title": "Python Exceptions and Cleanup",
+        "description": "Learn Python try, except, else, finally and exception chaining. Separate invalid rows from file failures and test a batch importer with custom exceptions.",
+        "wordCount": 1572
+      },
+      {
+        "slug": "python-classes-and-objects",
+        "title": "Python Classes and Objects",
+        "description": "Build a Python Batch class with instance attributes, methods and capacity checks. Trace self, protect a roster and test duplicate enrolment and cancellation.",
+        "wordCount": 1544
+      },
+      {
+        "slug": "inheritance-and-polymorphism",
+        "title": "Inheritance and Polymorphism",
+        "description": "Compare abstraction, inheritance, encapsulation and polymorphism in Python. Design interchangeable attendance exporters and test their shared behaviour.",
+        "wordCount": 1539
+      },
+      {
+        "slug": "python-dunder-methods",
+        "title": "Python Dunder Methods",
+        "description": "Implement Python __str__, __repr__, __len__ and __eq__ for a timetable. Test readable output, equality, hashing, iteration and empty schedules.",
+        "wordCount": 1643
+      },
+      {
+        "slug": "generators-and-context-managers",
+        "title": "Generators and Context Managers",
+        "description": "Learn Python iterators, generators and context managers through a streaming log reader. Trace yield, next, exhaustion, early exits and file cleanup.",
+        "wordCount": 1629
+      },
+      {
+        "slug": "python-decorators-and-properties",
+        "title": "Python Decorators and Properties",
+        "description": "Build Python function and class decorators, preserve metadata with functools.wraps, trace decorator order and implement validated properties for a report.",
+        "wordCount": 1549
+      },
+      {
+        "slug": "python-regular-expressions",
+        "title": "Python Regular Expressions",
+        "description": "Write Python regular expressions for certificate IDs. Compare fullmatch, search and finditer, practise capture groups and test ASCII and Unicode edge cases.",
+        "wordCount": 1561
+      },
+      {
+        "slug": "python-venv-and-pip-freeze",
+        "title": "Python venv and pip freeze",
+        "description": "Create Python virtual environments on Windows, macOS and Linux. Verify pip paths, record requirements and rehearse rebuilding a project in a clean environment.",
+        "wordCount": 1610
+      },
+      {
+        "slug": "python-type-hints-and-mypy",
+        "title": "Python Type Hints and mypy",
+        "description": "Learn Python type hints, optional values and mypy with a graded result lookup. Compare static checks with runtime validation and test real input errors.",
+        "wordCount": 1680
+      },
+      {
+        "slug": "html-css-javascript",
+        "title": "HTML, CSS and JavaScript Forms",
+        "description": "Follow a job search from DNS to the DOM. Build a responsive HTML form, inspect Fetch requests and handle validation and network failures in JavaScript.",
+        "wordCount": 739
+      },
+      {
+        "slug": "http-dns-and-browser-requests",
+        "title": "HTTP, DNS and Browser Requests",
+        "description": "Trace a browser request from DNS and HTTPS to page rendering. Read HTTP status codes, redirects, cache responses and timing data in a local course-page lab.",
+        "wordCount": 1679
+      },
+      {
+        "slug": "html-document-structure",
+        "title": "HTML Document Structure",
+        "description": "Build a complete HTML5 lesson page with a doctype, language, metadata, viewport, headings and accessible navigation. Inspect the DOM and fix parsing mistakes.",
+        "wordCount": 1689
+      },
+      {
+        "slug": "html-links-tables-and-forms",
+        "title": "HTML Links, Tables and Forms",
+        "description": "Create accessible links, images, tables and forms in HTML. Build a course comparison and registration form, inspect submitted values and test keyboard behaviour.",
+        "wordCount": 1746
+      },
+      {
+        "slug": "semantic-html-landmarks",
+        "title": "Semantic HTML Landmarks",
+        "description": "Structure an HTML page with header, nav, main, article, section, aside and footer. Check named landmarks, keyboard navigation and heading order in a browser.",
+        "wordCount": 1674
+      },
+      {
+        "slug": "css-cascade-and-specificity",
+        "title": "CSS Cascade and Specificity",
+        "description": "Understand CSS cascade order, selector specificity, inheritance and layers. Diagnose a stubborn button colour with computed styles and repeatable browser tests.",
+        "wordCount": 1705
+      },
+      {
+        "slug": "css-box-model",
+        "title": "CSS Box Model",
+        "description": "Calculate CSS content, padding, border and margin widths. Measure border-box cards in Chrome, diagnose overflow and compare normal flow with Flexbox gaps.",
+        "wordCount": 1658
+      },
+      {
+        "slug": "flexbox-alignment",
+        "title": "Flexbox Alignment",
+        "description": "Learn how Flexbox distributes free space, changes axes and wraps items. Build a responsive course toolbar and measure grow, shrink, basis and alignment.",
+        "wordCount": 1614
+      },
+      {
+        "slug": "css-grid-and-responsive-tracks",
+        "title": "CSS Grid and Responsive Tracks",
+        "description": "Build a responsive CSS Grid course catalogue with minmax and repeat. Calculate column widths, compare auto-fit with auto-fill and debug overflow in Chrome.",
+        "wordCount": 1647
+      },
+      {
+        "slug": "mobile-first-media-queries",
+        "title": "Mobile First Media Queries",
+        "description": "Learn mobile-first CSS media queries with a responsive lesson search page. Choose breakpoints from content and test zoom, keyboard access and long titles.",
+        "wordCount": 1692
+      },
+      {
+        "slug": "css-variables-and-motion",
+        "title": "CSS Variables and Motion",
+        "description": "Use CSS custom properties, transitions and keyframes to build a save button. Test inherited values, reduced motion and success or failure feedback in Chrome.",
+        "wordCount": 1671
+      },
+      {
+        "slug": "bootstrap-grid-and-utilities",
+        "title": "Bootstrap Grid and Utilities",
+        "description": "Build a Bootstrap 5 workshop timetable with responsive columns, gutters and aligned actions. Test the layout at 768px and 992px and fix common grid mistakes.",
+        "wordCount": 1720
+      },
+      {
+        "slug": "javascript-bindings-and-arrows",
+        "title": "JavaScript Bindings and Arrows",
+        "description": "Trace let, const and var in a JavaScript invoice calculator. Practise arrow returns, loop closures, lexical this and tests for accidental changes to input data.",
+        "wordCount": 1721
+      },
+      {
+        "slug": "dom-selection-and-updates",
+        "title": "DOM Selection and Updates",
+        "description": "Build a course counter with querySelectorAll, textContent and createElement. Compare static and live DOM collections and test filtering and insertion in Chrome.",
+        "wordCount": 1711
+      },
+      {
+        "slug": "browser-events-and-forms",
+        "title": "Browser Events and Forms",
+        "description": "Trace browser events through a search form. Compare Enter and click submission, inspect FormData, delegate result actions and test keyboard-friendly previews.",
+        "wordCount": 1745
+      },
+      {
+        "slug": "javascript-arrays-and-objects",
+        "title": "JavaScript Arrays and Objects",
+        "description": "Build a placement report with JavaScript filter, map and reduce. Handle empty results, inspect shared object references and test immutable updates and sorting.",
+        "wordCount": 1682
+      },
+      {
+        "slug": "promises-and-async-javascript",
+        "title": "Promises and Async JavaScript",
+        "description": "Trace Promise and async/await execution order, practise error recovery and finally, then prevent slow requests from overwriting newer search results.",
+        "wordCount": 1772
+      },
+      {
+        "slug": "fetch-get-and-post-requests",
+        "title": "Fetch GET and POST Requests",
+        "description": "Practise Fetch GET and POST with a mock enrolment API. Encode queries, check response status, handle empty bodies and test recovery from 409 and offline errors.",
+        "wordCount": 1699
+      },
+      {
+        "slug": "npm-and-vite-basics",
+        "title": "npm and Vite Basics",
+        "description": "Create a small Vite lesson tracker, trace HTML and JavaScript imports, compare npm install with npm ci and verify a production build in a local preview.",
+        "wordCount": 1767
+      },
+      {
+        "slug": "client-and-server-validation",
+        "title": "Client and Server Validation",
+        "description": "Test HTML number constraints and server validation in a seat booking lab. Handle stale availability, explain field errors and prevent conflicting reservations.",
+        "wordCount": 1687
+      },
+      {
+        "slug": "debugging-with-chrome-devtools",
+        "title": "Debugging with Chrome DevTools",
+        "description": "Debug an empty jobs list in Chrome DevTools. Inspect a JSON response, trace a render function, distinguish hidden nodes from missing ones and verify the fix.",
+        "wordCount": 1761
+      },
+      {
+        "slug": "react-hooks-routing",
+        "title": "React Hooks, Forms and Routing",
+        "description": "Create a React job board with controlled search, stable list keys, route parameters and async data. Learn when to use Context or Redux Toolkit.",
+        "wordCount": 704
+      },
+      {
+        "slug": "react-jsx-and-the-virtual-dom",
+        "title": "React, JSX and the Virtual DOM",
+        "description": "Learn React and JSX with an interactive seat counter. Compare rendering with DOM updates, inspect node identity and test the last booking and sold-out states.",
+        "wordCount": 1730
+      },
+      {
+        "slug": "react-project-setup-with-vite",
+        "title": "React Project Setup with Vite",
+        "description": "Set up React with Vite and build a student roster. Trace index.html to createRoot, organise JSX files, diagnose import errors and verify the production preview.",
+        "wordCount": 1760
+      },
+      {
+        "slug": "react-functions-and-classes",
+        "title": "React Functions and Classes",
+        "description": "Compare React function and class components in a working greeting dashboard. Share formatting logic, preserve input state and plan a tested component migration.",
+        "wordCount": 1803
+      },
+      {
+        "slug": "react-props-and-prop-validation",
+        "title": "React Props and Prop Validation",
+        "description": "Validate React props with a TypeScript score badge and a runtime JSON parser. Compare missing, null and zero values and test invalid scores without losing valid rows.",
+        "wordCount": 1801
+      },
+      {
+        "slug": "react-usestate-and-setstate",
+        "title": "React useState and setState",
+        "description": "Trace React useState and class setState with a classroom counter. Predict queued updates, preserve nested fields and test how a delayed callback sees state.",
+        "wordCount": 1782
+      },
+      {
+        "slug": "react-effects-refs-and-memo-hooks",
+        "title": "React Effects, Refs and Memo Hooks",
+        "description": "Effects synchronise external resources while refs preserve mutable handles and memo hooks reuse calculated values or functions. A live class page changes rooms without leaving old listeners active.",
+        "wordCount": 357
+      },
+      {
+        "slug": "react-event-handlers",
+        "title": "React Event Handlers",
+        "description": "React handlers are functions passed to elements and invoked when the corresponding interaction occurs. A remove button sits inside a clickable course card.",
+        "wordCount": 336
+      },
+      {
+        "slug": "react-lists-and-stable-keys",
+        "title": "React Lists and Stable Keys",
+        "description": "Keys tell React which sibling corresponds to an item across insertions, removals and reordering. Typed feedback moves to a different learner after sorting the roster.",
+        "wordCount": 336
+      },
+      {
+        "slug": "react-conditional-rendering",
+        "title": "React Conditional Rendering",
+        "description": "A component can select different JSX branches according to the current application state. An empty inbox accidentally renders a stray zero next to its heading.",
+        "wordCount": 339
+      },
+      {
+        "slug": "controlled-and-uncontrolled-forms",
+        "title": "Controlled and Uncontrolled Forms",
+        "description": "A controlled field takes its current value from React state while an uncontrolled field retains its value in the DOM. A username preview needs every keystroke but an optional comment matters only at submission.",
+        "wordCount": 365
+      },
+      {
+        "slug": "react-context-api",
+        "title": "React Context API",
+        "description": "Context makes a shared value available to descendants through the nearest matching provider. A nested reading toolbar needs the selected language without passing it through every layout component.",
+        "wordCount": 344
+      },
+      {
+        "slug": "react-router-v6-navigation",
+        "title": "React Router v6 Navigation",
+        "description": "A router maps browser locations to components and exposes parameters for dynamic pages. A visitor needs to bookmark an individual course and return directly after refreshing.",
+        "wordCount": 348
+      },
+      {
+        "slug": "custom-react-hooks",
+        "title": "Custom React Hooks",
+        "description": "A custom hook packages repeatable stateful behaviour behind a function whose name begins with use. A course card and sidebar each need their own expand control.",
+        "wordCount": 330
+      },
+      {
+        "slug": "react-fetch-and-axios",
+        "title": "React Fetch and Axios",
+        "description": "An API result belongs to the request that initiated it and can arrive after the user changes screens. A slow request for batch A overwrites a faster response for batch B.",
+        "wordCount": 376
+      },
+      {
+        "slug": "loading-and-error-boundaries",
+        "title": "Loading and Error Boundaries",
+        "description": "Request state describes data availability while an error boundary supplies a fallback for rendering failures. A dashboard displays no results for several seconds before its report appears.",
+        "wordCount": 360
+      },
+      {
+        "slug": "tailwind-css-in-react",
+        "title": "Tailwind CSS in React",
+        "description": "Utility classes compose a visual rule from small single-purpose declarations in JSX. An attendance badge needs readable status text and two consistent colour schemes.",
+        "wordCount": 341
+      },
+      {
+        "slug": "material-ui-and-ant-design",
+        "title": "Material UI and Ant Design",
+        "description": "A component library supplies reusable controls with conventions for themes, state and interaction. A reporting form needs a submit button that cannot be pressed again while saving.",
+        "wordCount": 359
+      },
+      {
+        "slug": "redux-toolkit-state-flow",
+        "title": "Redux Toolkit State Flow",
+        "description": "Redux Toolkit groups state changes into slices and connects dispatched actions to subscribed selectors. A saved course total appears in a header and a separate catalogue.",
+        "wordCount": 344
+      },
+      {
+        "slug": "protected-routes-in-react",
+        "title": "Protected Routes in React",
+        "description": "A protected route decides which screen to show after session resolution while the backend authorises the data request. A signed-in learner briefly sees a login screen on every refresh.",
+        "wordCount": 350
+      },
+      {
+        "slug": "react-deployment-and-deep-links",
+        "title": "React Deployment and Deep Links",
+        "description": "A production SPA needs static assets and a routing rule for valid client-side addresses. A Netlify or Vercel preview opens the home page but refreshing a saved job fails.",
+        "wordCount": 353
+      },
+      {
+        "slug": "postgresql-mongodb",
+        "title": "PostgreSQL and MongoDB Queries",
+        "description": "Design relational tables and document collections for applications. Compare joins, window functions, indexes and MongoDB aggregation with sample data.",
+        "wordCount": 830
+      },
+      {
+        "slug": "relational-databases-and-acid",
+        "title": "Relational Databases and ACID",
+        "description": "A relational database enforces relationships across tables while document databases can store related fields together. A library checkout must record a loan and reduce available copies together.",
+        "wordCount": 357
+      },
+      {
+        "slug": "postgresql-and-pgadmin-setup",
+        "title": "PostgreSQL and pgAdmin Setup",
+        "description": "PostgreSQL runs a database service and pgAdmin connects to it as a client. Two students create tables with identical names but cannot see each other's records.",
+        "wordCount": 333
+      },
+      {
+        "slug": "sql-data-definition-language",
+        "title": "SQL Data Definition Language",
+        "description": "DDL defines database structures and changes their lifecycle. A prototype needs a compulsory title and an optional room assignment.",
+        "wordCount": 326
+      },
+      {
+        "slug": "sql-insert-read-update-delete",
+        "title": "SQL Insert, Read, Update, Delete",
+        "description": "Data manipulation statements read or modify rows within an existing schema. A training coordinator reschedules one practice appointment without changing other bookings.",
+        "wordCount": 347
+      },
+      {
+        "slug": "sql-filtering-and-pagination",
+        "title": "SQL Filtering and Pagination",
+        "description": "WHERE filters source rows while HAVING filters completed groups. An employer wants the two busiest campuses with at least three confirmed applicants.",
+        "wordCount": 329
+      },
+      {
+        "slug": "sql-aggregate-functions",
+        "title": "SQL Aggregate Functions",
+        "description": "Aggregate functions summarise multiple rows into a single result per group. An absent learner has a null score while another learner genuinely scored zero.",
+        "wordCount": 323
+      },
+      {
+        "slug": "sql-joins-explained",
+        "title": "SQL Joins Explained",
+        "description": "A join pairs rows using a matching rule and its type determines which unmatched rows survive. One batch has no learners but must still appear on a roster.",
+        "wordCount": 367
+      },
+      {
+        "slug": "subqueries-and-sql-ctes",
+        "title": "Subqueries and SQL CTEs",
+        "description": "A subquery embeds a result inside another statement while a common table expression gives an intermediate result a name. A teacher wants scores above the class average without hard-coding a cutoff.",
+        "wordCount": 348
+      },
+      {
+        "slug": "postgresql-indexes-and-query-plans",
+        "title": "PostgreSQL Indexes and Query Plans",
+        "description": "A B-tree orders keys so suitable searches can avoid visiting every row. A dashboard repeatedly asks for one learner's latest ten attempts.",
+        "wordCount": 343
+      },
+      {
+        "slug": "transactions-and-isolation-levels",
+        "title": "Transactions and Isolation Levels",
+        "description": "Isolation determines what a transaction can observe as other sessions commit. Two learners request the last seat at almost the same instant.",
+        "wordCount": 329
+      },
+      {
+        "slug": "views-procedures-and-triggers",
+        "title": "Views, Procedures and Triggers",
+        "description": "Views name queries, procedures expose callable operations and triggers respond automatically to database events. Staff want one definition of an active enrolment across several reports.",
+        "wordCount": 334
+      },
+      {
+        "slug": "sql-window-functions",
+        "title": "SQL Window Functions",
+        "description": "Window functions compute values over related rows while preserving each original record. A competition needs shared ranks and a deterministic display order.",
+        "wordCount": 344
+      },
+      {
+        "slug": "postgresql-uuid-jsonb-and-arrays",
+        "title": "PostgreSQL UUID, JSONB and Arrays",
+        "description": "PostgreSQL supports specialised types for identifiers, flexible attributes and homogeneous collections. A course import carries an external identifier, optional settings and a list of tags.",
+        "wordCount": 324
+      },
+      {
+        "slug": "normalization-and-er-diagrams",
+        "title": "Normalization and ER Diagrams",
+        "description": "Normalization separates facts according to the keys that determine them. A spreadsheet repeats the same mentor phone number for hundreds of course registrations.",
+        "wordCount": 316
+      },
+      {
+        "slug": "relational-schema-design",
+        "title": "Relational Schema Design",
+        "description": "A useful schema preserves historical facts and makes invalid business states hard to represent. A store changes its current price after a student buys a textbook.",
+        "wordCount": 343
+      },
+      {
+        "slug": "mongodb-documents-and-bson",
+        "title": "MongoDB Documents and BSON",
+        "description": "MongoDB stores BSON documents in collections and supports embedded objects and arrays. A course page always reads its title and short module list together.",
+        "wordCount": 321
+      },
+      {
+        "slug": "mongodb-crud-operations",
+        "title": "MongoDB CRUD Operations",
+        "description": "MongoDB combines a filter with an operation to select and change documents. A learner bookmarks a course and later marks it complete.",
+        "wordCount": 315
+      },
+      {
+        "slug": "mongodb-aggregation-pipelines",
+        "title": "MongoDB Aggregation Pipelines",
+        "description": "An aggregation pipeline passes a stream of documents through ordered transformation stages. A training team wants campuses ranked by completed applications.",
+        "wordCount": 320
+      },
+      {
+        "slug": "mongodb-index-performance",
+        "title": "MongoDB Index Performance",
+        "description": "A compound index arranges document keys to support a particular filter and ordering pattern. A feed lists a student's newest saved lessons first.",
+        "wordCount": 318
+      },
+      {
+        "slug": "python-mongodb-drivers",
+        "title": "Python MongoDB Drivers",
+        "description": "A Python database driver translates collection operations into database requests and returns cursors for results. A reporting job reads a few projected fields without loading an entire collection.",
+        "wordCount": 354
+      },
+      {
+        "slug": "django-models-views-templates",
+        "title": "Django Models, Views and Templates",
+        "description": "Create a Django blog CMS with models, migrations, templates, forms and staff workflows. Test draft visibility, file handling and query performance.",
+        "wordCount": 708
+      },
+      {
+        "slug": "django-mvt-architecture",
+        "title": "Django MVT Architecture",
+        "description": "Django separates data models, request handling and template rendering. An editor wants a common list of published stories for all visitors.",
+        "wordCount": 329
+      },
+      {
+        "slug": "django-projects-and-apps",
+        "title": "Django Projects and Apps",
+        "description": "A project coordinates settings and routing while an app groups a business capability. A school portal needs an announcements feature separate from accounts.",
+        "wordCount": 324
+      },
+      {
+        "slug": "django-function-and-class-views",
+        "title": "Django Function and Class Views",
+        "description": "A Django view receives an HTTP request and returns a response. A status endpoint needs a short GET response and predictable behaviour for other methods.",
+        "wordCount": 339
+      },
+      {
+        "slug": "django-url-routing",
+        "title": "Django URL Routing",
+        "description": "Named URL patterns separate the public address from code that links to a view. Two applications both need a route called detail.",
+        "wordCount": 351
+      },
+      {
+        "slug": "django-template-inheritance",
+        "title": "Django Template Inheritance",
+        "description": "Inheritance lets a base template own page structure while child templates provide selected blocks. A blog needs one navigation bar and different article content on every page.",
+        "wordCount": 352
+      },
+      {
+        "slug": "django-template-tags-and-filters",
+        "title": "Django Template Tags and Filters",
+        "description": "Tags control rendering operations while filters transform individual displayed values. A page needs linked headlines and a useful empty state.",
+        "wordCount": 355
+      },
+      {
+        "slug": "django-models-and-migrations",
+        "title": "Django Models and Migrations",
+        "description": "A model declares fields and migrations describe ordered changes to the database schema. A newsroom introduces an optional subtitle to existing stories.",
+        "wordCount": 338
+      },
+      {
+        "slug": "django-querysets-and-aggregation",
+        "title": "Django QuerySets and Aggregation",
+        "description": "A queryset describes a database operation that usually runs when its results are consumed. A moderator needs published stories grouped by author with empty titles excluded.",
+        "wordCount": 342
+      },
+      {
+        "slug": "django-model-relationships",
+        "title": "Django Model Relationships",
+        "description": "Relationship fields encode how many objects can participate on each side of an association. A writer has one profile, many articles and each article can carry multiple topics.",
+        "wordCount": 335
+      },
+      {
+        "slug": "custom-django-admin",
+        "title": "Custom Django Admin",
+        "description": "ModelAdmin configures how authorised staff inspect and change model records. A publisher wants to find drafts without opening each article.",
+        "wordCount": 342
+      },
+      {
+        "slug": "django-forms-and-modelforms",
+        "title": "Django Forms and ModelForms",
+        "description": "A form converts raw fields into validated Python values and reports errors close to their source. An editor must supply a headline with at least three visible characters.",
+        "wordCount": 349
+      },
+      {
+        "slug": "django-login-and-logout",
+        "title": "Django Login and Logout",
+        "description": "Django authentication connects a verified identity to later requests through a session. A learner must sign in before opening a personal reading list.",
+        "wordCount": 345
+      },
+      {
+        "slug": "django-allauth-social-login",
+        "title": "Django Allauth Social Login",
+        "description": "Social login maps a provider identity to a local account under an explicit linking policy. A student signs in with Google today and requests GitHub linking next week.",
+        "wordCount": 352
+      },
+      {
+        "slug": "django-file-and-image-uploads",
+        "title": "Django File and Image Uploads",
+        "description": "File fields store a reference to a storage object while uploaded bytes arrive through request.FILES. A profile saves its text but loses its photograph.",
+        "wordCount": 344
+      },
+      {
+        "slug": "django-static-files-and-whitenoise",
+        "title": "Django Static Files and WhiteNoise",
+        "description": "Static asset collection builds one deployable set of CSS, scripts and trusted images. The development stylesheet works locally but disappears when debug mode is disabled.",
+        "wordCount": 335
+      },
+      {
+        "slug": "django-middleware-order",
+        "title": "Django Middleware Order",
+        "description": "Middleware wraps request handling in layers that see incoming and outgoing work in opposite order. A support team wants every application response to carry a request identifier.",
+        "wordCount": 355
+      },
+      {
+        "slug": "django-sessions-and-cookies",
+        "title": "Django Sessions and Cookies",
+        "description": "Sessions retain per-visitor values across otherwise independent HTTP requests. A reader wants to reopen the last article after leaving the library.",
+        "wordCount": 326
+      },
+      {
+        "slug": "django-signals-and-commit-hooks",
+        "title": "Django Signals and Commit Hooks",
+        "description": "Signals notify receivers of framework events while commit hooks wait for a successful transaction. An email about a newly created story must never announce a rolled-back row.",
+        "wordCount": 349
+      },
+      {
+        "slug": "django-caching-with-redis",
+        "title": "Django Caching with Redis",
+        "description": "A cache stores reusable results for a defined scope and lifetime. A public article count appears on every page and changes only after publication.",
+        "wordCount": 345
+      },
+      {
+        "slug": "django-testcase-and-client",
+        "title": "Django TestCase and Client",
+        "description": "Django tests can exercise routing, views and database rules together with isolated fixtures. A private draft must remain absent from public detail pages.",
+        "wordCount": 338
+      },
+      {
+        "slug": "django-security-defaults",
+        "title": "Django Security Defaults",
+        "description": "Django provides distinct controls for unsafe requests, rendered output and database parameters. A comment form must preserve ordinary punctuation without interpreting user text as code.",
+        "wordCount": 343
+      },
+      {
+        "slug": "django-rest-framework",
+        "title": "Django REST Framework APIs",
+        "description": "Build an owner-scoped DRF API with serializers, viewsets and pagination. Test access rules, error responses and asynchronous publication events.",
+        "wordCount": 625
+      },
+      {
+        "slug": "rest-methods-and-status-codes",
+        "title": "REST Methods and Status Codes",
+        "description": "REST represents resources at stable addresses and communicates changes through HTTP semantics. A client creates a draft and edits just its title.",
+        "wordCount": 334
+      },
+      {
+        "slug": "installing-drf-and-authentication",
+        "title": "Installing DRF and Authentication",
+        "description": "DRF turns a Django request into an API request with configured authentication and parsing policies. An existing Django site needs a same-origin API for its signed-in React client.",
+        "wordCount": 334
+      },
+      {
+        "slug": "drf-serializers-and-validation",
+        "title": "DRF Serializers and Validation",
+        "description": "Serializers translate objects into representations and validate incoming data before persistence. An API accepts a score and returns a computed pass decision.",
+        "wordCount": 343
+      },
+      {
+        "slug": "writable-nested-serializers",
+        "title": "Writable Nested Serializers",
+        "description": "Nested serializers express related data but writes need an explicit ownership and update policy. A course editor submits a course and a list of lessons in one request.",
+        "wordCount": 352
+      },
+      {
+        "slug": "drf-apiview-handlers",
+        "title": "DRF APIView Handlers",
+        "description": "APIView dispatches HTTP methods to Python handlers after framework policy checks. A preview endpoint needs validation and calculation without a database model.",
+        "wordCount": 351
+      },
+      {
+        "slug": "drf-viewsets-and-routers",
+        "title": "DRF ViewSets and Routers",
+        "description": "A viewset groups resource actions and a router derives the corresponding collection and detail paths. A writer needs list, creation and editing routes for owned drafts.",
+        "wordCount": 339
+      },
+      {
+        "slug": "drf-generic-views",
+        "title": "DRF Generic Views",
+        "description": "Generic views combine a queryset, serializer and common request actions into a reusable endpoint. A public catalogue needs listing while staff maintain a separate editing endpoint.",
+        "wordCount": 330
+      },
+      {
+        "slug": "drf-sessions-tokens-and-jwt",
+        "title": "DRF Sessions, Tokens and JWT",
+        "description": "DRF authentication classes interpret credentials and attach an identity to the request. A browser and native app share an API but send different credentials.",
+        "wordCount": 340
+      },
+      {
+        "slug": "drf-object-permissions",
+        "title": "DRF Object Permissions",
+        "description": "Permission classes decide access to a view or a particular retrieved object. A teaching assistant may edit feedback only for assigned submissions.",
+        "wordCount": 328
+      },
+      {
+        "slug": "drf-throttling-and-rate-limits",
+        "title": "DRF Throttling and Rate Limits",
+        "description": "A throttle restricts request frequency for a selected identity and time window. A report preview consumes more CPU than an ordinary list request.",
+        "wordCount": 340
+      },
+      {
+        "slug": "drf-filtering-and-search",
+        "title": "DRF Filtering and Search",
+        "description": "Filtering narrows by explicit fields, search matches text and ordering chooses result sequence. A jobs endpoint supports location filters and a title keyword without exposing internal fields.",
+        "wordCount": 345
+      },
+      {
+        "slug": "drf-pagination-strategies",
+        "title": "DRF Pagination Strategies",
+        "description": "Pagination bounds response size and gives clients a way to request the next segment. A busy activity feed receives new events while a learner scrolls.",
+        "wordCount": 329
+      },
+      {
+        "slug": "rest-api-versioning",
+        "title": "REST API Versioning",
+        "description": "Versioning allows incompatible representations to coexist during a client migration. A mobile release expects a name string while a new client needs separate given and family names.",
+        "wordCount": 334
+      },
+      {
+        "slug": "drf-multipart-uploads",
+        "title": "DRF Multipart Uploads",
+        "description": "Multipart parsing lets one request carry ordinary fields and binary file parts. A student submits an assignment with a caption and a PDF.",
+        "wordCount": 325
+      },
+      {
+        "slug": "drf-openapi-and-swagger-ui",
+        "title": "DRF OpenAPI and Swagger UI",
+        "description": "An OpenAPI schema describes operations, payloads and responses for tools and API consumers. A frontend developer needs the exact validation response for an enrolment endpoint.",
+        "wordCount": 343
+      },
+      {
+        "slug": "drf-exception-handling",
+        "title": "DRF Exception Handling",
+        "description": "A shared exception handler converts recognised API errors into a predictable response contract. Mobile clients need one place to find validation details while keeping HTTP status codes intact.",
+        "wordCount": 355
+      },
+      {
+        "slug": "drf-apiclient-testing",
+        "title": "DRF APIClient Testing",
+        "description": "API tests check both an HTTP representation and the resulting database state. An author submits an empty draft title and should receive a field error.",
+        "wordCount": 343
+      },
+      {
+        "slug": "django-cors-configuration",
+        "title": "Django CORS Configuration",
+        "description": "CORS response headers tell a browser which frontend origins may read API responses. A local Vite app and Django API use different ports on the same host.",
+        "wordCount": 321
+      },
+      {
+        "slug": "django-channels-websockets",
+        "title": "Django Channels WebSockets",
+        "description": "A WebSocket keeps a connection open for events flowing in both directions. Learners should receive updates only for a classroom they can access.",
+        "wordCount": 331
+      },
+      {
+        "slug": "celery-jobs-and-redis",
+        "title": "Celery Jobs and Redis",
+        "description": "A task queue separates accepting an HTTP request from executing slow work in a worker. A report job must see the committed report record before generating a file.",
+        "wordCount": 350
+      },
+      {
+        "slug": "flask-crud-microservices",
+        "title": "Flask CRUD APIs and Microservices",
+        "description": "Build a Flask dashboard API using blueprints and an application factory. Test CRUD behaviour and plan a move from memory to PostgreSQL.",
+        "wordCount": 614
+      },
+      {
+        "slug": "flask-application-basics",
+        "title": "Flask Application Basics",
+        "description": "Flask supplies HTTP routing and response handling while leaving many application services optional. A classroom demonstration needs one small status endpoint.",
+        "wordCount": 340
+      },
+      {
+        "slug": "flask-dynamic-url-rules",
+        "title": "Flask Dynamic URL Rules",
+        "description": "A URL converter performs route matching and supplies a converted value to the view. A public course page accepts an integer course identifier.",
+        "wordCount": 340
+      },
+      {
+        "slug": "flask-http-methods",
+        "title": "Flask HTTP Methods",
+        "description": "A route can accept specific verbs and map each to a separate resource operation. A reading can be fetched or removed at the same address.",
+        "wordCount": 363
+      },
+      {
+        "slug": "flask-json-requests-and-responses",
+        "title": "Flask JSON Requests and Responses",
+        "description": "The request proxy exposes incoming data while jsonify produces a response with JSON encoding. A dashboard requires a count and must accept zero as a valid reading.",
+        "wordCount": 353
+      },
+      {
+        "slug": "flask-blueprints",
+        "title": "Flask Blueprints",
+        "description": "A blueprint groups routes for later registration under an application-specific prefix. A reporting team owns endpoints under a common analytics namespace.",
+        "wordCount": 333
+      },
+      {
+        "slug": "flask-application-factories",
+        "title": "Flask Application Factories",
+        "description": "An application factory builds a configured app instance when called. A test suite needs isolated configuration without editing a process-wide global app.",
+        "wordCount": 326
+      },
+      {
+        "slug": "flask-jinja2-templates",
+        "title": "Flask Jinja2 Templates",
+        "description": "Jinja renders a template against a context supplied by the Flask view. A daily report should show an empty message when there are no readings.",
+        "wordCount": 345
+      },
+      {
+        "slug": "flask-sqlalchemy-models",
+        "title": "Flask SQLAlchemy Models",
+        "description": "Flask-SQLAlchemy connects model definitions and database sessions to an active Flask application. A metrics collector persists readings across worker restarts.",
+        "wordCount": 337
+      },
+      {
+        "slug": "flask-migrate-and-alembic",
+        "title": "Flask Migrate and Alembic",
+        "description": "A migration records a reproducible transition between database schemas. The readings table needs a new timestamp without breaking historical records.",
+        "wordCount": 332
+      },
+      {
+        "slug": "flask-login-sessions",
+        "title": "Flask Login Sessions",
+        "description": "Flask-Login restores a signed-in user across browser requests and protects views requiring identity. A student should only see their own saved reports.",
+        "wordCount": 339
+      },
+      {
+        "slug": "flask-jwt-extended",
+        "title": "Flask JWT Extended",
+        "description": "A JWT-protected endpoint extracts identity from a validated access token. A mobile dashboard requests its account summary independently of browser session state.",
+        "wordCount": 331
+      },
+      {
+        "slug": "marshmallow-validation-in-flask",
+        "title": "Marshmallow Validation in Flask",
+        "description": "A Marshmallow schema describes accepted inputs and serialised outputs. A dashboard accepts an integer reading but assigns its own database identifier.",
+        "wordCount": 336
+      },
+      {
+        "slug": "flask-restful-resources",
+        "title": "Flask RESTful Resources",
+        "description": "Flask-RESTful maps methods on a Resource class to HTTP operations. A reporting service exposes one route for daily snapshots.",
+        "wordCount": 346
+      },
+      {
+        "slug": "flask-error-handlers",
+        "title": "Flask Error Handlers",
+        "description": "An error handler translates a failure into a response suitable for the current client. A React dashboard expects JSON even when a requested reading is missing.",
+        "wordCount": 348
+      },
+      {
+        "slug": "flask-testing-with-pytest",
+        "title": "Flask Testing with pytest",
+        "description": "The Flask test client exercises request handling without opening a listening socket. A team wants fast feedback whenever the JSON response contract changes.",
+        "wordCount": 354
+      },
+      {
+        "slug": "flask-crud-api-lifecycle",
+        "title": "Flask CRUD API Lifecycle",
+        "description": "CRUD connects creation, retrieval, update and deletion around a stable resource identifier. A sensor sends a reading and later corrects its count to zero.",
+        "wordCount": 361
+      },
+      {
+        "slug": "flask-pymongo-integration",
+        "title": "Flask PyMongo Integration",
+        "description": "Flask-PyMongo provides application-aware access to MongoDB collections. A dashboard stores varying metadata for sensors from different vendors.",
+        "wordCount": 336
+      },
+      {
+        "slug": "flask-service-communication",
+        "title": "Flask Service Communication",
+        "description": "A service boundary turns an ordinary function call into a network operation with independent failures. The reporting app requests attendance from another service that can temporarily become unavailable.",
+        "wordCount": 340
+      },
+      {
+        "slug": "flask-limiter-rate-policies",
+        "title": "Flask Limiter Rate Policies",
+        "description": "Rate limits allocate a request allowance over a defined interval and identity. A heavy chart export should have a smaller allowance than the ordinary dashboard.",
+        "wordCount": 352
+      },
+      {
+        "slug": "flask-with-gunicorn-and-nginx",
+        "title": "Flask with Gunicorn and Nginx",
+        "description": "Gunicorn runs a WSGI application and Nginx can route external traffic to its workers. A development dashboard must serve several requests while preserving shared readings.",
+        "wordCount": 340
+      },
+      {
+        "slug": "authentication-web-security",
+        "title": "Web Security, OAuth and JWT",
+        "description": "Compare sessions, JWT and OAuth for a Python web app. Review CSRF, CORS, file uploads, role checks and practical tests for private dashboards.",
+        "wordCount": 703
+      },
+      {
+        "slug": "authentication-and-authorization",
+        "title": "Authentication and Authorization",
+        "description": "Authentication establishes who is calling and authorization decides what that identity may do. A signed-in student opens a receipt belonging to a classmate.",
+        "wordCount": 346
+      },
+      {
+        "slug": "password-hashing-in-django",
+        "title": "Password Hashing in Django",
+        "description": "Password hashing stores a salted verification result using a deliberately expensive algorithm. Two practice accounts choose the same sample password but their stored values differ.",
+        "wordCount": 366
+      },
+      {
+        "slug": "session-cookies-and-logout",
+        "title": "Session Cookies and Logout",
+        "description": "A server-backed session associates a browser cookie with authenticated state retained by the application. A learner signs out from a shared computer before the next class.",
+        "wordCount": 362
+      },
+      {
+        "slug": "jwt-claims-and-signatures",
+        "title": "JWT Claims and Signatures",
+        "description": "A signed compact JWT contains an encoded header, a claims payload and a signature. A service receives a token claiming membership in a classroom.",
+        "wordCount": 358
+      },
+      {
+        "slug": "access-and-refresh-tokens",
+        "title": "Access and Refresh Tokens",
+        "description": "An access token authorises API requests while a refresh credential requests a new access token. Several mobile requests encounter access expiry at the same time.",
+        "wordCount": 371
+      },
+      {
+        "slug": "oauth-authorization-flows",
+        "title": "OAuth Authorization Flows",
+        "description": "OAuth delegates limited access to a client using permissions granted by a user or the service itself. A timetable app requests calendar access while a scheduled report acts under its own service identity.",
+        "wordCount": 378
+      },
+      {
+        "slug": "google-and-github-sign-in",
+        "title": "Google and GitHub Sign In",
+        "description": "Social sign-in maps an identity verified by an external provider to a local user. A developer has the same display name on two unrelated provider accounts.",
+        "wordCount": 364
+      },
+      {
+        "slug": "role-based-access-control",
+        "title": "Role Based Access Control",
+        "description": "RBAC grants permissions through roles assigned within a defined scope. A mentor teaches Python but attends SQL as a learner.",
+        "wordCount": 349
+      },
+      {
+        "slug": "https-and-tls-certificates",
+        "title": "HTTPS and TLS Certificates",
+        "description": "TLS authenticates a server to its client and protects the connection against reading and modification in transit. A course site uses separate public and API hostnames.",
+        "wordCount": 375
+      },
+      {
+        "slug": "same-origin-policy-and-cors",
+        "title": "Same Origin Policy and CORS",
+        "description": "A browser origin consists of scheme, hostname and port, and CORS controls approved cross-origin response sharing. A React page at https://learn.example requests data from https://api.example.",
+        "wordCount": 356
+      },
+      {
+        "slug": "csrf-protection-in-django",
+        "title": "CSRF Protection in Django",
+        "description": "CSRF defences help distinguish an intended browser action from an unwanted request carrying ambient credentials. A signed-in learner changes their mailing preferences through a form.",
+        "wordCount": 353
+      },
+      {
+        "slug": "sql-parameters-and-safe-queries",
+        "title": "SQL Parameters and Safe Queries",
+        "description": "Bound parameters keep database values separate from the SQL statement's structure. A student named O'Neil needs to find a registration without special handling for punctuation.",
+        "wordCount": 365
+      },
+      {
+        "slug": "xss-prevention-and-output-encoding",
+        "title": "XSS Prevention and Output Encoding",
+        "description": "Output encoding keeps user-controlled text separate from executable page structure. A comment includes angle brackets as part of a programming question.",
+        "wordCount": 356
+      },
+      {
+        "slug": "environment-secrets-in-python",
+        "title": "Environment Secrets in Python",
+        "description": "Secret management keeps credentials outside committed source and limits which workloads can retrieve them. A reporting service needs different credentials in development and production.",
+        "wordCount": 362
+      },
+      {
+        "slug": "validation-and-sanitization",
+        "title": "Validation and Sanitization",
+        "description": "Validation checks acceptability while sanitization transforms content under a defined safety policy. A profile accepts a short display name and a course code from a controlled catalogue.",
+        "wordCount": 361
+      },
+      {
+        "slug": "login-rate-limiting",
+        "title": "Login Rate Limiting",
+        "description": "Login protection combines bounded attempts, monitoring and safe account recovery. A campus shares one internet connection among hundreds of learners.",
+        "wordCount": 337
+      },
+      {
+        "slug": "secure-upload-handling",
+        "title": "Secure Upload Handling",
+        "description": "An upload remains untrusted until its type, size, ownership and permitted use have been checked. A learner submits a PDF assignment that only the assigned educator may open.",
+        "wordCount": 353
+      },
+      {
+        "slug": "python-dependency-audits",
+        "title": "Python Dependency Audits",
+        "description": "A dependency audit compares installed or resolved package versions with known vulnerability advisories. A course app uses a library indirectly through a web framework.",
+        "wordCount": 347
+      },
+      {
+        "slug": "owasp-top-10-web-risk-review",
+        "title": "OWASP Top 10 Web Risk Review",
+        "description": "The OWASP Top 10 groups recurring application risks into categories for design and testing discussions. A school portal adds an export of private learner results.",
+        "wordCount": 378
+      },
+      {
+        "slug": "browser-security-headers",
+        "title": "Browser Security Headers",
+        "description": "Security headers direct browsers to apply specific restrictions when handling a response. A student portal should resist unintended framing and incorrect MIME interpretation.",
+        "wordCount": 352
+      },
+      {
+        "slug": "docker-aws-deployment",
+        "title": "Docker, AWS and CI/CD for Python",
+        "description": "Trace a Python release from Git to Docker, Nginx and AWS. Plan database migrations, React hosting, health checks, backups and rollback drills.",
+        "wordCount": 753
+      },
+      {
+        "slug": "linux-files-and-permissions",
+        "title": "Linux Files and Permissions",
+        "description": "Linux uses file ownership and permission bits to decide how processes access directories and files. A Python app reads a configuration file in the developer shell but fails under a service account.",
+        "wordCount": 359
+      },
+      {
+        "slug": "git-commits-and-branches",
+        "title": "Git Commits and Branches",
+        "description": "Git records staged snapshots and lets branches refer to different lines of development. Two students change the same course README in separate exercises.",
+        "wordCount": 365
+      },
+      {
+        "slug": "github-pull-requests",
+        "title": "GitHub Pull Requests",
+        "description": "A pull request makes a proposed change reviewable against a chosen base branch. A student changes the enrolment form and its tests in one feature branch.",
+        "wordCount": 372
+      },
+      {
+        "slug": "ssh-keys-and-remote-access",
+        "title": "SSH Keys and Remote Access",
+        "description": "SSH authenticates the remote host and can authenticate a user through a public-key pair. A developer needs individual access to an approved practice server.",
+        "wordCount": 359
+      },
+      {
+        "slug": "docker-images-and-containers",
+        "title": "Docker Images and Containers",
+        "description": "An image packages a filesystem and startup instructions while a container runs an instance of that image. A small Python report must run with the same interpreter on two machines.",
+        "wordCount": 368
+      },
+      {
+        "slug": "docker-compose-networking",
+        "title": "Docker Compose Networking",
+        "description": "Compose describes a group of services and their network and storage relationships. A Django web container needs a PostgreSQL database and Redis cache.",
+        "wordCount": 330
+      },
+      {
+        "slug": "gunicorn-wsgi-workers",
+        "title": "Gunicorn WSGI Workers",
+        "description": "Gunicorn manages worker processes that invoke a Python WSGI callable. A Django site and a Flask application each need a production-style local server on Linux.",
+        "wordCount": 329
+      },
+      {
+        "slug": "nginx-reverse-proxy",
+        "title": "Nginx Reverse Proxy",
+        "description": "A reverse proxy receives requests and selects an upstream service or local static response. One domain needs static CSS and two Python application workers.",
+        "wordCount": 340
+      },
+      {
+        "slug": "environment-configuration",
+        "title": "Environment Configuration",
+        "description": "Runtime configuration allows one build to run with different settings in development, test and production. An environment variable containing the word false unexpectedly enables debugging.",
+        "wordCount": 345
+      },
+      {
+        "slug": "aws-ec2-deployment-planning",
+        "title": "AWS EC2 Deployment Planning",
+        "description": "EC2 provides virtual machines whose operating system and application runtime need explicit management. A team compares hosting a single Django instance with running a managed platform.",
+        "wordCount": 360
+      },
+      {
+        "slug": "aws-s3-objects-and-media",
+        "title": "AWS S3 Objects and Media",
+        "description": "S3 stores objects by bucket and key and supports policies for different access requirements. Course logos are public while assignment PDFs belong to individual learners.",
+        "wordCount": 351
+      },
+      {
+        "slug": "aws-rds-for-postgresql",
+        "title": "AWS RDS for PostgreSQL",
+        "description": "RDS provides a managed PostgreSQL service while the application retains responsibility for connection policy and schema changes. A Django deployment moves from local PostgreSQL to a private managed endpoint.",
+        "wordCount": 360
+      },
+      {
+        "slug": "aws-iam-least-privilege",
+        "title": "AWS IAM Least Privilege",
+        "description": "IAM policies define allowed actions on resources and roles supply workload identities. An upload service may write assignment objects but should never administer the entire account.",
+        "wordCount": 351
+      },
+      {
+        "slug": "managed-python-deployment",
+        "title": "Managed Python Deployment",
+        "description": "Managed application platforms trade some infrastructure control for automated deployment and instance management. A small team wants to compare maintaining EC2 with an application-oriented service.",
+        "wordCount": 362
+      },
+      {
+        "slug": "github-actions-ci-and-cd",
+        "title": "GitHub Actions CI and CD",
+        "description": "Continuous integration checks revisions while delivery promotes an identified build through controlled environments. A team wants production to receive the same package that passed staging.",
+        "wordCount": 349
+      },
+      {
+        "slug": "dns-and-domain-routing",
+        "title": "DNS and Domain Routing",
+        "description": "DNS maps a hostname to records maintained by the authoritative nameservers. A domain bought through Namecheap uses a Route 53 hosted zone for DNS.",
+        "wordCount": 354
+      },
+      {
+        "slug": "certbot-and-https-renewal",
+        "title": "Certbot and HTTPS Renewal",
+        "description": "Certificate automation handles issuance and renewal while the serving endpoint must present the updated chain. A training portal runs Nginx on an approved EC2 host and needs a renewal plan.",
+        "wordCount": 367
+      },
+      {
+        "slug": "cloudwatch-and-application-logs",
+        "title": "CloudWatch and Application Logs",
+        "description": "Metrics summarise behaviour over time while logs preserve details of selected events. A dashboard feels slow after a release even though CPU looks normal.",
+        "wordCount": 345
+      },
+      {
+        "slug": "database-backups-and-recovery",
+        "title": "Database Backups and Recovery",
+        "description": "A recovery plan defines acceptable data loss and how long restoration may take. A learning portal snapshots records at midnight and experiences an outage at 09:00.",
+        "wordCount": 355
+      },
+      {
+        "slug": "react-on-s3-and-cloudfront",
+        "title": "React on S3 and CloudFront",
+        "description": "A static React build can be served through a CDN backed by a restricted object store. A user opens a bookmarked course URL and receives a missing-object response.",
+        "wordCount": 370
+      },
+      {
+        "slug": "generative-ai-rag-python",
+        "title": "Python GenAI, RAG and Streaming",
+        "description": "Build a document Q&A workflow with Python, embeddings and retrieval. Trace evidence, stream answers to React and evaluate cost and unsupported claims.",
+        "wordCount": 768
+      },
+      {
+        "slug": "llms-and-generative-ai",
+        "title": "LLMs and Generative AI",
+        "description": "A language model estimates likely token continuations given its input and the text generated so far. A support assistant must summarise a cancellation notice without inventing a new class date.",
+        "wordCount": 368
+      },
+      {
+        "slug": "prompt-design-and-examples",
+        "title": "Prompt Design and Examples",
+        "description": "A prompt specifies the task, relevant input, output contract and treatment of missing evidence. Support messages need consistent labels for routing to teaching or administration.",
+        "wordCount": 359
+      },
+      {
+        "slug": "python-sdks-for-llm-apis",
+        "title": "Python SDKs for LLM APIs",
+        "description": "A provider adapter translates a common application request into the particular SDK's message and response shape. A Django service needs a summary feature that can switch between OpenAI and Anthropic without editing its views.",
+        "wordCount": 364
+      },
+      {
+        "slug": "python-summarization-endpoints",
+        "title": "Python Summarization Endpoints",
+        "description": "A summarisation endpoint transforms a bounded source into a shorter representation under an explicit API contract. A course app needs revision summaries that preserve deadlines and exceptions.",
+        "wordCount": 364
+      },
+      {
+        "slug": "streaming-ai-responses",
+        "title": "Streaming AI Responses",
+        "description": "Streaming sends partial results while work continues and needs a clear completion signal. A learner receives the first sentence quickly but loses the connection before the final citation.",
+        "wordCount": 366
+      },
+      {
+        "slug": "langchain-chains-and-tools",
+        "title": "LangChain Chains and Tools",
+        "description": "A chain follows predefined steps while an agent can select from explicitly offered tools. A syllabus assistant may need a timetable lookup before answering a room question.",
+        "wordCount": 360
+      },
+      {
+        "slug": "llamaindex-document-retrieval",
+        "title": "LlamaIndex Document Retrieval",
+        "description": "LlamaIndex helps organise source documents, retrievable nodes and queries over indexed content. A learner asks which assignment requires a demonstration video.",
+        "wordCount": 344
+      },
+      {
+        "slug": "vector-database-selection",
+        "title": "Vector Database Selection",
+        "description": "Vector stores search for nearby numeric representations and often combine similarity with metadata filters. Two departments use the same terms but their private materials must remain separate.",
+        "wordCount": 350
+      },
+      {
+        "slug": "rag-pipeline-in-python",
+        "title": "RAG Pipeline in Python",
+        "description": "Retrieval-augmented generation supplies selected external evidence to a model at answer time. An attendance rule changed after the original handbook was published.",
+        "wordCount": 358
+      },
+      {
+        "slug": "embedding-models-and-similarity",
+        "title": "Embedding Models and Similarity",
+        "description": "Embeddings represent text as vectors whose geometric relationships can indicate semantic similarity. A learner writes fee receipt while a handbook uses payment invoice.",
+        "wordCount": 344
+      },
+      {
+        "slug": "django-pdf-question-answering",
+        "title": "Django PDF Question Answering",
+        "description": "A document chatbot needs a controlled ingestion path and a separate authorised question path. An educator replaces a PDF while learners continue asking about the old version.",
+        "wordCount": 375
+      },
+      {
+        "slug": "claude-code-assistant-design",
+        "title": "Claude Code Assistant Design",
+        "description": "A code assistant proposes changes to a bounded source context and a reviewer verifies them independently. A beginner wants help with a function that loses valid zero scores.",
+        "wordCount": 373
+      },
+      {
+        "slug": "llm-function-calling",
+        "title": "LLM Function Calling",
+        "description": "Tool calling lets a model request a structured operation that the application validates and executes. An assistant needs a verified course deadline from an internal schedule.",
+        "wordCount": 365
+      },
+      {
+        "slug": "langgraph-agent-workflows",
+        "title": "LangGraph Agent Workflows",
+        "description": "A state graph describes allowed transitions in a multi-step assistant workflow. An agent must choose between answering, retrieving another passage and asking a learner to clarify.",
+        "wordCount": 357
+      },
+      {
+        "slug": "fine-tuning-decisions",
+        "title": "Fine Tuning Decisions",
+        "description": "Fine-tuning adjusts model parameters using examples of desired behaviour. An assistant finds the correct course policy but repeatedly formats its answer incorrectly.",
+        "wordCount": 349
+      },
+      {
+        "slug": "django-and-flask-ai-apis",
+        "title": "Django and Flask AI APIs",
+        "description": "An AI service layer keeps model access, limits and error handling independent of the web framework. A Django course portal and a Flask demonstration app need identical summarisation behaviour.",
+        "wordCount": 368
+      },
+      {
+        "slug": "react-streaming-chat-ui",
+        "title": "React Streaming Chat UI",
+        "description": "Streaming chat needs stable message IDs and state updates that preserve earlier chunks. Two responses arrive out of order after a student starts a second question.",
+        "wordCount": 356
+      },
+      {
+        "slug": "responsible-ai-evaluation",
+        "title": "Responsible AI Evaluation",
+        "description": "Responsible deployment requires measuring unsupported claims, uneven performance and unnecessary data exposure. A study assistant handles both English and Hindi questions about the same syllabus.",
+        "wordCount": 348
+      },
+      {
+        "slug": "token-costs-and-quotas",
+        "title": "Token Costs and Quotas",
+        "description": "An AI request consumes input and output tokens that may have different prices and limits. A class sends forty questions with 750 input tokens and 150 output tokens each.",
+        "wordCount": 358
+      },
+      {
+        "slug": "production-ai-deployment",
+        "title": "Production AI Deployment",
+        "description": "An AI release needs evaluation gates, observability and a fallback when generation is unavailable. A new model responds faster but cites the wrong document revision more often.",
+        "wordCount": 361
+      },
+      {
+        "slug": "advanced-python-system-design",
+        "title": "Async Python, FastAPI and System Design",
+        "description": "Use asyncio and FastAPI to design a live dashboard. Calculate pool capacity, compare caching strategies and test failure recovery under load.",
+        "wordCount": 764
+      },
+      {
+        "slug": "python-concurrency-models",
+        "title": "Python Concurrency Models",
+        "description": "Concurrency allows work to overlap while parallelism runs operations simultaneously on different execution resources. A report downloads several files and then performs a costly numerical transformation.",
+        "wordCount": 341
+      },
+      {
+        "slug": "async-python-network-requests",
+        "title": "Async Python Network Requests",
+        "description": "An async function yields control at suspension points so other tasks can progress during I/O. A dashboard fetches two independent metrics under one response deadline.",
+        "wordCount": 361
+      },
+      {
+        "slug": "fastapi-request-models",
+        "title": "FastAPI Request Models",
+        "description": "FastAPI uses annotated request models to validate input and describe API operations. A timetable calculator converts a bounded number of sessions into teaching minutes.",
+        "wordCount": 349
+      },
+      {
+        "slug": "pydantic-validation-and-settings",
+        "title": "Pydantic Validation and Settings",
+        "description": "Pydantic builds typed values from external input under declared constraints. A worker needs a positive retry limit and an optional environment-specific timeout.",
+        "wordCount": 327
+      },
+      {
+        "slug": "python-design-patterns",
+        "title": "Python Design Patterns",
+        "description": "A design pattern names a recurring design choice and its trade-offs. A grade report supports different scoring policies without changing the caller.",
+        "wordCount": 338
+      },
+      {
+        "slug": "solid-principles-in-python",
+        "title": "SOLID Principles in Python",
+        "description": "SOLID describes five design pressures that help code evolve without coupling unrelated changes. A receipt formatter, database lookup and email sender currently live in one function.",
+        "wordCount": 346
+      },
+      {
+        "slug": "clean-architecture-in-python",
+        "title": "Clean Architecture in Python",
+        "description": "Clean Architecture directs dependencies toward domain rules and away from framework details. A scholarship rule should work from a web view, an import task or a test.",
+        "wordCount": 357
+      },
+      {
+        "slug": "monoliths-and-microservices",
+        "title": "Monoliths and Microservices",
+        "description": "A service boundary creates independent deployment and data ownership at the cost of remote coordination. A single Django application serves courses and also performs slow media conversion.",
+        "wordCount": 345
+      },
+      {
+        "slug": "celery-queue-reliability",
+        "title": "Celery Queue Reliability",
+        "description": "A message broker carries tasks between producers and workers with delivery behaviour determined by configuration. A report finishes writing but its worker stops before recording completion.",
+        "wordCount": 365
+      },
+      {
+        "slug": "django-channels-live-events",
+        "title": "Django Channels Live Events",
+        "description": "Channels consumers coordinate long-lived connections while channel groups distribute events to subscribed clients. A learner opens a dashboard on two devices and expects the same attendance update.",
+        "wordCount": 345
+      },
+      {
+        "slug": "graphql-with-strawberry",
+        "title": "GraphQL with Strawberry",
+        "description": "GraphQL gives clients a typed schema and lets them select fields for a specific view. A mobile card needs only the course title while a desktop page also requests duration.",
+        "wordCount": 353
+      },
+      {
+        "slug": "nginx-api-gateway-patterns",
+        "title": "Nginx API Gateway Patterns",
+        "description": "A gateway supplies a common entry point and forwards requests according to routing policy. One client calls a course service and a separate reports service under the same origin.",
+        "wordCount": 337
+      },
+      {
+        "slug": "redis-and-memcached-caching",
+        "title": "Redis and Memcached Caching",
+        "description": "Cache-aside reads fast storage first and loads the authoritative record on a miss. A course title changes while many visitors read a cached landing page.",
+        "wordCount": 355
+      },
+      {
+        "slug": "database-connection-pooling",
+        "title": "Database Connection Pooling",
+        "description": "A connection pool reuses database sessions and limits simultaneous demand. Four application processes each open a pool of eight connections against a database allowing forty.",
+        "wordCount": 331
+      },
+      {
+        "slug": "locust-load-testing",
+        "title": "Locust Load Testing",
+        "description": "A load test models user behaviour and measures response times and errors under controlled demand. A team wants to compare two local implementations of the same classroom dashboard.",
+        "wordCount": 360
+      },
+      {
+        "slug": "python-profiling-with-cprofile",
+        "title": "Python Profiling with cProfile",
+        "description": "Profiling attributes execution time to functions so optimisation can target measured costs. A report repeatedly recomputes the same class total inside a loop.",
+        "wordCount": 345
+      },
+      {
+        "slug": "structured-logging-and-elk",
+        "title": "Structured Logging and ELK",
+        "description": "Structured logs give each event stable field names for searching and correlation. A report request crosses a web process and a worker before the final result appears.",
+        "wordCount": 362
+      },
+      {
+        "slug": "test-driven-python-with-pytest",
+        "title": "Test Driven Python with pytest",
+        "description": "Test-driven development moves through a failing behavioural example, a minimal implementation and a cleanup step. A grading rule must include exactly fifty while preserving missing results.",
+        "wordCount": 361
+      },
+      {
+        "slug": "black-isort-and-flake8",
+        "title": "Black, isort and flake8",
+        "description": "Automated formatting, import ordering and linting address different classes of code quality issues. A pull request contains inconsistent whitespace, unused imports and a valid business change.",
+        "wordCount": 358
+      },
+      {
+        "slug": "scalability-availability-and-cap",
+        "title": "Scalability, Availability and CAP",
+        "description": "Scalability describes growth under demand while availability describes successful service over time or requests. Two campuses lose connectivity and both attempt to allocate the final seat in a shared batch.",
+        "wordCount": 376
+      }
+    ],
+    "sections": [
+      {
+        "title": "Python Core and Advanced",
+        "count": 22
+      },
+      {
+        "title": "Frontend Development",
+        "count": 21
+      },
+      {
+        "title": "React.js and Modern Frontend",
+        "count": 21
+      },
+      {
+        "title": "SQL and NoSQL Databases",
+        "count": 21
+      },
+      {
+        "title": "Django Full Stack Framework",
+        "count": 22
+      },
+      {
+        "title": "Django REST Framework",
+        "count": 21
+      },
+      {
+        "title": "Flask and Microservices",
+        "count": 21
+      },
+      {
+        "title": "Authentication and Security",
+        "count": 21
+      },
+      {
+        "title": "Cloud Deployment, Docker and DevOps",
+        "count": 21
+      },
+      {
+        "title": "Generative AI Integration",
+        "count": 21
+      },
+      {
+        "title": "Advanced Python and System Design",
+        "count": 21
+      }
+    ]
+  },
+  {
     "slug": "system-design",
     "title": "System Design with AI",
     "description": "Networking, databases, distributed systems, architecture, LLMs, RAG and AI agents, explained from zero",
