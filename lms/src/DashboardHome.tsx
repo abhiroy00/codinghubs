@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import type { User } from '../../frontend/src/lib/types'
 import type { CatalogCourse, Enrollment, Page } from './StudentPortal'
 import { courseStudyLink, enrollmentStudyLink } from './course-links'
-import { plural, UpcomingWork, WeeklyGoal, type Dashboard } from './Dashboard'
+import { plural, RecentActivity, UpcomingWork, WeeklyGoal, type Dashboard } from './Dashboard'
 import { clock, type Series } from './VideoSeries'
-import { CourseArtwork, courseImage, PortalIcon, type IconName } from './portal-visuals'
+import { PortalIcon, type IconName } from './portal-visuals'
 import { RequestStatus, usePortalData } from './portal-data'
-import { AnalyticsPreview } from './LearningAnalytics'
+import { LearningActivityHeatmap } from './LearningAnalytics'
 
 const today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -101,7 +101,6 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
   const freeSeries = !current ? catalog.data?.find(course => course.video_count > 0 && courseStudyLink(course)) : undefined
   const activeLesson = data?.continue.find(item => item.course_slug === current?.learning_course_slug)
   const hours = data?.watched_seconds !== undefined ? (data.watched_seconds / 3600).toFixed(data.watched_seconds < 36000 ? 1 : 0) : undefined
-  const explore = (catalog.data ?? []).filter(course => course.slug !== current?.learning_course_slug && course.slug !== freeSeries?.slug).slice(0, 4)
 
   let resume
   if (!learning.data || !catalog.data) resume = <section className="lp-hero lp-hero-loading" aria-busy="true"><RequestStatus {...(learning.error ? learning : catalog)} /></section>
@@ -132,11 +131,12 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
       <Stat icon="flame" tone="amber" value={data ? plural(data.streak.current, 'day') : undefined} label="Learning streak" />
     </dl>
 
-    <AnalyticsPreview />
+    <LearningActivityHeatmap />
 
     {data && <div className="lp-dash-secondary">
       <WeeklyGoal key={data.goal.days_per_week} goal={data.goal} streak={data.streak} onSaved={dashboard.retry} />
       <UpcomingWork data={data} />
+      <RecentActivity data={data} />
       {data.certificates > 0 && <section className="lp-card lp-achievement" aria-labelledby="achievement-heading">
         <div className="lp-card-head"><h2 id="achievement-heading"><PortalIcon name="award" /> Achievements</h2></div>
         <p><strong>{plural(data.certificates, 'certificate')}</strong> earned</p>
@@ -144,22 +144,5 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
       </section>}
     </div>}
 
-    {explore.length > 0 && <section className="lp-dash-section" aria-labelledby="explore-heading">
-      <div className="lp-section-head">
-        <div><h2 id="explore-heading">Explore learning paths</h2><p className="lp-muted">Structured courses from beginner to job-ready.</p></div>
-        <Link className="lp-text-button" to="/lms/catalog">View all <PortalIcon name="arrow" /></Link>
-      </div>
-      <div className="lp-course-grid">{explore.map(course => {
-        const to = courseStudyLink(course) || (course.commerce_course_slug ? `/lms/enroll/${course.commerce_course_slug}` : `/lms/learn/${course.slug}/`)
-        const content = course.video_count ? plural(course.video_count, 'video') : course.published_count ? plural(course.published_count, 'lesson') : 'Curriculum preview'
-        return <Link key={course.slug} className="lp-course-card" to={to}>
-          <CourseArtwork icon={categoryIcon(course.category)} eyebrow={course.category} badge={course.level} image={course.cover_url || courseImage(course.slug, course.title, course.category)} />
-          <span className="lp-course-meta">Learning path</span>
-          <strong>{course.title}</strong>
-          <span className="lp-course-facts">{course.effort_hours ? `${course.effort_hours} h · ` : ''}{content}</span>
-          <span className="lp-course-cta">{course.video_count ? 'Watch course' : 'Explore path'} <PortalIcon name="arrow" /></span>
-        </Link>
-      })}</div>
-    </section>}
   </main>
 }

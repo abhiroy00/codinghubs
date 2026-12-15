@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import { api } from '../lib/api'
-import { AnalyticsPreview, type StudentAnalytics } from '../../../lms/src/LearningAnalytics'
+import { AnalyticsPreview, LearningActivityHeatmap, StudentAnalyticsPage, type StudentAnalytics } from '../../../lms/src/LearningAnalytics'
 
 vi.mock('../lib/api', () => ({ api: { get: vi.fn() } }))
 
@@ -39,5 +39,28 @@ describe('Dashboard learning analytics', () => {
     fireEvent.click(screen.getByRole('button', { name: '7 days' }))
     await waitFor(() => expect(api.get).toHaveBeenCalledWith(expect.stringContaining('interval=day'), expect.anything()))
     expect(screen.getByRole('button', { name: '7 days' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('renders 52 weeks and calculates heatmap summaries from real activity rows', async () => {
+    const now = new Date()
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    vi.mocked(api.get).mockResolvedValue({ data: { ...sample, activity: [{ start: today, label: 'Today', study_seconds: 1800, lessons_completed: 1, quiz_attempts: 2, activity_events: 3 }] } } as never)
+    render(<MemoryRouter><LearningActivityHeatmap /></MemoryRouter>)
+
+    expect(await screen.findByRole('group', { name: 'Learning activity heatmap for 52 weeks' })).toBeTruthy()
+    expect(screen.getAllByRole('img')).toHaveLength(364)
+    expect(screen.getByText('Active days')).toBeTruthy()
+    expect(screen.getByText('0.5 h')).toBeTruthy()
+    expect(screen.getByText('Lessons completed')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /Full Progress/ }).getAttribute('href')).toBe('/lms/analytics')
+  })
+
+  it('provides the detailed progress report and date controls', async () => {
+    render(<MemoryRouter><StudentAnalyticsPage /></MemoryRouter>)
+    expect(await screen.findByRole('heading', { name: 'Your progress, clearly' })).toBeTruthy()
+    expect(screen.getByLabelText('From')).toBeTruthy()
+    expect(screen.getByLabelText('To')).toBeTruthy()
+    expect(screen.getByLabelText('Group by')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Download report' })).toBeTruthy()
   })
 })

@@ -93,6 +93,7 @@ class StudentLearningAnalyticsTests(TestCase):
         self.assertEqual(len(data['weak_topics']), 1)
         self.assertEqual([row['quiz_attempts'] for row in data['activity']], [1, 1])
         self.assertEqual([row['study_seconds'] for row in data['activity']], [60, 120])
+        self.assertEqual([row['activity_events'] for row in data['activity']], [1, 2])
         self.assertEqual(data['courses'][0]['completed_lessons'], 2)
 
     def test_date_filters_grouping_and_validation(self):

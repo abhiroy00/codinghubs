@@ -6,13 +6,17 @@ import { RequestStatus, usePortalData } from './portal-data'
 
 interface ActivityBucket {
   start: string
+  end?: string
   label: string
   study_seconds: number
   lessons_completed: number
   quiz_attempts: number
+  activity_events?: number
+  average_score?: number | null
 }
 
 export interface StudentAnalytics {
+  range?: { from: string; to: string; interval: 'day' | 'week' | 'month' }
   overview: {
     total_study_seconds: number
     lessons_completed: number
@@ -25,9 +29,15 @@ export interface StudentAnalytics {
     active_days: number
     consistency_percent: number
     current_streak: number
+    longest_streak?: number
+    certificates?: number
   }
   activity: ActivityBucket[]
   courses: { slug: string | null; title: string; completed_lessons: number; total_lessons: number; progress_percent: number; last_activity: string | null }[]
+  assessment_history?: { id: number; score: number; question_count: number; correct_count: number; lesson_title: string; course_title: string; created_at: string }[]
+  weak_topics?: { slug: string; title: string; course_slug: string; attempts: number; average_score: number; highest_score: number }[]
+  insights?: string[]
+  tracking_note?: string
 }
 
 function dateInput(value: Date) {
@@ -73,6 +83,89 @@ function useRefreshingAnalytics(path: string) {
     return { ...result, data: undefined, error: true }
   }
   return result
+}
+
+function heatmapRange() {
+  const end = new Date()
+  const to = dateInput(end)
+  const firstSunday = new Date(`${to}T12:00:00`)
+  firstSunday.setDate(firstSunday.getDate() - firstSunday.getDay() - 51 * 7)
+  return { from: dateInput(firstSunday), to }
+}
+
+function studyDuration(seconds: number) {
+  if (!seconds) return '0 min'
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  return hours ? `${hours}h ${minutes}m` : `${minutes} min`
+}
+
+function contributionLevel(row?: ActivityBucket) {
+  if (!row) return 0
+  const events = Math.max(row.activity_events ?? 0, row.quiz_attempts + row.lessons_completed)
+  const score = Math.max(events, Math.floor(row.study_seconds / (15 * 60)))
+  return score >= 8 ? 4 : score >= 4 ? 3 : score >= 2 ? 2 : score > 0 ? 1 : 0
+}
+
+export function LearningActivityHeatmap() {
+  const range = heatmapRange()
+  const path = `/learning/analytics/?from=${range.from}&to=${range.to}&interval=day`
+  const analytics = useRefreshingAnalytics(path)
+  const data = analytics.data
+  const byDay = new Map((data?.activity ?? []).map(row => [row.start.slice(0, 10), row]))
+  const today = new Date(`${range.to}T12:00:00`)
+  const start = new Date(`${range.from}T12:00:00`)
+  const weekStart = new Date(today)
+  weekStart.setDate(weekStart.getDate() - weekStart.getDay())
+  const weekdayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+  const weeks = Array.from({ length: 52 }, (_, weekIndex) => {
+    const sunday = new Date(start)
+    sunday.setDate(start.getDate() + weekIndex * 7)
+    const days = Array.from({ length: 7 }, (_, dayIndex) => {
+      const date = new Date(sunday)
+      date.setDate(sunday.getDate() + dayIndex)
+      const key = dateInput(date)
+      const row = byDay.get(key)
+      const active = date <= today && Boolean(row && (row.study_seconds || row.lessons_completed || row.quiz_attempts || row.activity_events))
+      return { key, date, row, active, level: active ? contributionLevel(row) : 0, future: date > today }
+    })
+    const monthStart = days.find(day => day.date.getDate() === 1)
+    const monthLabel = monthStart
+      ? new Intl.DateTimeFormat('en-IN', { month: 'short' }).format(monthStart.date)
+      : weekIndex === 0 ? new Intl.DateTimeFormat('en-IN', { month: 'short' }).format(sunday) : ''
+    return { sunday, days, monthLabel }
+  })
+  const cells = weeks.flatMap(week => week.days).filter(day => !day.future)
+  const activeDays = cells.filter(day => day.active).length
+  const studySeconds = cells.reduce((sum, day) => sum + (day.row?.study_seconds ?? 0), 0)
+  const lessons = cells.reduce((sum, day) => sum + (day.row?.lessons_completed ?? 0), 0)
+  const activeThisWeek = weeks.at(-1)?.days.filter(day => !day.future && day.active).length ?? 0
+  const dateLabel = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+
+  return <section className="lp-card lp-learning-activity" aria-labelledby="learning-activity-title">
+    <div className="lp-learning-activity-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> LEARNING ACTIVITY</span><h2 id="learning-activity-title">Your learning rhythm</h2><p>Daily activity from verified study time, completed lessons, quizzes and saved learning work.</p></div><Link to="/lms/analytics" className="lp-analytics-report-link">Full Progress <PortalIcon name="arrow" /></Link></div>
+    <div className="lp-learning-activity-summary" aria-label="Learning activity summary">
+      <div><strong>{data ? activeDays : '—'}</strong><span>Active days</span></div>
+      <div><strong>{data ? `${(studySeconds / 3600).toFixed(studySeconds >= 36000 ? 0 : 1)} h` : '—'}</strong><span>Study hours</span></div>
+      <div><strong>{data ? lessons : '—'}</strong><span>Lessons completed</span></div>
+      <div><strong>{data ? <>{activeThisWeek}<small> / 7</small></> : '—'}</strong><span>This week</span></div>
+    </div>
+    <div className="lp-heatmap-scroll" aria-busy={analytics.loading}>
+      {analytics.loading ? <div className="lp-heatmap-skeleton" role="status" aria-label="Loading learning activity"><i /></div> : analytics.error ? <div className="lp-heatmap-error" role="alert">Activity could not be loaded. <button type="button" onClick={analytics.retry}>Retry</button></div> : <div className="lp-heatmap-graph" role="group" aria-label="Learning activity heatmap for 52 weeks">
+        <div className="lp-heatmap-weekday-labels"><span>Sun</span><span /><span>Tue</span><span /><span>Thu</span><span /><span>Sat</span></div>
+        <div className="lp-heatmap-weeks">{weeks.map((week, index) => <div className="lp-heatmap-week" key={week.sunday.toISOString()}>
+          <span className="lp-heatmap-month" aria-hidden="true">{week.monthLabel}</span>
+          {week.days.map((day, dayIndex) => {
+            const row = day.row
+            const description = `${dateLabel.format(day.date)} · ${row?.study_seconds ? studyDuration(row.study_seconds) + ' study' : 'No study time'} · ${row?.lessons_completed ?? 0} lessons · ${row?.quiz_attempts ?? 0} quizzes · ${row?.activity_events ?? 0} learning actions`
+            return <span key={day.key} role="img" aria-label={day.future ? `${dateLabel.format(day.date)} · future` : description} title={description} className={`lp-heatmap-cell${day.active ? ` level-${day.level}` : ''}${day.future ? ' is-future' : ''}`} data-week={index} data-weekday={weekdayNames[dayIndex]} />
+          })}
+        </div>)}</div>
+      </div>}
+    </div>
+    {data && !activeDays && <p className="lp-heatmap-empty">No learning activity is recorded in this 52-week period yet. Your progress will appear here as you complete lessons, take quizzes or study course videos.</p>}
+    <div className="lp-heatmap-legend"><span>Less</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={level ? `level-${level}` : ''} aria-hidden="true" />)}<span>More</span></div>
+  </section>
 }
 
 function ActivityChart({ rows }: { rows: ActivityBucket[] }) {
@@ -204,4 +297,52 @@ export function AnalyticsPreview() {
       </div>
     </>}
   </section>
+}
+
+export function StudentAnalyticsPage() {
+  const initial = defaultDates()
+  const [draft, setDraft] = useState(initial)
+  const [applied, setApplied] = useState(initial)
+  const [interval, setInterval] = useState<'day' | 'week' | 'month'>('day')
+  const [downloadError, setDownloadError] = useState('')
+  const path = `/learning/analytics/?from=${applied.from}&to=${applied.to}&interval=${interval}`
+  const analytics = useRefreshingAnalytics(path)
+  const data = analytics.data
+
+  async function downloadReport() {
+    setDownloadError('')
+    try {
+      const response = await api.get('/learning/analytics/', { params: { from: applied.from, to: applied.to, interval, download: 'csv' }, responseType: 'blob' })
+      const url = URL.createObjectURL(response.data)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'student-progress-report.csv'
+      link.click()
+      URL.revokeObjectURL(url)
+    } catch { setDownloadError('The report could not be downloaded. Try again.') }
+  }
+
+  return <main className="lp-page lp-analytics-page">
+    <header className="lp-analytics-page-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> STUDENT LEARNING ANALYTICS</span><h1>Your progress, clearly</h1><p>Review your real learning activity, course progress and assessments.</p></div><button type="button" className="lp-analytics-report-link" onClick={() => void downloadReport()} disabled={!data}>Download report <PortalIcon name="arrow" /></button></header>
+    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} max={draft.to} onChange={event => setDraft(current => ({ ...current, from: event.target.value }))} /></label><label>To<input type="date" value={draft.to} min={draft.from} onChange={event => setDraft(current => ({ ...current, to: event.target.value }))} /></label><label>Group by<select value={interval} onChange={event => setInterval(event.target.value as typeof interval)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><button className="lp-button" type="button" onClick={() => setApplied(draft)}>Update report</button></section>
+    {downloadError && <p role="alert" className="lp-error-text">{downloadError}</p>}
+    <RequestStatus {...analytics} />
+    {data && <>
+      <div className="lp-analytics-page-overview">
+        <article><span>Study time</span><strong>{duration(data.overview.total_study_seconds)}</strong><small>Verified video learning, lifetime</small></article>
+        <article><span>Lessons completed</span><strong>{data.overview.lessons_completed} / {data.overview.total_lessons}</strong><small>{data.overview.overall_progress}% overall progress</small></article>
+        <article><span>Quiz average</span><strong>{data.overview.quiz_average === null ? '—' : `${data.overview.quiz_average}%`}</strong><small>{data.overview.quiz_attempts} attempts in range</small></article>
+        <article><span>Activity in selected range</span><strong>{data.overview.active_days} days</strong><small>{data.overview.consistency_percent}% day-to-day consistency</small></article>
+        <article><span>Learning streak</span><strong>{data.overview.current_streak} days</strong><small>Longest: {data.overview.longest_streak ?? 0} days</small></article>
+        <article><span>Active courses</span><strong>{data.overview.active_courses}</strong><small>Accessible courses with recorded progress</small></article>
+      </div>
+      <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Verified study time, lesson completions and quiz attempts</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <ActivityChart rows={data.activity} /> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
+      <div className="lp-analytics-page-columns">
+        <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Course progress</h2><p className="lp-muted">Progress in courses you can currently access</p></div><Link className="lp-text-button" to="/lms/my-learning">My Learning <PortalIcon name="arrow" /></Link></div>{data.courses.length ? <ul className="lp-analytics-detail-courses">{data.courses.map(course => <li key={course.slug ?? course.title}><div><strong>{course.title}</strong><span>{course.progress_percent}%</span></div><progress value={course.progress_percent} max="100" aria-label={`${course.title}: ${course.progress_percent}% complete`} /><small>{course.completed_lessons} of {course.total_lessons} lessons · {dateLabel(course.last_activity)}</small></li>)}</ul> : <p className="lp-empty-line">No course progress recorded yet.</p>}</section>
+        <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Quiz performance</h2><p className="lp-muted">Recent assessment attempts in this range</p></div></div>{data.assessment_history?.length ? <ul className="lp-analytics-assessment-list">{data.assessment_history.slice(0, 10).map(attempt => <li key={attempt.id}><span className={`lp-analytics-score${attempt.score >= 80 ? ' is-pass' : ''}`}>{attempt.score}%</span><div><strong>{attempt.lesson_title}</strong><small>{attempt.course_title} · {attempt.correct_count}/{attempt.question_count} correct</small></div><time>{dateLabel(attempt.created_at)}</time></li>)}</ul> : <p className="lp-empty-line">No quiz attempts in this date range.</p>}</section>
+      </div>
+      {Boolean(data.weak_topics?.length || data.insights?.length) && <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Learning insights</h2><p className="lp-muted">Based on your recorded activity and current lesson attempts</p></div></div>{data.insights?.length ? <ul className="lp-analytics-insights">{data.insights.map((insight, index) => <li key={index}>{insight}</li>)}</ul> : null}{data.weak_topics?.length ? <div className="lp-analytics-weak-topics"><h3>Topics to revisit</h3>{data.weak_topics.map(topic => <span key={topic.slug}>{topic.title} · {topic.average_score}% average across {topic.attempts} attempts</span>)}</div> : null}</section>}
+      {data.tracking_note && <p className="lp-analytics-tracking-note">{data.tracking_note}</p>}
+    </>}
+  </main>
 }

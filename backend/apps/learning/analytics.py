@@ -73,6 +73,7 @@ def build_activity(start, end, interval, day_rows, quiz_rows):
                 f'{key:%d %b} – {finish:%d %b}' if interval == 'week' else key.strftime('%b %Y'))
             buckets[key] = {'start': max(start, key).isoformat(), 'end': finish.isoformat(), 'label': label,
                             'study_seconds': 0, 'lessons_completed': 0, 'quiz_attempts': 0,
+                            'activity_events': 0,
                             '_score_sum': 0, '_score_count': 0}
         current += timedelta(days=1)
 
@@ -81,6 +82,7 @@ def build_activity(start, end, interval, day_rows, quiz_rows):
         if bucket:
             bucket['study_seconds'] += row['study_seconds']
             bucket['lessons_completed'] += row['lessons_completed']
+            bucket['activity_events'] += row['actions']
     for row in quiz_rows:
         bucket = buckets.get(bucket_start(row['day'], interval))
         if bucket:
@@ -98,7 +100,7 @@ def build_activity(start, end, interval, day_rows, quiz_rows):
 
 def analytics_data(user, start, end, interval, *, include_full_history=False):
     day_rows = list(LearningDay.objects.filter(user=user, day__range=(start, end))
-                    .values('day', 'study_seconds', 'lessons_completed'))
+                    .values('day', 'study_seconds', 'lessons_completed', 'actions'))
     accessible = LearningCourse.objects.filter(accessible_courses(user), is_archived=False)
     quiz_range = QuizAttempt.objects.filter(
         user=user,
@@ -252,7 +254,7 @@ class StudentLearningAnalyticsView(PrivateLearningView):
             for name, value in data['overview'].items():
                 writer.writerow(['overview', '', '', '', name, value if value is not None else ''])
             for row in data['activity']:
-                for metric in ('study_seconds', 'lessons_completed', 'quiz_attempts', 'average_score'):
+                for metric in ('study_seconds', 'lessons_completed', 'quiz_attempts', 'activity_events', 'average_score'):
                     writer.writerow(['activity', row['start'], '', '', metric, row[metric] if row[metric] is not None else ''])
             for row in data['courses']:
                 writer.writerow(['course', '', row['title'], '', 'progress', row['progress_percent']])

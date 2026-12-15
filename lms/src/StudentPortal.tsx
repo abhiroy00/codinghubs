@@ -1,5 +1,5 @@
 import { lazy, useState, type FormEvent } from 'react'
-import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { useAuth } from '../../frontend/src/lib/auth-context'
 import type { User } from '../../frontend/src/lib/types'
@@ -16,6 +16,7 @@ import { ProfileDetails } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
 import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './course-links'
 import { StudentDiscussions } from './DoubtDiscussion'
+import { StudentAnalyticsPage } from './LearningAnalytics'
 import { RequestStatus, usePortalData } from './portal-data'
 import './portal.css'
 import './dashboard-home.css'
@@ -446,7 +447,7 @@ export function StudentPortal() {
       <Routes>
         <Route index element={<DashboardHome user={user} dashboard={dashboard} />} />
         <Route path="my-learning" element={<main><MyLearning /></main>} />
-        <Route path="analytics" element={<Navigate to="/lms/" replace />} />
+        <Route path="analytics" element={<StudentAnalyticsPage />} />
         <Route path="notebook" element={<MyLearningNotebook />} />
         <Route path="bookmarks" element={<SavedVideoBookmarks />} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
