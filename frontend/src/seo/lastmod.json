@@ -5689,5691 +5689,5691 @@
  },
  "/notes/": {
   "hash": "30b53975f6656c40",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/": {
   "hash": "970119a057f935a7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-actions/": {
   "hash": "65438c1595f4f186",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-components/": {
   "hash": "6c87e8ea2817d933",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-context/": {
   "hash": "7c113f214e81c580",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-control-flow/": {
   "hash": "ce067447fdb0cec8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-decision-making/": {
   "hash": "ab6edddb201aef7a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-goals/": {
   "hash": "0809bf29ff94b5ae",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-loop/": {
   "hash": "42c64e431ab392d3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-observations/": {
   "hash": "e75898c5569ea31e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-state/": {
   "hash": "026ad2908d73225a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-vs-automation/": {
   "hash": "c61ac7ce05e8137d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-vs-chatbot/": {
   "hash": "b604406018b0c3d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-vs-rag/": {
   "hash": "e5c7d8a77db64331",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agent-vs-workflow/": {
   "hash": "d7ace2583c3893ed",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agentic-ai-limitations/": {
   "hash": "90a1687f9b0e3556",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agentic-ai-use-cases/": {
   "hash": "1489fccc5e498d00",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/agentic-ai-vs-generative-ai/": {
   "hash": "dd9a8da9db76510a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/ai-agent-architecture/": {
   "hash": "2a0f34dd37668a43",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/how-ai-agents-work/": {
   "hash": "6b25134d4ef6dfea",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/what-is-agentic-ai/": {
   "hash": "aed8f0684fc820cd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/what-is-ai-agent/": {
   "hash": "e06b22db998227b2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/": {
   "hash": "4304d15e915ce505",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/4-bit-quantization/": {
   "hash": "375e3c1969e75c36",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/8-bit-quantization/": {
   "hash": "0e4b983da5a6d8ac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ab-testing-ml/": {
   "hash": "bc1bcb84a8efc2a1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ablation-studies/": {
   "hash": "d78ffd47dfaad7ce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/accuracy-metric/": {
   "hash": "562959938187cf71",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/activation-function-selection/": {
   "hash": "927099af09665b87",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/adagrad/": {
   "hash": "696a1e04c1315adf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/adam-optimizer/": {
   "hash": "31d244704e5a7a3b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/adamw/": {
   "hash": "88823cd8cb00d1c0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/adapters/": {
   "hash": "56af9e775ab67710",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/advantages-and-limitations-of-deep-learning/": {
   "hash": "4313c8be7acf2d81",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ai-agents-dl/": {
   "hash": "5b2843cada5ff02a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ai-vs-ml-vs-deep-learning/": {
   "hash": "003c07e9b1bec286",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/alexnet/": {
   "hash": "108c31386e8c30b7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/applications-of-deep-learning/": {
   "hash": "bf2a720f862aaac3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/artificial-neuron/": {
   "hash": "c0a357cb80cb6e6f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/attention-score/": {
   "hash": "0384aaea8a75ac10",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/autoencoders/": {
   "hash": "ed0c6d73169012e3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/autograd/": {
   "hash": "329b4574532fcc3d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/average-pooling/": {
   "hash": "3c514b728baefc75",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/aws-deployment/": {
   "hash": "ee8569f9dc18745f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/backpropagation-intro/": {
   "hash": "03e822ac3f011f5b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/backpropagation-through-time/": {
   "hash": "ab4ed59fd25a3141",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/backpropagation-weight-updates/": {
   "hash": "36a79cdce111e7a5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/backpropagation-worked-example/": {
   "hash": "c59785a7afdbc677",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/backward-pass/": {
   "hash": "99eafd2a61142e2a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/baselines-in-research/": {
   "hash": "c9561803c55eb62d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/batch-gradient-descent/": {
   "hash": "9371bc1c1b84b0da",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/batch-inference/": {
   "hash": "e34127381c4501ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/batch-normalization/": {
   "hash": "e9b3db05e504bbfa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/batch-size-tuning/": {
   "hash": "23c19c6a4cad3400",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/bayes-theorem/": {
   "hash": "a72c4873aee35760",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/bayesian-optimization/": {
   "hash": "96892d0413c9cb85",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/benchmarking-dl/": {
   "hash": "830c0645535d3984",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/bert/": {
   "hash": "5173abc71b76a25f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/bias-variance-tradeoff/": {
   "hash": "0adfaaee98eaf5b5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/binary-cross-entropy/": {
   "hash": "52ef164e7e58c0e6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/biological-neuron/": {
   "hash": "94ee33c2ef005ecc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/bleu-score/": {
   "hash": "1d159fb7c5fbe143",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/broadcasting-pytorch/": {
   "hash": "9b99d6aadfb94ab1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/broadcasting/": {
   "hash": "511030d91487075e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/candidate-state/": {
   "hash": "b3e86adc20fdb651",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/categorical-cross-entropy/": {
   "hash": "086ab795297fe696",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/cbow/": {
   "hash": "fdadcb73ad725802",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/chain-rule-in-backpropagation/": {
   "hash": "44234fb2ad06e00b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/chain-rule/": {
   "hash": "d2fc09f1154e7c3d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/challenges-in-deep-learning/": {
   "hash": "8dd3a41c4bc2dc82",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/channels/": {
   "hash": "81e19212d368b1e2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/chatbot-project-dl/": {
   "hash": "d83bd16b0c609d1b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/checkpointing/": {
   "hash": "100f42f20c0807d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/cloud-deployment/": {
   "hash": "ed865e2bc07d4175",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/cnn-interview-questions/": {
   "hash": "11e4a006abbdecdd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/components-of-a-deep-learning-system/": {
   "hash": "5c07279306ec2a1b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/computational-graphs-pytorch/": {
   "hash": "77017adbad0d5d77",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/computational-graphs/": {
   "hash": "d4ea497322c9f467",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/concept-drift/": {
   "hash": "3f1a822e2180ed28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/conditional-gan/": {
   "hash": "da00e808cdc0d6f1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/conditional-probability/": {
   "hash": "975d595ee52b77b4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/confusion-matrix/": {
   "hash": "31724a29b7f919b9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/context-vector/": {
   "hash": "8bf8755af8a93cb0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/context-window/": {
   "hash": "c98246d544907ae4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/contextual-embeddings/": {
   "hash": "9c4213b87cff38c8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/continual-learning/": {
   "hash": "076a1b542f0ff529",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/contrastive-learning/": {
   "hash": "14e4795318df75a9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/contrastive-loss/": {
   "hash": "6e863c31845b1cdb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/convnext/": {
   "hash": "89eec4998d5bf737",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/convolution-operation/": {
   "hash": "cdde2f87fbd12406",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/cosine-annealing/": {
   "hash": "f8462016db2f43dc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/covariance/": {
   "hash": "6a70aa60ff2c32ab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/cross-attention/": {
   "hash": "dd619560abc63598",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/cross-entropy/": {
   "hash": "a8e0cdd8c1a68204",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-augmentation-pipeline/": {
   "hash": "eddf7dd9c880980f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-augmentation/": {
   "hash": "024e32e6d3d18b5b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-cleaning-dl/": {
   "hash": "aabca0b2c17a6f27",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-drift/": {
   "hash": "84d268392368ebe1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-exploration-dl/": {
   "hash": "097b58f8a4d4c99d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-preprocessing-dl/": {
   "hash": "be86f9f131aa64d3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/data-versioning/": {
   "hash": "f95cfbf61e38e25d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dataset-collection/": {
   "hash": "5de16302a3fa61f3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dataset-train-val-test-split/": {
   "hash": "4286443dcd99bf3f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dcgan/": {
   "hash": "d8cdea0be5864052",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/deep-learning-workflow/": {
   "hash": "a8603c2d3f9944eb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/denoising-autoencoders/": {
   "hash": "aff503ea364d69ba",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/densenet/": {
   "hash": "487ae079e4112bf4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/deployment-interview-questions/": {
   "hash": "f3015bbc46bb243a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/deployment-project/": {
   "hash": "447386fc8436b65c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/derivatives/": {
   "hash": "2cb3fa59c7597d4c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/determinant/": {
   "hash": "f1ea6a2ff9f8f3dd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dice-score/": {
   "hash": "f20522b090f8b8b1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/diffusion-conditioning/": {
   "hash": "07f491053ad2c1b4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/diffusion-forward-process/": {
   "hash": "5100583af136fa27",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/diffusion-image-generation-project/": {
   "hash": "bf687aa53df149a1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/diffusion-reverse-process/": {
   "hash": "b948039db4b0d172",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/diffusion-vs-gan/": {
   "hash": "25b0d4bdd851dd99",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/distributed-training/": {
   "hash": "ce92d6d4f8ec41b1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dl-basic-interview-questions/": {
   "hash": "74ce5d8268f43bed",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dl-deployment-lifecycle/": {
   "hash": "edd2c5a9e7f4d774",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dl-model-saving/": {
   "hash": "60dea61e01cce643",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dl-monitoring/": {
   "hash": "abc4625d589b39fa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dl-problem-definition/": {
   "hash": "22e04671c3db93a2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/docker-deployment/": {
   "hash": "9bf8b7d18b5b8a7a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/domain-adaptation/": {
   "hash": "ed9f0511d7197531",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dot-product-attention/": {
   "hash": "ec42b1fce9de4f4c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dot-product/": {
   "hash": "ca81cd6c64c4d496",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dpo/": {
   "hash": "25845a06e0aa02b8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dropout-tuning/": {
   "hash": "c2e355fdf00b86b8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/dropout/": {
   "hash": "cb3b1f3776f4c2a4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/early-stopping/": {
   "hash": "4acb44982daefcac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/efficient-inference/": {
   "hash": "783f0c9b80fd1645",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/efficientnet/": {
   "hash": "95b7324ebe2fde4a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/eigenvalues/": {
   "hash": "7fd088c7c2f14685",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/eigenvectors/": {
   "hash": "9dbfbadf887f2e3c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/elu/": {
   "hash": "5871e89127de93fd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/embeddings-llm/": {
   "hash": "a8dc2afe5a04c582",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/embeddings-modern-ai/": {
   "hash": "562dc81cda7ae02a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/encoder-decoder-architecture/": {
   "hash": "8764719e33743b51",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/entropy/": {
   "hash": "07a504b478134939",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/epoch-batch-iteration/": {
   "hash": "8607e045f4783961",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/epochs-tuning/": {
   "hash": "47c342a73ad2686d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/error-analysis/": {
   "hash": "a6b7ca7b87bf08c2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/evolution-of-deep-learning/": {
   "hash": "aaa83c7b024dc5a0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/expected-value/": {
   "hash": "44cf0745e29d12bd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/experiment-tracking/": {
   "hash": "bbe154d4c1d862e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/experimental-design/": {
   "hash": "c38351f34bfb88e0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/exploding-gradient-problem/": {
   "hash": "fa875dfabd9424cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/exponential-decay/": {
   "hash": "0cfe61cb661f25a4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/f1-score-dl/": {
   "hash": "b6bbb702a2f19ac5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/face-recognition/": {
   "hash": "711130fabd5c80c4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/fast-rcnn/": {
   "hash": "12e77d345818c349",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/fastapi-model-serving/": {
   "hash": "7b35221513972c1e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/faster-rcnn/": {
   "hash": "545300b675a015cb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/fcn-segmentation/": {
   "hash": "b12c1c73534cd057",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/feature-extraction-transfer-learning/": {
   "hash": "d2e15b37e884028c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/feature-map/": {
   "hash": "37ad89171d611473",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/federated-learning/": {
   "hash": "93a489fc161edd67",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/feed-forward-network-transformer/": {
   "hash": "e430950f85f1761a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/few-shot-learning/": {
   "hash": "47eb31ff6d5b9b4f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/fine-tuning-llm-project/": {
   "hash": "b4815098ea14e0af",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/fine-tuning-transfer-learning/": {
   "hash": "264d44cae1dade8d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/flattening/": {
   "hash": "c19fe056335a1174",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/flops/": {
   "hash": "32a632cbf7035e81",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/focal-loss/": {
   "hash": "3b313c529b5c507c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/forget-gate/": {
   "hash": "c0daa806d94ff07c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/forward-pass/": {
   "hash": "4ef602bc6c5d294c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/forward-propagation/": {
   "hash": "5b6bc71c096c23d6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/freezing-layers/": {
   "hash": "3ce82a56d6443665",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/full-fine-tuning/": {
   "hash": "073e9b40b98cf216",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/fully-connected-layer/": {
   "hash": "184c80a65f5badf6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/function-calling-dl/": {
   "hash": "f259fae3a63b58e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/functions-and-limits/": {
   "hash": "84c1d26287a6e238",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gan-image-generation-project/": {
   "hash": "be760579fe8b24fd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gan/": {
   "hash": "d6bc6d2b99b997ea",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gelu/": {
   "hash": "d190e0d86874da7a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/generalization-in-deep-learning/": {
   "hash": "9415e494c6989b66",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/generative-vs-discriminative-models/": {
   "hash": "bd33925d982e480a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/global-average-pooling/": {
   "hash": "d8b470d7f4c5a3ec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/glove/": {
   "hash": "b731d75ba1844800",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/googlenet/": {
   "hash": "beb992c95b320fcd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gpt-architecture/": {
   "hash": "2fa5538852555b1f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gpu-deployment/": {
   "hash": "08d1db7e9474c58b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gpu-utilization/": {
   "hash": "98889bddd359c6ed",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gradient-calculation/": {
   "hash": "28df7cfb217bd2a0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gradient-clipping/": {
   "hash": "f8b87364d6c9dc0d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gradient-descent-intro/": {
   "hash": "a0f2320858827dd5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gradient-descent/": {
   "hash": "664d2a1057b63a33",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gradient-vector/": {
   "hash": "d56ba22858ad4858",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gradient/": {
   "hash": "938d6b4622458354",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/grid-search/": {
   "hash": "2ed17242d41943ff",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/group-normalization/": {
   "hash": "08fe04092e26a411",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gru-architecture/": {
   "hash": "a711d16dd79c5113",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gru-equations/": {
   "hash": "e7965a1a2fc2d591",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gru-reset-gate/": {
   "hash": "a50fede748b12f30",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gru-update-gate/": {
   "hash": "2c1a2ae1d67179fa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/gru-vs-lstm/": {
   "hash": "7ed4cb864048446d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/hessian/": {
   "hash": "854024aabe339057",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/hidden-state/": {
   "hash": "affa7d87d65358b7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/hidden-units-tuning/": {
   "hash": "8e6b74c7842a915b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/huber-loss/": {
   "hash": "9f59125aeedd538b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/hyperparameter-tuning-dl/": {
   "hash": "cda2385aa5767214",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/hyperparameters-overview/": {
   "hash": "f6263102fde3ae1e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/image-captioning/": {
   "hash": "d39f332c50eae9de",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/image-classification-project/": {
   "hash": "481718d4de0b2394",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/image-classification/": {
   "hash": "125715b7d43bfeed",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/image-representation/": {
   "hash": "5eed00b2bd3ea8af",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/image-segmentation-project/": {
   "hash": "9b11451e1b216a7a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/image-segmentation/": {
   "hash": "63519724f843accf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/inception-network/": {
   "hash": "5470f1e3d77abc95",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/inference-latency-research/": {
   "hash": "1f602856e957475c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/inference-latency/": {
   "hash": "cb0f778d3377e239",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/inference-throughput/": {
   "hash": "f17c0cd631c4e005",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/input-gate/": {
   "hash": "7a8911f672cf104b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/input-hidden-output-layers/": {
   "hash": "5b419699b768ebfd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/instance-normalization/": {
   "hash": "116771b69e1b5ba5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/instance-segmentation/": {
   "hash": "4f44e0f4cb102f0f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/instruction-tuning/": {
   "hash": "a093c88dfb8ebbce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/interview-questions/": {
   "hash": "2a7fb04a05838d51",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/introduction-to-artificial-intelligence/": {
   "hash": "7123890ca9e1c287",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/iou-metric/": {
   "hash": "c6b2b066ecfca5d6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/jacobian/": {
   "hash": "e929331fba2e5b4f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-callbacks/": {
   "hash": "2f493c16e793cbd4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-custom-models/": {
   "hash": "b3a5a90896416c84",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-evaluation/": {
   "hash": "9ada563c045e0874",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-functional-api/": {
   "hash": "ba2780611b64cc87",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-overview/": {
   "hash": "751d2511401c78a9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-sequential-api/": {
   "hash": "00461d9579732398",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/keras-training/": {
   "hash": "0c086065fa14e879",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/kernel-and-filter/": {
   "hash": "224cf132581248f2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/kl-divergence-loss/": {
   "hash": "5503049e1606e201",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/kl-divergence/": {
   "hash": "77118c8e2f643f47",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/knowledge-distillation/": {
   "hash": "0b158720ceb32e51",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/kv-cache/": {
   "hash": "3d98137a29e19553",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/l1-regularization/": {
   "hash": "fc9563a5ef54eab5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/l2-regularization/": {
   "hash": "3fd95dfa31626653",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/latent-diffusion/": {
   "hash": "1b1771f21ec94c43",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/layer-normalization-transformer/": {
   "hash": "91f136157a3970d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/layer-normalization/": {
   "hash": "4d4d03bb983b8588",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/leaky-relu/": {
   "hash": "5421977c26e79110",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/learning-rate-scheduling/": {
   "hash": "40eb1198244991a0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/learning-rate-tuning/": {
   "hash": "3324da70cb084f27",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/learning-rate/": {
   "hash": "51e45ba2f769aaac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lenet/": {
   "hash": "81fa9bfb6c06d0c7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/likelihood/": {
   "hash": "f8922c3d63f60233",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/limitations-of-perceptron/": {
   "hash": "b8af95b1fc33c944",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/limitations-of-rnn/": {
   "hash": "064283721edebb48",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/linear-activation/": {
   "hash": "ad252710cda1e731",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/linear-transformations/": {
   "hash": "745af637458091a2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/literature-review/": {
   "hash": "53b145aa8900ebab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/llm-alignment/": {
   "hash": "9c924046c185e2f4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/llm-architecture/": {
   "hash": "afae7281b1ad06ac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/llm-interview-questions-dl/": {
   "hash": "25f99c429b1e00b0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/llm-perplexity/": {
   "hash": "bcb44618c77e743f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/llm-pretraining/": {
   "hash": "ccdc5eca873145dc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/loading-pytorch-models/": {
   "hash": "c279c48abbf93781",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/long-context-models/": {
   "hash": "658958c3bd239568",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lora/": {
   "hash": "dd92ffe2c4a6abb7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/loss-function-basics/": {
   "hash": "866fa387de5d72cb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-advantages-limitations/": {
   "hash": "092ede73b0ec9ada",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-applications/": {
   "hash": "a4b881c4ae3d8fca",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-architecture/": {
   "hash": "e7058b90c617f27e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-cell-state/": {
   "hash": "399018128e1f3da3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-equations/": {
   "hash": "a587bbe82b92a1a9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-forward-pass/": {
   "hash": "0de6533a6cb9b6d6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/lstm-hidden-state/": {
   "hash": "19d4b00712564836",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/manual-convolution-example/": {
   "hash": "6fda864ce23a2d81",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mask-rcnn/": {
   "hash": "af9042b9f91ce1af",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/masked-image-modeling/": {
   "hash": "9e9bafb213a29f42",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/masked-language-modeling/": {
   "hash": "eb4071e70a5ac45f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/masked-self-attention/": {
   "hash": "3efd8efdb24e63d5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/matrix-addition/": {
   "hash": "78a6f8790ffd1ff2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/matrix-inverse/": {
   "hash": "c9c4e74427f734e6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/matrix-multiplication/": {
   "hash": "a5b2700da103df3e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/matrix-transpose/": {
   "hash": "325a5425d5e803f1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/max-pooling/": {
   "hash": "5a03fda9b1088377",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/maximum-likelihood-estimation/": {
   "hash": "0ea0edea07d4c127",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mcculloch-pitts-neuron/": {
   "hash": "36e962c4a94795d9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mean-absolute-error/": {
   "hash": "5ce6e10485e7cc9c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mean-average-precision/": {
   "hash": "d372d07e70e4bbfa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mean-squared-error/": {
   "hash": "a2126b734c87aaf3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/memory-optimization-dl/": {
   "hash": "9fc0237d7a78df81",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/memory-requirements-research/": {
   "hash": "8c90f0eadf08dc55",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/meta-learning/": {
   "hash": "fc8e67f04603aef9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mini-batch-gradient-descent/": {
   "hash": "e11eb8076839fbb8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mixture-of-experts-modern/": {
   "hash": "f506ae68a48e2257",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mixture-of-experts/": {
   "hash": "f39c85b4fb3ca997",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ml-monitoring-dl/": {
   "hash": "c22b3c65d9993a82",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ml-pipelines/": {
   "hash": "5159454f9e3190f1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mlflow/": {
   "hash": "ec0719ddc8364b65",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/mobilenet/": {
   "hash": "33784dcea7585f7e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/moco/": {
   "hash": "36fddef194425503",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-complexity/": {
   "hash": "cd5fe87f28c8d28b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-drift-dl/": {
   "hash": "b9f8953c90aa57ba",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-evaluation-dl/": {
   "hash": "2fb510f5b04c574a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-optimization-deployment/": {
   "hash": "a9780507a66cf290",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-parameters-count/": {
   "hash": "cbd5890aeddd5ef6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-quantization/": {
   "hash": "010a722c80adba41",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-registry/": {
   "hash": "c9026eb6e2f8b9b7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-saving-and-loading/": {
   "hash": "be025b2b70d210a7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-selection-dl/": {
   "hash": "c68dbae4c3ecf273",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-serialization/": {
   "hash": "37201e5afd3f992e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-training-dl/": {
   "hash": "6c89fb0e28243254",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/model-versioning/": {
   "hash": "9060aeba0e17aa78",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/momentum/": {
   "hash": "a8cf3f07ee3f2a22",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/multi-head-attention/": {
   "hash": "d9130d41eccb646c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/multi-layer-perceptron/": {
   "hash": "39f98a5744e221fd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/multimodal-ai-dl/": {
   "hash": "3edcfd6ba507af56",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/multimodal-learning/": {
   "hash": "51e7ffbfd5b7e403",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/multimodal-project/": {
   "hash": "3aa5b08ea7ed7049",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/nesterov-momentum/": {
   "hash": "57bbb7fbc8221880",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/network-depth-tuning/": {
   "hash": "bbb46227ff7e21fc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/neural-architecture-search/": {
   "hash": "e7d86774e7679051",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/neural-network-architecture/": {
   "hash": "8baa4c4d6d117e97",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/next-token-prediction/": {
   "hash": "2ee986891c0860a0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/nn-module/": {
   "hash": "f1fedcf41e644a8e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/noise-prediction/": {
   "hash": "8493c731d812be55",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/object-detection-project/": {
   "hash": "b7658d738383954a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/object-detection/": {
   "hash": "6ef1df01a3d21653",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ocr/": {
   "hash": "3c2219804624bb21",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/one-cycle-learning-rate/": {
   "hash": "cc776e8cecf57d31",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/one-hot-encoding-nlp/": {
   "hash": "df5b1cba10721298",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/onnx/": {
   "hash": "c1902f55eb2179dc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/optimization-interview-questions/": {
   "hash": "2dd9a8303b38b778",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/optimizer-selection/": {
   "hash": "612ed4333c968be7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/optuna/": {
   "hash": "b2c1020447b18569",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/output-gate/": {
   "hash": "290c799f5d90d0ea",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/overfitting/": {
   "hash": "ba76545d08736c9e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/padding/": {
   "hash": "52c0a8cf6fb5da75",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/panoptic-segmentation/": {
   "hash": "8f76c68a55ee6ea1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/parameters-vs-hyperparameters/": {
   "hash": "1f94cf771520a4b7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/partial-derivatives/": {
   "hash": "4683d382ee67f1fc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/partial-vs-full-fine-tuning/": {
   "hash": "8f38f0a9442ed3b7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/peft/": {
   "hash": "b4ec4aee06fc09d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/perceptron-learning-algorithm/": {
   "hash": "efefdf3f02150e40",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/perceptron/": {
   "hash": "ed01ada1036e8e75",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/perplexity/": {
   "hash": "e36fcb7012342a34",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pickle-models/": {
   "hash": "41b2e2432b6fa1bc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pooling/": {
   "hash": "b2dfd57fb38a0652",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pose-estimation/": {
   "hash": "8ee906faa1e5c4b1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/positional-embeddings/": {
   "hash": "3fea3e1da2c2f539",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/positional-encoding/": {
   "hash": "296fd288ec4370ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pr-auc/": {
   "hash": "aec4417d0132b9aa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-cnn/": {
   "hash": "00346119e10c1f4a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-model-evaluation/": {
   "hash": "73251c273b1e5c6a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-neural-networks/": {
   "hash": "dc6475cb16b4ebc0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-optimization/": {
   "hash": "015b3df59be81e44",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-pytorch/": {
   "hash": "ad9c4f603ea2e64b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-questions/": {
   "hash": "b7982e50b79c59e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-rnn-lstm/": {
   "hash": "9d7d3a655fc5378b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/practice-transformers/": {
   "hash": "71cf56561c1bc604",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/precision-recall-curve/": {
   "hash": "8b95a9b9781ebfe4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/precision-recall/": {
   "hash": "09983f4d4d95360a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/prefix-tuning/": {
   "hash": "e60489b22dce761f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/prelu/": {
   "hash": "89708513d8d39e6e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pretext-tasks/": {
   "hash": "56cc9841a6840ad7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pretrained-models/": {
   "hash": "d8a11ff302abe521",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/probability-basics/": {
   "hash": "db5c15b3da11c36a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/probability-distributions/": {
   "hash": "032dc83a4a915655",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/projects/": {
   "hash": "2872e3ab0ae58066",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/prompt-tuning/": {
   "hash": "f2b74c6562f77524",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-activations/": {
   "hash": "d657ffb604c612aa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-custom-datasets/": {
   "hash": "44261bb5c3a79fc9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-custom-training-loops/": {
   "hash": "462256da8baf6e9a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-dataloader/": {
   "hash": "64b0c7d9c16e0ad2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-dataset/": {
   "hash": "913b92442193f474",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-gpu-cuda/": {
   "hash": "d94ae8aaf7e8804f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-installation/": {
   "hash": "96a638cdb73105a9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-interview-questions/": {
   "hash": "35789ace8ed92136",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-layers/": {
   "hash": "a7fa1267fc15c952",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-loss-functions/": {
   "hash": "5ed1900fb8741037",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-optimizers/": {
   "hash": "81b635e31b90d63a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-tensors/": {
   "hash": "e90b7f2cfce4d83f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-training-loop/": {
   "hash": "ddbbe2ee5cd84e25",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-transfer-learning/": {
   "hash": "ac1ccfcb60dd047c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-validation-loop/": {
   "hash": "9500d38e2b8d0010",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/pytorch-vs-tensorflow/": {
   "hash": "e2c507febfa9c768",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/qlora/": {
   "hash": "812bec4719167c4d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/query-key-value/": {
   "hash": "0785f82ccc8330c5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rag-deep-learning/": {
   "hash": "e34c9576d22fa182",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/random-search/": {
   "hash": "0684ee4fd832eb38",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/random-variables/": {
   "hash": "ee44b36150abdf31",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rcnn/": {
   "hash": "ea8d681e2bdf2f8d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/reading-research-papers/": {
   "hash": "27dd1cb95cbb935f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/real-time-inference/": {
   "hash": "35d3ce8c0409bbd1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/reasoning-models/": {
   "hash": "02cf0994f4a8d0df",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/receptive-field/": {
   "hash": "5091e79395785476",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/reconstruction-loss/": {
   "hash": "540e4223e0780dd0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/recurrent-connections/": {
   "hash": "965c572791ffdad7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/regression-metrics-dl/": {
   "hash": "7e2940adbceb4c27",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/regularization-comparison/": {
   "hash": "e64fe2ee2595efc7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/relu-vs-gelu/": {
   "hash": "c1719835144f03cb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/relu-vs-leaky-relu/": {
   "hash": "29f25278e4d16707",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/relu/": {
   "hash": "ccafb232fbaa7f31",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/representation-learning/": {
   "hash": "0dc93d21a2204365",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/reproducibility-in-research/": {
   "hash": "856c6d49c3dbd7c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/residual-connections/": {
   "hash": "37ed25ac48112d16",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/resnet/": {
   "hash": "38c2245b10980ba2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rest-api-deployment/": {
   "hash": "3b1ac20c60d2d13d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rlhf/": {
   "hash": "1df97274b36642f9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rmsnorm/": {
   "hash": "481020e34d4db5c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rmsprop/": {
   "hash": "7c484a7a88cdfd0d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rnn-architecture/": {
   "hash": "534b92b759d8565b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rnn-exploding-gradient/": {
   "hash": "2f77bbd7935a3231",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rnn-forward-propagation/": {
   "hash": "f323741f24ac6582",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rnn-lstm-interview-questions/": {
   "hash": "3bd7f6ffd5f5600e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rnn-vanishing-gradient/": {
   "hash": "a66b8f369f0b87e8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/roberta/": {
   "hash": "ac9ca7ac4f809059",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/roc-auc/": {
   "hash": "ca1c856e5ea5d171",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/roc-curve/": {
   "hash": "3d516645fbdccb28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/root-mean-squared-error/": {
   "hash": "b609b0cc2bc1d532",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/rouge-score/": {
   "hash": "72e78dad78c0d29f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/saving-loading-keras-models/": {
   "hash": "1a0f8364f09574ee",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/saving-pytorch-models/": {
   "hash": "c64a49a6bc687b34",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/scalars-vectors-matrices/": {
   "hash": "a9d3c206d10f9ca1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/scaled-dot-product-attention/": {
   "hash": "e958a1c41a62fe5e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/scenario-based-dl-interview-questions/": {
   "hash": "aa3887530499ca67",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/self-attention/": {
   "hash": "8625da24dbd75d38",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/selu/": {
   "hash": "40e5de2bf8af6502",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/semantic-segmentation/": {
   "hash": "25bc4d19d2e63d55",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sentiment-analysis-lstm-project/": {
   "hash": "727cacc648e2ae3d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/seq2seq-limitations/": {
   "hash": "2d92a323bec7548d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/seq2seq-model/": {
   "hash": "17d8504a95829879",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sequential-data/": {
   "hash": "231b27169b4acca5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sigmoid-function/": {
   "hash": "8019e28c83523976",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sigmoid-vs-softmax/": {
   "hash": "95c3ec34382b1568",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sigmoid-vs-tanh/": {
   "hash": "b09c3d62fd84d688",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/simclr/": {
   "hash": "a8b878dbecf3c2fe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/skip-gram/": {
   "hash": "2026f6e172dcc8de",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/softmax-function/": {
   "hash": "b0aed23676e1b33b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sota-models/": {
   "hash": "c5cd838e53d93745",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sparse-autoencoders/": {
   "hash": "2a6c0989eb730f32",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/sparse-categorical-cross-entropy/": {
   "hash": "103f3d2e56572bbe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/specificity/": {
   "hash": "30d2cc6cd51bab15",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/ssd-object-detection/": {
   "hash": "17102b9c843e4048",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/stable-diffusion/": {
   "hash": "3913512b136e3d41",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/statistical-significance/": {
   "hash": "978b4b7ad48f5861",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/step-decay/": {
   "hash": "cd5b138d1fc4b6e8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/step-function/": {
   "hash": "7eddcd90a10b8f86",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/stochastic-gradient-descent/": {
   "hash": "b4cfa953fb143c29",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/stride/": {
   "hash": "93c861aa0f8bf746",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/stylegan/": {
   "hash": "086e039962e07f12",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/supervised-fine-tuning/": {
   "hash": "a34235e02d7816cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/swish/": {
   "hash": "29453d0e68973a31",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/t5-model/": {
   "hash": "ce287163b28bd401",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tanh-function/": {
   "hash": "6eb9d428cd59a172",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/teacher-forcing/": {
   "hash": "17cd892996d22104",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/temperature-sampling/": {
   "hash": "98cf7c2c6b83e01a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tensor-operations-pytorch/": {
   "hash": "0cd551c126b5c77b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tensorflow-basics/": {
   "hash": "3b594d9d44852185",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tensorflow-tensors/": {
   "hash": "9d67c150dd302664",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tensors/": {
   "hash": "dfd01c1af4031631",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/text-generation-project/": {
   "hash": "1b2cf8f6b67a3641",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/text-preprocessing/": {
   "hash": "8bd07acc0e94c2d6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/text-to-image-generation/": {
   "hash": "40a13e4d24c03ab7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tokenization-nlp/": {
   "hash": "260fb5dda083def7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tokens-and-tokenization/": {
   "hash": "85095b5e04b71df7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/tool-calling-dl/": {
   "hash": "09a5755c0c1303d3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/top-k-sampling/": {
   "hash": "fe28f7c308a4107c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/top-p-sampling/": {
   "hash": "107ab7c1d3eea187",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/torchscript/": {
   "hash": "87ec40ea278a0578",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/traditional-ml-vs-deep-learning/": {
   "hash": "d938a437c017242c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/train-val-test-split-dl/": {
   "hash": "bad92d0d2311a3fb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/training-loop/": {
   "hash": "8db06536ec94c7f1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transfer-learning-computer-vision/": {
   "hash": "278d9a3804770101",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-architecture/": {
   "hash": "5285296e73b7bcae",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-blocks/": {
   "hash": "db8f8a0926228328",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-data-flow/": {
   "hash": "31e2cdf6a55fe0d6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-decoder/": {
   "hash": "25d488449e5ca21d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-encoder/": {
   "hash": "e984c37b381f7ce2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-from-scratch-project/": {
   "hash": "71270f70d9cea902",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-interview-questions/": {
   "hash": "5bbe82a9ba6f4438",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/transformer-motivation/": {
   "hash": "5d336156ad4dca53",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/triplet-loss/": {
   "hash": "cfc9cede9db11710",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/types-of-learning-in-deep-learning/": {
   "hash": "3b0498bf330e73a5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/underfitting/": {
   "hash": "c4acb67a5347ceb4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/unet-diffusion/": {
   "hash": "b0405d78b156be16",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/unrolling-rnn/": {
   "hash": "162e828f202e462b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/validation-loop/": {
   "hash": "d1ac45cb9a42a5ce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vanishing-gradient-problem/": {
   "hash": "7e881e4ec85fa756",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/variance-and-std-deviation/": {
   "hash": "2b61158d0da9b1bb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/variational-autoencoder/": {
   "hash": "4957976435ade388",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vector-databases/": {
   "hash": "7cc4b4aaba0aad47",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vector-norms/": {
   "hash": "19bad891645a9971",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vector-spaces/": {
   "hash": "a4debd418a367065",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vgg/": {
   "hash": "fe1d8572ef5ad998",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vision-language-models-modern/": {
   "hash": "e284e03ab0820e3b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vision-language-models/": {
   "hash": "a902e03bd72e4899",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/vocabulary/": {
   "hash": "d4c5de1b8fcf3506",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/warmup-learning-rate/": {
   "hash": "52d7e1d9b83f76c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/weight-decay-tuning/": {
   "hash": "934048e166bc108c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/weight-decay/": {
   "hash": "943a27a60bba1ab9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/weight-updates/": {
   "hash": "7fe516c971af5143",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/weights-and-bias/": {
   "hash": "4993fd17447d6555",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/what-is-cnn/": {
   "hash": "4f47b2caafa8944f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/what-is-llm/": {
   "hash": "90e3272a82543273",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/what-is-self-supervised-learning-dl/": {
   "hash": "e0bf3eccd7d076b6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/what-is-transfer-learning/": {
   "hash": "02f57a6cebb032f3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-attention/": {
   "hash": "a714a4c1b39f2100",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-backpropagation/": {
   "hash": "96a7226839d7c074",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-calculus-for-neural-networks/": {
   "hash": "01ae79415bd63558",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-cnn/": {
   "hash": "6868c338f21344de",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-deep-learning-became-successful/": {
   "hash": "f70be223e67dbddb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-diffusion-models/": {
   "hash": "c241c0442eaa5c70",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-lstm/": {
   "hash": "fa9a3106f857ccaa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-normalization/": {
   "hash": "380f5496c9428d92",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-regularization/": {
   "hash": "83bec0e08386a4a2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/why-rnn/": {
   "hash": "49b2c6c4e06fe417",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/word-embeddings/": {
   "hash": "c15d91e43ead8de0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/word2vec/": {
   "hash": "b2d9d806f7f0f8b0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/xception/": {
   "hash": "b41928669fbc02d4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/yolo/": {
   "hash": "59a9429c7a67563c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/dl/zero-shot-learning/": {
   "hash": "3b0c94199449eb77",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/": {
   "hash": "e62f57158004ef6f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/foundation-models-and-rlhf/": {
   "hash": "d0c18e018a0925d5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/genai-use-cases-and-careers/": {
   "hash": "2fcda42872c01f86",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/hallucinations-and-responsible-ai/": {
   "hash": "feb89ef14627378a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/lab-genai-dev-setup/": {
   "hash": "ee840323dd7999bb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/model-families-open-vs-closed/": {
   "hash": "ee40b542f832840a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/tokens-context-and-api-pricing/": {
   "hash": "8bf49212b4ccd164",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai-masters/what-is-generative-ai/": {
   "hash": "3f1389cf5a85ec05",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/": {
   "hash": "573d5512b73ad800",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/advanced-rag/": {
   "hash": "90978fbe80d5b782",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/alignment/": {
   "hash": "4dfe28629768622e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/api-error-handling/": {
   "hash": "df07769bb2f9cc3f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/approximate-nearest-neighbor/": {
   "hash": "32ea6caea764a1c6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/attention/": {
   "hash": "c4bfe93bbb9a0168",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/audio-ai/": {
   "hash": "0d88154096a40294",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/batch-processing/": {
   "hash": "9a2bd2fb29ec5bc9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/chain-of-thought/": {
   "hash": "5d635c3e15d25264",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/chat-completions/": {
   "hash": "5e73c5a3b9603ca9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/chunk-overlap/": {
   "hash": "c1318ee17d07e482",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/chunk-size/": {
   "hash": "d745feac428e8b97",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/chunking-strategies/": {
   "hash": "2eef7ca5a0a60bc6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/context-in-prompt/": {
   "hash": "827a4743111cb97c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/context-retrieval/": {
   "hash": "50955f41f8ad8441",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/context-window-vs-token-limit/": {
   "hash": "ac43c794daf23264",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/context-window/": {
   "hash": "85f3fbf729be390c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/cosine-similarity/": {
   "hash": "03717dcd3110f1bb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/decoder-only-transformers/": {
   "hash": "9cc303247151ce6b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/document-chunking/": {
   "hash": "02f031c35aa6a04d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/document-cleaning/": {
   "hash": "e4499b59a71bfd91",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/document-parsing/": {
   "hash": "ea5371369b6c0283",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/document-processing/": {
   "hash": "db289b634e27b5d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/document-vision/": {
   "hash": "2faf67ac65b0f1c5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/embedding-best-practices/": {
   "hash": "4383217b8a3b8b9d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/embedding-dimensions/": {
   "hash": "9a7127ef12e162a2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/embedding-models/": {
   "hash": "053dee1862a5cc97",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/embedding-search/": {
   "hash": "46f7d8f64070e45c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/embeddings-in-transformers/": {
   "hash": "e66ceb71124ec3ca",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/embeddings/": {
   "hash": "7c0463c9c49a669b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/encoder-decoder/": {
   "hash": "f78d01f16ed4f96b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/few-shot-prompting/": {
   "hash": "7e935823d4416c65",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/fine-tuning-best-practices/": {
   "hash": "917586db8696d262",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/fine-tuning-dataset/": {
   "hash": "1e914589d2612723",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/fine-tuning-evaluation/": {
   "hash": "3f0308cd87bed9fd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/fine-tuning-vs-prompting/": {
   "hash": "41303c86f9a5bfe9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/fine-tuning/": {
   "hash": "9f3b3ff54fd62acc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/function-calling-vs-structured-output/": {
   "hash": "79593c95f0d9bc20",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/function-calling/": {
   "hash": "366172083286d789",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/generative-ai-applications/": {
   "hash": "7aeacc0eb528fcb1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/generative-ai-limitations/": {
   "hash": "2a1fb79c76b8f91c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/generative-ai-vs-ai/": {
   "hash": "c27410297cc26f78",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/generative-ai-vs-deep-learning/": {
   "hash": "33bfd1691fe93b8a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/generative-ai-vs-machine-learning/": {
   "hash": "5b22b56237078081",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/how-generative-ai-works/": {
   "hash": "65a8426b30a46a3a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/how-llms-work/": {
   "hash": "aaae43efc76437b1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/how-tool-calling-works/": {
   "hash": "e6f009d5dfb1a6cd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/html-for-rag/": {
   "hash": "be7789bdcb08926e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/hybrid-rag/": {
   "hash": "38ec4948d8ff77e0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/hybrid-search/": {
   "hash": "7c332fa1573b2826",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/image-generation/": {
   "hash": "ff0322adde208f2a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/image-understanding/": {
   "hash": "4fd2d909d04582c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/input-tokens/": {
   "hash": "06bb648fe14d8b1e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/instruction-tuning/": {
   "hash": "d409a78c3db08c24",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/json-output/": {
   "hash": "6ed95ce279b621cd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/json-schema/": {
   "hash": "d54c6ebab61fdebd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-api-cost/": {
   "hash": "e9435aa76664a024",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-api-security/": {
   "hash": "2a64c43e97097c17",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-api/": {
   "hash": "b77215a12fc696dd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-architecture/": {
   "hash": "154448a3d3b16882",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-hallucinations/": {
   "hash": "b4e5a0c66da63e4c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-inference/": {
   "hash": "90c20b7bf17d17f2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-limitations/": {
   "hash": "a5912cc3040a6ca4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-parameters/": {
   "hash": "547d30debfbe6174",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/llm-training/": {
   "hash": "7a63236cb44a773f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/lora/": {
   "hash": "4d2ec1731efd4b3b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/markdown-for-rag/": {
   "hash": "dfd58911a74b36a5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/max-output-tokens/": {
   "hash": "b3992b39244fc78b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/metadata-filtering/": {
   "hash": "d3763ae437297931",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/metadata-in-rag/": {
   "hash": "6c476f04422b0707",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/model-selection/": {
   "hash": "294a77dd0a6aa7af",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/model-size/": {
   "hash": "62256171c73dd01a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/multi-head-attention/": {
   "hash": "7085b29857e43353",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/multimodal-ai/": {
   "hash": "2a80eca56e9b15e6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/multimodal-rag/": {
   "hash": "fe0dedb756d23450",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/nearest-neighbor-search/": {
   "hash": "517fbd758fc0578f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/ocr-for-rag/": {
   "hash": "ddc1478634631216",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/one-shot-prompting/": {
   "hash": "4b78e59ba3094464",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/output-tokens/": {
   "hash": "ff3cd0dbff3c37ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/parameter-efficient-fine-tuning/": {
   "hash": "095a98c556b166fb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/pdf-rag/": {
   "hash": "d8031e55eb445cbe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/positional-encoding/": {
   "hash": "08c933a1adfa40ff",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/pretraining/": {
   "hash": "a1ee758ad1925875",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-chaining/": {
   "hash": "f152237240901b22",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-engineering-best-practices/": {
   "hash": "8878ec50df27efa7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-engineering/": {
   "hash": "340e1470b6a1be9f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-evaluation/": {
   "hash": "85834224f3aa9ad1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-injection/": {
   "hash": "76a8d63b960312cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-optimization/": {
   "hash": "b0997965c189e686",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-security/": {
   "hash": "71af3a8b0f4ec86f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-structure/": {
   "hash": "78a7cfe7fe5fcf14",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/prompt-templates/": {
   "hash": "c06c033562b5a66c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/qlora/": {
   "hash": "bbb335588cb02602",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/query-key-value/": {
   "hash": "d26529644f673e1b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-architecture/": {
   "hash": "8b37264fe8e1a569",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-evaluation/": {
   "hash": "00be49875a8379db",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-failure-modes/": {
   "hash": "f1a416a45798f314",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-hallucinations/": {
   "hash": "b9129c5fad7de967",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-pipeline/": {
   "hash": "eb2ee93e5a061e64",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-prompt/": {
   "hash": "22c8df2f26ce2595",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-security/": {
   "hash": "9557e8d41362e56c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-vs-fine-tuning/": {
   "hash": "b45ad9143455b5db",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag-vs-long-context/": {
   "hash": "01acc90d1d1cac2e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rag/": {
   "hash": "cdf77a37bcbb8356",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/rate-limits/": {
   "hash": "5ce852b2ec945f33",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/reasoning-prompts/": {
   "hash": "d52a5cfca9f93120",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/reranking/": {
   "hash": "1c4474eb40e309a1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/retries/": {
   "hash": "aaca074307002244",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/role-prompting/": {
   "hash": "75bbb86a385bbd23",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/schema-validation/": {
   "hash": "db4be7c3b9f963c4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/self-attention/": {
   "hash": "e71ad434aa44a954",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/semantic-similarity/": {
   "hash": "2d32ef5b779494be",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/speech-to-text/": {
   "hash": "e5dddfc3099afb4c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/streaming/": {
   "hash": "2d2ee53b7b4c44b4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/structured-generation/": {
   "hash": "989742238e66f6f7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/structured-output-vs-free-text/": {
   "hash": "d4d731cb0c987bbc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/structured-output/": {
   "hash": "e684dd36d73044f1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/supervised-fine-tuning/": {
   "hash": "791ec55b0ff38be8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/system-prompt/": {
   "hash": "4ffb5d00fe2ae307",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/task-decomposition/": {
   "hash": "f77335c7582e7929",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/temperature/": {
   "hash": "694a2ba92abc7043",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/text-embeddings/": {
   "hash": "c2ca86aed17417aa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/text-to-speech/": {
   "hash": "3a74aca28619a7b3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/token-cost/": {
   "hash": "a4d7b85b176c8e7b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/token-count/": {
   "hash": "10b4516be631d6ce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/token-optimization/": {
   "hash": "74c115de7312f8f6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tokenization/": {
   "hash": "a8510660bf5cdc65",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tokens/": {
   "hash": "ad850f5078f4d0db",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-calling-security/": {
   "hash": "ab84097aa2016e59",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-calling-vs-agent/": {
   "hash": "15d8b7a443a3a9ce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-calling-vs-api/": {
   "hash": "ceec1a618e30627c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-calling/": {
   "hash": "63f259b6329b727a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-result/": {
   "hash": "023665eae09c0c93",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-schema/": {
   "hash": "8e63fe2eaff8f429",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/tool-selection/": {
   "hash": "e84380eeab115c59",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/top-p/": {
   "hash": "55e35541afca6703",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/transformer-architecture/": {
   "hash": "9754d30382afd02c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/transformer-vs-lstm/": {
   "hash": "00d589ab5e3b9711",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/transformer-vs-rnn/": {
   "hash": "b2c4121103c6bd4e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/transformers/": {
   "hash": "1e8f0b1ce27a9b7e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/types-of-generative-ai/": {
   "hash": "002e76bf2f867517",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/user-prompt/": {
   "hash": "f2df9d56adfe32f3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-database-vs-document-database/": {
   "hash": "b95e5be6f18829f2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-database-vs-sql/": {
   "hash": "ef11a3422c731d3a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-database/": {
   "hash": "5dbc4a36efa052f9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-index/": {
   "hash": "41aa0266c5850c27",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-representations/": {
   "hash": "333472313be1cc54",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-retrieval/": {
   "hash": "fcd4ff83d7a3f651",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vector-search/": {
   "hash": "10c3b5065fdaf3ab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/video-generation/": {
   "hash": "5715640356b6c455",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/vision-language-models/": {
   "hash": "ae0693de661dadce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/what-is-generative-ai/": {
   "hash": "97b3bf8e0e6bd6cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/what-is-llm/": {
   "hash": "b5eba345ea924b2c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/generative-ai/zero-shot-prompting/": {
   "hash": "76f68db8ed9859b8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/": {
   "hash": "5756c65dd523bf5b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/absolute-url/": {
   "hash": "1462c6bed24e0841",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/accessible-tables/": {
   "hash": "e188a5698296db4c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/address/": {
   "hash": "3e4e4e110e606f96",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/anchor-tag/": {
   "hash": "a29b7fe4ade5f338",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/article-vs-section/": {
   "hash": "9937d36d2ecd4de9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/article/": {
   "hash": "153d736c9fb0ab27",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/aside/": {
   "hash": "2aed7c6608a13274",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/autocomplete/": {
   "hash": "5b73643c210a7c4a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/blockquote/": {
   "hash": "fd65d51d38dbec80",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/bold-text/": {
   "hash": "d7e2dc9508db807c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/button/": {
   "hash": "3e5298766e7ebc37",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/checkbox/": {
   "hash": "ef754409f96b3d4a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/code-tag/": {
   "hash": "2479d55d2984408c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/colspan/": {
   "hash": "384082e41e7de937",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/datalist/": {
   "hash": "ca881e1ac79ea97c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/date-input/": {
   "hash": "5720f955c03a98ec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/del/": {
   "hash": "eff064c4980a47e8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/description-list/": {
   "hash": "d5b67efd93d22f9d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/details/": {
   "hash": "c1e71a0b92011177",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/div-vs-section/": {
   "hash": "64099651f4e67f35",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/download-attribute/": {
   "hash": "4ac303f1f3a330eb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/email-input/": {
   "hash": "0a56e7d6adf72f48",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/email-links/": {
   "hash": "9b480cabd099527c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/emphasis/": {
   "hash": "8857ae5990691d10",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/external-links/": {
   "hash": "8fb7603706ce2bcb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/fieldset/": {
   "hash": "c7ad2b0dfa962f63",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/figcaption/": {
   "hash": "b733ac2c80e3b735",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/figure/": {
   "hash": "961f043f711fbdb2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/file-input/": {
   "hash": "88ad2d015d5614f2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/footer/": {
   "hash": "6c19b9173ced1cd5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/form-action/": {
   "hash": "60ce5875807ca446",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/form-method/": {
   "hash": "7a6744aeb82ce4dc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/form-tag/": {
   "hash": "c8f98a195eda6a09",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/form-validation/": {
   "hash": "ed71f54ee302046f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/forms/": {
   "hash": "0096c02b938d8b21",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/get-vs-post/": {
   "hash": "59a3aab93807b252",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/global-attributes/": {
   "hash": "5538bc9ed6d51f91",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/header-vs-head/": {
   "hash": "ee08ce98fec2e6c4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/header/": {
   "hash": "3e7f085afce06f48",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/headings/": {
   "hash": "fc4f74d61bda0e9b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/horizontal-rule/": {
   "hash": "f61f3d975d044faf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-attributes/": {
   "hash": "e03ce9fe67823f83",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-block-elements/": {
   "hash": "aed328ca91ef35ff",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-body/": {
   "hash": "3deada184d502d53",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-comments/": {
   "hash": "6fdcd3cdaec830f4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-doctype/": {
   "hash": "9309aa14a1a2ac34",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-document-structure/": {
   "hash": "9fd93f286bcabf80",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-elements/": {
   "hash": "632d6d3b37876602",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-head/": {
   "hash": "dad51b4224953aa7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-history/": {
   "hash": "92ffcf6bac082cec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-inline-elements/": {
   "hash": "fcd83d6ec51327e0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-lang-attribute/": {
   "hash": "9d07aac63cea31f3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-syntax/": {
   "hash": "7e109f50e0f0eeac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-tags/": {
   "hash": "2e02289003c4b94c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-vs-css/": {
   "hash": "397f89f16ca7f0f6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/html-vs-xhtml/": {
   "hash": "36eff494caab604d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/image-alt-attribute/": {
   "hash": "85ccdb784f416c76",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/image-width-height/": {
   "hash": "02801a7bb13c7c43",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/images/": {
   "hash": "50f999da4ce3283f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/img-tag/": {
   "hash": "a6d779ae2b4edf2f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/input-types/": {
   "hash": "4b98f12c829372c8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/input/": {
   "hash": "a4d255945d868c17",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/ins/": {
   "hash": "e37c3066dd0274f3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/internal-links/": {
   "hash": "082161a95eb0f8d0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/italic-text/": {
   "hash": "2171a3aeb963143e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/label/": {
   "hash": "ba9d4dedf4c7e0c5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/lazy-loading-images/": {
   "hash": "e9a940061a6a351d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/legend/": {
   "hash": "6661deaa367f648b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/line-break/": {
   "hash": "fc73e89633aadb49",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/link-target/": {
   "hash": "cb7c67250fb50a92",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/links/": {
   "hash": "580c25ddbc311b98",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/list-style-attributes/": {
   "hash": "f1b969b2fc54f198",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/lists/": {
   "hash": "f18ff3958691050b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/main/": {
   "hash": "9a3cfdf85144c161",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/mark/": {
   "hash": "98ae7112155218ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/min-max/": {
   "hash": "c7b3f9a8d09efa1c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/nav-best-practices/": {
   "hash": "79b88a9e6efa6aa0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/nav/": {
   "hash": "f8a86aa35ae8befd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/nested-list/": {
   "hash": "fde7647503d51b81",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/nofollow-links/": {
   "hash": "1dc3f61457d97f31",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/number-input/": {
   "hash": "3683c7ba664a46fa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/option/": {
   "hash": "6a375c6b409e6a16",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/ordered-list/": {
   "hash": "e3ea7b3a06eb2ac7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/output/": {
   "hash": "9fdc836f0658fe19",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/paragraphs/": {
   "hash": "93a9ba2b6f67b224",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/password-input/": {
   "hash": "565f5e358d391c4d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/pattern/": {
   "hash": "a90ed67c8bbb3615",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/picture-element/": {
   "hash": "e0483d726e4c3c75",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/placeholder/": {
   "hash": "4b0288e146ce62d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/pre/": {
   "hash": "5e722b527cf7ce47",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/quotes/": {
   "hash": "3ca44534030ab0f5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/radio-button/": {
   "hash": "faf0b0791578dbd1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/rel-attribute/": {
   "hash": "bae412a86cd2b030",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/relative-url/": {
   "hash": "168eef0aa75ab113",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/required/": {
   "hash": "f2bfdc8c0be81632",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/responsive-images/": {
   "hash": "8b0f5e550ed95dde",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/responsive-tables/": {
   "hash": "e5fd6e87d2b3eb1c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/rowspan/": {
   "hash": "bab8d22a20da4c14",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/section/": {
   "hash": "1449872b9b8fc4fd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/select/": {
   "hash": "f961dbf5786fd716",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/semantic-html/": {
   "hash": "a51639f75e678088",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/semantic-vs-non-semantic-html/": {
   "hash": "a45d4743b6c89a42",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/small/": {
   "hash": "bd326a5343cc198b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/srcset/": {
   "hash": "84788b92372659ec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/strong/": {
   "hash": "ac47d9109fcf3dae",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/sub/": {
   "hash": "469f069d7984546c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/sup/": {
   "hash": "889da3711e82d93c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/table-caption/": {
   "hash": "a6bf6fcc97eb5499",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/table-cell/": {
   "hash": "bd2827835c357809",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/table-header/": {
   "hash": "045fe053406ddd33",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/table-row/": {
   "hash": "7896f847e2c15026",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/table-tag/": {
   "hash": "51e744022f240ee5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/tables/": {
   "hash": "f35884e74348db6d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/tbody/": {
   "hash": "a7bae13824c11065",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/telephone-links/": {
   "hash": "afff14c148842d4d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/text-input/": {
   "hash": "673acdc3acf217c0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/textarea/": {
   "hash": "bc9f3301e3cf437a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/tfoot/": {
   "hash": "7233bcab996d3acb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/thead/": {
   "hash": "fd1ab9921d9f9861",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/time-input/": {
   "hash": "ed4f41e405ccbad9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/time/": {
   "hash": "ed9697f458641a9a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/underline-text/": {
   "hash": "18123849aca2f4ca",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/unordered-list/": {
   "hash": "065ad9fdec47f5af",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/html/what-is-html/": {
   "hash": "005a0c83783a7d4d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/": {
   "hash": "504c6ed32a9d8087",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/accuracy/": {
   "hash": "9c200aaa73cf8cb4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ada-boost/": {
   "hash": "3d6e965b2c85a2d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/agglomerative-clustering/": {
   "hash": "63bc0884860555db",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/bagging/": {
   "hash": "61f2e44b84159a87",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/bayesian-optimization/": {
   "hash": "5bdf81ef8de043cc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/bernoulli-naive-bayes/": {
   "hash": "3979365984c91e52",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/bias-variance-tradeoff/": {
   "hash": "b9c8c5e333773513",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/bias/": {
   "hash": "adf136be61074fde",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/bivariate-analysis/": {
   "hash": "30068e82da6ffae2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/boosting/": {
   "hash": "631cd1e77aff0fdd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/boxplot-analysis/": {
   "hash": "51a25110e885a83d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/calculus-for-machine-learning/": {
   "hash": "c433b1ecbe2d6ff3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/catboost/": {
   "hash": "adb39f4c5e53bf48",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/categorical-data/": {
   "hash": "2d7afc430a98c1b4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/categorical-features/": {
   "hash": "46fbd2362f02f412",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/chain-rule/": {
   "hash": "cbe5b398990f003c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/choosing-k-in-knn/": {
   "hash": "67c02e07e9bfba57",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/class-weights/": {
   "hash": "ab9c17f3f723ae82",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/classification-metrics/": {
   "hash": "a8ba21b613b5abc9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/clustering-evaluation/": {
   "hash": "9cc306d4575c85cb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/clustering/": {
   "hash": "848e5ad5e5ff5580",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/column-transformer/": {
   "hash": "581fb9f2dc42e4b0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/common-machine-learning-problems/": {
   "hash": "b119c4c67ee1885e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/conditional-probability/": {
   "hash": "6b134031a3bd862f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/confusion-matrix/": {
   "hash": "e78da3f5720bef4c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/correlation-analysis/": {
   "hash": "663a87cc0d46f5b2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/cross-validation-hyperparameter-tuning/": {
   "hash": "793b324452d8c8f3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/cross-validation/": {
   "hash": "87e01dabd94c951e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/data-cleaning/": {
   "hash": "d800ef2e8be50e6d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/data-drift/": {
   "hash": "59b7e5f6a7f6432b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/data-leakage/": {
   "hash": "3ea8ba9c1ff65c46",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/data-loading-python/": {
   "hash": "a282d3d12ec45592",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/data-preprocessing/": {
   "hash": "dd83766232fe2d47",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/data-versioning/": {
   "hash": "e124cc53fa2ab76f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/date-time-features/": {
   "hash": "1af219d76ac7452f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/dbscan-python/": {
   "hash": "99dde5cb0de7b466",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/dbscan/": {
   "hash": "5049e0803bded6c3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/decision-tree-classification/": {
   "hash": "2a6459d1284a0e9d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/decision-tree-overfitting/": {
   "hash": "64aa43cc6be4c75d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/decision-tree-pruning/": {
   "hash": "88ba444d041e81be",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/decision-tree-python/": {
   "hash": "6bda73ba46941a39",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/decision-tree-regression/": {
   "hash": "55df222beb89c259",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/decision-tree/": {
   "hash": "501f49bf2f42ab98",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/derivatives/": {
   "hash": "b5928e91ac41ff4e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/dimensionality-reduction-use-cases/": {
   "hash": "5b286e5e6af0bcdf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/dimensionality-reduction/": {
   "hash": "65c72bf0f9d85ee6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/docker-ml-model/": {
   "hash": "2663afbf34a3df9a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/duplicate-data/": {
   "hash": "83639958ed6783da",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/early-stopping/": {
   "hash": "442cd9345c35901c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/eda-for-machine-learning/": {
   "hash": "18813eb3be0e8cd4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/eda/": {
   "hash": "7b0e6a8425643369",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/eigenvalues/": {
   "hash": "2e8e76b0048f7ce4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/eigenvectors/": {
   "hash": "b71a63c3d1786f8f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/elastic-net/": {
   "hash": "206cf6fb6ed7b007",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/embedded-methods/": {
   "hash": "e1acf561c6fe6874",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ensemble-learning/": {
   "hash": "773da6924bdd7ca3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/entropy/": {
   "hash": "ca998995126cad0c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/expectation/": {
   "hash": "0ea594ed743c4e2f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/experiment-tracking/": {
   "hash": "c443ae3500687aed",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/explainable-ai/": {
   "hash": "aa61cf37ab7a2683",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/f1-score/": {
   "hash": "409903d812518a86",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/fastapi-ml-api/": {
   "hash": "71d45662fc6b2782",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-engineering-best-practices/": {
   "hash": "c1dc4288a3424a4e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-engineering-pipeline/": {
   "hash": "d387fc2c949d7fb7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-engineering/": {
   "hash": "4980d599be229e71",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-extraction/": {
   "hash": "43c07cab9b67bcfe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-importance/": {
   "hash": "890567d8e83605e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-scaling/": {
   "hash": "5d71abc6feac3ad4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-selection/": {
   "hash": "d8fd57988be868d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/feature-transformation/": {
   "hash": "aa809726d463d4de",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/filter-methods/": {
   "hash": "6e5c7838882af83a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/flask-ml-api/": {
   "hash": "daf74c19c2948f15",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/gaussian-naive-bayes/": {
   "hash": "deb5c06b6be60869",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/gini-impurity/": {
   "hash": "9c8c793df5e155d1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/global-vs-local-explanations/": {
   "hash": "957fea7295ef98d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/gradient-boosting/": {
   "hash": "f1a29f189d108ea0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/grid-search/": {
   "hash": "73248af006f5e347",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/hierarchical-clustering/": {
   "hash": "a234f51d4feafec9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/how-knn-works/": {
   "hash": "23568cded9de5d16",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/how-machine-learning-works/": {
   "hash": "5c6165de1e218d04",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/how-random-forest-works/": {
   "hash": "1abb17ec8a09edf9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/hyperparameter-tuning/": {
   "hash": "b97346e49b7b92df",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/hyperparameter-vs-parameter/": {
   "hash": "c55218c3e8107f5f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/imbalanced-classification-metrics/": {
   "hash": "53151a5a5af40396",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/imbalanced-data/": {
   "hash": "8cfffedd4a8123d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/information-gain/": {
   "hash": "784768925117d393",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/interaction-features/": {
   "hash": "3186deabb7355c7f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/joblib/": {
   "hash": "ca8a6e265685d576",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/k-fold-cross-validation/": {
   "hash": "65d356c651dbd697",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/k-means-elbow-method/": {
   "hash": "b922e78bcfbf67a6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/k-means-python/": {
   "hash": "3995483688075bbd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/k-means/": {
   "hash": "0e20d67171989ca9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/kernel-trick/": {
   "hash": "ca87cd8a77ce18e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/knn-advantages-disadvantages/": {
   "hash": "5d2d9cc44ee9af58",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/knn-classification/": {
   "hash": "847c31071bae7f9f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/knn-distance/": {
   "hash": "4f9ab0993d483237",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/knn-python/": {
   "hash": "b86fdc816013c77c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/knn-regression/": {
   "hash": "fea13358716616b0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/knn/": {
   "hash": "7a8ae77c1a394b4f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/l1-regularization/": {
   "hash": "0e8fa0ffef49eb62",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/l2-regularization/": {
   "hash": "1c9160a207ba68b4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/label-encoding/": {
   "hash": "3bf1ec3914dad1f2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/lightgbm/": {
   "hash": "a0d123549021ef66",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/lime/": {
   "hash": "3646aaba0d0cef14",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-algebra/": {
   "hash": "7984bea4bb5abcd1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-kernel/": {
   "hash": "257945fa52d8159f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression-assumptions/": {
   "hash": "10dc7845eb94131c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression-cost-function/": {
   "hash": "9d4d78d9000c6317",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression-example/": {
   "hash": "16edf3729461435d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression-gradient-descent/": {
   "hash": "21f5477d4d5931ad",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression-interview-questions/": {
   "hash": "c1836ad79e696995",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression-python/": {
   "hash": "08fd8bee9146cb8a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/linear-regression/": {
   "hash": "a4257ae82ca1a8c6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/log-loss/": {
   "hash": "9e0b2fe8eb222451",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/logistic-regression-cost-function/": {
   "hash": "6b1b5f8fcb3627d1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/logistic-regression-example/": {
   "hash": "5906209492b236dc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/logistic-regression-intuition/": {
   "hash": "f88aaaef086d3a42",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/logistic-regression-python/": {
   "hash": "c3f2114c4ac5628d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/logistic-regression-vs-linear-regression/": {
   "hash": "520b89aafb62358b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/logistic-regression/": {
   "hash": "ec500476e3f18999",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/machine-learning-vs-ai/": {
   "hash": "1d70012355effa55",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/machine-learning-vs-data-science/": {
   "hash": "ad49b3f5876498a3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/machine-learning-vs-deep-learning/": {
   "hash": "05e9f58d05afecc4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/matplotlib-for-machine-learning/": {
   "hash": "e33e2b90aed7d850",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/matrix-multiplication/": {
   "hash": "4382b8ab280d8df9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/mean-absolute-error/": {
   "hash": "7afe0ca0288c56ba",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/mean-squared-error/": {
   "hash": "6beedbf5bd105e16",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/mean/": {
   "hash": "d599cea9cfaa2a8f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/median/": {
   "hash": "ee2196c6c1127d15",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/missing-value-imputation/": {
   "hash": "b84ae4aa7f2c7e6e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/missing-values/": {
   "hash": "78b2076c1a73fcc9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-api/": {
   "hash": "86b16a97ff919ad6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-ci-cd/": {
   "hash": "1226ac1deb9e5352",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-inference/": {
   "hash": "5e576de6e49f9f30",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-model-deployment/": {
   "hash": "b81dc78f6d46319b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-monitoring/": {
   "hash": "398ee09d3139e2b2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-pipeline/": {
   "hash": "baed79678dca895d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-project-lifecycle/": {
   "hash": "72456e20a850be3a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-retraining/": {
   "hash": "fadfe81d0cadb046",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ml-workflow/": {
   "hash": "e6d3666e2ed8e481",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/mlops-lifecycle/": {
   "hash": "6d5bc31fa17e7226",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/mlops/": {
   "hash": "4b97e530abd3aa89",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/mode/": {
   "hash": "941026ac692a44eb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-drift/": {
   "hash": "d024438867ccb2e3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-evaluation/": {
   "hash": "78756b2147124b74",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-interpretability/": {
   "hash": "1cf2042f1ce23c74",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-registry/": {
   "hash": "bc58f5e708b5c56d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-selection/": {
   "hash": "9f4880ecb1466dad",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-training-pipeline/": {
   "hash": "f071c9eb7cce511b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/model-versioning/": {
   "hash": "30c3f5b14ec60ba2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/multinomial-naive-bayes/": {
   "hash": "cb0d096b27102d33",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/multiple-linear-regression/": {
   "hash": "8dd4cc580bdcccc9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/multivariate-analysis/": {
   "hash": "f505b2036701a861",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/naive-bayes-python/": {
   "hash": "ca302656582ed482",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/naive-bayes-text-classification/": {
   "hash": "eb1bb61e2ec98f6e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/naive-bayes/": {
   "hash": "ef3ccf375351910d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/normalization/": {
   "hash": "24c0e69a14b4656b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/numerical-features/": {
   "hash": "b445d55b0bc179c6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/numpy-arrays/": {
   "hash": "f3a977f9fedef153",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/numpy-for-machine-learning/": {
   "hash": "d2c2e5f52fec9806",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/one-hot-encoding/": {
   "hash": "4346e47017d7737e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/ordinal-encoding/": {
   "hash": "308eb36641700343",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/outlier-treatment/": {
   "hash": "6cf8e3949837acd6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/overfitting/": {
   "hash": "fbff7432c8a82d32",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/oversampling/": {
   "hash": "1a542add821d8762",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pandas-dataframe/": {
   "hash": "781c3353aae84e01",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pandas-for-machine-learning/": {
   "hash": "24a5483777406f76",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/partial-derivatives/": {
   "hash": "f10e63f41ad13ab4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pca-python/": {
   "hash": "f3eddde04eadabc5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pca-step-by-step/": {
   "hash": "37ecec3757185466",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pca-vs-feature-selection/": {
   "hash": "7a9a9b31c1b34d8f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pca/": {
   "hash": "7ecc774bfcca2a14",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/permutation-importance/": {
   "hash": "ecedbb5cf93e37da",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pickle-ml/": {
   "hash": "99ccf18a750756e2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/pipeline-data-leakage/": {
   "hash": "b813777ff3a3308c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/polynomial-features/": {
   "hash": "97a36ddddac6e75a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/precision-recall-curve/": {
   "hash": "7de24a03565e029b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/precision/": {
   "hash": "10fa50ffd019ab84",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/preprocessing-pipeline/": {
   "hash": "c3e54e2066f2bcc2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/probability-distributions/": {
   "hash": "aab9746909a424ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/python-for-machine-learning/": {
   "hash": "543d3041096c588b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/r2-score/": {
   "hash": "5bd3566eab2f48ac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest-classification/": {
   "hash": "550b5629c46f72d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest-feature-importance/": {
   "hash": "8c9124ccd900dc4b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest-python/": {
   "hash": "2ed95d8cb256dc28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest-regression/": {
   "hash": "c3b17ab2ac865830",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest-vs-boosting/": {
   "hash": "b9da61c99c603977",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest-vs-decision-tree/": {
   "hash": "b96cba6724755242",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-forest/": {
   "hash": "e2fea9629a6acf8b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-search/": {
   "hash": "d4f21cbfce7568ee",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/random-variables/": {
   "hash": "85f5c8d27dc25e17",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/rbf-kernel/": {
   "hash": "32308129a7686302",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/recall/": {
   "hash": "5e74df30ecda4cec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/regression-metrics/": {
   "hash": "d26c5d5b6c6dfa99",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/regularization/": {
   "hash": "1b7ceaf0545076ad",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/reinforcement-learning/": {
   "hash": "63e3dc604cdbc1ec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/rmse/": {
   "hash": "241360f4f9f5396e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/robust-scaling/": {
   "hash": "4758951245774c64",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/roc-auc/": {
   "hash": "f15fc4bd226fefe2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/save-ml-model/": {
   "hash": "cab900937d1fd14b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/scikit-learn-pipeline/": {
   "hash": "da8b475e55fb99d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/scikit-learn/": {
   "hash": "9dc8e6878ac91b28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/seaborn-for-machine-learning/": {
   "hash": "026db03b690c5513",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/self-supervised-learning/": {
   "hash": "167361ca162b1fd2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/semi-supervised-learning/": {
   "hash": "8361e10a677997dd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/shap/": {
   "hash": "96705598b03f91ee",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/sigmoid-function/": {
   "hash": "72e5c8ccfd4a13a1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/silhouette-score/": {
   "hash": "104a0f436191eb96",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/simple-linear-regression/": {
   "hash": "d7ae625483b5957f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/smote/": {
   "hash": "f6efedb323f11c94",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/stacking/": {
   "hash": "dc3f741348cca0d2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/standard-deviation/": {
   "hash": "35aeaf54b6d03a63",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/standardization/": {
   "hash": "e611fb4679257ae3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/statistics-for-machine-learning/": {
   "hash": "43dad5eaf6c21bb0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/stratified-k-fold/": {
   "hash": "c60aa3481f697de4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/streamlit-ml/": {
   "hash": "50ae50b9657fc9d7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/supervised-learning/": {
   "hash": "c4112f51b762faf1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/support-vectors/": {
   "hash": "312d8c3aa36f912a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/svm-advantages-disadvantages/": {
   "hash": "7dd1394fa284d4c5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/svm-classification/": {
   "hash": "0138c8262d515bb5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/svm-margin/": {
   "hash": "f475ab9d20c3ecca",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/svm-python/": {
   "hash": "e99842b59813ec41",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/svm/": {
   "hash": "384998ee22d4c507",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/text-features/": {
   "hash": "30e85619b2f12d80",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/train-test-split-python/": {
   "hash": "ef199089fabf64c0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/train-test-split/": {
   "hash": "301ff034da6d4678",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/tsne/": {
   "hash": "900483a600989419",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/types-of-machine-learning/": {
   "hash": "bc2dcfc8314881b5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/umap/": {
   "hash": "fbfb3a2fb4fe9b9e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/underfitting/": {
   "hash": "dd0eba78562286e6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/undersampling/": {
   "hash": "2c5a53a3661398cb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/univariate-analysis/": {
   "hash": "2c04b2db44fc7862",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/unsupervised-learning/": {
   "hash": "7dbcf90688bd9101",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/variance/": {
   "hash": "dc7083763d17c3fa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/vector-space/": {
   "hash": "66b59231a72e2bbc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/voting-classifier/": {
   "hash": "9ae37a28d61880ca",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/what-is-machine-learning/": {
   "hash": "2befdc2c951c4a0e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/wrapper-methods/": {
   "hash": "2143744f115858a3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/machine-learning/xgboost/": {
   "hash": "eb74100cc77b1d9b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/": {
   "hash": "d7b038d3ad11de01",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/access-and-refresh-tokens/": {
   "hash": "96b1d6a46ffb2b46",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/advanced-python-system-design/": {
   "hash": "9ba265b55f6d9436",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/async-python-network-requests/": {
   "hash": "2767817cd7a0bd9a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/authentication-and-authorization/": {
   "hash": "c78abbf01a283685",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/authentication-web-security/": {
   "hash": "e93ff51ff4a58fc6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/aws-ec2-deployment-planning/": {
   "hash": "52606620f274221a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/aws-iam-least-privilege/": {
   "hash": "b13c4329cb34800e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/aws-rds-for-postgresql/": {
   "hash": "6fe8d3dddc61cc7b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/aws-s3-objects-and-media/": {
   "hash": "fe4a9ebbcb4528b3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/black-isort-and-flake8/": {
   "hash": "2830979c51d3572e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/bootstrap-grid-and-utilities/": {
   "hash": "db70255379d53349",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/browser-events-and-forms/": {
   "hash": "58329865eb877c11",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/browser-security-headers/": {
   "hash": "72911c55f2d0beff",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/celery-jobs-and-redis/": {
   "hash": "944b445b1ce48ef6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/celery-queue-reliability/": {
   "hash": "053a7e7bfd0db64e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/certbot-and-https-renewal/": {
   "hash": "9e40e3d3066a3c18",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/claude-code-assistant-design/": {
   "hash": "8a41fc425aced48b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/clean-architecture-in-python/": {
   "hash": "e5fde8db40664727",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/client-and-server-validation/": {
   "hash": "2afc98326577149f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/cloudwatch-and-application-logs/": {
   "hash": "7f593fc1bd7896de",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/controlled-and-uncontrolled-forms/": {
   "hash": "aa86af22824ba43e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/csrf-protection-in-django/": {
   "hash": "d8825dbad51c44e7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-box-model/": {
   "hash": "65bcf2de87d57831",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-cascade-and-specificity/": {
   "hash": "dcbcd4f28311a594",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-grid-and-responsive-tracks/": {
   "hash": "ddbcdfaae071f42c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-variables-and-motion/": {
   "hash": "882df190299e95b6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/custom-django-admin/": {
   "hash": "ee68c5c16330d3a5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/custom-react-hooks/": {
   "hash": "e81cd6f1d7883291",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/database-backups-and-recovery/": {
   "hash": "377793eb20df85af",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/database-connection-pooling/": {
   "hash": "471c9903f151a3a0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/debugging-with-chrome-devtools/": {
   "hash": "f1c7bbb5c50b379d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-allauth-social-login/": {
   "hash": "67264d11d9a97d23",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-and-flask-ai-apis/": {
   "hash": "b1b91532d4abe35e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-caching-with-redis/": {
   "hash": "a92f7d99baceff98",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-channels-live-events/": {
   "hash": "bb299416e59d5973",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-channels-websockets/": {
   "hash": "484bc6c6801366a7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-cors-configuration/": {
   "hash": "868ed8f9e9a2eec8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-file-and-image-uploads/": {
   "hash": "82d2540dfc8d7180",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-forms-and-modelforms/": {
   "hash": "1878d027a85f9998",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-function-and-class-views/": {
   "hash": "aa5b9e123588cb12",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-login-and-logout/": {
   "hash": "cfcb033648e10ae5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-middleware-order/": {
   "hash": "9779cfa8db252f76",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-model-relationships/": {
   "hash": "ccda57476dc47d30",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-models-and-migrations/": {
   "hash": "02bf56d0ae2464b0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-models-views-templates/": {
   "hash": "17d18fdff9ba6285",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-mvt-architecture/": {
   "hash": "db96c19e0b3ebd23",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-pdf-question-answering/": {
   "hash": "8e17f1367bc139cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-projects-and-apps/": {
   "hash": "7a49ddd2d3c154cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-querysets-and-aggregation/": {
   "hash": "ce7bdde75cd5c3a4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-rest-framework/": {
   "hash": "cf4f66c9340bf44f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-security-defaults/": {
   "hash": "341701070bcf45bd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-sessions-and-cookies/": {
   "hash": "9f3368cbfe9000e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-signals-and-commit-hooks/": {
   "hash": "5441687c029bb52c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-static-files-and-whitenoise/": {
   "hash": "dcfe52f577bd4e4b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-template-inheritance/": {
   "hash": "1998f23dbff7ca7b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-template-tags-and-filters/": {
   "hash": "cebfd054b6b277a8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-testcase-and-client/": {
   "hash": "34012f594b671a45",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-url-routing/": {
   "hash": "2ca461f8f001e5f4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/dns-and-domain-routing/": {
   "hash": "bf471fbd9c6ac2ea",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/docker-aws-deployment/": {
   "hash": "4b5a1f940f0a2d4f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/docker-compose-networking/": {
   "hash": "f188b3b153ac1bce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/docker-images-and-containers/": {
   "hash": "bbcf6cd8a5af358b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/dom-selection-and-updates/": {
   "hash": "6dde8cf72f06e8f8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-apiclient-testing/": {
   "hash": "8322343aabd7f448",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-apiview-handlers/": {
   "hash": "339b07598d014752",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-exception-handling/": {
   "hash": "f9d99a2236a84037",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-filtering-and-search/": {
   "hash": "01f30156c88f14bb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-generic-views/": {
   "hash": "821c5252bdf8204b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-multipart-uploads/": {
   "hash": "f06c5142378e4539",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-object-permissions/": {
   "hash": "248a6bb399228465",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-openapi-and-swagger-ui/": {
   "hash": "8362d514d5a1799d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-pagination-strategies/": {
   "hash": "bcc344a0cfff512f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-serializers-and-validation/": {
   "hash": "a22aa7c50b48f4ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-sessions-tokens-and-jwt/": {
   "hash": "6e8beb64600c8285",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-throttling-and-rate-limits/": {
   "hash": "9cf4747817600d1a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-viewsets-and-routers/": {
   "hash": "2a675b4eea0c706b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/embedding-models-and-similarity/": {
   "hash": "d9051727506cd8a2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/environment-configuration/": {
   "hash": "9f0864cad1a344c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/environment-secrets-in-python/": {
   "hash": "bd45d396062433ac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/fastapi-request-models/": {
   "hash": "1ca9dca4c9d8222f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/fetch-get-and-post-requests/": {
   "hash": "68d19e8532cca59d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/fine-tuning-decisions/": {
   "hash": "cfdc278e77d2b079",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-application-basics/": {
   "hash": "3849814cfd8b2723",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-application-factories/": {
   "hash": "f59b962966d3646b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-blueprints/": {
   "hash": "4aa04ebeb43beedb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-crud-api-lifecycle/": {
   "hash": "baf07d2472b00a04",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-crud-microservices/": {
   "hash": "3f90dd2c979dd2a4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-dynamic-url-rules/": {
   "hash": "5e4d9a83949c0a76",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-error-handlers/": {
   "hash": "8271dbb7d2c784de",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-http-methods/": {
   "hash": "49077f4adce42d68",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-jinja2-templates/": {
   "hash": "9ac68e533c22ec0f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-json-requests-and-responses/": {
   "hash": "71988f983ecfb733",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-jwt-extended/": {
   "hash": "f45aecca432258cf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-limiter-rate-policies/": {
   "hash": "e223296bfee218bf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-login-sessions/": {
   "hash": "cc5e4ffccf5187e4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-migrate-and-alembic/": {
   "hash": "3053b856e4cc97a7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-pymongo-integration/": {
   "hash": "1f7a6ca134edea07",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-restful-resources/": {
   "hash": "4a21a20b4c29b525",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-service-communication/": {
   "hash": "55994b17fe0c2ed9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-sqlalchemy-models/": {
   "hash": "759e525716b605ee",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-testing-with-pytest/": {
   "hash": "1a43ff9bb17f70ab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flask-with-gunicorn-and-nginx/": {
   "hash": "37ac53088a0fa763",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/flexbox-alignment/": {
   "hash": "21e25146e18dc48e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/generative-ai-rag-python/": {
   "hash": "8578dfbf4eeb478c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/generators-and-context-managers/": {
   "hash": "52bdb05c91a35d7b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/git-commits-and-branches/": {
   "hash": "a0772162c56a461c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/github-actions-ci-and-cd/": {
   "hash": "b867780ed67df9d9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/github-pull-requests/": {
   "hash": "de6346aa9a7882e4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/google-and-github-sign-in/": {
   "hash": "ef0d17d46163c322",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/graphql-with-strawberry/": {
   "hash": "f20d0ad10f4cd5e3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/gunicorn-wsgi-workers/": {
   "hash": "dd51a36589318207",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/html-css-javascript/": {
   "hash": "b001c19264b78524",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/html-document-structure/": {
   "hash": "a3a34758d9587d17",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/html-links-tables-and-forms/": {
   "hash": "866aba40d43506e3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/http-dns-and-browser-requests/": {
   "hash": "5d1eeed23960943a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/https-and-tls-certificates/": {
   "hash": "2f100c83e750ccfb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/inheritance-and-polymorphism/": {
   "hash": "c1c131ad67db1099",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/installing-drf-and-authentication/": {
   "hash": "cc1f2dde068e8137",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/javascript-arrays-and-objects/": {
   "hash": "3d9308a5cf412adb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/javascript-bindings-and-arrows/": {
   "hash": "98b212fc94a167ea",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/jwt-claims-and-signatures/": {
   "hash": "38569be742858fce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/lambda-map-filter-and-reduce/": {
   "hash": "f5474d93249ab768",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/langchain-chains-and-tools/": {
   "hash": "cbc546170e4c7ebe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/langgraph-agent-workflows/": {
   "hash": "ded8cc1c68aee234",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/linux-files-and-permissions/": {
   "hash": "0cc571e460d650a6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/llamaindex-document-retrieval/": {
   "hash": "0a26500ce5de1d9e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/llm-function-calling/": {
   "hash": "3a095031f6a51d6c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/llms-and-generative-ai/": {
   "hash": "36fc5a17a68f77b8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/loading-and-error-boundaries/": {
   "hash": "70de04a81a2cc2cc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/locust-load-testing/": {
   "hash": "048b8343d23e07c2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/login-rate-limiting/": {
   "hash": "72e05927a26b8501",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/managed-python-deployment/": {
   "hash": "0598241f51d8cf8e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/marshmallow-validation-in-flask/": {
   "hash": "b568f856c6380e06",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/material-ui-and-ant-design/": {
   "hash": "17deda0766b44ab5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/mobile-first-media-queries/": {
   "hash": "4d006aebf29d47b6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/mongodb-aggregation-pipelines/": {
   "hash": "f2948943dd4724fb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/mongodb-crud-operations/": {
   "hash": "9e432cac33cd1b44",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/mongodb-documents-and-bson/": {
   "hash": "e64c54e9674e4b19",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/mongodb-index-performance/": {
   "hash": "8ed8f5b57ea93719",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/monoliths-and-microservices/": {
   "hash": "60d9f139ec951daf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/nginx-api-gateway-patterns/": {
   "hash": "51d13e1e28c7fd35",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/nginx-reverse-proxy/": {
   "hash": "8d524fceaf28d32b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/normalization-and-er-diagrams/": {
   "hash": "0dd02387863bbf37",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/npm-and-vite-basics/": {
   "hash": "3a1811b5c425f4bd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/oauth-authorization-flows/": {
   "hash": "f273936d5258d320",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/owasp-top-10-web-risk-review/": {
   "hash": "8a9d63b4ad84ef64",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/password-hashing-in-django/": {
   "hash": "3d7485fd68db0f7c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/postgresql-and-pgadmin-setup/": {
   "hash": "7d74b72d7d80e03d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/postgresql-indexes-and-query-plans/": {
   "hash": "df3bd06740d4c284",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/postgresql-mongodb/": {
   "hash": "0329df86a969853c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/postgresql-uuid-jsonb-and-arrays/": {
   "hash": "d6d11778ea017be3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/production-ai-deployment/": {
   "hash": "d80c74c12640b710",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/promises-and-async-javascript/": {
   "hash": "2eb7eeddda15eda8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/prompt-design-and-examples/": {
   "hash": "a6116839e4478d0e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/protected-routes-in-react/": {
   "hash": "7776558882403097",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/pydantic-validation-and-settings/": {
   "hash": "a4cf2322d565325e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-classes-and-objects/": {
   "hash": "6edbc203f09ec63f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-collections-and-lookups/": {
   "hash": "ca46986aacc2dfbb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-concurrency-models/": {
   "hash": "da3f8c280ef29571",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-core-and-oop/": {
   "hash": "31feaa80e3cf609a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-decorators-and-properties/": {
   "hash": "05dfe41dba544dd1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-dependency-audits/": {
   "hash": "a21a136612b4ba8a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-design-patterns/": {
   "hash": "4391b057b1224259",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-dunder-methods/": {
   "hash": "bae886a2c9256286",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-exceptions-and-cleanup/": {
   "hash": "cedf238bac0c70e1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-for-and-while-loops/": {
   "hash": "172c02c22e16c74b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-function-arguments/": {
   "hash": "4facdbdca1129822",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-if-elif-and-else/": {
   "hash": "8b425f6068c357e6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-modules-packages-and-pip/": {
   "hash": "a3c808aa77b37796",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-mongodb-drivers/": {
   "hash": "0231dcca2e45f8e8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-operators-and-precedence/": {
   "hash": "b7a4e869d03e9b73",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-profiling-with-cprofile/": {
   "hash": "29d833f3e3a831ed",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-regular-expressions/": {
   "hash": "973e7c025c9f37c8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-scope-and-closures/": {
   "hash": "f173118d9b0a7bdb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-sdks-for-llm-apis/": {
   "hash": "a694a0e67d19ec50",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-setup-and-running-scripts/": {
   "hash": "80a70c2660cfac96",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-strings-and-slicing/": {
   "hash": "3ec765e62ac66a07",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-summarization-endpoints/": {
   "hash": "9efc6a037fcc938f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-text-csv-and-json-files/": {
   "hash": "594fb28e1efb27d1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-type-hints-and-mypy/": {
   "hash": "5643236866f08ff1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-variables-and-data-types/": {
   "hash": "906cc985425053ba",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/python-venv-and-pip-freeze/": {
   "hash": "3c04a298a53fae8e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/rag-pipeline-in-python/": {
   "hash": "c8bf22307416d7c3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-conditional-rendering/": {
   "hash": "85e575688508993a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-context-api/": {
   "hash": "901dcfa0442becfb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-deployment-and-deep-links/": {
   "hash": "26f1c347ddd849d7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-effects-refs-and-memo-hooks/": {
   "hash": "a069ea1f5d485dd3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-event-handlers/": {
   "hash": "32238966096a4190",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-fetch-and-axios/": {
   "hash": "daf84769bd5f7ba0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-functions-and-classes/": {
   "hash": "5e8348dee1a106b0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-hooks-routing/": {
   "hash": "cc1dfb4b197072c6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-jsx-and-the-virtual-dom/": {
   "hash": "e6d47da71d186a29",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-lists-and-stable-keys/": {
   "hash": "dfc193c76af14b9f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-on-s3-and-cloudfront/": {
   "hash": "a353fd3b530284a2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-project-setup-with-vite/": {
   "hash": "fefa9004f861fcd2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-props-and-prop-validation/": {
   "hash": "4807cb51c85f618e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-router-v6-navigation/": {
   "hash": "c70c985d7f71fa28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-streaming-chat-ui/": {
   "hash": "aace702d2ecac49a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-usestate-and-setstate/": {
   "hash": "fae2749ca3dbe6d8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/redis-and-memcached-caching/": {
   "hash": "af0b8c2252566cfb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/redux-toolkit-state-flow/": {
   "hash": "91a5790636e9d621",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/relational-databases-and-acid/": {
   "hash": "4534f7621c1bfaa3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/relational-schema-design/": {
   "hash": "c783a71ab240d4e4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/responsible-ai-evaluation/": {
   "hash": "460588d42755ee68",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/rest-api-versioning/": {
   "hash": "b8f952b75df3088a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/rest-methods-and-status-codes/": {
   "hash": "29e1a3edfbcae44b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/role-based-access-control/": {
   "hash": "e4c6a66c7b5c3d0d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/same-origin-policy-and-cors/": {
   "hash": "477f9e69946b2426",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/scalability-availability-and-cap/": {
   "hash": "fe54a39dfefce1ab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/secure-upload-handling/": {
   "hash": "f92a13a1d9ab191b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/semantic-html-landmarks/": {
   "hash": "40d0bf1c211c4bad",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/session-cookies-and-logout/": {
   "hash": "b275aa558c9ee567",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/solid-principles-in-python/": {
   "hash": "2dd86213ebdb5888",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-aggregate-functions/": {
   "hash": "8371f999db0f31a4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-data-definition-language/": {
   "hash": "59d4862e86af9f3a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-filtering-and-pagination/": {
   "hash": "82d067b06551b2d1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-insert-read-update-delete/": {
   "hash": "17dbfb4ef4c0334c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-joins-explained/": {
   "hash": "8c70978fa1184afa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-parameters-and-safe-queries/": {
   "hash": "496a0e67a2b65bad",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/sql-window-functions/": {
   "hash": "8d9a3dcdb9b05711",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/ssh-keys-and-remote-access/": {
   "hash": "e28912857dbe6ec8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/streaming-ai-responses/": {
   "hash": "83b12ce1d05aeb74",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/structured-logging-and-elk/": {
   "hash": "895b7617c74930df",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/subqueries-and-sql-ctes/": {
   "hash": "f3630859ffc0dfd5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/tailwind-css-in-react/": {
   "hash": "52eb56f70d966c38",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/test-driven-python-with-pytest/": {
   "hash": "4175bc3c66b05cc5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/token-costs-and-quotas/": {
   "hash": "57250bc3fa6dbfb1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/transactions-and-isolation-levels/": {
   "hash": "f37613db6025efa8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/validation-and-sanitization/": {
   "hash": "8f8ddcb15399808c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/vector-database-selection/": {
   "hash": "d52398aba8de45e7",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/views-procedures-and-triggers/": {
   "hash": "f58783a1ab35c289",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/writable-nested-serializers/": {
   "hash": "3e5a66f2a2dcf396",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/xss-prevention-and-output-encoding/": {
   "hash": "4f49835cc78fb41d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/": {
   "hash": "8cd566964d2aa479",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/comprehensions-lambda-and-higher-order-functions/": {
   "hash": "17bc242905a3726c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/control-flow-in-python/": {
   "hash": "8e50e3aeebaacffe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/data-type-methods-in-python/": {
   "hash": "d76d9e1b57aee989",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/dict-in-python/": {
   "hash": "4f313ab3262379fa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/exception-handling-in-python/": {
   "hash": "6f6ab014750f338c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/file-handling-in-python/": {
   "hash": "a1dceb0be210121c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/functions-in-python/": {
   "hash": "15fefa78715eb5ab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/history-of-python/": {
   "hash": "6727c1b169891c6e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/if-else-in-python/": {
   "hash": "5e2b3793c56d68da",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/indexing-and-slicing/": {
   "hash": "52a4304d54c4333b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/introduction-to-python/": {
   "hash": "3f120615e5c95aa0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/list-in-python/": {
   "hash": "05084405188a705e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/loops-in-python/": {
   "hash": "525e3c39a6efe678",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/modules-packages-and-libraries/": {
   "hash": "b26206944bfc2964",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/oops-in-python/": {
   "hash": "3953e9b6289faa79",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/operators-in-python/": {
   "hash": "86fd6c394efb8317",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/regex-in-python/": {
   "hash": "2562e50cb0149acb",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/set-in-python/": {
   "hash": "0f48559b7ff04c88",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/transfer-statements-in-python/": {
   "hash": "28386b449dae87d6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/tuple-in-python/": {
   "hash": "706323ceea7fc5da",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/type-casting-and-conversion/": {
   "hash": "83a2100d5cc673e2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/python/variables-and-data-types/": {
   "hash": "370e9e3c37b1806f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/": {
   "hash": "dfd0c35eebe0cef9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/aliases/": {
   "hash": "9bd178aa59e22a58",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/alter-table/": {
   "hash": "eaaeb1dddcb472d1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/and-or/": {
   "hash": "c0b9d568076905ab",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/between/": {
   "hash": "bd61d51ed0187ee3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/case/": {
   "hash": "36a8495610c736c5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/create-database/": {
   "hash": "a8515f34f40ffce0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/create-table/": {
   "hash": "ff275b3cc477bb35",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/cross-join/": {
   "hash": "94821712be52a999",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/delete/": {
   "hash": "d5e292a51be62d0a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/drop-table/": {
   "hash": "7da8e77ed6e39521",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/full-outer-join/": {
   "hash": "232736e935609934",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/in/": {
   "hash": "37102d4955d06536",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/inner-join-vs-left-join/": {
   "hash": "d6b1181a506f8676",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/inner-join/": {
   "hash": "ad053f1749cc526b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/insert/": {
   "hash": "ebdc05a8219dc8d3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/is-null/": {
   "hash": "60a85427b3aee8c3",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/joins/": {
   "hash": "72eb44728d5431a0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/left-join-vs-right-join/": {
   "hash": "cf0482626ccbb38f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/left-join/": {
   "hash": "a7c23c2d8a65071b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/like/": {
   "hash": "e83fec8e5b102373",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/limit/": {
   "hash": "08dd96acecba5cac",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/multiple-table-joins/": {
   "hash": "aac96309801af96b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/not/": {
   "hash": "2aea950432fc7770",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/order-by/": {
   "hash": "23c51c2ed55081e8",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/right-join/": {
   "hash": "e6725a4438371046",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/select-distinct/": {
   "hash": "84bd1b79ffa94301",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/select/": {
   "hash": "0b176d0848fd59c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/self-join/": {
   "hash": "5259d19fd6e0e4f6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/sql-comments/": {
   "hash": "6b53089318940c5b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/sql-data-types/": {
   "hash": "9fd27d21b4cb3165",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/sql-databases/": {
   "hash": "e24364cd64365b8a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/sql-syntax/": {
   "hash": "eadee54f590191f5",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/sql-vs-nosql/": {
   "hash": "2a0288df2131efc6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/truncate-table/": {
   "hash": "106eb61d51d32c70",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/update/": {
   "hash": "fddda81adc3d7869",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/what-is-sql/": {
   "hash": "3cd5ac21a8b53383",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/sql/where/": {
   "hash": "516eeb94b930a982",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/": {
   "hash": "5a100561d156fa3b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/acid-and-base/": {
   "hash": "a2a33347bc8b7155",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/agent-memory-and-multi-agent/": {
   "hash": "c7280b3eb1e8dcec",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/ai-agents-and-tools/": {
   "hash": "cbd44e146bd25949",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/ai-cost-and-latency/": {
   "hash": "961bded75ba36cce",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/ai-evaluation-and-monitoring/": {
   "hash": "599c57371356e292",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/ai-gateway-and-model-routing/": {
   "hash": "558a61cc1e01d5e4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/api-gateway/": {
   "hash": "2713c025010b8950",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/availability-and-scalability/": {
   "hash": "45ecf509da3efa99",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/caching-and-queues-for-ai/": {
   "hash": "55060ab213c84afd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/caching/": {
   "hash": "9e324677faa0e1c9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/cap-theorem/": {
   "hash": "a977879f49e11e81",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/capstone-ride-hailing-platform/": {
   "hash": "7a06c0a15d3f9e69",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/cdn/": {
   "hash": "ade85ad49a81ae13",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/circuit-breaker/": {
   "hash": "911dc0e8dabc749d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/clustering/": {
   "hash": "539ab51dd2f2b7aa",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/cqrs/": {
   "hash": "eda47e64a1a15490",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/database-federation/": {
   "hash": "1c28bb5c332f259d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/database-replication/": {
   "hash": "e817fde8e8da72ad",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/databases-and-dbms/": {
   "hash": "3d16822a1b737506",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-ai-customer-support/": {
   "hash": "efd6e5b1e5c94d3d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-chat-app/": {
   "hash": "a6606a9b5f813d83",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-chatgpt-style-assistant/": {
   "hash": "6701080fc8577317",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-ride-hailing/": {
   "hash": "a64772983d67fc35",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-social-feed/": {
   "hash": "7470fdf99df35481",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-url-shortener/": {
   "hash": "3b9be69ad8a5998a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/design-video-streaming/": {
   "hash": "c5369a968c3f329d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/disaster-recovery/": {
   "hash": "bb9343057cc9d9b9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/distributed-transactions/": {
   "hash": "acb140a03e8d16e9",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/dns/": {
   "hash": "0901710b61a05902",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/embeddings/": {
   "hash": "9e613cd0c02d1fd1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/enterprise-service-bus/": {
   "hash": "f929693a2273bda0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/event-driven-architecture/": {
   "hash": "f037943b204fd0f6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/event-sourcing/": {
   "hash": "3aff556a377891d4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/geohashing-and-quadtrees/": {
   "hash": "6c3579cbf568554e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/guardrails-and-ai-security/": {
   "hash": "da6a235a518a952f",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/idempotency/": {
   "hash": "d921b49f3d9cee14",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/indexes-and-normalization/": {
   "hash": "3d18934acec60c0e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/interview-framework/": {
   "hash": "6e70086db76530fd",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/ip-addressing/": {
   "hash": "6e10caa0f6747f39",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-ai-support-assistant/": {
   "hash": "08b8cc463fc84236",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-consistent-hashing/": {
   "hash": "905d97fa1b9b1624",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-document-qa-with-mcp/": {
   "hash": "8c27afd8fe695b47",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-kafka-websocket-notifications/": {
   "hash": "a4a023f7a46c5b78",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-load-balancer-and-redis-cache/": {
   "hash": "169c4a0aeeaca099",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-mock-interviews/": {
   "hash": "5dd4409536c75d92",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-monolith-to-services/": {
   "hash": "8b48909e0ac7bd84",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-oauth-and-mtls/": {
   "hash": "e400b5ff74bb8f85",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-postgresql-vs-mongodb/": {
   "hash": "d55e8b3467f947e6",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-rate-limiter-circuit-breaker/": {
   "hash": "1922f6b764977bda",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-streaming-ai-assistant/": {
   "hash": "7b3e0372aec4f246",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/lab-trace-a-web-request/": {
   "hash": "45fe55cedbce9a06",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/load-balancing/": {
   "hash": "50a99cb275adde28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/long-polling-websockets-sse/": {
   "hash": "ee93ad09c4ca3d35",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/message-brokers/": {
   "hash": "ddec3d38e9125402",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/message-queues/": {
   "hash": "6f363370211d2d7c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/model-apis/": {
   "hash": "6094aa8642823954",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/model-context-protocol/": {
   "hash": "bb58c107c1b06db1",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/monoliths-and-microservices/": {
   "hash": "071eb31313e51aaf",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/n-tier-architecture/": {
   "hash": "afa88ff6ad3953bc",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/nosql-databases/": {
   "hash": "db87609a44494b57",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/oauth2-and-openid-connect/": {
   "hash": "cd04fde13ae14cf0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/osi-model/": {
   "hash": "546ab1d95ed23b19",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/pacelc-theorem/": {
   "hash": "7960b482ee31dc4e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/prompt-engineering/": {
   "hash": "3bdab1a83e106ab0",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/proxies/": {
   "hash": "225869eb3cb7c639",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/publish-subscribe/": {
   "hash": "547fb1542f443c40",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/rate-limiting/": {
   "hash": "c434e4d1806d7a28",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/rest-graphql-grpc/": {
   "hash": "2b5fe6083451ef4a",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/retrieval-augmented-generation/": {
   "hash": "66bbca75451b372b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/retrieval-reranking-hybrid-search/": {
   "hash": "ed717671cc5fada2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/service-discovery/": {
   "hash": "43a710d4466c0432",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/service-to-service-security/": {
   "hash": "041009532f19d8ea",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/sharding-and-consistent-hashing/": {
   "hash": "ebc8accff610e79e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/single-sign-on/": {
   "hash": "1c35f2ed98e5f9f2",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/sla-slo-sli/": {
   "hash": "7d3f2e5fccc5b156",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/sql-databases/": {
   "hash": "b07355aaa1bc81b4",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/sql-vs-nosql/": {
   "hash": "2a44f2239103eb18",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/ssl-tls-mtls/": {
   "hash": "bcef22963fb65774",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/storage/": {
   "hash": "9248341679371386",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/tcp-and-udp/": {
   "hash": "eae806d4040f2b0d",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/tokens-and-context-windows/": {
   "hash": "0b43c8082c9d0d8e",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/transactions/": {
   "hash": "c70bc51c93384f32",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/vector-databases/": {
   "hash": "fe8821e3ec9ca3fe",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/vms-and-containers/": {
   "hash": "9d2228b05649db1c",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/what-is-an-llm/": {
   "hash": "e5347bd8a13b56ef",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/notes/system-design/what-is-system-design/": {
   "hash": "c0ab362cdec5a64b",
-  "date": "2026-12-16"
+  "date": "2026-12-15"
  },
  "/policies": {
   "hash": "0b03904cf7b17add",
