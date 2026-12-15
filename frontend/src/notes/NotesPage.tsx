@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageFrame, SearchIcon } from '../content-pages/shared'
 import { useSeo } from '../seo/useSeo'
@@ -14,6 +14,19 @@ import './notes.css'
 
 const NO_HEADINGS: ArticleHeading[] = []
 const pad = (value: number) => String(value).padStart(2, '0')
+// Hand-made covers that replace the generated illustration for a note (keyed by subject/topic).
+const NOTE_COVERS: Record<string, string> = {
+  'python/introduction-to-python': '/notes-images/python/introduction-to-python-cover.webp',
+  'python/history-of-python': '/notes-images/python/history-of-python-cover.webp',
+  'python/variables-and-data-types': '/notes-images/python/variables-and-data-types-cover.webp',
+  'python/indexing-and-slicing': '/notes-images/python/indexing-and-slicing-cover.webp',
+  'python/type-casting-and-conversion': '/notes-images/python/type-casting-and-conversion-cover.webp',
+  'python/operators-in-python': '/notes-images/python/operators-in-python-cover.webp',
+  'python/control-flow-in-python': '/notes-images/python/control-flow-in-python-cover.webp',
+  'python/loops-in-python': '/notes-images/python/loops-in-python-cover.webp',
+  'python/if-else-in-python': '/notes-images/python/if-else-in-python-cover.webp',
+  'python/transfer-statements-in-python': '/notes-images/python/transfer-statements-in-python-cover.webp',
+}
 const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`
 const percentOf = (done: number, total: number) => total ? Math.round(done / total * 100) : 0
@@ -33,7 +46,6 @@ const LinkIcon = () => icon(<path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-
 const MenuIcon = () => icon(<path d="M4 6h16M4 12h16M4 18h10" />)
 const CloseIcon = () => icon(<path d="M6 6l12 12M18 6 6 18" />)
 const UpIcon = () => icon(<path d="m6 15 6-6 6 6" />, 14)
-const ChevronIcon = () => icon(<path d="m9 6 6 6-6 6" />, 14)
 const CheckIcon = ({ size = 14 }: { size?: number }) => icon(<path d="m5 12 5 5 9-10" />, size)
 const CircleCheckIcon = () => icon(<><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>, 18)
 const DocIcon = () => icon(<><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>, 15)
@@ -41,7 +53,126 @@ const BookIcon = () => icon(<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4
 const GridIcon = () => icon(<><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>, 15)
 const ListIcon = () => icon(<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />, 15)
 const PlayIcon = () => <svg className="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
-const PanelIcon = () => icon(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></>, 16)
+
+/* Lucide icon paths (lucide.dev, ISC licence), inlined so the notes add no dependency. */
+const lu = (path: ReactNode, size = 16) => <svg className="ico" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{path}</svg>
+const ArrowLeft = () => lu(<><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></>)
+const LuSearch = () => lu(<><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>)
+const Funnel = () => lu(<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" />)
+const ChevronRight = () => lu(<path d="m9 18 6-6-6-6" />, 16)
+const FileText = () => lu(<><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></>)
+const GripVertical = () => lu(<><circle cx="9" cy="12" r="1" /><circle cx="9" cy="5" r="1" /><circle cx="9" cy="19" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="15" cy="5" r="1" /><circle cx="15" cy="19" r="1" /></>, 14)
+const PanelLeftClose = () => lu(<><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></>, 16)
+const PanelLeftOpen = () => lu(<><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></>, 16)
+const LuCircleCheck = () => lu(<><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></>)
+const LuX = ({ size = 16 }: { size?: number }) => lu(<><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>, size)
+
+/* ---------- Resizable sidebar ---------- */
+
+const SW_DEFAULT = 320
+const SW_MIN = 220
+const SW_MAX = 520
+const SW_KEY = 'ch-notes-sidebar-width'
+const SW_STEP = 16
+// The article keeps at least ~520px, so the sidebar can never push the page into horizontal scrolling.
+const clampWidth = (value: number) => {
+  const room = typeof innerWidth === 'number' ? innerWidth - 520 : SW_MAX
+  return Math.round(Math.min(Math.max(value, SW_MIN), Math.max(SW_MIN, Math.min(SW_MAX, room))))
+}
+
+/** Width, collapsed state and drag handling for the chapter sidebar. Both are remembered in this browser. */
+function useSidebar() {
+  const shell = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; start: number; now: number } | null>(null)
+  const [width, setWidth] = useState(SW_DEFAULT)
+  const [collapsed, setCollapsed] = useState(false)
+  const [navShown, setNavShown] = useState(true)
+  const [dragging, setDragging] = useState(false)
+
+  // Read after mount (before paint) so the prerendered page and the first client render agree.
+  useLayoutEffect(() => {
+    const saved = Number(stored(SW_KEY))
+    if (saved) setWidth(clampWidth(saved))
+    if (stored('ch-notes-sidebar') === 'collapsed') { setCollapsed(true); setNavShown(false) }
+  }, [])
+
+  // The contents leave the page once the 200ms collapse has finished.
+  useEffect(() => {
+    if (!collapsed) { setNavShown(true); return }
+    const timer = window.setTimeout(() => setNavShown(false), 220)
+    return () => window.clearTimeout(timer)
+  }, [collapsed])
+
+  useEffect(() => {
+    const onResize = () => setWidth(value => clampWidth(value))
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const commit = useCallback((value: number) => {
+    const next = clampWidth(value)
+    setWidth(next)
+    store(SW_KEY, String(next))
+    shell.current?.style.setProperty('--nt-sw', next + 'px')
+  }, [])
+
+  const finish = () => {
+    if (!drag.current) return
+    const { now } = drag.current
+    drag.current = null
+    setDragging(false)
+    commit(now)
+  }
+
+  return {
+    shell, width, collapsed, navShown, dragging,
+    toggle: () => setCollapsed(value => { store('ch-notes-sidebar', value ? 'open' : 'collapsed'); return !value }),
+    resizer: {
+      onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+        if (event.button !== 0) return
+        event.preventDefault()
+        event.currentTarget.setPointerCapture(event.pointerId)
+        drag.current = { x: event.clientX, start: width, now: width }
+        setDragging(true)
+      },
+      onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+        const state = drag.current
+        if (!state) return
+        state.now = clampWidth(state.start + event.clientX - state.x)
+        shell.current?.style.setProperty('--nt-sw', state.now + 'px')
+      },
+      onPointerUp: finish,
+      onPointerCancel: finish,
+      onLostPointerCapture: finish,
+      onDoubleClick: () => commit(SW_DEFAULT),
+      onKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+        const step = event.shiftKey ? SW_STEP * 3 : SW_STEP
+        const next = event.key === 'ArrowRight' ? width + step : event.key === 'ArrowLeft' ? width - step
+          : event.key === 'Home' ? SW_MIN : event.key === 'End' ? SW_MAX : event.key === 'Enter' ? SW_DEFAULT : 0
+        if (!next) return
+        event.preventDefault()
+        commit(next)
+      },
+    },
+  }
+}
+
+type Sidebar = ReturnType<typeof useSidebar>
+
+/** The sticky sidebar column: contents, the drag divider with its grip, and the collapse button on its right edge. */
+function SidebarFrame({ sidebar, label, children }: { sidebar: Sidebar; label: string; children: ReactNode }) {
+  const { collapsed, width } = sidebar
+  return <div className="nt-side-wrap">
+    <div className="nt-side-stick">
+      <aside className="nt-side" aria-label={label} inert={collapsed}>{children}</aside>
+      <div className="nt-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-controls="nt-sidebar-width"
+        aria-valuemin={SW_MIN} aria-valuemax={SW_MAX} aria-valuenow={width} tabIndex={collapsed ? -1 : 0} {...sidebar.resizer}><span className="nt-grip"><GripVertical /></span></div>
+      <button type="button" className="nt-side-toggle" aria-expanded={!collapsed} aria-label={collapsed ? 'Show chapters' : 'Hide chapters'} title={collapsed ? 'Show chapters' : 'Hide chapters'} onClick={sidebar.toggle}>
+        {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+      </button>
+    </div>
+  </div>
+}
 
 /* ---------- Search ---------- */
 
@@ -141,57 +272,113 @@ function TopicSearch({ entries, label, placeholder }: { entries: SearchEntry[]; 
 const Bar = ({ value, label }: { value: number; label?: string }) =>
   <span className="nt-bar" role={label ? 'progressbar' : undefined} aria-label={label} aria-valuenow={label ? value : undefined} aria-valuemin={label ? 0 : undefined} aria-valuemax={label ? 100 : undefined}><i style={{ width: `${value}%` }} /></span>
 
-/** The notebook's chapters as an accordion, with this browser's progress and a topic search. */
+type TopicFilter = 'all' | 'done' | 'todo'
+const FILTERS: { value: TopicFilter; label: string }[] = [{ value: 'all', label: 'All Topics' }, { value: 'done', label: 'Completed Topics' }, { value: 'todo', label: 'Incomplete Topics' }]
+
+/** Height animation for a chapter's topic list; the list stays mounted for the 200ms close so it can collapse smoothly. */
+function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
+  const [mounted, setMounted] = useState(open)
+  const [shown, setShown] = useState(open)
+  useEffect(() => {
+    if (open) {
+      setMounted(true)
+      const frame = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)))
+      return () => cancelAnimationFrame(frame)
+    }
+    setShown(false)
+    const timer = window.setTimeout(() => setMounted(false), 220)
+    return () => window.clearTimeout(timer)
+  }, [open])
+  if (!mounted && !open) return null
+  return <div className={`nt-nav-collapse${shown ? ' is-open' : ''}`}>{children}</div>
+}
+
+/** The notebook's chapters as an accordion, with this browser's progress, a topic search and a completion filter. */
 function SubjectNav({ subject, sections, current, onNavigate }: { subject: NoteSubject; sections: NoteSection[]; current?: NoteTopic; onNavigate?: () => void }) {
   const { done } = useNotesProgress(subject.slug)
   const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<TopicFilter>('all')
+  const [menu, setMenu] = useState(false)
   const [toggled, setToggled] = useState<Map<number, boolean>>(() => new Map())
   const list = useRef<HTMLDivElement>(null)
+  const tools = useRef<HTMLDivElement>(null)
+  const search = useRef<HTMLInputElement>(null)
   const tokens = tokensOf(query)
+  const narrowed = tokens.length > 0 || filter !== 'all'
   const currentSection = current ? sections.find(section => section.topics.some(item => item.topic === current))?.number : sections[0]?.number
-  const isOpen = (section: NoteSection) => toggled.get(section.number) ?? section.number === currentSection
   const percent = percentOf(done.size, subject.topics.length)
+  const keep = ({ topic }: { topic: NoteTopic }) => topicMatches(tokens, topic) && (filter === 'all' || (filter === 'done') === done.has(topic.slug))
+  const groups = sections.map(section => ({ section, topics: narrowed ? section.topics.filter(keep) : section.topics })).filter(group => !narrowed || group.topics.length)
+  const matching = groups.reduce((total, group) => total + group.topics.length, 0)
+  // Searching or filtering opens every chapter that has a match; otherwise the reader's choice, then the current chapter.
+  const isOpen = (section: NoteSection) => narrowed || (toggled.get(section.number) ?? section.number === currentSection)
 
+  // Opening a note reopens its chapter and brings its row into view inside the sidebar's own scroll area.
+  useEffect(() => {
+    if (currentSection !== undefined) setToggled(map => map.has(currentSection) ? new Map([...map].filter(([key]) => key !== currentSection)) : map)
+  }, [current?.slug, currentSection])
   useEffect(() => {
     const box = list.current
     const active = box?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (box && active) box.scrollTop = Math.max(0, active.offsetTop - box.clientHeight / 2 + active.offsetHeight / 2)
-  }, [current?.slug])
+    if (!box || !active) return
+    const frame = requestAnimationFrame(() => {
+      const top = active.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
+      box.scrollTop = Math.max(0, top - box.clientHeight / 2 + active.offsetHeight / 2)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [current?.slug, narrowed])
+
+  useEffect(() => {
+    if (!menu) return
+    const close = (event: Event) => { if (!tools.current?.contains(event.target as Node)) setMenu(false) }
+    document.addEventListener('pointerdown', close)
+    return () => document.removeEventListener('pointerdown', close)
+  }, [menu])
 
   const topicLink = ({ topic, number }: { topic: NoteTopic; number: number }) => <li key={topic.slug}>
     <Link to={topicHref(subject, topic)} aria-current={current?.slug === topic.slug ? 'page' : undefined} className={done.has(topic.slug) ? 'is-done' : undefined} onClick={onNavigate} title={`Note ${number}`}>
-      {done.has(topic.slug) ? <span className="nt-nav-check"><CheckIcon size={12} /></span> : <DocIcon />}<span>{topic.title}</span>
+      {done.has(topic.slug) ? <span className="nt-nav-check" role="img" aria-label="Completed"><LuCircleCheck /></span> : <FileText />}<span>{topic.title}</span>
     </Link>
   </li>
-  const matches = tokens.length ? sections.flatMap(section => section.topics).filter(item => topicMatches(tokens, item.topic)) : []
+  const reset = () => { setQuery(''); setFilter('all') }
 
   return <div className="nt-nav">
-    <Link className="nt-nav-back" to="/notes/" onClick={onNavigate}><BackIcon /> All notes</Link>
-    <Link className="nt-nav-title" to={`/notes/${subject.slug}/`} onClick={onNavigate}>{subject.title} Notes</Link>
-    <div className="nt-nav-progress"><span><b>{percent}</b>%</span><span>{done.size}/{subject.topics.length} done</span></div>
+    <div className="nt-nav-head">
+      <Link className="nt-nav-back" to="/notes/" onClick={onNavigate}><ArrowLeft /> Back to All Notes</Link>
+      <Link className="nt-nav-title" to={`/notes/${subject.slug}/`} onClick={onNavigate}>{subject.title} Notes</Link>
+      <div className="nt-nav-progress"><span><b>{percent}%</b> complete</span><span>{done.size}/{subject.topics.length} completed</span></div>
+    </div>
     <Bar value={percent} />
-    <label className="nt-filter"><SearchIcon /><span className="sr-only">Search topics</span>
-      <input type="search" value={query} placeholder="Search topics…" onChange={event => setQuery(event.target.value)}
-        onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); event.stopPropagation(); setQuery('') } }} />
-    </label>
+    <div className="nt-nav-tools" ref={tools}>
+      <label className="nt-nav-search"><LuSearch /><span className="sr-only">Search topics</span>
+        <input ref={search} type="search" value={query} placeholder="Search topics..." autoComplete="off" spellCheck={false} onChange={event => setQuery(event.target.value)}
+          onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); event.stopPropagation(); setQuery('') } }} />
+        {query && <button type="button" className="nt-nav-clear" aria-label="Clear search" onClick={() => { setQuery(''); search.current?.focus() }}><LuX size={14} /></button>}
+      </label>
+      <button type="button" className={`nt-nav-filter${filter !== 'all' ? ' is-on' : ''}`} aria-label="Filter topics" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(value => !value)}
+        onKeyDown={event => { if (event.key === 'Escape' && menu) { event.preventDefault(); event.stopPropagation(); setMenu(false) } }}><Funnel /></button>
+      {menu && <div className="nt-nav-menu" role="menu" aria-label="Filter topics" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setMenu(false) } }}>
+        {FILTERS.map(option => <button key={option.value} type="button" role="menuitemradio" aria-checked={filter === option.value} onClick={() => { setFilter(option.value); setMenu(false) }}>
+          {option.label}{filter === option.value && <CheckIcon size={14} />}
+        </button>)}
+      </div>}
+    </div>
     <div className="nt-nav-list" ref={list} data-lenis-prevent>
       <nav aria-label={`${subject.title} chapters`}>
-        {tokens.length ? <>
-          <p className="nt-nav-count" role="status">{matches.length} of {subject.topics.length} topics</p>
-          <ol className="nt-nav-topics nt-nav-topics--flat">{matches.map(topicLink)}</ol>
-          {matches.length === 0 && <div className="nt-nav-empty"><p>No topics found.</p><button type="button" onClick={() => setQuery('')}>Clear search</button></div>}
-        </> : <ol className="nt-nav-sections">
-          {sections.map(section => {
+        {narrowed && <p className="nt-nav-count" role="status">{matching} of {subject.topics.length} topics</p>}
+        {narrowed && matching === 0 && <div className="nt-nav-empty"><p>No topics found.</p><button type="button" onClick={reset}>{tokens.length ? 'Clear search' : 'Show all topics'}</button></div>}
+        <ol className="nt-nav-sections">
+          {groups.map(({ section, topics }) => {
             const open = isOpen(section)
             const finished = section.topics.filter(item => done.has(item.topic.slug)).length
             return <li key={section.number}>
-              <button type="button" className="nt-nav-section" aria-expanded={open} onClick={() => setToggled(map => new Map(map).set(section.number, !open))}>
-                <ChevronIcon /><span className="nt-nav-num">{pad(section.number)}.</span><span className="nt-nav-name">{section.title}</span><span className="nt-nav-done">{finished}/{section.topics.length}</span>
+              <button type="button" className="nt-nav-section" aria-expanded={open} onClick={() => { if (!narrowed) setToggled(map => new Map(map).set(section.number, !open)) }}>
+                <ChevronRight /><span className="nt-nav-num">{pad(section.number)}.</span><span className="nt-nav-name">{section.title}</span><span className="nt-nav-done">{finished}/{section.topics.length}</span>
               </button>
-              {open && <ol className="nt-nav-topics">{section.topics.map(topicLink)}</ol>}
+              <Collapse open={open}><ol className="nt-nav-topics">{topics.map(topicLink)}</ol></Collapse>
             </li>
           })}
-        </ol>}
+        </ol>
       </nav>
     </div>
   </div>
@@ -312,9 +499,10 @@ function Roadmap({ subject }: { subject: NoteSubject }) {
   const matching = shown.reduce((total, group) => total + group.topics.length, 0)
   const choose = (next: 'grid' | 'list') => { setView(next); store('ch-notes-view', next) }
 
-  return <div className="nt-layout">
-    <aside className="nt-side" aria-label="Chapters"><SubjectNav subject={subject} sections={sections} /></aside>
-    <div className="nt-roadmap">
+  const sidebar = useSidebar()
+  return <div ref={sidebar.shell} className={`nt-shell${sidebar.collapsed ? ' is-collapsed' : ''}${sidebar.dragging ? ' is-dragging' : ''}`} style={{ '--nt-sw': `${sidebar.width}px` } as CSSProperties}>
+    <SidebarFrame sidebar={sidebar} label="Chapters">{sidebar.navShown && <SubjectNav subject={subject} sections={sections} />}</SidebarFrame>
+    <div className="nt-shell-main"><div className="nt-roadmap">
       <header className="nt-roadmap-head">
         <nav className="nt-crumbs" aria-label="Breadcrumb"><ol><li><Link to="/notes/">Notes</Link></li><li><span aria-current="page">{subject.title}</span></li></ol></nav>
         <p className="nt-eyebrow">Course roadmap</p>
@@ -379,7 +567,7 @@ function Roadmap({ subject }: { subject: NoteSubject }) {
         {shown.length === 0 && <div className="nt-empty" role="status"><h3>No topics match “{query.trim()}”.</h3><p>Try a different keyword or show every chapter.</p>
           <button className="nt-btn nt-btn--ghost" type="button" onClick={() => { setQuery(''); setChapter(0) }}>Clear search</button></div>}
       </div>
-    </div>
+    </div></div>
   </div>
 }
 
@@ -431,12 +619,41 @@ function PageToc({ headings, active, onJump }: { headings: ArticleHeading[]; act
 }
 
 /** The note's own sections drawn as a numbered flow, which doubles as in-page navigation. */
+// Colour of step `index` of `total` along the roadmap: yellow, through orange, red and purple, to blue.
+const mapColor = (index: number, total: number) => `hsl(${Math.round(48 - (total > 1 ? index / (total - 1) : 0) * 188 + 360) % 360} 92% 50%)`
+
 function NoteMap({ headings, onJump }: { headings: ArticleHeading[]; onJump: (id: string) => void }) {
   const steps = headings.filter(heading => heading.level === 2)
+  const nav = useRef<HTMLElement>(null)
+  const [cols, setCols] = useState(4)
+  useLayoutEffect(() => {
+    const element = nav.current
+    if (!element) return
+    const measure = () => setCols(Math.max(1, Math.min(4, Math.floor((element.clientWidth - 72) / 150))))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [steps.length])
   if (steps.length < 2) return null
-  return <nav className="nt-map" aria-label="What this note covers">
-    <p className="nt-map-title">In this note · {steps.length} sections</p>
-    <ol>{steps.map((heading, index) => <li key={heading.id}><a href={`#${heading.id}`} onClick={event => { event.preventDefault(); onJump(heading.id) }}><span>{pad(index + 1)}</span>{heading.text}</a></li>)}</ol>
+  const total = steps.length
+  const jumpTo = (id: string) => (event: { preventDefault: () => void }) => { event.preventDefault(); onJump(id) }
+  const item = (heading: ArticleHeading, index: number, column?: number) => <li key={heading.id} style={{ '--c': mapColor(index, total), ...(column ? { gridColumn: column, gridRow: 1 } : null) } as CSSProperties}>
+    <a href={`#${heading.id}`} onClick={jumpTo(heading.id)}><span className="nt-map-card">{heading.text}</span><i className="nt-map-stem" aria-hidden="true" /><b className="nt-map-node">{index + 1}</b></a>
+  </li>
+  const rows: ArticleHeading[][] = []
+  if (cols > 1) for (let start = 0; start < total; start += cols) rows.push(steps.slice(start, start + cols))
+  return <nav ref={nav} className={`nt-map${cols > 1 ? ' nt-map--road' : ''}`} aria-label="What this note covers">
+    <p className="nt-map-title">In this note · {total} sections</p>
+    {cols > 1
+      ? <ol className="nt-road" style={{ '--cols': cols } as CSSProperties}>{rows.map((row, r) => {
+          const reversed = r % 2 === 1
+          const first = r * cols
+          return <li key={r} className={`nt-road-row${reversed ? ' is-rtl' : ''}${r === rows.length - 1 ? ' is-last' : ''}`} style={{ '--from': mapColor(first, total), '--to': mapColor(Math.min(first + cols, total - 1), total), '--fill': row.length / cols } as CSSProperties}>
+            <ol>{row.map((heading, k) => item(heading, first + k, reversed ? cols - k : k + 1))}</ol>
+          </li>
+        })}</ol>
+      : <ol className="nt-road-list">{steps.map((heading, index) => item(heading, index))}</ol>}
   </nav>
 }
 
@@ -456,7 +673,7 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
   const [message, setMessage] = useState({ topic: '', text: '' })
   const status = message.topic === topic.slug ? message.text : ''
   const setStatus = (text: string) => setMessage({ topic: topic.slug, text })
-  const [collapsed, setCollapsed] = useState(() => stored('ch-notes-sidebar') === 'collapsed')
+  const sidebar = useSidebar()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const drawer = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
@@ -524,10 +741,6 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
     setActive(id)
   }
 
-  function toggleSidebar() {
-    setCollapsed(value => { store('ch-notes-sidebar', value ? 'open' : 'collapsed'); return !value })
-  }
-
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.origin + notePath(subject.slug, topic.slug))
@@ -545,12 +758,14 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
     const copy = target.closest<HTMLButtonElement>('[data-copy-code]')
     if (copy) {
       const pre = copy.closest('.nt-code')?.querySelector('pre')
+      const notebookCells = copy.closest('.nt-code.nb')?.querySelectorAll('.nb-in pre')
+      const text = notebookCells?.length ? Array.from(notebookCells, cell => cell.textContent ?? '').join('\n\n') : pre?.textContent ?? ''
       const flash = (label: string) => {
         copy.textContent = label
         copy.classList.add('is-done')
         window.setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('is-done') }, 1800)
       }
-      navigator.clipboard.writeText(pre?.textContent ?? '').then(() => { flash('Copied'); setStatus('Code copied to clipboard') }, () => {
+      navigator.clipboard.writeText(text).then(() => { flash('Copied'); setStatus('Code copied to clipboard') }, () => {
         if (pre) window.getSelection()?.selectAllChildren(pre)
         flash('Press Ctrl+C')
       })
@@ -567,19 +782,18 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
 
   const closeDrawer = () => drawer.current?.close()
 
-  return <div className={`nt-layout nt-doc${collapsed ? ' is-collapsed' : ''}`}>
-    <aside className="nt-side" aria-label="Notebook navigation">
-      <button type="button" className="nt-side-toggle" aria-expanded={!collapsed} aria-label={collapsed ? 'Show chapters' : 'Hide chapters'} onClick={toggleSidebar}><PanelIcon /></button>
-      {!collapsed && <SubjectNav subject={subject} sections={sections} current={topic} />}
-    </aside>
+  const customCover = NOTE_COVERS[`${subject.slug}/${topic.slug}`]
+  return <div ref={sidebar.shell} className={`nt-shell nt-doc${sidebar.collapsed ? ' is-collapsed' : ''}${sidebar.dragging ? ' is-dragging' : ''}`} style={{ '--nt-sw': `${sidebar.width}px` } as CSSProperties}>
+    <SidebarFrame sidebar={sidebar} label="Notebook navigation">{sidebar.navShown && <SubjectNav subject={subject} sections={sections} current={topic} />}</SidebarFrame>
 
     <dialog className="nt-drawer" ref={drawer} aria-label={`${subject.title} topics`} onClose={() => setDrawerOpen(false)} onClick={event => { if (event.target === event.currentTarget) closeDrawer() }}>
       {drawerOpen && <div className="nt-drawer-in">
-        <div className="nt-drawer-head"><strong>Chapters</strong><button type="button" className="nt-icon-btn" aria-label="Close topics" onClick={closeDrawer}><CloseIcon /></button></div>
+        <div className="nt-drawer-head"><strong>Chapters</strong><button type="button" className="nt-icon-btn" aria-label="Close topics" onClick={closeDrawer}><LuX size={18} /></button></div>
         <SubjectNav subject={subject} sections={sections} current={topic} onNavigate={closeDrawer} />
       </div>}
     </dialog>
 
+    <div className="nt-shell-main"><div className="nt-doc-wrap">
     <article className="nt-doc-main" aria-labelledby="nt-title">
       <div className="nt-doc-bar">
         <button type="button" className="nt-btn nt-btn--ghost nt-btn--sm" aria-haspopup="dialog" onClick={() => setDrawerOpen(true)}><MenuIcon /> Topics</button>
@@ -592,6 +806,8 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
           <li><span aria-current="page">{topic.title}</span></li>
         </ol>
       </nav>
+
+      {customCover && <figure className="nt-cover nt-cover--image"><img src={customCover} width="3344" height="1882" alt={`${topic.title}: cover`} fetchPriority="high" decoding="async" /></figure>}
 
       <header className="nt-doc-head">
         <p className="nt-eyebrow">{section && sections.length > 1 ? `Chapter ${pad(section.number)} · ${section.title}` : `${subject.title} notes`}</p>
@@ -606,7 +822,7 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
         <span className="nt-status" role="status">{status}</span>
       </header>
 
-      <div className={`nt-cover nt-tone-${tone(section)}`}><NoteArt title={topic.title} seed={topic.slug} tone={tone(section)} /></div>
+      {!customCover && <div className={`nt-cover nt-tone-${tone(section)}`}><NoteArt title={topic.title} seed={topic.slug} tone={tone(section)} /></div>}
       <NoteMap headings={headings} onJump={jump} />
 
       {failed ? <div className="nt-empty" role="alert">
@@ -640,6 +856,7 @@ function Reader({ subject, topic }: { subject: NoteSubject; topic: NoteTopic }) 
       </div>}
       <button type="button" className="nt-top" onClick={() => scrollTo(0)}><UpIcon /> Back to top</button>
     </aside>
+    </div></div>
   </div>
 }
 

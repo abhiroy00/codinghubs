@@ -20,7 +20,7 @@ export function loadNoteArticle(subject: string, topic: string): Promise<NoteArt
   if (cached) return Promise.resolve(cached)
   let request = requests.get(key)
   if (!request) {
-    request = fetch(`/notes-content/${subject}/${topic}.json`)
+    request = fetch(`/notes-content/${subject}/${topic}.json`, import.meta.env.DEV ? { cache: 'no-store' } : undefined)
       .then(response => {
         if (!response.ok) throw new Error('Unavailable')
         return response.json() as Promise<NoteArticle>

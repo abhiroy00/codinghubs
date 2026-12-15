@@ -6,46 +6,74 @@
     "icon": "🐍",
     "topics": [
       {
-        "slug": "generative-ai-engineer-roadmap-2026-how-to-start-a-career-in-genai",
-        "title": "Generative AI Engineer Roadmap 2026: How to Start a Career in GenAI",
-        "description": "",
-        "sourceUrl": "https://codingnowai.in/notes/python/generative-ai-engineer-roadmap-2026-how-to-start-a-career-in-genai",
-        "wordCount": 3136
+        "slug": "introduction-to-python",
+        "title": "Introduction to Python",
+        "description": "Python is a high-level, interpreted, object-oriented and dynamically typed language. Learn what it is, why to use it, how a computer layers work, how Python runs your code, and which IDEs to use.",
+        "sourceUrl": "https://codingnowai.in/notes/python/introduction-to-python",
+        "wordCount": 854
       },
       {
         "slug": "history-of-python",
         "title": "History of Python",
-        "description": "Where Python came from — who created it, why it was named after Monty Python, and how it became the world's most popular language.",
+        "description": "From a Christmas hobby project in 1989 to the language of AI in 2026: the creator Guido van Rossum, the full journey and version timeline of Python, its advantages, disadvantages and applications.",
         "sourceUrl": "https://codingnowai.in/notes/python/history-of-python",
-        "wordCount": 356
+        "wordCount": 1379
       },
       {
         "slug": "variables-and-data-types",
-        "title": "Variables and Data Types",
-        "description": "Learn how Python variables work and explore its core data types — int, float, str, bool, list, tuple, set, and dict.",
+        "title": "Literals, Variables and Data Types",
+        "description": "Learn Python literals, variables and every data type: int, float, bool, complex, str, list, tuple, set, dict, None, arrays, modules, functions and classes, with definitions, examples and key points.",
         "sourceUrl": "https://codingnowai.in/notes/python/variables-and-data-types",
-        "wordCount": 368
+        "wordCount": 2555
+      },
+      {
+        "slug": "indexing-and-slicing",
+        "title": "Indexing and Slicing in Python",
+        "description": "Learn Python indexing and slicing with positive and negative indexes, [start:stop:step], and examples for str, list, tuple, array and range, plus why a set cannot be indexed.",
+        "sourceUrl": "https://codingnowai.in/notes/python/indexing-and-slicing",
+        "wordCount": 1336
+      },
+      {
+        "slug": "type-casting-and-conversion",
+        "title": "Type Casting and Type Conversion",
+        "description": "Learn Python type casting: implicit and explicit conversion, and the int(), float(), str(), bool(), complex(), bin(), oct(), hex(), list(), tuple(), set() and dict() functions with examples.",
+        "sourceUrl": "https://codingnowai.in/notes/python/type-casting-and-conversion",
+        "wordCount": 4488
       },
       {
         "slug": "operators-in-python",
         "title": "Operators in Python",
-        "description": "Learn Python's arithmetic, comparison, logical, assignment, membership, and bitwise operators with practical examples.",
+        "description": "Learn all seven types of Python operators: arithmetic, comparison, assignment, logical, bitwise, membership and identity, with examples and operator precedence.",
         "sourceUrl": "https://codingnowai.in/notes/python/operators-in-python",
-        "wordCount": 588
+        "wordCount": 1929
+      },
+      {
+        "slug": "control-flow-in-python",
+        "title": "Control Flow Statements in Python",
+        "description": "Understand control flow in Python: sequential, conditional, looping and transfer statements, other control flow tools, indentation, real-world uses and best practices.",
+        "sourceUrl": "https://codingnowai.in/notes/python/control-flow-in-python",
+        "wordCount": 3526
       },
       {
         "slug": "if-else-in-python",
         "title": "If Else in Python",
-        "description": "Master conditional logic in Python — if, elif, else, nested conditions, and the ternary expression.",
+        "description": "Learn Python conditional statements: if, if-else, if-elif-else, nested if-else, truthy and falsy values, the conditional expression and match-case, with flowcharts and Jupyter examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/if-else-in-python",
-        "wordCount": 360
+        "wordCount": 2503
       },
       {
         "slug": "loops-in-python",
         "title": "Loops in Python",
-        "description": "Master the for loop and while loop in Python, plus break, continue, and nested loops with practical examples.",
+        "description": "Learn the for loop and the while loop in Python, the range function, enumerate, zip, nested loops and infinite loops, with flowcharts and Jupyter examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/loops-in-python",
-        "wordCount": 329
+        "wordCount": 4015
+      },
+      {
+        "slug": "transfer-statements-in-python",
+        "title": "Transfer Statements in Python",
+        "description": "Learn the break, continue and pass transfer statements and the else clause with loops in Python, with flowcharts and Jupyter examples.",
+        "sourceUrl": "https://codingnowai.in/notes/python/transfer-statements-in-python",
+        "wordCount": 1671
       },
       {
         "slug": "functions-in-python",

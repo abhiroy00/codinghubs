@@ -1,10 +1,10 @@
 {
   "source": "https://codingnowai.in/notes/",
   "subjects": 7,
-  "articles": 1078,
-  "words": 507856,
+  "articles": 1082,
+  "words": 526975,
   "subjectCounts": {
-    "python": 15,
+    "python": 19,
     "sql": 37,
     "machine-learning": 239,
     "dl": 490,

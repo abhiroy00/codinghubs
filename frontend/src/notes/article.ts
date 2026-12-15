@@ -110,6 +110,28 @@ const FENCE_LANGUAGES: Record<string, [CodeLanguage, string]> = {
   graphql: ['diagram', 'GraphQL'], protobuf: ['diagram', 'Protobuf'],
 }
 
+/**
+ * A Jupyter-style notebook: ```ipynb blocks hold one or more cells separated by a `#cell` line. Inside a cell, lines after
+ * `#out` are printed output, after `#res` the Out[n] value and after `#err` an error traceback line.
+ */
+function notebook(code: string, nextCell: () => number) {
+  const cells = code.split(/^#cell[ \t]*$/m).map(cell => cell.replace(/^\n+|\n+$/g, '')).filter(Boolean)
+  const body = cells.map(cell => {
+    const n = nextCell()
+    const [source, ...rest] = cell.split(/^#(out|res|err)[ \t]*$/m)
+    let html = `<div class="nb-cell"><div class="nb-in"><span class="nb-prompt" aria-hidden="true">In&nbsp;[${n}]:</span><pre tabindex="0"><code>${highlight(source.replace(/\n+$/, ''), 'python')}</code></pre></div>`
+    for (let i = 0; i < rest.length; i += 2) {
+      const kind = rest[i]
+      const text = escapeHtml((rest[i + 1] ?? '').replace(/^\n+|\n+$/g, ''))
+      html += kind === 'res'
+        ? `<div class="nb-out nb-res"><span class="nb-prompt nb-prompt--out" aria-hidden="true">Out[${n}]:</span><pre>${text}</pre></div>`
+        : `<div class="nb-out${kind === 'err' ? ' nb-err' : ''}"><span class="nb-prompt" aria-hidden="true"></span><pre>${text}</pre></div>`
+    }
+    return html + '</div>'
+  }).join('')
+  return `<div class="nt-code nb" role="group" aria-label="Jupyter notebook example"><div class="nb-bar"><span class="nb-logo">Jupyter</span><span class="nb-name">Untitled.ipynb</span><span class="nb-kernel">Python 3 (ipykernel)</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy notebook code">Copy</button></div><div class="nb-body">${body}</div></div>`
+}
+
 const RESERVED_IDS = new Set(['main', 'root', 'topics', 'notebooks', 'nt-title'])
 
 function slugify(text: string) {
@@ -157,9 +179,12 @@ export function enhanceArticle(html: string, subject: string, published: (subjec
     })
     .replace(/<pre><code(?: class="language-([a-z0-9+-]+)")?>([\s\S]*?)<\/code><\/pre>/g, (_, hint: string | undefined, inner: string) => {
       const code = decodeHtml(inner.replace(/<[^>]+>/g, '')).replace(/\n+$/, '')
+      if (hint === 'ipynb') { let cell = 0; return notebook(code, () => ++cell) }
       // Authored notes name each block's language; imported notes are detected from their content.
       const named = hint ? FENCE_LANGUAGES[hint] : undefined
       const language = named?.[0] ?? detectLanguage(code, subject)
+      // Every Python example in the Python notebook reads as a Jupyter notebook cell, on a white background.
+      if (subject === 'python' && (!hint || hint === 'python')) { let cell = 0; return notebook(code, () => ++cell) }
       const label = named?.[1] ?? LANGUAGE_LABELS[language]
       return `<div class="nt-code nt-code--${language}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
     })
