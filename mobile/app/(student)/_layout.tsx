@@ -14,7 +14,10 @@ export default function StudentLayout() {
       <Stack.Screen name="lms-sign-in" options={{ title: 'LMS sign-in' }} />
       <Stack.Screen name="resources" options={{ title: 'Learning resources' }} />
       <Stack.Screen name="progress" options={{ title: 'My progress' }} />
+      <Stack.Screen name="analytics" options={{ title: 'Learning analytics' }} />
       <Stack.Screen name="notebook" options={{ title: 'Learning notebook' }} />
+      <Stack.Screen name="discussions" options={{ title: 'Doubts & discussion' }} />
+      <Stack.Screen name="discussions/[id]" options={{ title: 'Discussion' }} />
       <Stack.Screen name="course/[course]" options={{ title: 'Course overview' }} />
       <Stack.Screen name="lesson/[course]/[lesson]" options={{ title: 'Lesson workspace' }} />
       <Stack.Screen name="series/[course]" options={{ title: 'Video series' }} />

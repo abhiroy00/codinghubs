@@ -4,9 +4,9 @@ import { FsIcon } from '../pages/free-session/icons'
 
 const FILTERS = [
   { label: 'All tracks', categories: [] },
-  { label: 'Development', categories: ['Development'] },
-  { label: 'Data & AI', categories: ['Analytics', 'Data science', 'Artificial intelligence'] },
-  { label: 'Cloud & security', categories: ['Cloud & operations', 'Security'] },
+  { label: 'AI & data', categories: ['AI & Data'] },
+  { label: 'Software', categories: ['Development', 'Design'] },
+  { label: 'Cloud', categories: ['Platform'] },
 ]
 
 export function ProgramExplorer({ selected, onSelect, onApply }: { selected: string; onSelect: (slug: string) => void; onApply: (slug: string) => void }) {
@@ -25,8 +25,8 @@ export function ProgramExplorer({ selected, onSelect, onApply }: { selected: str
       })
     }
   }
-  return <section className="ip-section" id="programs" aria-labelledby="ip-programs-title">
-    <div className="ip-section-heading"><div><p className="ip-eyebrow">01 / FIND YOUR DIRECTION</p><h2 id="ip-programs-title">Different interests.<br /><em>A place to begin.</em></h2></div><p className="ip-intro">Explore a track to see its focus and a project idea. We’ll confirm the scope, level and availability together.</p></div>
+  return <section className="ip-section" id="tracks" aria-labelledby="ip-programs-title">
+    <div className="ip-section-heading"><div><p className="ip-eyebrow">CHOOSE YOUR DIRECTION</p><h2 id="ip-programs-title">Five tracks.<br /><em>One practical start.</em></h2></div><p className="ip-intro">Pick an area to see the focus, a project direction and what to discuss with your mentor. The final scope and batch are confirmed with the team.</p></div>
     <div className="ip-explorer-tools">
       <div className="ip-filter-list" role="group" aria-label="Filter by area">{FILTERS.map(item => <button type="button" key={item.label} aria-pressed={filter === item.label} onClick={() => setFilter(item.label)}>{item.label}</button>)}</div>
       <label className="ip-search"><span className="ip-sr-only">Find a technology</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Python, AI, SQL…" /></label>
@@ -36,7 +36,7 @@ export function ProgramExplorer({ selected, onSelect, onApply }: { selected: str
         {visible.map(p => <button className={`ip-track${active.slug === p.slug ? ' is-active' : ''}`} type="button" key={p.slug} onClick={() => explore(p.slug)} aria-pressed={active.slug === p.slug} aria-label={`Explore ${p.name}`} aria-controls="ip-track-details">
           <span className="ip-track-number" aria-hidden="true">{String(PROGRAMS.indexOf(p) + 1).padStart(2, '0')}</span><span className="ip-track-name"><strong>{p.name}</strong><span>{p.skills.join(' · ')}</span></span><span className="ip-track-arrow" aria-hidden="true">↗</span>
         </button>)}
-        {!visible.length && <div className="ip-empty"><h3>No matching programs.</h3><p>Try another technology or browse all eight tracks.</p><button type="button" className="ip-text-link" onClick={() => { setQuery(''); setFilter('All tracks') }}>Reset filters</button></div>}
+        {!visible.length && <div className="ip-empty"><h3>No matching tracks.</h3><p>Try another technology or browse all five tracks.</p><button type="button" className="ip-text-link" onClick={() => { setQuery(''); setFilter('All tracks') }}>Reset filters</button></div>}
       </div>
       <aside className="ip-track-details" id="ip-track-details" aria-label="Program details">
         <div className="ip-track-detail-top"><span className="ip-eyebrow">A CLOSER LOOK</span><FsIcon id={active.icon} /></div>

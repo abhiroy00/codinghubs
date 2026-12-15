@@ -156,7 +156,7 @@
 /* Card heroes break out of the page container to the screen edges (html/body use overflow-x: clip in
    free-session.css, so this never adds a horizontal scrollbar). Padding keeps the content in its
    original column: in both margin and padding, % is the container's width. */
-.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero) {
+.hv-host.hv-host.hv-host:is(.csx-hero, .learn-hero, .bl-hero, .pj-hero, .ow-hero, .ip-hero) {
   width: auto !important;
   max-width: none !important;
   margin-inline: calc(50% - 50vw) !important;

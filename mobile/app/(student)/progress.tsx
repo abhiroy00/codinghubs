@@ -71,6 +71,12 @@ export default function MyProgress() {
           <Pressable accessibilityRole="button" onPress={() => router.push('/notifications')}>
             <Text style={styles.linkText}>{plural(dash.data.unread_notifications, 'unread class notice')}</Text>
           </Pressable>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/analytics')}>
+            <Text style={styles.linkText}>Detailed learning analytics</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/discussions')}>
+            <Text style={styles.linkText}>Doubts & discussion</Text>
+          </Pressable>
         </View>
       </Reveal>
 

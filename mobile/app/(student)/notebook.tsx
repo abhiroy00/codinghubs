@@ -6,7 +6,7 @@ import { AppHeader } from '../../src/app-header'
 import { usingDemoSession } from '../../src/api'
 import { ExploreChip } from '../../src/ExploreControls'
 import { Icon } from '../../src/icons'
-import { allVideoBookmarks, allVideoNotes, deleteVideoBookmark, deleteVideoNote, type VideoBookmark, type VideoNote } from '../../src/learning'
+import { allVideoBookmarks, allVideoNotes, deleteVideoBookmark, deleteVideoNote, progress, type VideoBookmark, type VideoNote } from '../../src/learning'
 import { useAuth } from '../../src/auth'
 import { Button, colors, fonts, Screen, Status, styles } from '../../src/ui'
 
@@ -108,8 +108,28 @@ export default function LearningNotebook() {
         <Text style={styles.muted}>{kind === 'notes' ? 'Write a timestamped note while watching a video and it will appear here.' : 'Save a moment from a course video to find it here.'}</Text>
         <Button compact label="Browse my courses" onPress={() => router.push('/courses')} />
       </View>}
+      {kind === 'bookmarks' && <BookmarkedLessons router={router} />}
     </>}
   </Screen>
+}
+
+/** Lessons saved from the written course syllabus, separate from timestamped video bookmarks. */
+function BookmarkedLessons({ router }: { router: ReturnType<typeof useRouter> }) {
+  const { user } = useAuth()
+  const lessons = useQuery({ queryKey: ['progress-all', user?.id], queryFn: progress })
+  const rows = (lessons.data ?? []).filter(row => row.bookmark)
+  return <View style={[styles.card, { marginTop: 4 }]}>
+    <Text style={styles.heading} accessibilityRole="header">Bookmarked lessons</Text>
+    <Text style={styles.muted}>Lessons you saved from the written course syllabus.</Text>
+    <Status pending={lessons.isPending} error={lessons.error} retry={() => void lessons.refetch()} />
+    {lessons.data && (rows.length ? rows.map(row => <View key={row.slug} style={styles.listRow}>
+      <Text style={[styles.text, { fontFamily: fonts.sansSemiBold }]}>{row.title}</Text>
+      <Text style={styles.muted}>{row.course?.title ?? 'Learning path'}</Text>
+      {row.course?.slug ? <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/lesson/[course]/[lesson]', params: { course: row.course!.slug, lesson: row.slug } })}>
+        <Text style={styles.linkText}>Open bookmarked lesson</Text>
+      </Pressable> : null}
+    </View>) : <Text style={styles.muted}>No bookmarked lessons yet.</Text>)}
+  </View>
 }
 
 function formatTime(seconds: number) {

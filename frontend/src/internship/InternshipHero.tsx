@@ -1,23 +1,22 @@
 import type { PROGRAMS } from './data'
 import { HeroVideo } from '../components/HeroVideo'
-import { RobotAnimation } from '../components/RobotAnimation'
-import '../learning/course-showcase.css'
 
 export function InternshipHero({ program, duration }: { program?: typeof PROGRAMS[number]; duration: string }) {
-  return <header id="ip-banner" className="csx-hero csx-hero-robot hv-host ip-course-banner" aria-labelledby="internship-heading">
-    <HeroVideo clip="courses" />
-    <div className="csx-aurora" aria-hidden="true"><span className="a1" /><span className="a2" /><span className="a3" /></div>
-    <div className="csx-hero-copy">
-      <p className="csx-kicker">Practical training · Delhi</p>
-      <h1 id="internship-heading">Industrial Internship &amp; Training<span>Learn it. Build it.</span></h1>
-      <p className="csx-lead">Explore technology training for college students and freshers. Find your starting point, practise with purpose and discuss a program that fits your goals.</p>
-      <div className="csx-hero-actions">
-        <a className="ui-btn ui-btn-primary" href="#programs">Find your track <span aria-hidden="true">↗</span></a>
-        <a className="ui-btn ui-btn-ghost" href="#apply">Talk to our team <span aria-hidden="true">→</span></a>
-      </div>
-      <ul className="csx-strip" aria-label="Training overview"><li>8 technology tracks</li><li>3 / 6 / 12-month preferences</li><li>NSP · Pitampura · Delhi</li></ul>
-      {program && <p className="ip-banner-selection">Your preference: <strong>{program.name}</strong> · {duration} months</p>}
+  return <header className="ip-hero hv-host" aria-labelledby="internship-heading">
+    <HeroVideo clip="internship" />
+    <p className="ip-eyebrow">INTERNSHIPS · DELHI + REMOTE</p>
+    <h1 id="internship-heading">Learn the craft.<br /><span>Build real work.</span></h1>
+    <p className="ip-hero-lead">A mentor-guided internship in AI, full stack, data, cloud or frontend. Practise on focused projects and leave with work you can explain.</p>
+    <ul className="ip-hero-points" aria-label="Internship highlights">
+      <li>Real project practice</li>
+      <li>Mentor feedback</li>
+      <li>Remote or hybrid options</li>
+      <li>Verified completion certificate</li>
+    </ul>
+    <div className="ip-hero-actions">
+      <a className="ip-btn ip-btn-primary" href="#apply">Apply for internship <span aria-hidden="true">↗</span></a>
+      <a className="ip-btn ip-btn-secondary" href="#projects">Explore project work <span aria-hidden="true">↓</span></a>
     </div>
-    <RobotAnimation className="csx-robot" />
+    <p className="ip-hero-duration">Usually 2–3 months · {program ? `${program.name} selected` : 'Choose a track that fits your goals'}{program ? ` · ${duration} months preferred` : ''}</p>
   </header>
 }
