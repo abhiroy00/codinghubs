@@ -5688,8 +5688,8 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "a28da289670c6ee6",
-  "date": "2026-12-14"
+  "hash": "fd7d408c1e673832",
+  "date": "2026-12-15"
  },
  "/notes/agentic-ai/": {
   "hash": "87d270ace378ec90",
@@ -9848,8 +9848,8 @@
   "date": "2026-12-13"
  },
  "/notes/python-full-stack/": {
-  "hash": "c6cabfc79a06da43",
-  "date": "2026-12-14"
+  "hash": "49925612f13a3b3c",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/access-and-refresh-tokens/": {
   "hash": "500a11f96729edb4",
@@ -9892,12 +9892,12 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/bootstrap-grid-and-utilities/": {
-  "hash": "1cea0d1cc5208b56",
-  "date": "2026-12-14"
+  "hash": "1531c8cf8ed6835d",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/browser-events-and-forms/": {
-  "hash": "eaff094a6548ef3c",
-  "date": "2026-12-14"
+  "hash": "dcdaa9e6fe9eec57",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/browser-security-headers/": {
   "hash": "a07622155505f372",
@@ -9924,8 +9924,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/client-and-server-validation/": {
-  "hash": "f33b3b0050894b64",
-  "date": "2026-12-14"
+  "hash": "4f3249731ee60c3f",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/cloudwatch-and-application-logs/": {
   "hash": "ae258f553e3b735f",
@@ -9940,20 +9940,20 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/css-box-model/": {
-  "hash": "72bcb8a199aaeeaa",
-  "date": "2026-12-14"
+  "hash": "9df96ca118b30166",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-cascade-and-specificity/": {
-  "hash": "b486b4a3164eb0ff",
-  "date": "2026-12-14"
+  "hash": "7e43a9336be67ae5",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-grid-and-responsive-tracks/": {
-  "hash": "72ddd9bdea5a7e33",
-  "date": "2026-12-14"
+  "hash": "be6158ceb6664dfe",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/css-variables-and-motion/": {
-  "hash": "17740d8c00a2bb5b",
-  "date": "2026-12-14"
+  "hash": "da802cd93171e197",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/custom-django-admin/": {
   "hash": "eef768bf299be146",
@@ -9972,8 +9972,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/debugging-with-chrome-devtools/": {
-  "hash": "441261f6617fa832",
-  "date": "2026-12-14"
+  "hash": "2cd01db4592260c1",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/django-allauth-social-login/": {
   "hash": "fb8d3b1a97fdecfa",
@@ -10100,8 +10100,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/dom-selection-and-updates/": {
-  "hash": "68afcf1bb56f5456",
-  "date": "2026-12-14"
+  "hash": "7f0b694569affb2e",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/drf-apiclient-testing/": {
   "hash": "b9131ce1580b4cba",
@@ -10172,8 +10172,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/fetch-get-and-post-requests/": {
-  "hash": "77f4883a1fd295ae",
-  "date": "2026-12-14"
+  "hash": "3aecd9c1f09bec29",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/fine-tuning-decisions/": {
   "hash": "7fa360dd7a14b19e",
@@ -10260,8 +10260,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/flexbox-alignment/": {
-  "hash": "451477394371696b",
-  "date": "2026-12-14"
+  "hash": "51a503c034a85caa",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/generative-ai-rag-python/": {
   "hash": "ec6d537806e9846f",
@@ -10296,20 +10296,20 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/html-css-javascript/": {
-  "hash": "d2f722bf7afb0b55",
-  "date": "2026-12-14"
+  "hash": "441526e6236b3c51",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/html-document-structure/": {
-  "hash": "18814bebaf31cabc",
-  "date": "2026-12-14"
+  "hash": "3dccd7801d1f5994",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/html-links-tables-and-forms/": {
-  "hash": "0b8916e4e0514942",
-  "date": "2026-12-14"
+  "hash": "c576baceced0fee6",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/http-dns-and-browser-requests/": {
-  "hash": "c3e5990b2d072730",
-  "date": "2026-12-14"
+  "hash": "99200d38bd030394",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/https-and-tls-certificates/": {
   "hash": "240c6da5e88fea7b",
@@ -10324,12 +10324,12 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/javascript-arrays-and-objects/": {
-  "hash": "b2b33a2ce83534fe",
-  "date": "2026-12-14"
+  "hash": "e3e407c32fd22247",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/javascript-bindings-and-arrows/": {
-  "hash": "5fbe01ab771fde7e",
-  "date": "2026-12-14"
+  "hash": "b169142783f77aa7",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/jwt-claims-and-signatures/": {
   "hash": "2b3949557488ec60",
@@ -10388,8 +10388,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/mobile-first-media-queries/": {
-  "hash": "b8c904d0be756769",
-  "date": "2026-12-14"
+  "hash": "48021f685b047490",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/mongodb-aggregation-pipelines/": {
   "hash": "369f0ca1af962feb",
@@ -10424,8 +10424,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/npm-and-vite-basics/": {
-  "hash": "90fc7ab232a59ff2",
-  "date": "2026-12-14"
+  "hash": "b9412ca1f603ba5a",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/oauth-authorization-flows/": {
   "hash": "5fb975b0e028a72a",
@@ -10460,8 +10460,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/promises-and-async-javascript/": {
-  "hash": "6286cf1ae196e785",
-  "date": "2026-12-14"
+  "hash": "347b48c400376918",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/prompt-design-and-examples/": {
   "hash": "0cd66fdc2a7548fc",
@@ -10584,8 +10584,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/react-conditional-rendering/": {
-  "hash": "2096bdcdc4253656",
-  "date": "2026-12-14"
+  "hash": "58bb37bc186a2b70",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-context-api/": {
   "hash": "1aa838aa20334b37",
@@ -10596,44 +10596,44 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/react-effects-refs-and-memo-hooks/": {
-  "hash": "7e20ed1efed09000",
-  "date": "2026-12-14"
+  "hash": "a30a201bda73a2bd",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-event-handlers/": {
-  "hash": "d93ff8dcd4d422fe",
-  "date": "2026-12-14"
+  "hash": "8bf93e106c5457ca",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-fetch-and-axios/": {
   "hash": "541fa2e7057c7eb0",
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/react-functions-and-classes/": {
-  "hash": "5ebc8012dc05ba6b",
-  "date": "2026-12-14"
+  "hash": "4316721006c1ac26",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-hooks-routing/": {
-  "hash": "57259646105d300e",
-  "date": "2026-12-14"
+  "hash": "476bc62ea2527aa0",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-jsx-and-the-virtual-dom/": {
-  "hash": "a740f9dac48fb114",
-  "date": "2026-12-14"
+  "hash": "7817925f19ded640",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-lists-and-stable-keys/": {
-  "hash": "e373dae94887f91c",
-  "date": "2026-12-14"
+  "hash": "8e54fdf7d8d5fa81",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-on-s3-and-cloudfront/": {
   "hash": "4423db211cd3763e",
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/react-project-setup-with-vite/": {
-  "hash": "1ea08f6d998678f6",
-  "date": "2026-12-14"
+  "hash": "01f06e8e65085a53",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-props-and-prop-validation/": {
-  "hash": "6b45647f30a64fb5",
-  "date": "2026-12-14"
+  "hash": "17605cd3ae422b78",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/react-router-v6-navigation/": {
   "hash": "ca8480fa3dcdcdc9",
@@ -10644,8 +10644,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/react-usestate-and-setstate/": {
-  "hash": "dc28d890eb80359b",
-  "date": "2026-12-14"
+  "hash": "06c893d1157a23a6",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/redis-and-memcached-caching/": {
   "hash": "9dfb201913c453df",
@@ -10692,8 +10692,8 @@
   "date": "2026-12-14"
  },
  "/notes/python-full-stack/semantic-html-landmarks/": {
-  "hash": "ff51e4067abf71ad",
-  "date": "2026-12-14"
+  "hash": "6c78d5234d4b9ab1",
+  "date": "2026-12-15"
  },
  "/notes/python-full-stack/session-cookies-and-logout/": {
   "hash": "9b00f68aa0f67546",
