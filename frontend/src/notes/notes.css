@@ -110,6 +110,9 @@ html body .nt-page #main p:not(#_){font-size:var(--nt-p-size,inherit)!important;
 }
 .nt-notebook svg{display:block;width:90%;margin-left:9%;height:auto;aspect-ratio:240/132}
 .nt-art-slot{display:block;aspect-ratio:240/118.8}
+/* Hand-drawn thumbnails fill the same box the generated notebook art occupies (about 1.866:1), so cards keep their size. */
+.nt-card-art--thumb{padding:0;aspect-ratio:1/.536}
+.nt-card-thumb{display:block;width:100%;height:100%;object-fit:cover}
 .nt-card-num,.nt-card-flag{position:absolute;z-index:1;top:8px;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 1px 4px #153b7326}
 .nt-card-num{left:8px;background:#fff;color:#153b73}
 .nt-card-flag{right:8px;background:#067647;color:#fff}

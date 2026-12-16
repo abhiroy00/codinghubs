@@ -146,18 +146,18 @@
         "wordCount": 9185
       },
       {
-        "slug": "regex-in-python",
-        "title": "Regex in Python",
-        "description": "Master regular expressions in Python using the re module to search, match, and manipulate text patterns.",
-        "sourceUrl": "https://codingnowai.in/notes/python/regex-in-python",
-        "wordCount": 274
-      },
-      {
         "slug": "exception-handling-in-python",
         "title": "Exception Handling in Python",
-        "description": "Learn how to handle errors gracefully in Python using try, except, finally, and custom exceptions.",
+        "description": "Learn Python exception handling: try, except, else and finally, reading a traceback, specific and multiple exceptions, the exception hierarchy, raise, custom exceptions, propagation, assert, context managers, logging, exception groups and real-world examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/exception-handling-in-python",
-        "wordCount": 303
+        "wordCount": 8659
+      },
+      {
+        "slug": "regex-in-python",
+        "title": "Regular Expressions (Regex) in Python",
+        "description": "Learn Python regular expressions with the re module: pattern syntax, character classes, quantifiers, groups, lookarounds, all 11 public re functions, compiled patterns, match objects, flags, common mistakes, worked examples and practice questions.",
+        "sourceUrl": "https://codingnowai.in/notes/python/regex-in-python",
+        "wordCount": 7238
       }
     ],
     "sections": []

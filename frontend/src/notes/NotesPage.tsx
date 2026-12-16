@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import pythonThumbnails from './python-thumbnails.json'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageFrame, SearchIcon } from '../content-pages/shared'
 import { useSeo } from '../seo/useSeo'
@@ -36,6 +37,8 @@ const NOTE_COVERS: Record<string, string> = {
   'python/modules-packages-and-libraries': '/notes-images/python/modules-packages-and-libraries-cover.webp',
   'python/oops-in-python': '/notes-images/python/oops-in-python-cover.webp',
   'python/file-handling-in-python': '/notes-images/python/file-handling-in-python-cover.webp',
+  'python/exception-handling-in-python': '/notes-images/python/exception-handling-in-python-cover.webp',
+  'python/regex-in-python': '/notes-images/python/regex-in-python-cover.webp',
 }
 const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`
@@ -461,6 +464,9 @@ function SubjectCard({ subject, index }: { subject: NoteSubject; index: number }
  * A card's cover drawn once it nears the viewport. Big notebooks have hundreds of covers, so the first chapter draws
  * at once and the rest wait; the slot keeps its size either way, so nothing shifts.
  */
+/** Python topics have their own hand-drawn thumbnails (public/notes-images/python/thumbnails/<slug>.svg); other notes keep the generated art. */
+const PYTHON_THUMBNAILS = pythonThumbnails as Record<string, string>
+
 function LazyArt({ title, seed, tone: shade, eager }: { title: string; seed: string; tone: number; eager: boolean }) {
   const slot = useRef<HTMLSpanElement>(null)
   const [shown, setShown] = useState(eager)
@@ -478,10 +484,12 @@ function LazyArt({ title, seed, tone: shade, eager }: { title: string; seed: str
 
 function TopicCard({ subject, topic, position, finished, resume, section }: { subject: NoteSubject; topic: NoteTopic; position: number; finished: boolean; resume: boolean; section: NoteSection }) {
   return <Link className={`nt-card nt-topic${finished ? ' is-done' : ''}${resume ? ' is-resume' : ''}`} to={topicHref(subject, topic)}>
-    <span className="nt-card-art">
+    <span className={`nt-card-art${subject.slug === 'python' && PYTHON_THUMBNAILS[topic.slug] ? ' nt-card-art--thumb' : ''}`}>
       <span className="nt-card-num">{pad(position)}</span>
       {finished && <span className="nt-card-flag"><CheckIcon size={12} /> Done</span>}
-      <LazyArt title={topic.title} seed={topic.slug} tone={tone(section)} eager={section.number === 1} />
+      {subject.slug === 'python' && PYTHON_THUMBNAILS[topic.slug]
+        ? <img className="nt-card-thumb" src={`/notes-images/python/thumbnails/${topic.slug}.svg`} alt={PYTHON_THUMBNAILS[topic.slug]} width={1200} height={640} loading={section.number === 1 ? 'eager' : 'lazy'} decoding="async" />
+        : <LazyArt title={topic.title} seed={topic.slug} tone={tone(section)} eager={section.number === 1} />}
     </span>
     <span className="nt-card-body">
       <h3>{topic.title}</h3>
