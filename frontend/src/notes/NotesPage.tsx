@@ -27,6 +27,15 @@ const NOTE_COVERS: Record<string, string> = {
   'python/if-else-in-python': '/notes-images/python/if-else-in-python-cover.webp',
   'python/transfer-statements-in-python': '/notes-images/python/transfer-statements-in-python-cover.webp',
   'python/functions-in-python': '/notes-images/python/functions-in-python-cover.webp',
+  'python/data-type-methods-in-python': '/notes-images/python/data-type-methods-in-python-cover.webp',
+  'python/comprehensions-lambda-and-higher-order-functions': '/notes-images/python/comprehensions-lambda-and-higher-order-functions-cover.webp',
+  'python/list-in-python': '/notes-images/python/list-in-python-cover.webp',
+  'python/tuple-in-python': '/notes-images/python/tuple-in-python-cover.webp',
+  'python/set-in-python': '/notes-images/python/set-in-python-cover.webp',
+  'python/dict-in-python': '/notes-images/python/dict-in-python-cover.webp',
+  'python/modules-packages-and-libraries': '/notes-images/python/modules-packages-and-libraries-cover.webp',
+  'python/oops-in-python': '/notes-images/python/oops-in-python-cover.webp',
+  'python/file-handling-in-python': '/notes-images/python/file-handling-in-python-cover.webp',
 }
 const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`

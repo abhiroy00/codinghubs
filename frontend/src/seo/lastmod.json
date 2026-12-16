@@ -5688,8 +5688,8 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "30b53975f6656c40",
-  "date": "2026-12-15"
+  "hash": "193d5bf1e28d4c40",
+  "date": "2026-12-16"
  },
  "/notes/agentic-ai/": {
   "hash": "970119a057f935a7",
@@ -10784,96 +10784,96 @@
   "date": "2026-12-15"
  },
  "/notes/python/": {
-  "hash": "8cd566964d2aa479",
-  "date": "2026-12-15"
+  "hash": "ad5022017275e2ab",
+  "date": "2026-12-16"
  },
  "/notes/python/comprehensions-lambda-and-higher-order-functions/": {
-  "hash": "17bc242905a3726c",
-  "date": "2026-12-15"
+  "hash": "3f7da7ff22ccec6a",
+  "date": "2026-12-16"
  },
  "/notes/python/control-flow-in-python/": {
-  "hash": "8e50e3aeebaacffe",
-  "date": "2026-12-15"
+  "hash": "69f4d78c0b8d137d",
+  "date": "2026-12-16"
  },
  "/notes/python/data-type-methods-in-python/": {
-  "hash": "d76d9e1b57aee989",
-  "date": "2026-12-15"
+  "hash": "153be15fed966d86",
+  "date": "2026-12-16"
  },
  "/notes/python/dict-in-python/": {
-  "hash": "4f313ab3262379fa",
-  "date": "2026-12-15"
+  "hash": "45a76024c64a0a92",
+  "date": "2026-12-16"
  },
  "/notes/python/exception-handling-in-python/": {
-  "hash": "6f6ab014750f338c",
-  "date": "2026-12-15"
+  "hash": "b3f9b40238f872b1",
+  "date": "2026-12-16"
  },
  "/notes/python/file-handling-in-python/": {
-  "hash": "a1dceb0be210121c",
-  "date": "2026-12-15"
+  "hash": "2d322ca8be2e7434",
+  "date": "2026-12-16"
  },
  "/notes/python/functions-in-python/": {
-  "hash": "15fefa78715eb5ab",
-  "date": "2026-12-15"
+  "hash": "56c5d5f002d8d548",
+  "date": "2026-12-16"
  },
  "/notes/python/history-of-python/": {
-  "hash": "6727c1b169891c6e",
-  "date": "2026-12-15"
+  "hash": "3c25194f5951a6bd",
+  "date": "2026-12-16"
  },
  "/notes/python/if-else-in-python/": {
-  "hash": "5e2b3793c56d68da",
-  "date": "2026-12-15"
+  "hash": "bf9d492760003b99",
+  "date": "2026-12-16"
  },
  "/notes/python/indexing-and-slicing/": {
-  "hash": "52a4304d54c4333b",
-  "date": "2026-12-15"
+  "hash": "3f6d6573ed2ee338",
+  "date": "2026-12-16"
  },
  "/notes/python/introduction-to-python/": {
-  "hash": "3f120615e5c95aa0",
-  "date": "2026-12-15"
+  "hash": "d74c96aa407a0ce4",
+  "date": "2026-12-16"
  },
  "/notes/python/list-in-python/": {
-  "hash": "05084405188a705e",
-  "date": "2026-12-15"
+  "hash": "c0241ae79f65f880",
+  "date": "2026-12-16"
  },
  "/notes/python/loops-in-python/": {
-  "hash": "525e3c39a6efe678",
-  "date": "2026-12-15"
+  "hash": "6f26e82fd98fa37f",
+  "date": "2026-12-16"
  },
  "/notes/python/modules-packages-and-libraries/": {
-  "hash": "b26206944bfc2964",
-  "date": "2026-12-15"
+  "hash": "e84070894de14086",
+  "date": "2026-12-16"
  },
  "/notes/python/oops-in-python/": {
-  "hash": "3953e9b6289faa79",
-  "date": "2026-12-15"
+  "hash": "2f930cb440b0f1ac",
+  "date": "2026-12-16"
  },
  "/notes/python/operators-in-python/": {
-  "hash": "86fd6c394efb8317",
-  "date": "2026-12-15"
+  "hash": "96e08b9d0d757630",
+  "date": "2026-12-16"
  },
  "/notes/python/regex-in-python/": {
-  "hash": "2562e50cb0149acb",
-  "date": "2026-12-15"
+  "hash": "b6e9d4984a005b82",
+  "date": "2026-12-16"
  },
  "/notes/python/set-in-python/": {
-  "hash": "0f48559b7ff04c88",
-  "date": "2026-12-15"
+  "hash": "ddc73d90d90ff29d",
+  "date": "2026-12-16"
  },
  "/notes/python/transfer-statements-in-python/": {
-  "hash": "28386b449dae87d6",
-  "date": "2026-12-15"
+  "hash": "e832076e3315a0a1",
+  "date": "2026-12-16"
  },
  "/notes/python/tuple-in-python/": {
-  "hash": "706323ceea7fc5da",
-  "date": "2026-12-15"
+  "hash": "2242b96b504e6244",
+  "date": "2026-12-16"
  },
  "/notes/python/type-casting-and-conversion/": {
-  "hash": "83a2100d5cc673e2",
-  "date": "2026-12-15"
+  "hash": "4abb1db84de52a3d",
+  "date": "2026-12-16"
  },
  "/notes/python/variables-and-data-types/": {
-  "hash": "370e9e3c37b1806f",
-  "date": "2026-12-15"
+  "hash": "cbd067df8e85dfdd",
+  "date": "2026-12-16"
  },
  "/notes/sql/": {
   "hash": "dfd0c35eebe0cef9",
