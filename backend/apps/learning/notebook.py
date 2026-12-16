@@ -4,12 +4,11 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import permissions, serializers
-from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from apps.content.sanitize import plain_text, sanitize_html
 from .access import accessible_courses, accessible_lesson
-from .models import Concept, LearningCourse, Module, Progress, VideoBookmark, VideoLesson, VideoNote
+from .models import Concept, LearningCourse, Module, Progress, VideoBookmark, VideoNote
 from .video_workspace import bookmark_payload, note_payload, unlocked_video_ids, video_for_user
 from .views import PrivateLearningView
 
