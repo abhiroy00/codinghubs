@@ -19,7 +19,9 @@ export interface StudentAnalytics {
   range?: { from: string; to: string; interval: 'day' | 'week' | 'month' }
   overview: {
     total_study_seconds: number
+    range_study_seconds?: number
     lessons_completed: number
+    range_lessons_completed?: number
     total_lessons: number
     overall_progress: number
     quiz_average: number | null
@@ -302,17 +304,16 @@ export function AnalyticsPreview() {
 export function StudentAnalyticsPage() {
   const initial = defaultDates()
   const [draft, setDraft] = useState(initial)
-  const [applied, setApplied] = useState(initial)
   const [interval, setInterval] = useState<'day' | 'week' | 'month'>('day')
   const [downloadError, setDownloadError] = useState('')
-  const path = `/learning/analytics/?from=${applied.from}&to=${applied.to}&interval=${interval}`
+  const path = `/learning/analytics/?from=${draft.from}&to=${draft.to}&interval=${interval}`
   const analytics = useRefreshingAnalytics(path)
   const data = analytics.data
 
   async function downloadReport() {
     setDownloadError('')
     try {
-      const response = await api.get('/learning/analytics/', { params: { from: applied.from, to: applied.to, interval, download: 'csv' }, responseType: 'blob' })
+      const response = await api.get('/learning/analytics/', { params: { from: draft.from, to: draft.to, interval, download: 'csv' }, responseType: 'blob' })
       const url = URL.createObjectURL(response.data)
       const link = document.createElement('a')
       link.href = url
@@ -323,25 +324,22 @@ export function StudentAnalyticsPage() {
   }
 
   return <main className="lp-page lp-analytics-page">
-    <header className="lp-analytics-page-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> STUDENT LEARNING ANALYTICS</span><h1>Your progress, clearly</h1><p>Review your real learning activity, course progress and assessments.</p></div><button type="button" className="lp-analytics-report-link" onClick={() => void downloadReport()} disabled={!data}>Download report <PortalIcon name="arrow" /></button></header>
-    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} max={draft.to} onChange={event => setDraft(current => ({ ...current, from: event.target.value }))} /></label><label>To<input type="date" value={draft.to} min={draft.from} onChange={event => setDraft(current => ({ ...current, to: event.target.value }))} /></label><label>Group by<select value={interval} onChange={event => setInterval(event.target.value as typeof interval)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><button className="lp-button" type="button" onClick={() => setApplied(draft)}>Update report</button></section>
+    <header className="lp-analytics-page-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> YOUR LEARNING</span><h1>Learning progress</h1><p>A clear view of your study activity, course progress and assessments.</p></div><button type="button" className="lp-analytics-report-link" onClick={() => void downloadReport()} disabled={!data}>Download report <PortalIcon name="arrow" /></button></header>
+    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} max={draft.to} onChange={event => setDraft(current => ({ ...current, from: event.target.value }))} /></label><label>To<input type="date" value={draft.to} min={draft.from} onChange={event => setDraft(current => ({ ...current, to: event.target.value }))} /></label><label>Group by<select value={interval} onChange={event => setInterval(event.target.value as typeof interval)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><span className="lp-analytics-auto-update">Updates automatically when filters change</span></section>
     {downloadError && <p role="alert" className="lp-error-text">{downloadError}</p>}
     <RequestStatus {...analytics} />
     {data && <>
       <div className="lp-analytics-page-overview">
-        <article><span>Study time</span><strong>{duration(data.overview.total_study_seconds)}</strong><small>Verified video learning, lifetime</small></article>
-        <article><span>Lessons completed</span><strong>{data.overview.lessons_completed} / {data.overview.total_lessons}</strong><small>{data.overview.overall_progress}% overall progress</small></article>
+        <article><span>Study time</span><strong>{duration(data.overview.range_study_seconds ?? 0)}</strong><small>Verified time in selected dates</small></article>
+        <article><span>Lessons completed</span><strong>{data.overview.range_lessons_completed ?? 0}</strong><small>{data.overview.overall_progress}% overall course progress</small></article>
         <article><span>Quiz average</span><strong>{data.overview.quiz_average === null ? '—' : `${data.overview.quiz_average}%`}</strong><small>{data.overview.quiz_attempts} attempts in range</small></article>
-        <article><span>Activity in selected range</span><strong>{data.overview.active_days} days</strong><small>{data.overview.consistency_percent}% day-to-day consistency</small></article>
-        <article><span>Learning streak</span><strong>{data.overview.current_streak} days</strong><small>Longest: {data.overview.longest_streak ?? 0} days</small></article>
-        <article><span>Active courses</span><strong>{data.overview.active_courses}</strong><small>Accessible courses with recorded progress</small></article>
       </div>
-      <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Verified study time, lesson completions and quiz attempts</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <ActivityChart rows={data.activity} /> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
+      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Study time, lesson completions and quiz attempts · {data.overview.active_days} active days</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <ActivityChart rows={data.activity} /> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
       <div className="lp-analytics-page-columns">
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Course progress</h2><p className="lp-muted">Progress in courses you can currently access</p></div><Link className="lp-text-button" to="/lms/my-learning">My Learning <PortalIcon name="arrow" /></Link></div>{data.courses.length ? <ul className="lp-analytics-detail-courses">{data.courses.map(course => <li key={course.slug ?? course.title}><div><strong>{course.title}</strong><span>{course.progress_percent}%</span></div><progress value={course.progress_percent} max="100" aria-label={`${course.title}: ${course.progress_percent}% complete`} /><small>{course.completed_lessons} of {course.total_lessons} lessons · {dateLabel(course.last_activity)}</small></li>)}</ul> : <p className="lp-empty-line">No course progress recorded yet.</p>}</section>
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Quiz performance</h2><p className="lp-muted">Recent assessment attempts in this range</p></div></div>{data.assessment_history?.length ? <ul className="lp-analytics-assessment-list">{data.assessment_history.slice(0, 10).map(attempt => <li key={attempt.id}><span className={`lp-analytics-score${attempt.score >= 80 ? ' is-pass' : ''}`}>{attempt.score}%</span><div><strong>{attempt.lesson_title}</strong><small>{attempt.course_title} · {attempt.correct_count}/{attempt.question_count} correct</small></div><time>{dateLabel(attempt.created_at)}</time></li>)}</ul> : <p className="lp-empty-line">No quiz attempts in this date range.</p>}</section>
       </div>
-      {Boolean(data.weak_topics?.length || data.insights?.length) && <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Learning insights</h2><p className="lp-muted">Based on your recorded activity and current lesson attempts</p></div></div>{data.insights?.length ? <ul className="lp-analytics-insights">{data.insights.map((insight, index) => <li key={index}>{insight}</li>)}</ul> : null}{data.weak_topics?.length ? <div className="lp-analytics-weak-topics"><h3>Topics to revisit</h3>{data.weak_topics.map(topic => <span key={topic.slug}>{topic.title} · {topic.average_score}% average across {topic.attempts} attempts</span>)}</div> : null}</section>}
+      {Boolean(data.weak_topics?.length || data.insights?.length) && <section className="lp-analytics-insights-strip"><div className="lp-card-head"><div><h2>Learning insights</h2><p className="lp-muted">Based on your recorded activity and current lesson attempts</p></div></div>{data.insights?.length ? <ul className="lp-analytics-insights">{data.insights.map((insight, index) => <li key={index}>{insight}</li>)}</ul> : null}{data.weak_topics?.length ? <div className="lp-analytics-weak-topics"><h3>Topics to revisit</h3>{data.weak_topics.map(topic => <span key={topic.slug}>{topic.title} · {topic.average_score}% average across {topic.attempts} attempts</span>)}</div> : null}</section>}
       {data.tracking_note && <p className="lp-analytics-tracking-note">{data.tracking_note}</p>}
     </>}
   </main>

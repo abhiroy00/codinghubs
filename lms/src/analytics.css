@@ -113,20 +113,28 @@
 
 /* Detailed analytics route */
 .lp-analytics-page { display: grid; gap: 18px; max-width: 1100px; margin-inline: auto; padding-block: clamp(22px, 4vw, 40px); }
+.lp-analytics-page { --lp-progress-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px; }
 .lp-analytics-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .lp-analytics-page-heading > div { display: grid; gap: 7px; }
 .lp-analytics-page-heading h1 { color: var(--learn-ink); font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.04em; }
 .lp-analytics-page-heading p { color: var(--learn-muted); font-size: .83rem; }
-.lp-analytics-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 11px; padding: 14px; border: 1px solid var(--learn-divider); border-radius: 13px; background: #fff; }
+.lp-analytics-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 11px; padding: 14px; border: 1px solid var(--learn-divider); border-radius: 16px; background: #fff; box-shadow: var(--lp-progress-shadow); }
 .lp-analytics-filters label { display: grid; gap: 5px; min-width: 150px; color: var(--learn-muted); font-size: .72rem; }
 .lp-analytics-filters input, .lp-analytics-filters select { min-height: 38px; padding: 7px 9px; border: 1px solid var(--learn-control-border); border-radius: 8px; background: #fff; color: var(--learn-ink); font: .78rem var(--learn-font); }
-.lp-analytics-filters .lp-button { min-height: 38px; margin-left: auto; }
-.lp-analytics-page-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-.lp-analytics-page-overview article { display: grid; gap: 5px; padding: 15px; border: 1px solid var(--learn-divider); border-radius: 12px; background: #fff; box-shadow: var(--learn-shadow-sm); }
+.lp-analytics-auto-update { margin: 0 0 10px auto; color: var(--learn-muted); font-size: .7rem; }
+.lp-analytics-page-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lp-analytics-page-overview article { position: relative; display: grid; gap: 6px; min-height: 112px; padding: 18px 19px; overflow: hidden; border: 1px solid #e4eaf4; border-radius: 17px; background: #fff; box-shadow: var(--lp-progress-shadow); transition: transform .18s ease, box-shadow .18s ease; }
+.lp-analytics-page-overview article::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--learn-action); content: ''; }
+.lp-analytics-page-overview article:nth-child(2)::before { background: #12804a; }
+.lp-analytics-page-overview article:nth-child(3)::before { background: #c27a00; }
+.lp-analytics-page-overview article:hover { transform: translateY(-2px); }
 .lp-analytics-page-overview article > span { color: var(--learn-muted); font-size: .72rem; }
 .lp-analytics-page-overview strong { color: var(--learn-ink); font-size: 1.22rem; font-weight: 600; }
 .lp-analytics-page-overview small { color: var(--learn-muted); font-size: .66rem; }
-.lp-analytics-detail-card { gap: 14px; }
+.lp-analytics-detail-card { gap: 14px; border-radius: 18px; box-shadow: var(--lp-progress-shadow); }
+.lp-analytics-main-chart .lp-analytics-chart { min-height: 300px; margin-top: 12px; }
+.lp-analytics-insights-strip { display: grid; gap: 12px; padding: 4px 2px 8px; }
+.lp-analytics-insights-strip .lp-card-head { width: 100%; }
 .lp-analytics-detail-card .lp-card-head { width: 100%; }
 .lp-analytics-detail-card .lp-card-head > div { display: grid; gap: 4px; }
 .lp-analytics-detail-card .lp-card-head h2 { font-size: .98rem; }
@@ -164,9 +172,9 @@
   .lp-analytics-page-heading { align-items: flex-start; flex-direction: column; }
   .lp-analytics-filters { align-items: stretch; }
   .lp-analytics-filters label { flex: 1 1 135px; }
-  .lp-analytics-filters .lp-button { width: 100%; margin-left: 0; }
+  .lp-analytics-auto-update { width: 100%; margin: 0; }
   .lp-analytics-page-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .lp-analytics-page-overview article { padding: 12px; }
+  .lp-analytics-page-overview article { min-height: 100px; padding: 13px 13px 13px 16px; }
   .lp-analytics-page-overview strong { font-size: 1.05rem; }
   .lp-analytics-assessment-list time { max-width: 72px; white-space: normal; text-align: right; }
   .lp-heatmap-scroll { margin-inline: -4px; }
@@ -183,4 +191,8 @@
   .lp-analytics-preview-toolbar { align-items: flex-start; flex-direction: column; }
   .lp-analytics-range-caption { padding-left: 2px; }
   .lp-analytics-chart { min-height: 220px; }
+}
+
+@media (max-width: 430px) {
+  .lp-analytics-page-overview { grid-template-columns: minmax(0, 1fr); }
 }

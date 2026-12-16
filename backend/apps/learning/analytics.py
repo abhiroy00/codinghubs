@@ -101,6 +101,8 @@ def build_activity(start, end, interval, day_rows, quiz_rows):
 def analytics_data(user, start, end, interval, *, include_full_history=False):
     day_rows = list(LearningDay.objects.filter(user=user, day__range=(start, end))
                     .values('day', 'study_seconds', 'lessons_completed', 'actions'))
+    range_study_seconds = sum(row['study_seconds'] for row in day_rows)
+    range_lessons_completed = sum(row['lessons_completed'] for row in day_rows)
     accessible = LearningCourse.objects.filter(accessible_courses(user), is_archived=False)
     quiz_range = QuizAttempt.objects.filter(
         user=user,
@@ -216,8 +218,10 @@ def analytics_data(user, start, end, interval, *, include_full_history=False):
         'range': {'from': start.isoformat(), 'to': end.isoformat(), 'interval': interval},
         'overview': {
             'total_study_seconds': total_study_seconds,
+            'range_study_seconds': range_study_seconds,
             'study_time_source': 'verified video watch progress',
             'lessons_completed': completed_total,
+            'range_lessons_completed': range_lessons_completed,
             'total_lessons': active_total,
             'overall_progress': round(100 * completed_total / active_total) if active_total else 0,
             'quiz_average': average,
