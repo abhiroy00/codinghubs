@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
+import { courseNotesLink } from './course-links'
 import { fetchAllVideoNotes, formatVideoTime, printNotesPdf, type VideoBookmark, type VideoNote, type VideoResource } from './video-learning'
 import './video-workspace.css'
 
@@ -224,7 +225,8 @@ export function VideoWorkspacePanel({ courseSlug, video, currentTime, onSeek }: 
       {loadingResources ? <p role="status">Loading course resources…</p> : resources.length ? <ul className="lp-resources-list">{resources.map((resource, index) => <li key={resource.kind + ':' + (resource.lesson?.slug || '') + ':' + resource.title + ':' + index}>
         <span className="lp-resource-kind">{resource.kind}</span><strong>{resource.title}</strong>
         {resource.lesson && <small>{resource.module ? 'Module ' + resource.module.number + ': ' + resource.module.title + ' · ' : ''}{resource.lesson.title}</small>}
-        {resource.url && <a href={resource.url} target="_blank" rel="noopener noreferrer">Open resource</a>}
+        <Link to={courseNotesLink(courseSlug)}>Open resource</Link>
+        {resource.url && <a href={resource.url} target="_blank" rel="noopener noreferrer">Original source ↗</a>}
         {resource.body && <details><summary>View material</summary><pre>{resource.body}</pre></details>}
         {resource.lesson && <Link to={'/lms/learn/' + courseSlug + '/' + resource.lesson.slug}>Open lesson</Link>}
       </li>)}</ul> : <p className="lp-empty-line">No published course resources are attached yet.</p>}

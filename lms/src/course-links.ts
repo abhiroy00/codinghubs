@@ -15,3 +15,21 @@ export function enrollmentStudyLink(entry: Enrollment) {
   if (entry.video_series?.published_videos) return `/lms/videos/${entry.learning_course_slug}`
   return entry.resume_lesson_slug && `/lms/learn/${entry.learning_course_slug}/${entry.resume_lesson_slug}/`
 }
+
+const notesSubjectByCourse: Array<[RegExp, string]> = [
+  [/python/, 'python'],
+  [/machine-learning|machinelearning/, 'machine-learning'],
+  [/deep-learning|deeplearning|pytorch/, 'dl'],
+  [/frontend|front-end|web-development|html|react/, 'html'],
+  [/database|sql|postgres|mysql/, 'sql'],
+  [/agentic-ai|agents/, 'agentic-ai'],
+  [/generative-ai|genai|ai-engineering|artificial-intelligence/, 'generative-ai-masters'],
+  [/system-design|cloud|devops|platform|security/, 'system-design'],
+]
+
+/** Notes notebook for a course, falling back to the notes library for unmapped courses. */
+export function courseNotesLink(courseSlug: string) {
+  const slug = courseSlug.toLowerCase()
+  const subject = notesSubjectByCourse.find(([pattern]) => pattern.test(slug))?.[1]
+  return subject ? `/notes/${subject}/` : '/notes/'
+}
