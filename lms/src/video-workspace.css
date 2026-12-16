@@ -1,7 +1,7 @@
 .lp-video-course-heading { align-items: center; }
 .lp-video-course-heading h1 { color: var(--learn-brand); font-size: clamp(1.45rem, 2vw, 2rem); }
 .lp-eyebrow { color: var(--learn-action); font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-.lp-video-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(19rem, .85fr); gap: var(--learn-space-5); align-items: start; }
+.lp-video-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(19rem, .85fr); column-gap: clamp(16px, 1.5vw, 24px); row-gap: 20px; align-items: start; }
 .lp-video-main { display: grid; gap: var(--learn-space-3); min-width: 0; }
 .lp-video-main .lp-video { min-width: 0; }
 .lp-video-frame:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }

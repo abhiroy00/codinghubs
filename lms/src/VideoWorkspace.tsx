@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import { Link } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { courseNotesLink } from './course-links'
-import { fetchAllVideoNotes, formatVideoTime, printNotesPdf, type VideoBookmark, type VideoNote, type VideoResource } from './video-learning'
+import { formatVideoTime, type VideoBookmark, type VideoNote, type VideoResource } from './video-learning'
 import './video-workspace.css'
 
 type Tab = 'notes' | 'bookmarks' | 'resources'
@@ -33,6 +33,15 @@ export function VideoWorkspacePanel({ courseSlug, video, currentTime, onSeek }: 
   const [loadingResources, setLoadingResources] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [retryTick, setRetryTick] = useState(0)
+  const isAiEngineering = courseSlug === 'ai-engineering'
+  const visibleResources = isAiEngineering
+    ? resources.filter(resource => {
+      const title = resource.title.toLowerCase()
+      const url = (resource.url || '').toLowerCase()
+      return !(title.includes('crash course') && (title.includes('machine learning') || title.includes('google ml')))
+        && !url.includes('developers.google.com/machine-learning/crash-course')
+    })
+    : resources
   const textarea = useRef<HTMLTextAreaElement>(null)
   const latestDraft = useRef<NoteDraft | null>(null)
   const saving = useRef(false)
@@ -157,15 +166,6 @@ export function VideoWorkspacePanel({ courseSlug, video, currentTime, onSeek }: 
     } catch (error) { setBookmarkError(messageFor(error, 'Bookmark could not be deleted. Try again.')) }
   }
 
-  async function exportLessonNotes() {
-    const pdfWindow = window.open('', '_blank')
-    if (!pdfWindow) { setNoteError('Allow pop-ups to create the printable notes document.'); return }
-    try {
-      const rows = await fetchAllVideoNotes({ lesson: video.id, ordering: 'oldest' })
-      printNotesPdf(video.title + ' notes', rows, pdfWindow)
-    } catch (error) { pdfWindow.close(); setNoteError(messageFor(error, 'The PDF print view could not be opened. Allow pop-ups and retry.')) }
-  }
-
   function handleNoteKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.ctrlKey && event.key === 'Enter' && draft) {
       event.preventDefault()
@@ -194,7 +194,6 @@ export function VideoWorkspacePanel({ courseSlug, video, currentTime, onSeek }: 
           <button type="submit" disabled={!draft.content.trim()}>Save now · Ctrl + Enter</button>
           <button type="button" onClick={() => setDraft(null)}>Close</button></div>
       </form>}
-      <button type="button" className="lp-text-button" disabled={notes.length === 0} onClick={() => void exportLessonNotes()}>Print / save lesson notes as PDF</button>
       {loadingNotes ? <p role="status">Loading notes…</p> : visibleNotes.length ? <ol className="lp-saved-list lp-notes-list">{visibleNotes.map(note => <li key={note.id}>
         <button type="button" className="lp-saved-jump" onClick={() => onSeek(note.timestamp_seconds)}><time>{formatVideoTime(note.timestamp_seconds)}</time><span>{note.content}</span></button>
         <div className="lp-small-actions"><button type="button" onClick={() => { if (draft && draft.content.trim()) void persistDraft(draft); setDraft({ id: note.id, timestamp_seconds: note.timestamp_seconds, content: note.content }) }}>Edit</button>
@@ -222,11 +221,12 @@ export function VideoWorkspacePanel({ courseSlug, video, currentTime, onSeek }: 
     </section>}
     {tab === 'resources' && <section className="lp-tool-panel" id="video-panel-resources" role="tabpanel" aria-labelledby="video-tab-resources">
       <div className="lp-tool-heading"><div><h2>Course resources</h2><p>Published references, code and practice materials.</p></div></div>
-      {loadingResources ? <p role="status">Loading course resources…</p> : resources.length ? <ul className="lp-resources-list">{resources.map((resource, index) => <li key={resource.kind + ':' + (resource.lesson?.slug || '') + ':' + resource.title + ':' + index}>
+      {loadingResources ? <p role="status">Loading course resources…</p> : visibleResources.length || isAiEngineering ? <ul className="lp-resources-list">
+        {isAiEngineering && <li><span className="lp-resource-kind">Course notes</span><strong>Machine Learning</strong><small>Read the Machine Learning notes in the Coding Hub library.</small><Link to={courseNotesLink('machine-learning')}>Open resource</Link></li>}
+        {visibleResources.map((resource, index) => <li key={resource.kind + ':' + (resource.lesson?.slug || '') + ':' + resource.title + ':' + index}>
         <span className="lp-resource-kind">{resource.kind}</span><strong>{resource.title}</strong>
         {resource.lesson && <small>{resource.module ? 'Module ' + resource.module.number + ': ' + resource.module.title + ' · ' : ''}{resource.lesson.title}</small>}
         <Link to={courseNotesLink(courseSlug)}>Open resource</Link>
-        {resource.url && <a href={resource.url} target="_blank" rel="noopener noreferrer">Original source ↗</a>}
         {resource.body && <details><summary>View material</summary><pre>{resource.body}</pre></details>}
         {resource.lesson && <Link to={'/lms/learn/' + courseSlug + '/' + resource.lesson.slug}>Open lesson</Link>}
       </li>)}</ul> : <p className="lp-empty-line">No published course resources are attached yet.</p>}
