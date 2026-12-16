@@ -12,4 +12,4 @@ docker run --rm \
   -v "$PWD/nginx.conf:/etc/nginx/templates/default.conf.template:ro" \
   -v "$PWD/dist-nginx:/etc/nginx/redirects:ro" \
   -e BACKEND_HOST=127.0.0.1:8000 -e SERVER_NAME=codinghubs.in \
-  -e ADMIN_SERVER_NAME=admin.codinghubs.in nginx:1.27-alpine nginx -t
+  -e ADMIN_SERVER_NAME=admin.codinghubs.in "${NGINX_TEST_IMAGE:-nginx:1.27-alpine}" nginx -t
