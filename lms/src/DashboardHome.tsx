@@ -7,14 +7,9 @@ import { clock, type Series } from './VideoSeries'
 import { PortalIcon, type IconName } from './portal-visuals'
 import { RequestStatus, usePortalData } from './portal-data'
 import { LearningActivityHeatmap } from './LearningAnalytics'
+import { enrollmentProgress } from './course-progress'
 
 const today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
-
-export function enrollmentProgress(entry: Enrollment) {
-  const total = (entry.progress?.published_lessons ?? 0) + (entry.video_series?.published_videos ?? 0)
-  const done = (entry.progress?.completed_lessons ?? 0) + (entry.video_series?.completed_videos ?? 0)
-  return { total, done, percent: total ? Math.round(done / total * 100) : 0 }
-}
 
 export function categoryIcon(category: string): IconName {
   const text = category.toLowerCase()
@@ -31,15 +26,15 @@ function currentEnrollment(enrollments: Enrollment[], dashboard?: Dashboard) {
   const ready = enrollments.filter(entry => entry.availability === 'ready' && entry.learning_course_slug)
   const lessonCourse = dashboard?.continue[0]?.course_slug
   return ready.find(entry => entry.learning_course_slug === lessonCourse)
-    ?? ready.find(entry => { const { done, total } = enrollmentProgress(entry); return done > 0 && done < total })
+    ?? ready.find(entry => { const { done, total, started } = enrollmentProgress(entry); return started && done < total })
     ?? ready.find(entry => { const { done, total } = enrollmentProgress(entry); return done < total })
     ?? ready[0]
 }
 
-function ResumeCard({ title, eyebrow, nextLabel, nextTitle, done, total, unit, to, image }: {
-  title: string; eyebrow: string; nextLabel: string; nextTitle?: string; done: number; total: number; unit: string; to: string; image?: string
+function ResumeCard({ title, eyebrow, nextLabel, nextTitle, done, total, percent: progressPercent, started, unit, to, image }: {
+  title: string; eyebrow: string; nextLabel: string; nextTitle?: string; done: number; total: number; percent?: number; started?: boolean; unit: string; to: string; image?: string
 }) {
-  const percent = total ? Math.round(done / total * 100) : 0
+  const percent = progressPercent ?? (total ? Math.round(done / total * 100) : 0)
   return <section className="lp-hero" aria-labelledby="resume-heading">
     <Link to={to} className="lp-hero-media" tabIndex={-1} aria-hidden="true">
       {image && <img src={image} alt="" width={480} height={270} />}
@@ -51,10 +46,10 @@ function ResumeCard({ title, eyebrow, nextLabel, nextTitle, done, total, unit, t
       {nextTitle && <p className="lp-hero-next"><span>{nextLabel}</span>{nextTitle}</p>}
       <div className="lp-hero-progress">
         <div><strong>{percent}% complete</strong><span>{done} of {plural(total, unit)}</span></div>
-        <progress value={done} max={Math.max(total, 1)} aria-label={`${title}: ${percent}% complete`} />
+        <progress value={percent} max={100} aria-label={`${title}: ${percent}% complete`} />
       </div>
       <div className="lp-hero-actions">
-        <Link className="lp-button lp-button-lg" to={to}>{done ? 'Continue learning' : 'Start learning'} <PortalIcon name="arrow" /></Link>
+        <Link className="lp-button lp-button-lg" to={to}>{started ?? done > 0 ? 'Continue learning' : 'Start learning'} <PortalIcon name="arrow" /></Link>
         <Link className="lp-button lp-secondary" to="/lms/my-learning">All my courses</Link>
       </div>
     </div>
@@ -66,10 +61,13 @@ function SeriesResume({ slug, eyebrow }: { slug: string; eyebrow: string }) {
   if (!series.data) return <section className="lp-hero lp-hero-loading" aria-busy="true"><RequestStatus {...series} /></section>
   const { videos, progress, course } = series.data
   const next = videos.find(video => video.unlocked && !video.completed) ?? videos[videos.length - 1]
+  const watchedSeconds = videos.reduce((sum, video) => sum + video.watched_seconds, 0)
+  const durationSeconds = videos.reduce((sum, video) => sum + video.duration_seconds, 0)
+  const watchedPercent = durationSeconds ? Math.round(watchedSeconds / durationSeconds * 100) : 0
   return <ResumeCard title={course.title} eyebrow={eyebrow} to={`/lms/videos/${slug}`}
     nextLabel={progress.completed === progress.total && progress.total ? 'Watch again' : `Episode ${next?.number ?? 1}`}
     nextTitle={next ? `${next.title} · ${clock(next.duration_seconds)}` : undefined}
-    done={progress.completed} total={progress.total} unit="video" image={next?.youtube_id ? thumbnail(next.youtube_id) : undefined} />
+    done={progress.completed} total={progress.total} percent={watchedPercent} started={watchedSeconds > 0} unit="video" image={next?.youtube_id ? thumbnail(next.youtube_id) : undefined} />
 }
 
 function NoCourseYet() {

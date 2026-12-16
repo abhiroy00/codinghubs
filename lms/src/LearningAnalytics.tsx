@@ -54,10 +54,13 @@ function defaultDates() {
 }
 
 function duration(seconds: number) {
+  if (!seconds) return '0m'
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
+  const remainder = seconds % 60
   if (hours) return `${hours}h ${minutes}m`
-  return `${minutes}m`
+  if (minutes) return remainder ? `${minutes}m ${remainder}s` : `${minutes}m`
+  return `${remainder}s`
 }
 
 function dateLabel(value: string | null) {
@@ -99,7 +102,10 @@ function studyDuration(seconds: number) {
   if (!seconds) return '0 min'
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
-  return hours ? `${hours}h ${minutes}m` : `${minutes} min`
+  const remainder = seconds % 60
+  if (hours) return `${hours}h ${minutes}m`
+  if (minutes) return remainder ? `${minutes}m ${remainder}s` : `${minutes} min`
+  return `${remainder}s`
 }
 
 function contributionLevel(row?: ActivityBucket) {
@@ -334,7 +340,7 @@ export function StudentAnalyticsPage() {
         <article><span>Lessons completed</span><strong>{data.overview.range_lessons_completed ?? 0}</strong><small>{data.overview.overall_progress}% overall course progress</small></article>
         <article><span>Quiz average</span><strong>{data.overview.quiz_average === null ? '—' : `${data.overview.quiz_average}%`}</strong><small>{data.overview.quiz_attempts} attempts in range</small></article>
       </div>
-      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Study time, lesson completions and quiz attempts · {data.overview.active_days} active days</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <ActivityChart rows={data.activity} /> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
+      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Study time, lesson completions and quiz attempts · {data.overview.active_days} active days</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <><ActivityChart rows={data.activity} />{interval === 'day' && <div className="lp-analytics-daily-breakdown"><h3>Daily activity</h3><div className="lp-analytics-daily-table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Lessons</th><th scope="col">Quizzes</th></tr></thead><tbody>{data.activity.map(row => <tr key={row.start}><th scope="row">{row.label}</th><td>{duration(row.study_seconds)}</td><td>{row.lessons_completed}</td><td>{row.quiz_attempts}</td></tr>)}</tbody></table></div></div>}</> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
       <div className="lp-analytics-page-columns">
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Course progress</h2><p className="lp-muted">Progress in courses you can currently access</p></div><Link className="lp-text-button" to="/lms/my-learning">My Learning <PortalIcon name="arrow" /></Link></div>{data.courses.length ? <ul className="lp-analytics-detail-courses">{data.courses.map(course => <li key={course.slug ?? course.title}><div><strong>{course.title}</strong><span>{course.progress_percent}%</span></div><progress value={course.progress_percent} max="100" aria-label={`${course.title}: ${course.progress_percent}% complete`} /><small>{course.completed_lessons} of {course.total_lessons} lessons · {dateLabel(course.last_activity)}</small></li>)}</ul> : <p className="lp-empty-line">No course progress recorded yet.</p>}</section>
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Quiz performance</h2><p className="lp-muted">Recent assessment attempts in this range</p></div></div>{data.assessment_history?.length ? <ul className="lp-analytics-assessment-list">{data.assessment_history.slice(0, 10).map(attempt => <li key={attempt.id}><span className={`lp-analytics-score${attempt.score >= 80 ? ' is-pass' : ''}`}>{attempt.score}%</span><div><strong>{attempt.lesson_title}</strong><small>{attempt.course_title} · {attempt.correct_count}/{attempt.question_count} correct</small></div><time>{dateLabel(attempt.created_at)}</time></li>)}</ul> : <p className="lp-empty-line">No quiz attempts in this date range.</p>}</section>

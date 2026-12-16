@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from django.db.models import F, Max
+from django.db.models import Count, F, Max, Q, Sum
 from rest_framework import permissions
 from rest_framework.pagination import PageNumberPagination
 
@@ -64,21 +64,36 @@ class MyLearningView(PrivateLearningView):
                 version=F('concept__version'), concept__version__gt=0,
             ).select_related('concept__chapter__module').order_by('-updated_at', '-pk'):
                 current_progress[progress.concept.chapter.module.course_id].append(progress)
-            videos = defaultdict(int)
-            for course_id in VideoLesson.objects.filter(course_id__in=ready, is_published=True).values_list('course_id', flat=True):
-                videos[course_id] += 1
-            watched = defaultdict(int)
-            for course_id in VideoProgress.objects.filter(
-                user=request.user, video__course_id__in=ready, video__is_published=True, completed_at__isnull=False,
-            ).values_list('video__course_id', flat=True):
-                watched[course_id] += 1
+            video_totals = {
+                row['course_id']: row for row in VideoLesson.objects.filter(
+                    course_id__in=ready, is_published=True,
+                ).values('course_id').annotate(
+                    published_videos=Count('pk'), total_duration_seconds=Sum('duration_seconds'),
+                )
+            }
+            video_progress = {
+                row['video__course_id']: row for row in VideoProgress.objects.filter(
+                    user=request.user, video__course_id__in=ready, video__is_published=True,
+                ).values('video__course_id').annotate(
+                    completed_videos=Count('pk', filter=Q(completed_at__isnull=False)),
+                    watched_videos=Count('pk', filter=Q(watched_seconds__gt=0)),
+                    watched_seconds=Sum('watched_seconds'),
+                )
+            }
             for course_id, item in ready.items():
                 history = current_progress[course_id]
                 if history:
                     item['last_activity_at'] = history[0].updated_at
-                if videos[course_id]:
+                totals = video_totals.get(course_id)
+                if totals:
+                    watch = video_progress.get(course_id, {})
                     item.update(availability='ready', video_series={
-                        'published_videos': videos[course_id], 'completed_videos': watched[course_id]})
+                        'published_videos': totals['published_videos'],
+                        'completed_videos': watch.get('completed_videos', 0),
+                        'watched_videos': watch.get('watched_videos', 0),
+                        'watched_seconds': watch.get('watched_seconds') or 0,
+                        'total_duration_seconds': totals['total_duration_seconds'] or 0,
+                    })
             video_activity = VideoProgress.objects.filter(
                 user=request.user, video__course_id__in=ready, video__is_published=True,
             ).values('video__course_id').annotate(last_activity=Max('reported_at'))
@@ -104,7 +119,7 @@ class MyLearningView(PrivateLearningView):
         # Free video series do not create commerce enrollments. Keep a learner's
         # started, currently accessible series in My Learning so progress is findable.
         started_ids = set(VideoProgress.objects.filter(
-            user=request.user, video__is_published=True,
+            user=request.user, video__is_published=True, watched_seconds__gt=0,
             video__course__in=LearningCourse.objects.filter(accessible_courses(request.user)),
         ).values_list('video__course_id', flat=True).distinct()) - represented_courses
         if started_ids:
@@ -112,13 +127,24 @@ class MyLearningView(PrivateLearningView):
                 pk__in=started_ids, videos__is_published=True,
             ).select_related('commerce_course__brochure').distinct().order_by('title', 'pk')
             published_counts = defaultdict(int)
+            duration_totals = defaultdict(int)
             completed_counts = defaultdict(int)
+            watched_video_counts = defaultdict(int)
+            watched_seconds = defaultdict(int)
             first_video = {}
-            for course_id, youtube_id in VideoLesson.objects.filter(
+            for course_id, youtube_id, duration_seconds in VideoLesson.objects.filter(
                 course__in=started_courses, is_published=True,
-            ).order_by('position', 'pk').values_list('course_id', 'youtube_id'):
+            ).order_by('position', 'pk').values_list('course_id', 'youtube_id', 'duration_seconds'):
                 published_counts[course_id] += 1
+                duration_totals[course_id] += duration_seconds
                 first_video.setdefault(course_id, youtube_id)
+            for course_id, seconds in VideoProgress.objects.filter(
+                user=request.user, video__course__in=started_courses,
+                video__is_published=True,
+            ).values_list('video__course_id', 'watched_seconds'):
+                watched_seconds[course_id] += seconds
+                if seconds:
+                    watched_video_counts[course_id] += 1
             for course_id in VideoProgress.objects.filter(
                 user=request.user, video__course__in=started_courses,
                 video__is_published=True, completed_at__isnull=False,
@@ -144,6 +170,9 @@ class MyLearningView(PrivateLearningView):
                     'video_series': {
                         'published_videos': published_counts[course.pk],
                         'completed_videos': completed_counts[course.pk],
+                        'watched_videos': watched_video_counts[course.pk],
+                        'watched_seconds': watched_seconds[course.pk],
+                        'total_duration_seconds': duration_totals[course.pk],
                     },
                     'last_activity_at': last_activity.get(course.pk),
                 })

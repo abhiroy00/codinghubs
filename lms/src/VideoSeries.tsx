@@ -154,6 +154,9 @@ export const Player = forwardRef<PlayerHandle, { video: Video; autoPlay?: boolea
             stop()
             if (guard()) return
             if (data === PLAYING) {
+              // Seed the server timestamp at playback start. Otherwise the first
+              // five-second heartbeat has no trusted elapsed interval to count.
+              void report.current(position(), false)
               watch = window.setInterval(guard, 1000)
               heartbeat = window.setInterval(() => void report.current(position(), false), REPORT_EVERY)
             } else if (data === PAUSED) void report.current(position(), false)

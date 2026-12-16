@@ -9,7 +9,8 @@ import { PortalEmbedContext, portalLinkClick } from '../../frontend/src/lib/port
 import { LiveClasses, type Inbox } from './LiveClasses'
 import { MyLearningNotebook, SavedVideoBookmarks } from './Notebook'
 import { plural, type Dashboard } from './Dashboard'
-import { categoryIcon, DashboardHome, enrollmentProgress } from './DashboardHome'
+import { categoryIcon, DashboardHome } from './DashboardHome'
+import { enrollmentProgress } from './course-progress'
 import { BrandMark, CourseArtwork, courseImage, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
 import { Payments } from './Payments'
 import { ProfileDetails } from './ProfileDetails'
@@ -38,7 +39,13 @@ export interface Enrollment {
   availability: 'ready' | 'materials_pending' | 'access_unavailable'
   resume_lesson_slug: string | null
   progress: { published_lessons: number; completed_lessons: number } | null
-  video_series: { published_videos: number; completed_videos: number } | null
+  video_series: {
+    published_videos: number
+    completed_videos: number
+    watched_videos?: number
+    watched_seconds?: number
+    total_duration_seconds?: number
+  } | null
 }
 
 export interface Page<T> { count: number; next: string | null; previous: string | null; results: T[] }
@@ -76,8 +83,15 @@ type CourseStatus = 'not-started' | 'in-progress' | 'completed' | 'unavailable'
 
 function courseStatus(entry: Enrollment): CourseStatus {
   if (entry.availability !== 'ready') return 'unavailable'
-  const { done, total } = enrollmentProgress(entry)
-  return !done ? 'not-started' : total && done >= total ? 'completed' : 'in-progress'
+  const { done, total, started } = enrollmentProgress(entry)
+  return !started ? 'not-started' : total && done >= total ? 'completed' : 'in-progress'
+}
+
+function watchedLabel(seconds: number) {
+  if (seconds < 60) return `${seconds}s watched`
+  const minutes = Math.floor(seconds / 60)
+  const remainder = seconds % 60
+  return remainder ? `${minutes}m ${remainder}s watched` : `${minutes}m watched`
 }
 
 const STATUS_LABEL: Record<CourseStatus, string> = {
@@ -94,7 +108,7 @@ export function formatActivityDate(value: string) {
 function MyCourseCard({ entry }: { entry: Enrollment }) {
   const destination = enrollmentStudyLink(entry)
   const status = courseStatus(entry)
-  const { done, total, percent } = enrollmentProgress(entry)
+  const { done, total, percent, started } = enrollmentProgress(entry)
   const videos = !!entry.video_series?.published_videos
   return <article className="lp-my-course">
     {destination ? <Link className="lp-my-course-art-link" to={destination} aria-label={`Open ${entry.course_title}`}><CourseArtwork icon={videos ? 'video' : 'book'} eyebrow={videos ? 'Video series' : 'Course library'} badge={STATUS_LABEL[status]} image={entry.cover_url || courseImage(entry.learning_course_slug || entry.course_slug, entry.course_title, entry.category)} /></Link>
@@ -106,13 +120,14 @@ function MyCourseCard({ entry }: { entry: Enrollment }) {
         <p className="lp-course-facts">
           {entry.effort_hours ? <span>About {entry.effort_hours} hours</span> : null}
           <span>{done} of {plural(total, videos ? 'item' : 'lesson')} complete</span>
+          {videos && (entry.video_series?.watched_seconds ?? 0) > 0 && <span>{watchedLabel(entry.video_series!.watched_seconds!)} · {entry.video_series!.watched_videos ?? 0} {plural(entry.video_series!.watched_videos ?? 0, 'video')} started</span>}
         </p>
-        <div className="lp-course-progress"><span>{percent}% complete</span><progress value={done} max={Math.max(total, 1)} aria-label={`${entry.course_title}: ${percent}% complete`} /></div>
+        <div className="lp-course-progress"><span>{percent}% complete</span><progress value={percent} max={100} aria-label={`${entry.course_title}: ${percent}% complete`} /></div>
         {entry.last_activity_at && <p className="lp-course-last-activity">Last activity · {formatActivityDate(entry.last_activity_at)}</p>}
       </> : <p className="lp-muted">{entry.availability === 'access_unavailable' ? 'Your access to this course is not active.' : 'Course materials are being prepared.'}</p>}
     </div>
     {destination && <Link className={`lp-button${status === 'completed' ? ' lp-secondary' : ''}`} to={destination}>
-      {status === 'completed' ? 'Review' : status === 'not-started' ? 'Start' : 'Continue'}</Link>}
+      {status === 'completed' ? 'Review' : started ? 'Continue' : 'Start'}</Link>}
   </article>
 }
 

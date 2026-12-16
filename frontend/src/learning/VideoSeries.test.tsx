@@ -16,7 +16,9 @@ describe('LMS video player', () => {
       getAvailablePlaybackRates: vi.fn(() => [0.5, 1, 1.5, 2]),
       destroy: vi.fn(),
     }
+    let playerEvents: ConstructorParameters<NonNullable<typeof window.YT>['Player']>[1]['events'] | undefined
     const construct = vi.fn(function (_element: HTMLElement, options: ConstructorParameters<NonNullable<typeof window.YT>['Player']>[1]) {
+      playerEvents = options.events
       options.events.onReady({ target: player })
       return player
     })
@@ -39,6 +41,8 @@ describe('LMS video player', () => {
     const { rerender, unmount } = render(<Player video={video} onReport={onReport} />)
 
     await waitFor(() => expect(player.seekTo).toHaveBeenCalledWith(40, true))
+    playerEvents!.onStateChange({ data: 1 })
+    expect(onReport).toHaveBeenCalledWith(40, false)
     const speed = document.querySelector<HTMLSelectElement>('[aria-label="Playback speed"]')
     expect([...speed!.options].map(option => Number(option.value))).toEqual([...PLAYBACK_RATES])
     const playerVars = construct.mock.calls[0][1].playerVars

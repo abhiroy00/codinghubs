@@ -96,6 +96,13 @@ class StudentLearningAnalyticsTests(TestCase):
         self.assertEqual([row['activity_events'] for row in data['activity']], [1, 2])
         self.assertEqual(data['courses'][0]['completed_lessons'], 2)
 
+        yesterday_only = self.api.get(URL, {'from': self.yesterday.isoformat(), 'to': self.yesterday.isoformat()}).json()
+        today_only = self.api.get(URL, {'from': self.today.isoformat(), 'to': self.today.isoformat()}).json()
+        self.assertEqual(yesterday_only['overview']['range_study_seconds'], 60)
+        self.assertEqual(today_only['overview']['range_study_seconds'], 120)
+        self.assertEqual(yesterday_only['activity'][0]['study_seconds'], 60)
+        self.assertEqual(today_only['activity'][0]['study_seconds'], 120)
+
     def test_date_filters_grouping_and_validation(self):
         yesterday_result = self.api.get(URL, {'from': self.yesterday.isoformat(), 'to': self.yesterday.isoformat()})
         self.assertEqual(yesterday_result.status_code, 200)

@@ -133,6 +133,14 @@
 .lp-analytics-page-overview small { color: var(--learn-muted); font-size: .66rem; }
 .lp-analytics-detail-card { gap: 14px; border-radius: 18px; box-shadow: var(--lp-progress-shadow); }
 .lp-analytics-main-chart .lp-analytics-chart { min-height: 300px; margin-top: 12px; }
+.lp-analytics-daily-breakdown { margin-top: 16px; border-top: 1px solid #e4eaf4; padding-top: 14px; }
+.lp-analytics-daily-breakdown h3 { margin: 0 0 10px; font-size: .95rem; }
+.lp-analytics-daily-table-wrap { max-height: 290px; overflow: auto; }
+.lp-analytics-daily-breakdown table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
+.lp-analytics-daily-breakdown th, .lp-analytics-daily-breakdown td { padding: 9px 12px; border-bottom: 1px solid #edf1f7; white-space: nowrap; }
+.lp-analytics-daily-breakdown thead th { position: sticky; top: 0; z-index: 1; background: #f7f9fc; color: #5e6b82; font-weight: 600; }
+.lp-analytics-daily-breakdown tbody th { font-weight: 500; }
+.lp-analytics-daily-breakdown tbody tr:hover { background: #f7faff; }
 .lp-analytics-insights-strip { display: grid; gap: 12px; padding: 4px 2px 8px; }
 .lp-analytics-insights-strip .lp-card-head { width: 100%; }
 .lp-analytics-detail-card .lp-card-head { width: 100%; }

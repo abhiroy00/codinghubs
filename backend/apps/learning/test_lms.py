@@ -12,7 +12,7 @@ from rest_framework.test import APIClient
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
 from apps.payments.models import Order
-from .models import Chapter, Concept, LearningCourse, Module, Progress, empty_content
+from .models import Chapter, Concept, LearningCourse, Module, Progress, VideoLesson, VideoProgress, empty_content
 from .quality import validate_content
 
 
@@ -131,6 +131,15 @@ class CoreLMSTests(TestCase):
         published = self.api.get(path).json()['results'][1]
         self.assertEqual(published['resume_lesson_slug'], self.second.slug)
         self.assertEqual(published['progress']['completed_lessons'], 1)
+        video = VideoLesson.objects.create(course=self.course, position=1, title='Course video',
+            youtube_id='abcdefghijk', duration_seconds=600, is_published=True)
+        VideoProgress.objects.create(user=self.student, video=video, watched_seconds=180, last_position=180)
+        VideoProgress.objects.create(user=self.other, video=video, watched_seconds=420, last_position=420)
+        published = self.api.get(path).json()['results'][1]
+        self.assertEqual(published['video_series'], {
+            'published_videos': 1, 'completed_videos': 0, 'watched_videos': 1,
+            'watched_seconds': 180, 'total_duration_seconds': 600,
+        })
         self.enrollment.order.status = Order.STATUS_FAILED
         self.enrollment.order.save()
         published = self.api.get(path).json()['results'][1]
