@@ -1,0 +1,127 @@
+{
+  "slug": "playwright",
+  "title": "Playwright",
+  "description": "Learn browser testing with Python and pytest on a practice Book Club website, from your first click to cross-browser tests and debugging",
+  "modules": [
+    {
+      "title": "Testing foundations",
+      "topics": [
+        "basics"
+      ]
+    },
+    {
+      "title": "Installation",
+      "topics": [
+        "setup"
+      ]
+    },
+    {
+      "title": "Python basics",
+      "topics": [
+        "python"
+      ]
+    },
+    {
+      "title": "First browser test",
+      "topics": [
+        "first"
+      ]
+    },
+    {
+      "title": "Finding elements",
+      "topics": [
+        "locators"
+      ]
+    },
+    {
+      "title": "Repeated controls",
+      "topics": [
+        "lists"
+      ]
+    },
+    {
+      "title": "Forms and choices",
+      "topics": [
+        "forms"
+      ]
+    },
+    {
+      "title": "Reliable assertions",
+      "topics": [
+        "waiting"
+      ]
+    },
+    {
+      "title": "Data-driven testing",
+      "topics": [
+        "cases"
+      ]
+    },
+    {
+      "title": "Fixtures and isolation",
+      "topics": [
+        "isolation"
+      ]
+    },
+    {
+      "title": "Multiple pages",
+      "topics": [
+        "tabs"
+      ]
+    },
+    {
+      "title": "Embedded pages and dialogs",
+      "topics": [
+        "frames"
+      ]
+    },
+    {
+      "title": "Local files",
+      "topics": [
+        "files"
+      ]
+    },
+    {
+      "title": "Network and JSON",
+      "topics": [
+        "network"
+      ]
+    },
+    {
+      "title": "Controlled failures",
+      "topics": [
+        "mocking"
+      ]
+    },
+    {
+      "title": "Mobile and keyboard",
+      "topics": [
+        "mobile"
+      ]
+    },
+    {
+      "title": "Failure analysis",
+      "topics": [
+        "debugging"
+      ]
+    },
+    {
+      "title": "Page object model",
+      "topics": [
+        "objects"
+      ]
+    },
+    {
+      "title": "Continuous integration",
+      "topics": [
+        "ci"
+      ]
+    },
+    {
+      "title": "Final project and interviews",
+      "topics": [
+        "capstone"
+      ]
+    }
+  ]
+}

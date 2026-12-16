@@ -56,6 +56,426 @@
     ]
   },
   {
+    "slug": "mcp",
+    "title": "MCP",
+    "description": "Learn Model Context Protocol from scratch with Python, a school library assistant, hands-on projects and interview practice",
+    "icon": "",
+    "topics": [
+      {
+        "slug": "history",
+        "title": "From chatbots to MCP",
+        "description": "Discover why language models need access to changing information and how the Model Context Protocol evolved from its first release in 2024.",
+        "wordCount": 372
+      },
+      {
+        "slug": "first-request",
+        "title": "A library request on paper",
+        "description": "Play a library game with numbered slips. Match replies to questions and explain the difference between an empty shelf and a missing title.",
+        "wordCount": 382
+      },
+      {
+        "slug": "python",
+        "title": "Python functions and dictionaries",
+        "description": "Write your first catalogue lookup with Python strings, keys, a loop and a function. Trace each line using three sample book titles.",
+        "wordCount": 402
+      },
+      {
+        "slug": "messages",
+        "title": "Read JSON and match RPC replies",
+        "description": "Encode and decode a calculator request in Python. Match replies by ID and see how JSON types change the answer to a simple sum.",
+        "wordCount": 403
+      },
+      {
+        "slug": "architecture",
+        "title": "Host, client and server roles",
+        "description": "Follow a question through a study app, a client and a library server. Learn how discovery works and what each component needs to know.",
+        "wordCount": 386
+      },
+      {
+        "slug": "setup",
+        "title": "Prepare a Python MCP workspace",
+        "description": "Download the classroom lab pack, prepare a Python virtual environment and check the official MCP SDK version before your first server lab.",
+        "wordCount": 412
+      },
+      {
+        "slug": "server",
+        "title": "Build a calculator MCP server",
+        "description": "Turn an addition function into a working MCP tool with Python decorators and type hints. Check the result before connecting a client.",
+        "wordCount": 385
+      },
+      {
+        "slug": "tools",
+        "title": "Design a book lookup tool",
+        "description": "Build a library assistant that handles spaces, blank questions and unavailable books. Practise turning a Python function into a clear tool contract.",
+        "wordCount": 404
+      },
+      {
+        "slug": "resources",
+        "title": "Read library rules as a resource",
+        "description": "Publish the school lending policy at a stable resource URI. Compare reading a notice with requesting a change to a library record.",
+        "wordCount": 390
+      },
+      {
+        "slug": "prompts",
+        "title": "Create a reusable revision prompt",
+        "description": "Design a reusable quiz template with a choice of two topics. Trace what the client receives and where a teacher or model takes over.",
+        "wordCount": 405
+      },
+      {
+        "slug": "client",
+        "title": "Run a Python MCP client",
+        "description": "Connect to your school server in memory. Discover tools, request a book count, read a resource and fetch a quiz prompt in one Python program.",
+        "wordCount": 401
+      },
+      {
+        "slug": "transports",
+        "title": "Compare stdio and Streamable HTTP",
+        "description": "Launch your school server in a separate Python process. Compare local pipes with HTTP and learn where to send diagnostic messages.",
+        "wordCount": 410
+      },
+      {
+        "slug": "data",
+        "title": "Query SQLite and read weather data",
+        "description": "Use a parameterised SQLite query to fetch a book count and practise reading a weather API response from a local JSON sample.",
+        "wordCount": 413
+      },
+      {
+        "slug": "host",
+        "title": "Connect a question to a tool",
+        "description": "Build a practice host that checks a proposed action against a learner's choice before sending a request to the library server.",
+        "wordCount": 411
+      },
+      {
+        "slug": "agents",
+        "title": "Plan a bounded agent loop",
+        "description": "Follow an agent as it checks books in order, skips repeated suggestions and stops when it finds a copy or reaches its call limit.",
+        "wordCount": 403
+      },
+      {
+        "slug": "rag",
+        "title": "Ground answers in approved notes",
+        "description": "Retrieve an approved library rule, quote its source and handle missing evidence. Explore where keyword matching fails in a RAG application.",
+        "wordCount": 396
+      },
+      {
+        "slug": "permissions",
+        "title": "Protect student records",
+        "description": "Practise authorization with fictional attendance records. Check ownership and scopes, then explain why user confirmation alone is insufficient.",
+        "wordCount": 403
+      },
+      {
+        "slug": "testing",
+        "title": "Test MCP with Inspector and Python",
+        "description": "Compare direct calls, in-memory tests and separate processes. Write a Python test for three book lookups and inspect the same tool visually.",
+        "wordCount": 409
+      },
+      {
+        "slug": "deployment",
+        "title": "Run HTTP locally and plan capacity",
+        "description": "Start a local Streamable HTTP server, connect from another terminal and estimate how many classroom requests a worker can handle.",
+        "wordCount": 383
+      },
+      {
+        "slug": "capstone",
+        "title": "Build a multi-server LMS assistant",
+        "description": "Combine a library tool with an academy resource in one Python app. Practise explaining access checks, partial failures and source attribution.",
+        "wordCount": 418
+      }
+    ],
+    "sections": [
+      {
+        "title": "AI history",
+        "count": 1
+      },
+      {
+        "title": "MCP basics",
+        "count": 1
+      },
+      {
+        "title": "Python foundations",
+        "count": 1
+      },
+      {
+        "title": "APIs and JSON",
+        "count": 1
+      },
+      {
+        "title": "Architecture",
+        "count": 1
+      },
+      {
+        "title": "Lab setup",
+        "count": 1
+      },
+      {
+        "title": "First server",
+        "count": 1
+      },
+      {
+        "title": "Tools",
+        "count": 1
+      },
+      {
+        "title": "Resources",
+        "count": 1
+      },
+      {
+        "title": "Prompts",
+        "count": 1
+      },
+      {
+        "title": "Client development",
+        "count": 1
+      },
+      {
+        "title": "Transports",
+        "count": 1
+      },
+      {
+        "title": "Database and API integration",
+        "count": 1
+      },
+      {
+        "title": "AI applications",
+        "count": 1
+      },
+      {
+        "title": "AI agents",
+        "count": 1
+      },
+      {
+        "title": "Retrieval and RAG",
+        "count": 1
+      },
+      {
+        "title": "Permissions and privacy",
+        "count": 1
+      },
+      {
+        "title": "Testing and debugging",
+        "count": 1
+      },
+      {
+        "title": "Deployment and scaling",
+        "count": 1
+      },
+      {
+        "title": "Expert capstone and interviews",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "slug": "playwright",
+    "title": "Playwright",
+    "description": "Learn browser testing with Python and pytest on a practice Book Club website, from your first click to cross-browser tests and debugging",
+    "icon": "",
+    "topics": [
+      {
+        "slug": "basics",
+        "title": "From manual testing to Playwright",
+        "description": "Learn what a browser test proves by acting out a book search. Turn a classroom observation into a repeatable check with a clear expected result.",
+        "wordCount": 364
+      },
+      {
+        "slug": "setup",
+        "title": "Set up Python and browser labs",
+        "description": "Download the Book Club practice site, install Python Playwright and pytest, then open a real browser to check that your classroom lab works.",
+        "wordCount": 344
+      },
+      {
+        "slug": "python",
+        "title": "Read a Python test function",
+        "description": "Understand functions, strings, indentation and assertions by writing a tiny search check in Python before opening a browser or using any locators.",
+        "wordCount": 367
+      },
+      {
+        "slug": "first",
+        "title": "Check the page title and heading",
+        "description": "Write a complete pytest function with the Book Club fixture. Compare the title in the browser tab with the heading inside the actual document.",
+        "wordCount": 368
+      },
+      {
+        "slug": "locators",
+        "title": "Find controls by label and role",
+        "description": "Use Playwright locators to type into a labelled search box, count visible results and check which book disappears after the reader filters the list.",
+        "wordCount": 382
+      },
+      {
+        "slug": "lists",
+        "title": "Pick the right Choose button",
+        "description": "Resolve duplicate button names by narrowing a locator to one book row. Learn why a test should still choose Ocean after the list order changes.",
+        "wordCount": 370
+      },
+      {
+        "slug": "forms",
+        "title": "Test the club registration form",
+        "description": "Fill a name, select a reading group and check a consent box. Verify the button state before and after consent and confirm the final greeting.",
+        "wordCount": 380
+      },
+      {
+        "slug": "waiting",
+        "title": "Wait for a book count without sleeps",
+        "description": "Follow a delayed stock check and use Playwright's retrying assertions to wait for the correct result. Distinguish an available button from a finished request.",
+        "wordCount": 376
+      },
+      {
+        "slug": "cases",
+        "title": "Run four searches with pytest",
+        "description": "Turn a classroom table into four independent search tests with pytest parameters. Cover letter case, spaces, missing titles and the empty search field.",
+        "wordCount": 386
+      },
+      {
+        "slug": "isolation",
+        "title": "Separate two readers with contexts",
+        "description": "Compare reloading a tab with opening an independent browser context. Trace how a selected book survives a reload without leaking into another reader's view.",
+        "wordCount": 371
+      },
+      {
+        "slug": "tabs",
+        "title": "Catch a new browser tab",
+        "description": "Open the club rules in a second tab, capture the new page before it can be missed and confirm that the original search screen still works.",
+        "wordCount": 393
+      },
+      {
+        "slug": "frames",
+        "title": "Test an iframe and a confirmation",
+        "description": "Locate a button inside an embedded document and dismiss a browser confirmation. Prove that cancelling a reset preserves the selected book.",
+        "wordCount": 413
+      },
+      {
+        "slug": "files",
+        "title": "Test file selection and downloads",
+        "description": "Create a temporary reading report, choose it through a file input and inspect a downloaded list. Compare the actual lines with two expected titles.",
+        "wordCount": 408
+      },
+      {
+        "slug": "network",
+        "title": "Check the response and the screen",
+        "description": "Watch a browser fetch a local JSON file. Check the response status, the value for Space and the sentence the reader eventually sees.",
+        "wordCount": 407
+      },
+      {
+        "slug": "mocking",
+        "title": "Simulate an unavailable service",
+        "description": "Use a Playwright route to return a local 503 response. Check that a failed request gives the reader a helpful message instead of a false count.",
+        "wordCount": 393
+      },
+      {
+        "slug": "mobile",
+        "title": "Test a narrow screen without a mouse",
+        "description": "Resize the page to a phone-sized viewport. Navigate from the search field to Choose with Tab and Enter, then check for horizontal overflow.",
+        "wordCount": 400
+      },
+      {
+        "slug": "debugging",
+        "title": "Debug a test using Playwright traces",
+        "description": "Capture a screenshot of a blank-name validation error and inspect a trace. Follow the browser actions to find the first difference from your prediction.",
+        "wordCount": 375
+      },
+      {
+        "slug": "objects",
+        "title": "Organise actions with a page object",
+        "description": "Move repeated book-selection steps into a small Python class. Keep expected results visible in each test and learn when an abstraction is useful.",
+        "wordCount": 414
+      },
+      {
+        "slug": "ci",
+        "title": "Run a cross-browser test suite",
+        "description": "Compare Chromium, Firefox and WebKit results. Plan a repeatable continuous integration job and read a failure matrix without hiding broken behaviour.",
+        "wordCount": 366
+      },
+      {
+        "slug": "capstone",
+        "title": "Build a Book Club end-to-end test",
+        "description": "Combine search, selection, stock and registration in one learner journey. Present the result and explain what your automated checks can actually prove.",
+        "wordCount": 408
+      }
+    ],
+    "sections": [
+      {
+        "title": "Testing foundations",
+        "count": 1
+      },
+      {
+        "title": "Installation",
+        "count": 1
+      },
+      {
+        "title": "Python basics",
+        "count": 1
+      },
+      {
+        "title": "First browser test",
+        "count": 1
+      },
+      {
+        "title": "Finding elements",
+        "count": 1
+      },
+      {
+        "title": "Repeated controls",
+        "count": 1
+      },
+      {
+        "title": "Forms and choices",
+        "count": 1
+      },
+      {
+        "title": "Reliable assertions",
+        "count": 1
+      },
+      {
+        "title": "Data-driven testing",
+        "count": 1
+      },
+      {
+        "title": "Fixtures and isolation",
+        "count": 1
+      },
+      {
+        "title": "Multiple pages",
+        "count": 1
+      },
+      {
+        "title": "Embedded pages and dialogs",
+        "count": 1
+      },
+      {
+        "title": "Local files",
+        "count": 1
+      },
+      {
+        "title": "Network and JSON",
+        "count": 1
+      },
+      {
+        "title": "Controlled failures",
+        "count": 1
+      },
+      {
+        "title": "Mobile and keyboard",
+        "count": 1
+      },
+      {
+        "title": "Failure analysis",
+        "count": 1
+      },
+      {
+        "title": "Page object model",
+        "count": 1
+      },
+      {
+        "title": "Continuous integration",
+        "count": 1
+      },
+      {
+        "title": "Final project and interviews",
+        "count": 1
+      }
+    ]
+  },
+  {
     "slug": "python-full-stack",
     "title": "Python Full Stack",
     "description": "Study 233 Python full stack notes across 11 modules with code examples, practice tasks and interview questions on React, Django, SQL, cloud and GenAI.",

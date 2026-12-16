@@ -1,0 +1,26 @@
+Playwright with Python | Coding Hub
+https://codinghubs.in/notes/playwright/
+
+Extract the entire folder. Use Python 3.12. Open a terminal inside the
+folder containing this file. Create your environment outside site/.
+
+python -m venv .venv
+
+For the commands below replace python with .venv\Scripts\python.exe
+on Windows or .venv/bin/python on macOS and Linux.
+
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python -m pytest -q test_first.py --headed
+python -m pytest -q
+
+The answers are complete test files. To practise, write a new
+test_practice.py alongside conftest.py and run it by name.
+The fixture starts a temporary local server and closes it automatically.
+To explore by hand run python -m http.server 8080 --bind 127.0.0.1 --directory site
+and open http://127.0.0.1:8080/ then press Ctrl+C in the terminal to stop.
+Keep site/ limited to the provided fictional data.
+
+Optional browser comparison:
+python -m playwright install firefox webkit
+python -m pytest -q --browser chromium --browser firefox --browser webkit

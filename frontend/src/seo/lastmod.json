@@ -5688,7 +5688,7 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "3d947d1346cfacd7",
+  "hash": "cc0402cf7ebbfaea",
   "date": "2026-12-16"
  },
  "/notes/agentic-ai/": {
@@ -9846,6 +9846,174 @@
  "/notes/machine-learning/xgboost/": {
   "hash": "eb74100cc77b1d9b",
   "date": "2026-12-15"
+ },
+ "/notes/mcp/": {
+  "hash": "6b913dbd343c5f76",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/agents/": {
+  "hash": "3a4c9a9704d5ff8f",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/architecture/": {
+  "hash": "54643f0b17320eb2",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/capstone/": {
+  "hash": "1f6d915f94eb2284",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/client/": {
+  "hash": "36f7dd8f6530d569",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/data/": {
+  "hash": "4ac27b17e51c92a2",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/deployment/": {
+  "hash": "89df638b94514915",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/first-request/": {
+  "hash": "a9f200c560c04b53",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/history/": {
+  "hash": "de7e4026a3d15864",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/host/": {
+  "hash": "07f042d2da0fd5b3",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/messages/": {
+  "hash": "3c9000ec8253d482",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/permissions/": {
+  "hash": "334b0f6a4672a677",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/prompts/": {
+  "hash": "4b5c92b2d0460052",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/python/": {
+  "hash": "cfc1580079501154",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/rag/": {
+  "hash": "83ce5ae8124bd7e7",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/resources/": {
+  "hash": "c39080b596189cf1",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/server/": {
+  "hash": "c87110c6c177545c",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/setup/": {
+  "hash": "22df18cf9ff1e105",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/testing/": {
+  "hash": "059f65c02646229e",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/tools/": {
+  "hash": "52603b81a727ed4b",
+  "date": "2026-12-16"
+ },
+ "/notes/mcp/transports/": {
+  "hash": "6e175601d83bde75",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/": {
+  "hash": "98be29412c9306cb",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/basics/": {
+  "hash": "5a474975258bb9ee",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/capstone/": {
+  "hash": "86bb20af80a2cfbf",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/cases/": {
+  "hash": "6df6c978505417ba",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/ci/": {
+  "hash": "10cc65045ee848aa",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/debugging/": {
+  "hash": "1036f4df50ec5775",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/files/": {
+  "hash": "25101d78e002f7ea",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/first/": {
+  "hash": "d335e808c73551d0",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/forms/": {
+  "hash": "b30d41c00032c65c",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/frames/": {
+  "hash": "55e789fb9b630105",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/isolation/": {
+  "hash": "8aba052e2e133ca7",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/lists/": {
+  "hash": "d8ff72f319a3b996",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/locators/": {
+  "hash": "7f757c694d779b0c",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/mobile/": {
+  "hash": "1c426af0ecc37b6e",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/mocking/": {
+  "hash": "d75f747fad700460",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/network/": {
+  "hash": "aad82e722bcc15a1",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/objects/": {
+  "hash": "2b5ab49f7e2271b1",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/python/": {
+  "hash": "8cc65ab7c8b1140b",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/setup/": {
+  "hash": "421a77c6587449d7",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/tabs/": {
+  "hash": "f3fdd7e663805206",
+  "date": "2026-12-16"
+ },
+ "/notes/playwright/waiting/": {
+  "hash": "4e5c1903968b262d",
+  "date": "2026-12-16"
  },
  "/notes/python-full-stack/": {
   "hash": "d7b038d3ad11de01",

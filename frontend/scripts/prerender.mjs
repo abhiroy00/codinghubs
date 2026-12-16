@@ -135,7 +135,7 @@ function buildHead(page) {
   }
   if (page.indexable || page.canonical) tags.push(`<link rel="canonical" href="${canonical}" />`)
   tags.push(
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${page.ogType ?? 'website'}" />`,
     `<meta property="og:site_name" content="Coding Hubs School of AI" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
@@ -250,7 +250,7 @@ for (const page of pages) {
 // Content fingerprints for <lastmod>: the ledger (src/seo/lastmod.json, maintained by `npm run seo:lastmod`)
 // records when each page's main content last changed. A page whose content no longer matches gets no date.
 const interviewLesson = p => /^\/interview\/[^/]+\/levels\/\d+\/(articles\/[^/]+|days\/\d+)\/$/.test(p.path)
-// Individual notes (/notes/<subject>/<topic>/) have their own sitemap; the library and notebooks stay in sitemap.xml.
+const notesPage = p => p.path.startsWith('/notes/')
 const notesTopic = p => /^\/notes\/[^/]+\/[^/]+\/$/.test(p.path)
 const ledger = JSON.parse(await readFile(path.join(root, 'src/seo/lastmod.json'), 'utf8').catch(() => '{}'))
 const contentHash = html => createHash('sha256').update((html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html.replace(/^[\s\S]*?<body[^>]*>/, '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16)
@@ -283,9 +283,9 @@ for (const page of pages.filter(p => p.indexable)) {
   if (page.canonical && page.canonical !== `${SITE}${page.path}`) throw new Error('Noncanonical page in sitemap: ' + page.path)
 }
 for (const [name, group] of [
-  ['sitemap.xml', pages.filter(p => p.indexable && !interviewLesson(p) && !notesTopic(p))],
+  ['sitemap.xml', pages.filter(p => p.indexable && !interviewLesson(p) && !notesPage(p))],
   ['sitemap-interview.xml', pages.filter(p => p.indexable && interviewLesson(p))],
-  ['sitemap-notes.xml', pages.filter(p => p.indexable && notesTopic(p))],
+  ['sitemap-notes.xml', pages.filter(p => p.indexable && notesPage(p))],
 ]) {
   const rows=group.map(page=>{
     const entry=ledger[page.path]

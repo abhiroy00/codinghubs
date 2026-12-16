@@ -1,0 +1,127 @@
+{
+  "slug": "mcp",
+  "title": "MCP",
+  "description": "Learn Model Context Protocol from scratch with Python, a school library assistant, hands-on projects and interview practice",
+  "modules": [
+    {
+      "title": "AI history",
+      "topics": [
+        "history"
+      ]
+    },
+    {
+      "title": "MCP basics",
+      "topics": [
+        "first-request"
+      ]
+    },
+    {
+      "title": "Python foundations",
+      "topics": [
+        "python"
+      ]
+    },
+    {
+      "title": "APIs and JSON",
+      "topics": [
+        "messages"
+      ]
+    },
+    {
+      "title": "Architecture",
+      "topics": [
+        "architecture"
+      ]
+    },
+    {
+      "title": "Lab setup",
+      "topics": [
+        "setup"
+      ]
+    },
+    {
+      "title": "First server",
+      "topics": [
+        "server"
+      ]
+    },
+    {
+      "title": "Tools",
+      "topics": [
+        "tools"
+      ]
+    },
+    {
+      "title": "Resources",
+      "topics": [
+        "resources"
+      ]
+    },
+    {
+      "title": "Prompts",
+      "topics": [
+        "prompts"
+      ]
+    },
+    {
+      "title": "Client development",
+      "topics": [
+        "client"
+      ]
+    },
+    {
+      "title": "Transports",
+      "topics": [
+        "transports"
+      ]
+    },
+    {
+      "title": "Database and API integration",
+      "topics": [
+        "data"
+      ]
+    },
+    {
+      "title": "AI applications",
+      "topics": [
+        "host"
+      ]
+    },
+    {
+      "title": "AI agents",
+      "topics": [
+        "agents"
+      ]
+    },
+    {
+      "title": "Retrieval and RAG",
+      "topics": [
+        "rag"
+      ]
+    },
+    {
+      "title": "Permissions and privacy",
+      "topics": [
+        "permissions"
+      ]
+    },
+    {
+      "title": "Testing and debugging",
+      "topics": [
+        "testing"
+      ]
+    },
+    {
+      "title": "Deployment and scaling",
+      "topics": [
+        "deployment"
+      ]
+    },
+    {
+      "title": "Expert capstone and interviews",
+      "topics": [
+        "capstone"
+      ]
+    }
+  ]
+}

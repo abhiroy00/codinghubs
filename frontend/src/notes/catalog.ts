@@ -36,7 +36,9 @@ export const isPublishedNote = (subject: string, topic: string) =>
  * available (always at build time); without it, the summary alone is extended with a generic sentence.
  */
 export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): PageMeta {
-  const image = subject?.slug === 'python-full-stack' ? `${SITE_URL}/notes-covers/python-full-stack.webp` : LOGO_URL
+  const image = subject && ['python-full-stack', 'system-design', 'mcp', 'playwright'].includes(subject.slug)
+    ? `${SITE_URL}/notes-covers/${subject.slug}.webp`
+    : LOGO_URL
   if (subject && topic) {
     const path = notePath(subject.slug, topic.slug)
     const url = `${SITE_URL}${path}`
@@ -46,6 +48,7 @@ export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): 
     const repeated = subject.topics.slice(0, index).some(other => other.title === topic.title)
     return {
       path,
+      ogType: 'article',
       title: noteTitle(repeated ? `${topic.title} (Note ${index + 1})` : topic.title, subject.title),
       description,
       image,
@@ -54,6 +57,8 @@ export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): 
         organizationNode(),
         { '@type': 'TechArticle', '@id': `${url}#article`, headline: topic.title, description, url, mainEntityOfPage: url, image,
           inLanguage: 'en-IN', isAccessibleForFree: true, wordCount: topic.wordCount, about: subject.title,
+          isPartOf: { '@id': `${SITE_URL}/notes/${subject.slug}/#collection` },
+          timeRequired: `PT${readMinutes(topic.wordCount)}M`,
           author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } },
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
@@ -64,14 +69,29 @@ export function notesMeta(subject?: NoteSubject, topic?: NoteTopic, html = ''): 
       ] },
     }
   }
+  const path = subject ? `/notes/${subject.slug}/` : '/notes/'
+  const url = SITE_URL + path
+  const title = subject ? `${subject.title} Notes & Tutorials | Coding Hubs` : 'Free Programming & AI Notes Library | Coding Hubs'
+  const description = subject
+    ? `Study ${subject.title} with ${subject.topics.length} free notes from Coding Hubs. Browse the topic list, search the notebook and read each lesson at your own pace.`
+    : `Explore ${NOTE_COUNT.toLocaleString('en-IN')} free notes across ${NOTE_SUBJECTS.length} notebooks, including Python, SQL, HTML, machine learning and generative AI. Find a topic and start reading.`
+  const entries = subject
+    ? subject.topics.map(topic => ({ name: topic.title, url: SITE_URL + notePath(subject.slug, topic.slug) }))
+    : NOTE_SUBJECTS.map(item => ({ name: item.title, url: `${SITE_URL}/notes/${item.slug}/` }))
   return {
-    path: subject ? `/notes/${subject.slug}/` : '/notes/',
-    title: subject ? `${subject.title} Notes & Tutorials | Coding Hubs` : 'Free Programming & AI Notes Library | Coding Hubs',
-    description: subject
-      ? `Read ${subject.topics.length} free ${subject.title} notes from Coding Hubs. Search topics and explore practical explanations and code examples in your subject notebook.`
-      : `Explore ${NOTE_COUNT.toLocaleString('en-IN')} free notes across Python, SQL, AI, HTML and more. Open a subject notebook, find a topic and keep learning with Coding Hubs.`,
-    image,
-    indexable: true,
-    jsonLd: { '@context': 'https://schema.org', '@graph': [organizationNode()] },
+    path, title, description, image, indexable: true,
+    jsonLd: { '@context': 'https://schema.org', '@graph': [
+      organizationNode(),
+      { '@type': 'CollectionPage', '@id': `${url}#collection`, url, name: title, description,
+        inLanguage: 'en-IN', isAccessibleForFree: true, publisher: { '@id': ORG_ID },
+        breadcrumb: { '@id': `${url}#breadcrumbs` },
+        mainEntity: { '@type': 'ItemList', numberOfItems: entries.length,
+          itemListElement: entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })) } },
+      { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`, itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Notes', item: `${SITE_URL}/notes/` },
+        ...(subject ? [{ '@type': 'ListItem', position: 3, name: `${subject.title} Notes`, item: url }] : []),
+      ] },
+    ] },
   }
 }

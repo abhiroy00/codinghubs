@@ -44,7 +44,20 @@ function resolveUrl(urlPath) {
 }
 
 // ---------- sitemap ----------
-const sitemapXml = (await read('sitemap.xml'))+(await read('sitemap-interview.xml'))+(await read('sitemap-notes.xml'))
+const notesXml = await read('sitemap-notes.xml')
+const sitemapXml = (await read('sitemap.xml'))+(await read('sitemap-interview.xml'))+notesXml
+const notesUrls = new Set([...notesXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]))
+const expectedNotes = new Set([`${SITE}/notes/`])
+for (const source of ['catalog', 'authored']) {
+  const subjects = JSON.parse(await readFile(path.join(import.meta.dirname, '../src/notes', source + '.json'), 'utf8'))
+  for (const subject of subjects) {
+    const notebook = `${SITE}/notes/${subject.slug}/`
+    expectedNotes.add(notebook)
+    for (const topic of subject.topics) expectedNotes.add(`${notebook}${topic.slug}/`)
+  }
+}
+for (const url of expectedNotes) if (!notesUrls.has(url)) fail(`Missing from sitemap-notes.xml: ${url}`)
+for (const url of notesUrls) if (!expectedNotes.has(url)) fail(`Unexpected in sitemap-notes.xml: ${url}`)
 if (!sitemapXml.startsWith('<?xml') || !sitemapXml.includes('<urlset') || !sitemapXml.trim().endsWith('</urlset>')) fail('sitemap.xml is not a well-formed urlset')
 const urls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 if (new Set(urls).size !== urls.length) fail('sitemap.xml contains duplicate URLs')
@@ -103,11 +116,20 @@ for (const pg of pages) {
   // Structured data: at least one parseable JSON-LD block, and every item in it names a schema.org type.
   const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
   if (!ldBlocks.length) fail(`${where} has no JSON-LD structured data`)
+  const schemaTypes = new Set()
   for (const block of ldBlocks) {
     let data
     try { data = JSON.parse(block) } catch { fail(`${where} JSON-LD does not parse`); continue }
     const items = [data].flat().flatMap((d) => d?.['@graph'] ?? [d])
+    for (const item of items) schemaTypes.add(item?.['@type'])
     if (!items.length || items.some((d) => !d?.['@type'])) fail(`${where} JSON-LD item without @type`)
+  }
+  if (expectedNotes.has(pg.url)) {
+    const article = /^\/notes\/[^/]+\/[^/]+\/$/.test(urlPath)
+    for (const type of ['BreadcrumbList', article ? 'TechArticle' : 'CollectionPage']) {
+      if (!schemaTypes.has(type)) fail(`${where} missing ${type}`)
+    }
+    if (tag(/property="og:type" content="([^"]*)"/) !== (article ? 'article' : 'website')) fail(`${where} incorrect og:type`)
   }
   const ogImage = tag(/property="og:image" content="([^"]*)"/) ?? ''
   if (ogImage.startsWith(SITE) && !existsSync(path.join(dist, decodeURI(ogImage.slice(SITE.length))))) fail(`${where} og:image file missing: ${ogImage}`)

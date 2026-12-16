@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Club | Practice</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f9fc;color:#172033;font:1.05rem/1.6 system-ui;margin:auto;padding:1rem;max-width:48rem}
+h1,h2,a{color:#153b73}h1{border-bottom:4px solid #f4c542}
+section{margin-block:1rem;background:white;border:1px solid #ccd8ed;border-radius:1rem;padding:1rem}
+button,input,select{font:inherit;border:1px solid #789;border-radius:.5rem;padding:.55rem;max-width:100%;margin:.3rem 0}
+button{background:#153b73;color:white;cursor:pointer}
+button:disabled{background:#586479}
+label{display:block}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+li{padding:.4rem}li button{margin-left:.5rem}
+iframe{width:100%;height:6rem;border:1px solid #ccd8ed}
+</style>
+<main>
+<h1>Book Club</h1>
+<a target="_blank" rel="noopener" href="rules.html">Read rules</a>
+<section>
+<h2>Find a book</h2>
+<label>Search titles <input type="search" id="query"></label>
+<ul>
+<li>Space <button type="button">Choose</button></li>
+<li>Ocean <button type="button">Choose</button></li>
+</ul>
+<p id="selection">No selection</p>
+<button id="stock">Check copies</button>
+<p id="answer" role="status">Ready</p>
+</section>
+<section>
+<h2>Join the club</h2>
+<form>
+<label>First name <input id="learner" autocomplete="off"></label>
+<label>Group <select id="group"><option>Junior</option><option>Senior</option></select></label>
+<label><input id="agree" type="checkbox"> I agree</label>
+<button disabled id="join">Join club</button>
+</form>
+<p id="welcome" aria-live="polite"></p>
+</section>
+<section>
+<h2>Reading log</h2>
+<label>Pick a report <input type="file" id="report"></label>
+<p id="filename"></p>
+<a href="reading.txt" download>Download list</a>
+<button id="clear">Clear choice</button>
+<iframe title="Reading tip" src="tip.html"></iframe>
+</section>
+</main>
+<script>
+const get = id => document.getElementById(id)
+const rows = document.querySelectorAll('li')
+const title = row => row.firstChild.textContent.trim()
+get('query').oninput = e => {
+  for (const row of rows) row.hidden = !title(row).toLowerCase().includes(e.target.value.trim().toLowerCase())
+}
+function select(book) {
+  sessionStorage.setItem('choice', book)
+  get('selection').textContent = book ? 'Chosen: ' + book : 'No selection'
+  get('answer').textContent = 'Ready'
+}
+select(sessionStorage.getItem('choice') || '')
+for (const row of rows) row.querySelector('button').onclick = () => select(title(row))
+get('stock').onclick = async () => {
+  const book = sessionStorage.getItem('choice')
+  const status = get('answer')
+  if (!book) { status.textContent = 'Choose a book first'; return }
+  status.textContent = 'Checking'
+  try {
+    const response = await fetch('/counts.json')
+    if (!response.ok) throw Error()
+    const counts = await response.json()
+    if (sessionStorage.getItem('choice') === book) status.textContent = book + ': ' + counts[book] + ' copies'
+  } catch {
+    if (sessionStorage.getItem('choice') === book) status.textContent = 'Try again later'
+  }
+}
+get('agree').onchange = e => get('join').disabled = !e.target.checked
+document.querySelector('form').onsubmit = e => {
+  e.preventDefault()
+  const name = get('learner').value.trim()
+  get('welcome').textContent = name ? 'Welcome ' + name + ' / ' + get('group').value : 'Enter your name'
+}
+get('report').onchange = e => get('filename').textContent = e.target.files[0]?.name || ''
+get('clear').onclick = () => { if (confirm('Clear choice?')) select('') }
+</script>
+</html>

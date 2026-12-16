@@ -9,6 +9,7 @@ export const ORG_ID = `${SITE_URL}/#organization`
 export const SITE_ID = `${SITE_URL}/#website`
 
 export interface PageMeta {
+  ogType?: 'website' | 'article'
   /** Route path as served (no trailing slash for html-file routes, trailing slash for directory routes). */
   path: string
   title: string
@@ -26,7 +27,7 @@ export function pageSeo(meta: PageMeta): Seo {
     title: meta.title, description: meta.description, canonical,
     // `indexable` is the editorial decision for a static page (e.g. the FAQ awaits business review).
     robots: getRobotsDirective({ kind: 'content', status: meta.indexable ? 'COMPLETE' : 'THIN' }),
-    og: { type: 'website', title: meta.title, description: meta.description, image: meta.image, url: canonical },
+    og: { type: meta.ogType ?? 'website', title: meta.title, description: meta.description, image: meta.image, url: canonical },
     json_ld: meta.jsonLd ?? null,
   }
 }
