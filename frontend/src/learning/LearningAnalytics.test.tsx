@@ -9,6 +9,7 @@ vi.mock('../lib/api', () => ({ api: { get: vi.fn() } }))
 const sample: StudentAnalytics = {
   overview: {
     total_study_seconds: 3660, lessons_completed: 2, total_lessons: 5,
+    range_study_seconds: 600, range_lessons_completed: 1,
     overall_progress: 40, quiz_average: 78, quiz_highest: 100, quiz_attempts: 4,
     active_courses: 1, active_days: 3, consistency_percent: 27, current_streak: 2,
   },
@@ -57,10 +58,18 @@ describe('Dashboard learning analytics', () => {
 
   it('provides the detailed progress report and date controls', async () => {
     render(<MemoryRouter><StudentAnalyticsPage /></MemoryRouter>)
-    expect(await screen.findByRole('heading', { name: 'Your progress, clearly' })).toBeTruthy()
-    expect(screen.getByLabelText('From')).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Learning progress' })).toBeTruthy()
+    expect(screen.getByText('10m')).toBeTruthy()
+    expect(screen.getByText('1', { selector: '.lp-analytics-page-overview strong' })).toBeTruthy()
+    const from = screen.getByLabelText('From') as HTMLInputElement
+    expect(from).toBeTruthy()
     expect(screen.getByLabelText('To')).toBeTruthy()
     expect(screen.getByLabelText('Group by')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Download report' })).toBeTruthy()
+
+    fireEvent.change(from, { target: { value: '2026-12-01' } })
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith(
+      expect.stringContaining('from=2026-12-01'), expect.anything(),
+    ))
   })
 })
