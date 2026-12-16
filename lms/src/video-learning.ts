@@ -4,11 +4,13 @@ export interface VideoLocation { id: number; title: string; duration_seconds: nu
 export interface VideoCourseRef { slug: string; title: string }
 export interface VideoModuleRef { id: number; number: number; title: string }
 export interface VideoNote {
-  id: number; timestamp_seconds: number; content: string; created_at: string; updated_at: string
+  id: number; timestamp_seconds: number; content: string; title?: string; content_format?: 'plain' | 'html'; document_version?: number
+  is_starred?: boolean; revision_status?: 'none' | 'to_revise' | 'revised'; created_at: string; updated_at: string
   video: VideoLocation; course: VideoCourseRef; module: VideoModuleRef | null
 }
 export interface VideoBookmark {
   id: number; timestamp_seconds: number; title: string; description: string; created_at: string; updated_at: string
+  is_starred?: boolean; revision_status?: 'none' | 'to_revise' | 'revised'; document_version?: number
   video: VideoLocation; course: VideoCourseRef; module: VideoModuleRef | null
 }
 export interface VideoResource {

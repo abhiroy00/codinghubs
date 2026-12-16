@@ -9,7 +9,7 @@ type Tab = 'notes' | 'bookmarks' | 'resources'
 interface ModuleInfo { id: number; number: number; title: string }
 interface VideoInfo { id: number; title: string; duration_seconds: number; module: ModuleInfo | null }
 interface WorkspaceProps { courseSlug: string; video: VideoInfo; currentTime: number; onSeek: (seconds: number) => void }
-interface NoteDraft { id: number | null; timestamp_seconds: number; content: string }
+interface NoteDraft { id: number | null; timestamp_seconds: number; content: string; document_version?: number }
 interface BookmarkDraft { id: number | null; timestamp_seconds: number; title: string; description: string }
 
 function messageFor(error: unknown, fallback: string) {
@@ -74,25 +74,35 @@ export function VideoWorkspacePanel({ courseSlug, video, currentTime, onSeek }: 
   }, [courseSlug])
 
   const persistDraft = useCallback(async (value: NoteDraft) => {
-    if (!value.content.trim() || saving.current) return
+    if (!value.content.trim()) return
+    if (saving.current) { latestDraft.current = value; return }
     saving.current = true
     setNoteStatus('Saving…')
     setNoteError('')
+    let saved: VideoNote | null = null
     try {
       const url = value.id ? '/learning/video-notes/' + value.id + '/' : '/learning/videos/' + video.id + '/notes/'
-      const body = { timestamp_seconds: value.timestamp_seconds, content: value.content }
+      const body = { timestamp_seconds: value.timestamp_seconds, content: value.content, ...(value.document_version ? { document_version: value.document_version } : {}) }
       const response = value.id ? await api.patch<VideoNote>(url, body) : await api.post<VideoNote>(url, body)
       const data = response.data
+      saved = data
       setNotes(rows => [data, ...rows.filter(row => row.id !== data.id)].sort((a, b) => a.timestamp_seconds - b.timestamp_seconds))
       const current = latestDraft.current
       if (current && current.timestamp_seconds === value.timestamp_seconds && (current.id === value.id || current.id === null)) {
-        setDraft({ ...current, id: data.id })
+        setDraft({ ...current, id: data.id, document_version: data.document_version })
         if (current.content === value.content) setNoteStatus('Saved across your devices.')
       }
     } catch (error) {
       setNoteError(messageFor(error, 'Note could not be saved. Your text is still here; retry when your connection returns.'))
       setNoteStatus('Not saved')
-    } finally { saving.current = false }
+    } finally {
+      saving.current = false
+      const current = latestDraft.current
+      if (saved && current && current.timestamp_seconds === value.timestamp_seconds && current.content !== value.content) {
+        const next = { ...current, id: saved.id, document_version: saved.document_version }
+        window.setTimeout(() => void persistDraft(next), 0)
+      }
+    }
   }, [video.id])
 
   useEffect(() => {

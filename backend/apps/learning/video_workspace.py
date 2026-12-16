@@ -3,6 +3,7 @@ from urllib.parse import urlparse
 
 from django.db import IntegrityError
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import permissions, serializers
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
@@ -41,13 +42,18 @@ def video_for_user(user, video_id):
 
 def note_payload(row):
     video = row.video
-    module = video.module
+    module = row.module or (video.module if video else None)
+    course = row.course or (video.course if video else (module.course if module else (row.concept.chapter.module.course if row.concept_id else None)))
     return {
-        'id': row.pk, 'timestamp_seconds': row.timestamp_seconds, 'content': row.content,
+        'id': row.pk, 'timestamp_seconds': row.timestamp_seconds, 'title': row.title, 'content': row.content,
+        'content_format': row.content_format, 'is_starred': row.is_starred, 'revision_status': row.revision_status,
+        'document_version': row.document_version, 'deleted_at': row.deleted_at,
         'created_at': row.created_at, 'updated_at': row.updated_at,
-        'video': {'id': video.pk, 'title': video.title, 'duration_seconds': video.duration_seconds, 'position': video.position},
-        'course': {'slug': video.course.slug, 'title': video.course.title},
+        'video': None if video is None else {'id': video.pk, 'title': video.title, 'duration_seconds': video.duration_seconds, 'position': video.position},
+        'course': None if course is None else {'slug': course.slug, 'title': course.title},
         'module': None if module is None else {'id': module.pk, 'number': module.number, 'title': module.title},
+        'lesson': None if row.concept_id is None else {'slug': row.concept.slug, 'title': row.concept.published.get('title') or row.concept.title},
+        'kind': 'note',
     }
 
 
@@ -57,6 +63,8 @@ def bookmark_payload(row):
     return {
         'id': row.pk, 'timestamp_seconds': row.timestamp_seconds, 'title': row.title,
         'description': row.description, 'created_at': row.created_at, 'updated_at': row.updated_at,
+        'is_starred': row.is_starred, 'revision_status': row.revision_status, 'deleted_at': row.deleted_at,
+        'document_version': int(row.updated_at.timestamp() * 1000000), 'kind': 'video_bookmark',
         'video': {'id': video.pk, 'title': video.title, 'duration_seconds': video.duration_seconds, 'position': video.position},
         'course': {'slug': video.course.slug, 'title': video.course.title},
         'module': None if module is None else {'id': module.pk, 'number': module.number, 'title': module.title},
@@ -66,6 +74,7 @@ def bookmark_payload(row):
 class VideoNoteInput(serializers.Serializer):
     timestamp_seconds = serializers.IntegerField(min_value=0, max_value=86400)
     content = serializers.CharField(min_length=1, max_length=20000, trim_whitespace=True)
+    title = serializers.CharField(max_length=180, required=False, default='Untitled note', trim_whitespace=True)
 
 
 class VideoBookmarkInput(serializers.Serializer):
@@ -113,7 +122,7 @@ class VideoNotesView(PrivateLearningView):
 
     def get(self, request, video_id):
         video = video_for_user(request.user, video_id)
-        rows = VideoNote.objects.filter(user=request.user, video=video).select_related('video__course', 'video__module').order_by('timestamp_seconds', 'pk')
+        rows = VideoNote.objects.filter(user=request.user, video=video, deleted_at__isnull=True).select_related('video__course', 'video__module').order_by('timestamp_seconds', 'pk')
         return Response([note_payload(row) for row in rows])
 
     def post(self, request, video_id):
@@ -131,7 +140,7 @@ class VideoNoteCollectionView(PrivateLearningView):
 
     def get(self, request):
         video_ids = unlocked_video_ids(request.user)
-        rows = VideoNote.objects.filter(user=request.user, video_id__in=video_ids).select_related('video__course', 'video__module')
+        rows = VideoNote.objects.filter(user=request.user, video_id__in=video_ids, deleted_at__isnull=True).select_related('video__course', 'video__module')
         rows = filtered_rows(request, rows, text_field='content')
         pagination = NoteListPagination()
         page = pagination.paginate_queryset(rows, request)
@@ -143,24 +152,29 @@ class VideoNoteDetailView(PrivateLearningView):
 
     def get_object(self, user, pk):
         return get_object_or_404(VideoNote.objects.filter(
-            user=user, video_id__in=unlocked_video_ids(user),
+            user=user, video_id__in=unlocked_video_ids(user), deleted_at__isnull=True,
         ).select_related('video__course', 'video__module'), pk=pk)
 
     def patch(self, request, pk):
         row = self.get_object(request.user, pk)
         data = VideoNoteInput(data={**{
-            'timestamp_seconds': row.timestamp_seconds, 'content': row.content,
+            'timestamp_seconds': row.timestamp_seconds, 'content': row.content, 'title': row.title,
         }, **request.data}, partial=False)
         data.is_valid(raise_exception=True)
         validate_timestamp(data.validated_data, row.video)
+        expected = request.data.get('document_version')
+        if expected is not None and expected != row.document_version:
+            return Response({'detail': 'This note changed elsewhere. Reload it before saving.', 'document_version': row.document_version}, status=409)
         for key, value in data.validated_data.items():
             setattr(row, key, value)
-        row.save(update_fields=['timestamp_seconds', 'content', 'updated_at'])
+        row.document_version += 1
+        row.save(update_fields=['timestamp_seconds', 'title', 'content', 'document_version', 'updated_at'])
         return Response(note_payload(row))
 
     def delete(self, request, pk):
         row = self.get_object(request.user, pk)
-        row.delete()
+        row.deleted_at = timezone.now()
+        row.save(update_fields=['deleted_at', 'updated_at'])
         return Response(status=204)
 
 
@@ -169,7 +183,7 @@ class VideoBookmarksView(PrivateLearningView):
 
     def get(self, request, video_id):
         video = video_for_user(request.user, video_id)
-        rows = VideoBookmark.objects.filter(user=request.user, video=video).select_related('video__course', 'video__module').order_by('timestamp_seconds', 'pk')
+        rows = VideoBookmark.objects.filter(user=request.user, video=video, deleted_at__isnull=True).select_related('video__course', 'video__module').order_by('timestamp_seconds', 'pk')
         return Response([bookmark_payload(row) for row in rows])
 
     def post(self, request, video_id):
@@ -194,7 +208,7 @@ class VideoBookmarkCollectionView(PrivateLearningView):
 
     def get(self, request):
         video_ids = unlocked_video_ids(request.user)
-        rows = VideoBookmark.objects.filter(user=request.user, video_id__in=video_ids).select_related('video__course', 'video__module')
+        rows = VideoBookmark.objects.filter(user=request.user, video_id__in=video_ids, deleted_at__isnull=True).select_related('video__course', 'video__module')
         rows = filtered_rows(request, rows, text_field='title')
         pagination = NoteListPagination()
         page = pagination.paginate_queryset(rows, request)
@@ -206,7 +220,7 @@ class VideoBookmarkDetailView(PrivateLearningView):
 
     def get_object(self, user, pk):
         return get_object_or_404(VideoBookmark.objects.filter(
-            user=user, video_id__in=unlocked_video_ids(user),
+            user=user, video_id__in=unlocked_video_ids(user), deleted_at__isnull=True,
         ).select_related('video__course', 'video__module'), pk=pk)
 
     def patch(self, request, pk):
@@ -228,7 +242,8 @@ class VideoBookmarkDetailView(PrivateLearningView):
 
     def delete(self, request, pk):
         row = self.get_object(request.user, pk)
-        row.delete()
+        row.deleted_at = timezone.now()
+        row.save(update_fields=['deleted_at', 'updated_at'])
         return Response(status=204)
 
 

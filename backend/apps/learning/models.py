@@ -222,12 +222,18 @@ class Progress(models.Model):
     version = models.PositiveIntegerField(default=0)
     parts = models.JSONField(default=list)
     bookmark = models.BooleanField(default=False)
+    bookmark_title = models.CharField(max_length=150, blank=True)
+    bookmark_description = models.TextField(blank=True, max_length=2000)
+    bookmark_is_starred = models.BooleanField(default=False)
+    bookmark_revision_status = models.CharField(max_length=12, default='none', choices=[('none', 'None'), ('to_revise', 'To revise'), ('revised', 'Revised')])
+    bookmark_deleted_at = models.DateTimeField(null=True, blank=True)
     notes = models.TextField(blank=True, max_length=20000)
     best_score = models.PositiveSmallIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['user', 'concept'], name='learning_user_concept')]
+        indexes = [models.Index(fields=['user', 'bookmark', 'bookmark_deleted_at'], name='learn_progress_bookmark')]
 
 
 class QuizAttempt(models.Model):
@@ -417,9 +423,20 @@ class VideoProgress(models.Model):
 class VideoNote(models.Model):
     """A private timestamped note attached to an authorized video lesson."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='video_notes')
-    video = models.ForeignKey(VideoLesson, on_delete=models.CASCADE, related_name='notes')
-    timestamp_seconds = models.PositiveIntegerField()
+    video = models.ForeignKey(VideoLesson, null=True, blank=True, on_delete=models.CASCADE, related_name='notes')
+    course = models.ForeignKey(LearningCourse, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_notes')
+    module = models.ForeignKey(Module, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_notes')
+    concept = models.ForeignKey(Concept, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_notes')
+    legacy_progress = models.OneToOneField(Progress, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_note')
+    timestamp_seconds = models.PositiveIntegerField(null=True, blank=True)
+    title = models.CharField(max_length=180, default='Untitled note')
     content = models.TextField(max_length=20000)
+    content_format = models.CharField(max_length=8, default='plain', choices=[('plain', 'Plain text'), ('html', 'Rich text')])
+    is_starred = models.BooleanField(default=False)
+    revision_status = models.CharField(max_length=12, default='none', choices=[('none', 'None'), ('to_revise', 'To revise'), ('revised', 'Revised')])
+    document_version = models.PositiveIntegerField(default=1)
+    client_key = models.UUIDField(null=True, blank=True)
+    deleted_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -428,6 +445,12 @@ class VideoNote(models.Model):
         indexes = [
             models.Index(fields=['user', '-updated_at'], name='learning_vnote_user_recent'),
             models.Index(fields=['user', 'video', 'timestamp_seconds'], name='learning_vnote_video_time'),
+            models.Index(fields=['user', 'deleted_at', '-updated_at'], name='learn_note_trash_recent'),
+            models.Index(fields=['user', 'is_starred', 'revision_status'], name='learn_note_review_state'),
+        ]
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'client_key'], condition=models.Q(client_key__isnull=False), name='learn_note_client_key_uniq'),
+            models.CheckConstraint(condition=models.Q(timestamp_seconds__isnull=True) | models.Q(video__isnull=False), name='learn_note_timestamp_has_video'),
         ]
 
 
@@ -438,6 +461,9 @@ class VideoBookmark(models.Model):
     timestamp_seconds = models.PositiveIntegerField()
     title = models.CharField(max_length=150)
     description = models.TextField(blank=True, max_length=2000)
+    is_starred = models.BooleanField(default=False)
+    revision_status = models.CharField(max_length=12, default='none', choices=[('none', 'None'), ('to_revise', 'To revise'), ('revised', 'Revised')])
+    deleted_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -446,6 +472,8 @@ class VideoBookmark(models.Model):
         indexes = [
             models.Index(fields=['user', 'video', 'timestamp_seconds'], name='learning_vbmark_video_time'),
             models.Index(fields=['user', '-created_at'], name='learning_vbmark_user_recent'),
+            models.Index(fields=['user', 'deleted_at', '-updated_at'], name='learn_vbookmark_trash'),
+            models.Index(fields=['user', 'is_starred', 'revision_status'], name='learn_vbookmark_review'),
         ]
         constraints = [models.UniqueConstraint(fields=['user', 'video', 'timestamp_seconds'], name='learning_bookmark_timestamp_uniq')]
 

@@ -347,8 +347,7 @@ const navigation: { heading: string; items: NavItem[] }[] = [
   { heading: 'Learn', items: [
     { label: 'Dashboard', to: '/lms/', icon: 'home' },
     { label: 'My courses', to: '/lms/my-learning', icon: 'book' },
-    { label: 'My Learning Notebook', to: '/lms/notebook', icon: 'book' },
-    { label: 'Saved bookmarks', to: '/lms/bookmarks', icon: 'bookmark' },
+    { label: 'My Notebook', to: '/lms/notebook', icon: 'book' },
     { label: 'Explore courses', to: '/lms/catalog', icon: 'compass' },
     { label: 'Live classes', to: '/lms/classes', icon: 'calendar' },
     { label: 'Doubts & discussion', to: '/lms/discussions', icon: 'book' },

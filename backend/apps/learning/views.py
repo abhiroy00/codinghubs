@@ -1,13 +1,14 @@
 from copy import deepcopy
 from django.conf import settings
-from django.db import transaction
+from django.db import models, transaction
 from django.db.models import Count, Exists, OuterRef, Q, Subquery
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import permissions, serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .models import Concept, LearningCourse, Module, Progress, QuizAttempt, VideoLesson
+from .models import Concept, LearningCourse, Module, Progress, QuizAttempt, VideoLesson, VideoNote
 from .covers import course_cover_urls
 from .assessments import passed_assignments
 from .access import accessible_concepts, accessible_courses, accessible_lesson, can_preview
@@ -77,7 +78,7 @@ class CurriculumView(PrivateLearningView):
                     'minutes': reading_minutes(concept.published) if concept.version else None,
                 } for concept in concepts]})
             result.append({
-                'number': index if request.query_params.get('course') else module.number, 'title': module.title, 'slug': module.slug,
+                'id': module.pk, 'number': index if request.query_params.get('course') else module.number, 'title': module.title, 'slug': module.slug,
                 'objectives': module.objectives, 'chapters': chapters,
             })
         return Response(result)
@@ -222,7 +223,26 @@ class ProgressView(PrivateLearningView):
         p.version = concept.version
         for k, v in data.items():
             setattr(p, k, list(dict.fromkeys(v)) if k == 'parts' else v)
+        if 'bookmark' in data:
+            p.bookmark_deleted_at = None if p.bookmark else timezone.now()
         p.save()
+        if 'notes' in data:
+            concept_module = concept.chapter.module
+            if p.notes:
+                note, _ = VideoNote.objects.get_or_create(
+                    user=request.user, legacy_progress=p,
+                    defaults={
+                        'course': concept_module.course, 'module': concept_module, 'concept': concept,
+                        'title': concept.published.get('title') or concept.title, 'content': p.notes,
+                        'content_format': 'plain',
+                    },
+                )
+                if note.content != p.notes or note.content_format != 'plain':
+                    note.content, note.content_format = p.notes, 'plain'
+                    note.document_version += 1
+                    note.save(update_fields=['content', 'content_format', 'document_version', 'updated_at'])
+            else:
+                VideoNote.objects.filter(user=request.user, legacy_progress=p).update(content='', document_version=models.F('document_version') + 1, updated_at=timezone.now())
         is_completed = len(set(p.parts)) == 4 and p.best_score >= 80
         record_learning(request.user, lessons_completed=int(is_completed and not was_completed))
         return Response(progress_data(p))

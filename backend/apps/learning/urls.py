@@ -14,6 +14,7 @@ from .announcements import (AnnouncementView, AnnouncementDetailView, Announceme
 from .video_series import PublicVideoSeriesView, VideoProgressView, VideoSeriesView
 from .video_workspace import (VideoBookmarkCollectionView, VideoBookmarkDetailView, VideoBookmarksView,
                               VideoCourseResourcesView, VideoNoteCollectionView, VideoNoteDetailView, VideoNotesView)
+from .notebook import NotebookItemView, NotebookView
 from .lesson_resources import LessonResourceDownloadView, LessonResourceListView
 from .analytics import StudentLearningAnalyticsView
 from rest_framework.routers import SimpleRouter
@@ -24,6 +25,8 @@ router.register('research/sources', SourceViewSet)
 router.register('research/claims', ClaimViewSet)
 
 urlpatterns = [
+    path('notebook/', NotebookView.as_view(), name='learning-notebook'),
+    path('notebook/items/<str:kind>/<int:pk>/', NotebookItemView.as_view(), name='learning-notebook-item'),
     path('banners/', LearningBannerView.as_view(), name='learning-banners'),
     path('doubts/review/', DoubtReviewQueueView.as_view(), name='lesson-doubt-review'),
     path('doubts/reports/', DiscussionReportReviewView.as_view(), name='learning-discussion-reports'),

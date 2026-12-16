@@ -1,3 +1,7 @@
+from importlib import import_module
+from types import SimpleNamespace
+
+from django.apps import apps as django_apps
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -6,7 +10,7 @@ from rest_framework.test import APIClient
 
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
-from .models import Chapter, Concept, LearningCourse, Module, VideoBookmark, VideoLesson, VideoNote, VideoProgress
+from .models import Chapter, Concept, LearningCourse, Module, Progress, VideoBookmark, VideoLesson, VideoNote, VideoProgress
 
 
 class VideoWorkspaceTests(TestCase):
@@ -56,7 +60,97 @@ class VideoWorkspaceTests(TestCase):
         self.assertEqual(other.patch(reverse('video-note-detail', args=[note_id]), {'content': 'Private edit.'}, format='json').status_code, 404)
         self.assertEqual(other.get('/api/learning/video-notes/').data['count'], 0)
         self.assertEqual(self.api.delete(reverse('video-note-detail', args=[note_id])).status_code, 204)
-        self.assertFalse(VideoNote.objects.exists())
+        self.assertTrue(VideoNote.objects.filter(pk=note_id, deleted_at__isnull=False).exists())
+        self.assertEqual(self.api.get(path).data, [])
+
+    def test_unified_notebook_creates_rich_personal_notes_and_isolates_users(self):
+        created = self.api.post('/api/learning/notebook/', {
+            'title': 'Python loops', 'content': '<p>Remember <strong>range</strong>.</p><script>alert(1)</script>',
+            'content_format': 'html',
+        }, format='json')
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.data['kind'], 'note')
+        self.assertNotIn('<script', created.data['content'])
+        note_id = created.data['id']
+        self.assertEqual(self.api.get('/api/learning/notebook/?tab=notes').data['count'], 1)
+
+        other = APIClient()
+        other.force_authenticate(self.other)
+        self.assertEqual(other.get('/api/learning/notebook/').data['count'], 0)
+        self.assertEqual(other.patch(f'/api/learning/notebook/items/note/{note_id}/', {'title': 'Private'}, format='json').status_code, 404)
+
+        changed = self.api.patch(f'/api/learning/notebook/items/note/{note_id}/', {
+            'title': 'Python loops revised', 'is_starred': True, 'revision_status': 'to_revise', 'document_version': 1,
+        }, format='json')
+        self.assertEqual(changed.status_code, 200)
+        self.assertEqual(changed.data['document_version'], 2)
+        self.assertEqual(self.api.patch(f'/api/learning/notebook/items/note/{note_id}/', {
+            'title': 'Stale edit', 'document_version': 1,
+        }, format='json').status_code, 409)
+        self.assertEqual(self.api.get('/api/learning/notebook/?tab=starred').data['count'], 1)
+
+        self.assertEqual(self.api.delete(f'/api/learning/notebook/items/note/{note_id}/').status_code, 204)
+        trash = self.api.get('/api/learning/notebook/?tab=trash')
+        self.assertEqual(trash.data['count'], 1)
+        self.assertEqual(self.api.post(f'/api/learning/notebook/items/note/{note_id}/', {'action': 'restore'}, format='json').status_code, 200)
+
+    def test_written_lesson_note_is_unified_and_stays_synced_with_lesson_notes(self):
+        chapter = Chapter.objects.create(module=self.module, title='Notebook', position=1)
+        lesson = Concept.objects.create(chapter=chapter, title='Variables', slug='workspace-variables', position=1, version=1,
+                                        published={'title': 'Variables', 'content': {}})
+        created = self.api.post('/api/learning/notebook/', {
+            'title': 'Variable notes', 'content': '', 'content_format': 'plain',
+            'course': self.course.slug, 'module': self.module.pk, 'lesson': lesson.slug,
+        }, format='json')
+        self.assertEqual(created.status_code, 201)
+        note_id = created.data['id']
+        self.assertEqual(created.data['lesson']['slug'], lesson.slug)
+        progress = self.api.patch(f'/api/learning/concepts/{lesson.slug}/progress/', {'version': 1, 'notes': 'Written from the lesson page.'}, format='json')
+        self.assertEqual(progress.status_code, 200)
+        self.assertEqual(VideoNote.objects.get(pk=note_id).content, 'Written from the lesson page.')
+        self.assertEqual(self.api.get('/api/learning/notebook/?q=Written%20from').data['count'], 1)
+
+    def test_legacy_progress_note_backfill_is_idempotent_and_retains_original(self):
+        chapter = Chapter.objects.create(module=self.module, title='Legacy notes', position=1)
+        lesson = Concept.objects.create(chapter=chapter, title='Legacy lesson', slug='workspace-legacy-note', position=1,
+                                        version=1, published={'title': 'Legacy lesson'})
+        progress = Progress.objects.create(user=self.student, concept=lesson, notes='Existing lesson notes')
+        migration = import_module('apps.learning.migrations.0019_unified_notebook')
+        schema_editor = SimpleNamespace(connection=SimpleNamespace(alias='default'))
+
+        migration.copy_legacy_notes(django_apps, schema_editor)
+        migration.copy_legacy_notes(django_apps, schema_editor)
+
+        copied = VideoNote.objects.get(legacy_progress=progress)
+        self.assertEqual(copied.content, 'Existing lesson notes')
+        self.assertEqual(copied.concept_id, lesson.pk)
+        self.assertEqual(progress.refresh_from_db() or progress.notes, 'Existing lesson notes')
+
+    def test_video_and_written_bookmarks_share_star_revision_and_recoverable_trash(self):
+        chapter = Chapter.objects.create(module=self.module, title='Bookmarks', position=1)
+        lesson = Concept.objects.create(chapter=chapter, title='Loops', slug='workspace-loop-bookmark', position=1,
+                                        version=1, published={'title': 'Loops'})
+        progress = Progress.objects.create(user=self.student, concept=lesson, bookmark=True)
+        video_bookmark = VideoBookmark.objects.create(user=self.student, video=self.first, timestamp_seconds=44, title='Loop demo')
+        list_response = self.api.get('/api/learning/notebook/?tab=bookmarks')
+        self.assertEqual(list_response.data['count'], 2)
+        video_item = next(row for row in list_response.data['results'] if row['kind'] == 'video_bookmark')
+        lesson_item = next(row for row in list_response.data['results'] if row['kind'] == 'lesson_bookmark')
+
+        changed_video = self.api.patch(f"/api/learning/notebook/items/video_bookmark/{video_bookmark.pk}/", {
+            'is_starred': True, 'revision_status': 'to_revise', 'document_version': video_item['document_version'],
+        }, format='json')
+        self.assertEqual(changed_video.status_code, 200)
+        changed_lesson = self.api.patch(f"/api/learning/notebook/items/lesson_bookmark/{progress.pk}/", {
+            'title': 'Loop lesson', 'is_starred': True, 'revision_status': 'revised', 'document_version': lesson_item['document_version'],
+        }, format='json')
+        self.assertEqual(changed_lesson.status_code, 200)
+        self.assertEqual(self.api.get('/api/learning/notebook/?tab=starred').data['count'], 2)
+
+        self.assertEqual(self.api.delete(f'/api/learning/notebook/items/video_bookmark/{video_bookmark.pk}/').status_code, 204)
+        self.assertEqual(self.api.delete(f'/api/learning/notebook/items/lesson_bookmark/{progress.pk}/').status_code, 204)
+        self.assertEqual(self.api.get('/api/learning/notebook/?tab=trash').data['count'], 2)
+        self.assertEqual(self.api.post(f'/api/learning/notebook/items/lesson_bookmark/{progress.pk}/', {'action': 'restore'}, format='json').status_code, 200)
 
     def test_timestamp_validation_and_locked_video_permissions(self):
         locked = reverse('video-notes', args=[self.second.pk])
