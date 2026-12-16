@@ -10,154 +10,154 @@
         "title": "Introduction to Python",
         "description": "Python is a high-level, interpreted, object-oriented and dynamically typed language. Learn what it is, why to use it, how a computer layers work, how Python runs your code, and which IDEs to use.",
         "sourceUrl": "https://codingnowai.in/notes/python/introduction-to-python",
-        "wordCount": 854
+        "wordCount": 990
       },
       {
         "slug": "history-of-python",
         "title": "History of Python",
         "description": "From a Christmas hobby project in 1989 to the language of AI in 2026: the creator Guido van Rossum, the full journey and version timeline of Python, its advantages, disadvantages and applications.",
         "sourceUrl": "https://codingnowai.in/notes/python/history-of-python",
-        "wordCount": 1379
+        "wordCount": 1485
       },
       {
         "slug": "variables-and-data-types",
         "title": "Literals, Variables and Data Types",
         "description": "Learn Python literals, variables and every data type: int, float, bool, complex, str, list, tuple, set, dict, None, arrays, modules, functions and classes, with definitions, examples and key points.",
         "sourceUrl": "https://codingnowai.in/notes/python/variables-and-data-types",
-        "wordCount": 2555
+        "wordCount": 2723
       },
       {
         "slug": "indexing-and-slicing",
         "title": "Indexing and Slicing in Python",
         "description": "Learn Python indexing and slicing with positive and negative indexes, [start:stop:step], and examples for str, list, tuple, array and range, plus why a set cannot be indexed.",
         "sourceUrl": "https://codingnowai.in/notes/python/indexing-and-slicing",
-        "wordCount": 1336
+        "wordCount": 1472
       },
       {
         "slug": "type-casting-and-conversion",
         "title": "Type Casting and Type Conversion",
         "description": "Learn Python type casting: implicit and explicit conversion, and the int(), float(), str(), bool(), complex(), bin(), oct(), hex(), list(), tuple(), set() and dict() functions with examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/type-casting-and-conversion",
-        "wordCount": 4488
+        "wordCount": 4636
       },
       {
         "slug": "operators-in-python",
         "title": "Operators in Python",
         "description": "Learn all seven types of Python operators: arithmetic, comparison, assignment, logical, bitwise, membership and identity, with examples and operator precedence.",
         "sourceUrl": "https://codingnowai.in/notes/python/operators-in-python",
-        "wordCount": 1929
+        "wordCount": 2120
       },
       {
         "slug": "control-flow-in-python",
         "title": "Control Flow Statements in Python",
         "description": "Understand control flow in Python: sequential, conditional, looping and transfer statements, other control flow tools, indentation, real-world uses and best practices.",
         "sourceUrl": "https://codingnowai.in/notes/python/control-flow-in-python",
-        "wordCount": 3526
+        "wordCount": 3668
       },
       {
         "slug": "if-else-in-python",
         "title": "If Else in Python",
         "description": "Learn Python conditional statements: if, if-else, if-elif-else, nested if-else, truthy and falsy values, the conditional expression and match-case, with flowcharts and Jupyter examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/if-else-in-python",
-        "wordCount": 2503
+        "wordCount": 2668
       },
       {
         "slug": "loops-in-python",
         "title": "Loops in Python",
         "description": "Learn the for loop and the while loop in Python, the range function, enumerate, zip, nested loops and infinite loops, with flowcharts and Jupyter examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/loops-in-python",
-        "wordCount": 4015
+        "wordCount": 4141
       },
       {
         "slug": "transfer-statements-in-python",
         "title": "Transfer Statements in Python",
         "description": "Learn the break, continue and pass transfer statements and the else clause with loops in Python, with flowcharts and Jupyter examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/transfer-statements-in-python",
-        "wordCount": 1671
+        "wordCount": 1850
       },
       {
         "slug": "functions-in-python",
         "title": "Functions in Python",
         "description": "Learn Python functions: def, parameters and arguments, return versus print, function types, 35 built-in functions, default, keyword, *args and **kwargs arguments, nested functions and recursion.",
         "sourceUrl": "https://codingnowai.in/notes/python/functions-in-python",
-        "wordCount": 3324
+        "wordCount": 3478
       },
       {
         "slug": "comprehensions-lambda-and-higher-order-functions",
         "title": "Comprehensions, Lambda and Higher-Order Functions",
         "description": "Learn list, set and dictionary comprehensions, generator expressions, lambda functions, sorted with a key, map, filter and functools.reduce with diagrams and examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/comprehensions-lambda-and-higher-order-functions",
-        "wordCount": 2022
+        "wordCount": 2171
       },
       {
         "slug": "data-type-methods-in-python",
         "title": "Data Type Methods in Python",
         "description": "Learn the functions and methods of strings, lists, tuples, sets and dictionaries with a complete reference of 130 examples, how methods differ from built-in functions, and which change the object, including list.sort() versus sorted().",
         "sourceUrl": "https://codingnowai.in/notes/python/data-type-methods-in-python",
-        "wordCount": 2819
+        "wordCount": 2971
       },
       {
         "slug": "list-in-python",
         "title": "List in Python",
         "description": "Understand Python lists — ordered, mutable collections — with indexing, slicing, and common list methods.",
         "sourceUrl": "https://codingnowai.in/notes/python/list-in-python",
-        "wordCount": 684
+        "wordCount": 850
       },
       {
         "slug": "tuple-in-python",
         "title": "Tuple in Python",
         "description": "Learn about tuples — Python's immutable, ordered collections — and when to use them over lists.",
         "sourceUrl": "https://codingnowai.in/notes/python/tuple-in-python",
-        "wordCount": 538
+        "wordCount": 706
       },
       {
         "slug": "set-in-python",
         "title": "Set in Python",
         "description": "Explore Python sets — unordered collections of unique items — and operations like union and intersection.",
         "sourceUrl": "https://codingnowai.in/notes/python/set-in-python",
-        "wordCount": 796
+        "wordCount": 948
       },
       {
         "slug": "dict-in-python",
         "title": "Dictionary in Python",
         "description": "Master Python dictionaries — key-value pairs for fast lookups — with methods to add, update, and access data.",
         "sourceUrl": "https://codingnowai.in/notes/python/dict-in-python",
-        "wordCount": 627
+        "wordCount": 795
       },
       {
         "slug": "modules-packages-and-libraries",
         "title": "Python Modules, Packages and Libraries",
         "description": "Understand modules, packages and libraries, import forms, the standard library (math, statistics, pathlib), your own module, __name__ == \"__main__\", pip and virtual environments.",
         "sourceUrl": "https://codingnowai.in/notes/python/modules-packages-and-libraries",
-        "wordCount": 1744
+        "wordCount": 1900
       },
       {
         "slug": "oops-in-python",
         "title": "OOPs in Python",
         "description": "Learn object-oriented programming in Python: classes and objects, __init__ and self, class and instance attributes, methods, special methods, encapsulation, inheritance, polymorphism, abstraction and composition with diagrams and examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/oops-in-python",
-        "wordCount": 4171
+        "wordCount": 4340
       },
       {
         "slug": "file-handling-in-python",
         "title": "File Handling in Python",
         "description": "Learn Python file handling: open(), file paths, every file mode, read and write methods, the with statement, the file pointer with seek() and tell(), encodings, binary files, errors, os, shutil, pathlib, glob, CSV, JSON, pickle, zip and safe writing with examples and diagrams.",
         "sourceUrl": "https://codingnowai.in/notes/python/file-handling-in-python",
-        "wordCount": 9185
+        "wordCount": 9325
       },
       {
         "slug": "exception-handling-in-python",
         "title": "Exception Handling in Python",
         "description": "Learn Python exception handling: try, except, else and finally, reading a traceback, specific and multiple exceptions, the exception hierarchy, raise, custom exceptions, propagation, assert, context managers, logging, exception groups and real-world examples.",
         "sourceUrl": "https://codingnowai.in/notes/python/exception-handling-in-python",
-        "wordCount": 8659
+        "wordCount": 8822
       },
       {
         "slug": "regex-in-python",
         "title": "Regular Expressions (Regex) in Python",
         "description": "Learn Python regular expressions with the re module: pattern syntax, character classes, quantifiers, groups, lookarounds, all 11 public re functions, compiled patterns, match objects, flags, common mistakes, worked examples and practice questions.",
         "sourceUrl": "https://codingnowai.in/notes/python/regex-in-python",
-        "wordCount": 7238
+        "wordCount": 7377
       }
     ],
     "sections": []
