@@ -164,6 +164,8 @@ def _as_item(row):
         return result
     if isinstance(row, VideoBookmark):
         result = bookmark_payload(row)
+        result['content'] = ''
+        result['content_format'] = 'plain'
         result['source_url'] = f"/lms/videos/{row.video.course.slug}?episode={row.video_id}&t={row.timestamp_seconds}"
         return result
     return _progress_bookmark_payload(row)

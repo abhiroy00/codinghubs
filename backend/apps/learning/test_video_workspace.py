@@ -136,6 +136,8 @@ class VideoWorkspaceTests(TestCase):
         self.assertEqual(list_response.data['count'], 2)
         video_item = next(row for row in list_response.data['results'] if row['kind'] == 'video_bookmark')
         lesson_item = next(row for row in list_response.data['results'] if row['kind'] == 'lesson_bookmark')
+        self.assertEqual(video_item['content'], '')
+        self.assertEqual(video_item['content_format'], 'plain')
 
         changed_video = self.api.patch(f"/api/learning/notebook/items/video_bookmark/{video_bookmark.pk}/", {
             'is_starred': True, 'revision_status': 'to_revise', 'document_version': video_item['document_version'],

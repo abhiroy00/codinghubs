@@ -25,8 +25,9 @@ const itemKey = (item: NotebookItem) => `${item.kind}:${item.id}`
 function getError(error: unknown) { return (error as { response?: { data?: { detail?: string } } }).response?.data?.detail || 'Could not save this change. Check your connection and retry.' }
 function prettyDate(value: string) { return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) }
 function plainPreview(item: NotebookItem) {
-  if (item.content_format === 'plain') return item.content
-  const element = document.createElement('div'); element.innerHTML = item.content; return element.textContent || ''
+  if (item.kind !== 'note') return item.description || ''
+  if (item.content_format === 'plain') return item.content || ''
+  const element = document.createElement('div'); element.innerHTML = item.content || ''; return element.textContent || ''
 }
 function plainHtml(value: string) { return value.replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char]!).replace(/\n/g, '<br>') }
 

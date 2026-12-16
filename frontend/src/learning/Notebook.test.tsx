@@ -7,7 +7,7 @@ import { SavedVideoBookmarks } from '../../../lms/src/Notebook'
 vi.mock('../lib/api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn() } }))
 
 const bookmark = {
-  id: 41, kind: 'video_bookmark', title: 'Saved video bookmark', description: 'Revisit the example', content: '', content_format: 'plain',
+  id: 41, kind: 'video_bookmark', title: 'Saved video bookmark', description: '',
   created_at: '2026-12-16T10:00:00Z', updated_at: '2026-12-16T10:00:00Z', deleted_at: null, document_version: 1765888800000000,
   is_starred: false, revision_status: 'none', timestamp_seconds: 74,
   course: { slug: 'python', title: 'Python for Engineers' }, module: { id: 2, number: 1, title: 'Getting started' },
@@ -26,6 +26,7 @@ describe('My Notebook route compatibility', () => {
   it('keeps /lms/bookmarks working as the unified Bookmarks tab', async () => {
     render(<MemoryRouter initialEntries={['/lms/bookmarks']}><SavedVideoBookmarks /></MemoryRouter>)
     expect(await screen.findByText('Saved video bookmark')).toBeTruthy()
+    expect(screen.getAllByText('Variables').length).toBeGreaterThan(1)
     await waitFor(() => expect(vi.mocked(api.get)).toHaveBeenCalledWith('/learning/notebook/', expect.objectContaining({ params: expect.objectContaining({ tab: 'bookmarks' }) })))
     expect(screen.getByRole('navigation', { name: 'Notebook sections' })).toBeTruthy()
   })
