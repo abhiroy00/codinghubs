@@ -18,7 +18,8 @@ test('library opens a course roadmap with chapters, filters and list or grid lay
   await expect(page).toHaveURL(/\/notes\/python\/$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Python Notes' })).toBeVisible()
   await expect(page.locator('.nt-topic')).toHaveCount(22)
-  await expect(page.locator('.nt-topic .nt-card-art svg')).toHaveCount(22)
+  await expect(page.locator('.nt-topic .nt-card-art--thumb img.nt-card-thumb[alt]')).toHaveCount(22)
+  expect(await page.locator('.nt-card-thumb').evaluateAll(images => images.filter(image => !(image as HTMLImageElement).complete || !(image as HTMLImageElement).naturalWidth).length)).toBe(0)
   await expect(page.getByRole('link', { name: /Start with.*Introduction to Python/ })).toBeVisible()
 
   const filter = page.locator('.nt-roadmap').getByRole('searchbox', { name: 'Search topics' })
