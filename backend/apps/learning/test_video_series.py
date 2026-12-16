@@ -90,7 +90,10 @@ class VideoSeriesTests(TestCase):
         self.assertEqual((data['videos'][1]['unlocked'], data['videos'][1]['youtube_id']), (True, 'bbbbbbbbbbb'))
         self.assertIsNone(data['certificate'])
         learning = self.api.get(reverse('my-learning')).json()['results'][0]
-        self.assertEqual((learning['availability'], learning['video_series']), ('ready', {'published_videos': 2, 'completed_videos': 1}))
+        self.assertEqual((learning['availability'], learning['video_series']), ('ready', {
+            'published_videos': 2, 'completed_videos': 1, 'watched_videos': 1,
+            'watched_seconds': 60, 'total_duration_seconds': 120,
+        }))
         self.assertIsNotNone(learning['last_activity_at'])
 
         data = self.watch(self.second).json()

@@ -59,7 +59,7 @@ describe('Dashboard learning analytics', () => {
   it('provides the detailed progress report and date controls', async () => {
     render(<MemoryRouter><StudentAnalyticsPage /></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: 'Learning progress' })).toBeTruthy()
-    expect(screen.getByText('10m')).toBeTruthy()
+    expect(screen.getByText('10m', { selector: '.lp-analytics-page-overview strong' })).toBeTruthy()
     expect(screen.getByText('1', { selector: '.lp-analytics-page-overview strong' })).toBeTruthy()
     const from = screen.getByLabelText('From') as HTMLInputElement
     expect(from).toBeTruthy()
