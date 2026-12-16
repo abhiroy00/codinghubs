@@ -1,13 +1,20 @@
 import { expect, test } from '@playwright/test'
+import authored from '../src/notes/authored.json' with { type: 'json' }
+import imported from '../src/notes/catalog.json' with { type: 'json' }
+
+const notebookCount = imported.length + authored.length
 
 test('library opens a course roadmap with chapters, filters and list or grid layouts', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/notes/')
   await expect(page.getByRole('heading', { level: 1, name: 'Free Programming & AI Notes Library' })).toBeVisible()
-  await expect(page.locator('.nt-subject')).toHaveCount(10)
+  await expect(page.locator('.nt-subject')).toHaveCount(notebookCount)
+  for (const slug of ['mcp', 'playwright']) {
+    await expect(page.locator(`#subject-${slug}`)).toHaveAttribute('href', `/notes/${slug}/`)
+  }
   const covers = page.locator('.nt-subject img')
-  await expect(covers).toHaveCount(10)
+  await expect(covers).toHaveCount(notebookCount)
   await covers.evaluateAll(images => Promise.all(images.map(image => {
     const cover = image as HTMLImageElement
     cover.loading = 'eager'
@@ -113,7 +120,7 @@ test('library search finds notes across every notebook from the keyboard', async
 })
 
 test('all notebooks list every note and open it', async ({ page }) => {
-  for (const [slug, count] of [['python', 22], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 86], ['generative-ai-masters', 7], ['python-full-stack', 233]] as const) {
+  for (const [slug, count] of [['python', 22], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 86], ['generative-ai-masters', 7], ['python-full-stack', 233], ['mcp', 20], ['playwright', 20]] as const) {
     await page.goto(`/notes/${slug}/`)
     await expect(page.locator('.nt-topic')).toHaveCount(count)
     await page.locator('.nt-topic').first().click()
@@ -161,7 +168,7 @@ test('notes and the redesigned demo fit mobile, tablet and desktop', async ({ pa
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('/notes/')
-    await expect(page.locator('.nt-subject')).toHaveCount(10)
+    await expect(page.locator('.nt-subject')).toHaveCount(notebookCount)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.goto('/notes/python/')
     await expect(page.locator('.nt-topic')).toHaveCount(22)
