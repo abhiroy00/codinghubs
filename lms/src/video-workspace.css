@@ -94,7 +94,7 @@
 .lp-notebook-list-panel { max-height: min(75vh, 820px); overflow: auto; }
 .lp-notebook-list-head { position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; gap: 8px; padding: 14px; border-bottom: 1px solid var(--learn-divider); background: #fff; color: var(--learn-brand); font-size: .8rem; }
 .lp-notebook-list-head span { color: var(--learn-muted); font-weight: 500; }
-.lp-notebook-group h2 { margin: 14px 12px 5px; color: var(--learn-muted); font-size: .69rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.lp-notebook-workspace .lp-notebook-list-panel .lp-notebook-group > h2 { margin: 14px 22px 5px; color: var(--learn-muted); font-size: .69rem; font-weight: 700; letter-spacing: .04em; line-height: 1.35; text-transform: uppercase; }
 .lp-notebook-row { display: grid; gap: 6px; width: calc(100% - 12px); margin: 2px 6px; padding: 11px; border: 0; border-radius: 8px; background: #fff; color: var(--learn-ink); text-align: left; font: inherit; cursor: pointer; }
 .lp-notebook-row:hover { background: #f7f9fc; }
 .lp-notebook-row[aria-current="true"] { background: #edf3ff; box-shadow: inset 3px 0 #2563eb; }
