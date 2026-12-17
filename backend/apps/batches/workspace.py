@@ -184,7 +184,9 @@ class SessionInput(serializers.ModelSerializer):
         for key, value in attrs.items():
             setattr(instance, key, value)
         if instance.batch_id:
-            batch = Batch.objects.select_for_update().select_related('classroom').get(pk=instance.batch_id)
+            # Keep the row lock on Batch alone: classroom is nullable, and
+            # PostgreSQL cannot apply FOR UPDATE to the nullable side of a join.
+            batch = Batch.objects.select_for_update().get(pk=instance.batch_id)
             trainer_ids = [batch.trainer_id]
             classroom_ids = [batch.classroom_id] if batch.classroom_id else []
             list(get_user_model().objects.filter(pk__in=trainer_ids).order_by('pk').select_for_update())
