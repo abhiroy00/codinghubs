@@ -260,6 +260,51 @@ class BatchTests(TestCase):
         self.student_enrollment.save(update_fields=['revoked_at'])
         self.assertEqual(self.api.get(path).status_code, 404)
 
+    def test_student_class_feed_supports_ist_ranges_scopes_and_real_batch_details(self):
+        now = timezone.now()
+        future = Session.objects.create(
+            batch=self.online, title='Future functions class', starts_at=now + timedelta(days=3),
+            ends_at=now + timedelta(days=3, hours=1), join_url='https://meet.google.com/abc-defg-hij',
+        )
+        past = Session.objects.create(
+            batch=self.online, title='Past functions class', starts_at=now - timedelta(days=3),
+            ends_at=now - timedelta(days=3) + timedelta(hours=1),
+        )
+        cancelled = Session.objects.create(
+            batch=self.online, title='Cancelled functions class', starts_at=now + timedelta(days=2),
+            ends_at=now + timedelta(days=2, hours=1), cancelled=True,
+        )
+        self.member.starts_at = past.starts_at - timedelta(hours=1)
+        self.member.save(update_fields=['starts_at'])
+        self.api.force_authenticate(self.student)
+        classes = reverse('student-live-classes')
+
+        row = self.api.get(classes + '?scope=upcoming&page_size=1').json()['results'][0]
+        self.assertEqual(row['id'], self.session.pk)
+        self.assertEqual(row['course_title'], self.course.name)
+        self.assertEqual(row['course_slug'], self.course.slug)
+        self.assertEqual(row['batch_id'], self.online.pk)
+        self.assertEqual(row['instructor'], self.trainer.username)
+        self.assertIsNone(row['join_url'])
+
+        future_date = timezone.localtime(future.starts_at).date().isoformat()
+        future_result = self.api.get(classes + f'?from={future_date}&to={future_date}').json()
+        self.assertEqual([item['id'] for item in future_result['results']], [future.pk])
+        filtered = self.api.get(classes + f'?from={future_date}&to={future_date}&course={self.course.pk}&batch={self.online.pk}&mode=online').json()
+        self.assertEqual([item['id'] for item in filtered['results']], [future.pk])
+        cancelled_date = timezone.localtime(cancelled.starts_at).date().isoformat()
+        cancelled_result = self.api.get(classes + f'?from={cancelled_date}&to={cancelled_date}').json()
+        self.assertEqual(cancelled_result['results'][0]['join_state'], 'cancelled')
+        next_on_cancelled_date = self.api.get(classes + f'?next=1&from={cancelled_date}&to={cancelled_date}').json()
+        self.assertEqual(next_on_cancelled_date['count'], 0)
+        past_date = timezone.localtime(past.starts_at).date().isoformat()
+        past_result = self.api.get(classes + f'?scope=past&from={past_date}&to={past_date}').json()
+        self.assertEqual([item['id'] for item in past_result['results']], [past.pk])
+        self.assertEqual(self.api.get(classes + '?scope=invalid').status_code, 400)
+
+        self.api.force_authenticate(self.other_student)
+        self.assertEqual(self.api.get(classes + f'?from={future_date}&to={future_date}').json()['count'], 0)
+
     @override_settings(CLASS_EMAIL_ENABLED=False, CLASS_PUSH_ENABLED=False)
     def test_inbox_is_private_and_reminder_generation_is_idempotent(self):
         now = timezone.now()

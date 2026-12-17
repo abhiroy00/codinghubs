@@ -1,7 +1,11 @@
 from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import Count, Exists, OuterRef, Q
+from django.db.models import Count, Exists, F, OuterRef, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -70,7 +74,11 @@ class BatchListView(BatchAPI):
             if mode not in Batch.Mode.values:
                 raise serializers.ValidationError({'mode': 'Choose online or offline.'})
             batches = batches.filter(mode=mode)
-        pagination, rows = self.page(request, batches)
+        pagination = PageNumberPagination()
+        pagination.page_size = 25
+        pagination.page_size_query_param = 'page_size'
+        pagination.max_page_size = 100
+        rows = pagination.paginate_queryset(batches, request)
         return pagination.get_paginated_response([
             {
                 'id': batch.pk, 'name': batch.name, 'course_slug': batch.course.slug,
@@ -127,11 +135,77 @@ def session_payload(session, now, *, managed=False, include_link=True):
 class ClassListView(BatchAPI):
     def get(self, request):
         now = timezone.now()
+        params = request.query_params
+        scope = params.get('scope', 'upcoming')
+        if scope not in {'upcoming', 'past'}:
+            raise serializers.ValidationError({'scope': 'Choose upcoming or past.'})
+
         sessions = Session.objects.filter(
-            Exists(session_membership(request.user)), batch__is_active=True, cancelled=False, ends_at__gt=now,
-        ).select_related('batch__classroom')
-        pagination, rows = self.page(request, sessions)
-        return pagination.get_paginated_response([session_payload(row, now, include_link=False) for row in rows])
+            Exists(session_membership(request.user)), batch__is_active=True,
+        ).select_related('batch__course', 'batch__trainer', 'batch__classroom')
+        sessions = sessions.filter(ends_at__gt=now) if scope == 'upcoming' else sessions.filter(ends_at__lte=now)
+        if params.get('next') == '1':
+            if scope != 'upcoming':
+                raise serializers.ValidationError({'next': 'The next-class view only supports upcoming sessions.'})
+            sessions = sessions.filter(cancelled=False)
+
+        start_value, end_value = params.get('from'), params.get('to')
+        if bool(start_value) != bool(end_value):
+            raise serializers.ValidationError({'date_range': 'Provide both from and to dates.'})
+        if start_value and end_value:
+            try:
+                start_date = date.fromisoformat(start_value)
+                end_date = date.fromisoformat(end_value)
+            except ValueError as exc:
+                raise serializers.ValidationError({'date_range': 'Use ISO dates in YYYY-MM-DD format.'}) from exc
+            if end_date < start_date or (end_date - start_date).days > 92:
+                raise serializers.ValidationError({'date_range': 'Choose a date range of up to 93 days.'})
+            zone = ZoneInfo(settings.TIME_ZONE)
+            start_at = timezone.make_aware(datetime.combine(start_date, time.min), zone)
+            end_at = timezone.make_aware(datetime.combine(end_date + timedelta(days=1), time.min), zone)
+            sessions = sessions.filter(starts_at__gte=start_at, starts_at__lt=end_at)
+
+        course_id = params.get('course')
+        batch_id = params.get('batch')
+        for name, value in (('course', course_id), ('batch', batch_id)):
+            if value and (not value.isdecimal() or int(value) < 1):
+                raise serializers.ValidationError({name: 'Choose a valid option.'})
+        if course_id:
+            sessions = sessions.filter(batch__course_id=int(course_id))
+        if batch_id:
+            sessions = sessions.filter(batch_id=int(batch_id))
+        if mode := params.get('mode'):
+            if mode not in Batch.Mode.values:
+                raise serializers.ValidationError({'mode': 'Choose online or offline.'})
+            sessions = sessions.filter(batch__mode=mode)
+
+        if scope == 'past':
+            sessions = sessions.order_by('-starts_at', '-pk')
+        else:
+            sessions = sessions.order_by('starts_at', 'pk')
+        paginator = PageNumberPagination()
+        paginator.page_size = 25
+        paginator.page_size_query_param = 'page_size'
+        paginator.max_page_size = 100
+        rows = paginator.paginate_queryset(sessions, request)
+        own_attendance = AttendanceRecord.objects.filter(
+            session_id__in=[row.pk for row in rows], membership__enrollment__user=request.user,
+            membership__batch_id=F('session__batch_id'), membership__starts_at__lte=F('session__starts_at'),
+        ).filter(Q(membership__ends_at__isnull=True) | Q(membership__ends_at__gt=F('session__starts_at')))
+        attendance = {record.session_id: attendance_payload(record) for record in own_attendance}
+        payload = []
+        for row in rows:
+            item = session_payload(row, now, include_link=False)
+            item.update({
+                'course_id': row.batch.course_id,
+                'course_title': row.batch.course.name,
+                'course_slug': row.batch.course.slug,
+                'batch_id': row.batch_id,
+                'instructor': row.batch.trainer.get_full_name() or row.batch.trainer.get_username(),
+                'attendance': attendance.get(row.pk),
+            })
+            payload.append(item)
+        return paginator.get_paginated_response(payload)
 
 
 class SessionJoinView(BatchAPI):
