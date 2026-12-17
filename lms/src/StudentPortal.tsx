@@ -370,17 +370,10 @@ const navigation: { heading: string; items: NavItem[] }[] = [
 type LearningNotice = { id: number; kind: string; title: string; lesson: string; doubt_id: string; announcement_id?: number | null; created_at: string; read_at: string | null }
 type LearningInbox = Page<LearningNotice> & { unread_count?: number }
 
-function NotificationMenu({ unread }: { unread: number }) {
+function NotificationMenu({ unread, revision }: { unread: number; revision: number }) {
   const [open, setOpen] = useState(false)
-  const classNotices = usePortalData<Inbox>('/lms/v1/notifications/')
-  const learningNotices = usePortalData<LearningInbox>('/learning/doubt-notifications/')
-  const retryClassNotices = classNotices.retry
-  const retryLearningNotices = learningNotices.retry
-  useEffect(() => {
-    const refresh = () => { retryClassNotices(); retryLearningNotices() }
-    window.addEventListener(NOTIFICATION_STATE_CHANGED, refresh)
-    return () => window.removeEventListener(NOTIFICATION_STATE_CHANGED, refresh)
-  }, [retryClassNotices, retryLearningNotices])
+  const classNotices = usePortalData<Inbox>(`/lms/v1/notifications/?_refresh=${revision}`)
+  const learningNotices = usePortalData<LearningInbox>(`/learning/doubt-notifications/?_refresh=${revision}`)
   const visibleUnread = classNotices.data && learningNotices.data
     ? classNotices.data.unread_count + (learningNotices.data.unread_count ?? 0) : unread
   return <details className="lp-account lp-notice-menu" onToggle={event => setOpen(event.currentTarget.open)}>
@@ -419,7 +412,13 @@ export function StudentPortal() {
   const [search, setSearch] = useState('')
   const [collapsed, setCollapsed] = useState(false)
   const [drawer, setDrawer] = useState(false)
+  const [notificationRevision, setNotificationRevision] = useState(0)
   const unread = dashboard.data?.unread_notifications ?? 0
+  useEffect(() => {
+    const refresh = () => setNotificationRevision(value => value + 1)
+    window.addEventListener(NOTIFICATION_STATE_CHANGED, refresh)
+    return () => window.removeEventListener(NOTIFICATION_STATE_CHANGED, refresh)
+  }, [])
   if (!user) return null
 
   function findCourses(event: FormEvent) {
@@ -460,7 +459,7 @@ export function StudentPortal() {
       <button type="button" className="lp-desktop-toggle" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!collapsed} aria-controls="lp-sidebar-nav" onClick={() => setCollapsed(!collapsed)}><PortalIcon name="menu" /></button>
       <div className="lp-top-actions">
-        <NotificationMenu key={`notices-${location.key}`} unread={unread} />
+        <NotificationMenu key={`notices-${location.key}`} unread={unread} revision={notificationRevision} />
         <details className="lp-account" key={`account-${location.key}`}>
           <summary><LearnerAvatar user={user} /><span><strong>{learnerName(user)}</strong><small>Learner</small></span></summary>
           <div className="lp-account-menu">

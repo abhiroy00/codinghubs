@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NotificationsPage } from '../../../lms/src/Notifications'
+import { NOTIFICATION_STATE_CHANGED } from '../../../lms/src/notification-events'
 import { api } from '../lib/api'
 
 const mockData = vi.hoisted(() => ({ classes: undefined as any, learning: undefined as any }))
@@ -28,10 +29,14 @@ describe('Student notifications page', () => {
   })
 
   it('links an announcement notification to its detail view and marks it read', async () => {
+    const refresh = vi.fn()
+    window.addEventListener(NOTIFICATION_STATE_CHANGED, refresh)
     render(<MemoryRouter><NotificationsPage /></MemoryRouter>)
     expect(screen.getByRole('link', { name: 'Open announcement' }).getAttribute('href'))
       .toBe('/lms/discussions?tab=announcements&announcement=6')
     fireEvent.click(screen.getByRole('button', { name: 'Mark as read' }))
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/learning/doubt-notifications/12/read/'))
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1))
+    window.removeEventListener(NOTIFICATION_STATE_CHANGED, refresh)
   })
 })

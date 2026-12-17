@@ -57,6 +57,21 @@ describe('Live Classes workspace', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
+  it('automatically shows the next scheduled date when there is no class today', async () => {
+    const tomorrowStart = new Date(Date.now() + 36 * 60 * 60 * 1000).toISOString()
+    const tomorrowClass = {
+      ...classRow,
+      starts_at: tomorrowStart,
+      ends_at: new Date(new Date(tomorrowStart).getTime() + 60 * 60 * 1000).toISOString(),
+      join_opens_at: new Date(new Date(tomorrowStart).getTime() - 15 * 60 * 1000).toISOString(),
+    }
+    portal.week = page([tomorrowClass])
+    portal.next = page([tomorrowClass])
+    render(<MemoryRouter><LiveClasses /></MemoryRouter>)
+    expect(await screen.findByRole('button', { name: 'View details' })).toBeTruthy()
+    expect(screen.getAllByRole('heading', { name: 'JavaScript Functions' })).toHaveLength(2)
+  })
+
   it('keeps scheduled joining disabled until the 15-minute window opens', () => {
     render(<MemoryRouter><LiveClasses /></MemoryRouter>)
     const buttons = screen.getAllByRole('button', { name: 'Join class' })

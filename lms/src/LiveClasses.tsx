@@ -226,6 +226,7 @@ export function LiveClasses() {
   const [marking, setMarking] = useState<number>()
   const [clockNow, setClockNow] = useState(0)
   const openedNotificationSession = useRef(0)
+  const didAutoSelectUpcoming = useRef(false)
 
   useEffect(() => { refreshRef.current = () => { retryClasses(); retryNextClass(); retryInbox() } }, [retryClasses, retryNextClass, retryInbox])
   useEffect(() => {
@@ -252,6 +253,26 @@ export function LiveClasses() {
   const activeDays = new Set(weekRows.map(row => dateKey(new Date(row.starts_at))))
   const nextItem = nextClass.data?.results[0]
   const unread = inbox.data?.unread_count ?? 0
+
+  useEffect(() => {
+    if (!classes.data || classes.loading || nextClass.loading || didAutoSelectUpcoming.current) return
+    didAutoSelectUpcoming.current = true
+    if (requestedDate || scope !== 'upcoming' || selectedDay !== today) return
+    if (weekRows.some(row => dateKey(new Date(row.starts_at)) === today)) return
+    if (nextItem) {
+      const nextDate = dateKey(new Date(nextItem.starts_at))
+      if (nextDate < week || nextDate > endOfWeek) {
+        setWeek(startOfWeek(nextDate))
+        setSelectedDay(nextDate)
+        return
+      }
+    }
+    const firstUpcomingDay = weekRows
+      .map(row => dateKey(new Date(row.starts_at)))
+      .filter(day => day >= today)
+      .sort()[0]
+    if (firstUpcomingDay) setSelectedDay(firstUpcomingDay)
+  }, [classes.data, classes.loading, endOfWeek, nextClass.loading, nextItem, requestedDate, scope, selectedDay, today, week, weekRows])
 
   function changeScope(value: Scope) { setScope(value); setClassPage(1); setSelectedDay(value === 'upcoming' ? today : null); setWeek(startOfWeek(today)) }
   function moveWeek(amount: number) { const nextWeek = addDays(week, amount * 7); setWeek(nextWeek); setSelectedDay(null); setClassPage(1) }
