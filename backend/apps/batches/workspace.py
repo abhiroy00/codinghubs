@@ -212,7 +212,10 @@ class ManagementOptionsView(BatchAPI):
         if operator_can(request.user, 'courses.view_course'):
             course_rows = list(Course.objects.filter(is_active=True).order_by('name').values('id', 'name'))
         educator_rows = []
-        if operator_can(request.user, 'accounts.view_user'):
+        can_assign_trainer = any(operator_can(request.user, permission) for permission in (
+            'batches.add_batch', 'batches.change_batch', 'batches.view_batch',
+        ))
+        if can_assign_trainer:
             educator_rows = list(get_user_model().objects.filter(
                 groups__name=EDUCATORS_GROUP, is_active=True,
             ).order_by('username').values('id', 'username', 'first_name', 'last_name'))

@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import Group, Permission
 from django.core import mail
 from django.core.cache import cache
 from django.test import TestCase, override_settings
@@ -255,6 +255,23 @@ class BatchTests(TestCase):
             'batch': batch_id, 'title': 'Unauthorized', 'starts_at': start.isoformat(),
             'ends_at': (start + timedelta(hours=1)).isoformat(),
         }, format='json').status_code, 403)
+
+    def test_batch_manager_can_choose_only_active_educators_without_user_directory_permission(self):
+        operator = get_user_model().objects.create_user('batch-operator', is_staff=True)
+        permissions = Permission.objects.filter(
+            content_type__app_label__in=('batches', 'courses'),
+            codename__in=('add_batch', 'view_batch', 'view_course'),
+        )
+        operator.user_permissions.add(*permissions)
+        self.api.force_authenticate(operator)
+
+        response = self.api.get(reverse('batch-management-options'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            {row['id'] for row in response.json()['educators']},
+            {self.trainer.pk, self.other_trainer.pk},
+        )
 
     def test_workspace_login_directory_and_reports_enforce_roles(self):
         password = 'Workspace-check-415!'
