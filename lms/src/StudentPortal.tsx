@@ -1,4 +1,4 @@
-import { lazy, useState, type FormEvent } from 'react'
+import { lazy, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { useAuth } from '../../frontend/src/lib/auth-context'
@@ -7,6 +7,8 @@ import { Learning } from '../../frontend/src/learning/Learning'
 import { siteRoutes } from '../../frontend/src/App'
 import { PortalEmbedContext, portalLinkClick } from '../../frontend/src/lib/portal-embed'
 import { LiveClasses, type Inbox } from './LiveClasses'
+import { NotificationsPage } from './Notifications'
+import { NOTIFICATION_STATE_CHANGED, notifyNotificationStateChanged } from './notification-events'
 import { MyLearningNotebook, SavedVideoBookmarks } from './Notebook'
 import { plural, type Dashboard } from './Dashboard'
 import { categoryIcon, DashboardHome } from './DashboardHome'
@@ -365,33 +367,47 @@ const navigation: { heading: string; items: NavItem[] }[] = [
   ] },
 ]
 
+type LearningNotice = { id: number; kind: string; title: string; lesson: string; doubt_id: string; announcement_id?: number | null; created_at: string; read_at: string | null }
+type LearningInbox = Page<LearningNotice> & { unread_count?: number }
+
 function NotificationMenu({ unread }: { unread: number }) {
   const [open, setOpen] = useState(false)
+  const classNotices = usePortalData<Inbox>('/lms/v1/notifications/')
+  const learningNotices = usePortalData<LearningInbox>('/learning/doubt-notifications/')
+  const retryClassNotices = classNotices.retry
+  const retryLearningNotices = learningNotices.retry
+  useEffect(() => {
+    const refresh = () => { retryClassNotices(); retryLearningNotices() }
+    window.addEventListener(NOTIFICATION_STATE_CHANGED, refresh)
+    return () => window.removeEventListener(NOTIFICATION_STATE_CHANGED, refresh)
+  }, [retryClassNotices, retryLearningNotices])
+  const visibleUnread = classNotices.data && learningNotices.data
+    ? classNotices.data.unread_count + (learningNotices.data.unread_count ?? 0) : unread
   return <details className="lp-account lp-notice-menu" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary className="lp-notifications" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
-      <PortalIcon name="bell" />{unread > 0 && <i aria-hidden="true" />}
+    <summary className="lp-notifications" aria-label={visibleUnread ? `Notifications, ${visibleUnread} unread` : 'Notifications'}>
+      <PortalIcon name="bell" />{visibleUnread > 0 && <i aria-hidden="true" />}
     </summary>
-    {open && <NotificationList />}
+    {open && <NotificationList classNotices={classNotices.data} learningNotices={learningNotices.data} />}
   </details>
 }
 
-function NotificationList() {
-  const notices = usePortalData<Inbox>('/lms/v1/notifications/')
-  const doubtNotices = usePortalData<Page<{ id: number; kind: string; title: string; lesson: string; doubt_id: string; announcement_id?: number | null; created_at: string; read_at: string | null }> & {unread_count?:number}>('/learning/doubt-notifications/')
+function NotificationList({ classNotices, learningNotices }: { classNotices?: Inbox; learningNotices?: LearningInbox }) {
   const { user } = useAuth()
   const combined = [
-    ...(notices.data?.results ?? []).map(notice => ({ key: `class-${notice.id}`, title: notice.title, at: notice.starts_at, read: !!notice.read_at, to: '/lms/classes' })),
-    ...(doubtNotices.data?.results ?? []).map(notice => ({ key: `doubt-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: notice.announcement_id ? `/lms/discussions?tab=announcements&announcement=${notice.announcement_id}` : `${user?.can_review_doubts ? '/admin-panel/doubt-discussions' : '/lms/discussions'}?tab=discussions&doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
+    ...(classNotices?.results ?? []).map(notice => ({ key: `class-${notice.id}`, id: notice.id, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: `/lms/classes?session=${notice.session_id}&date=${encodeURIComponent(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(notice.starts_at)))}` })),
+    ...(learningNotices?.results ?? []).map(notice => ({ key: `learning-${notice.id}`, title: notice.title, at: notice.created_at, read: !!notice.read_at, to: notice.announcement_id ? `/lms/discussions?tab=announcements&announcement=${notice.announcement_id}` : `${user?.can_review_doubts ? '/admin-panel/doubt-discussions' : '/lms/discussions'}?tab=discussions&doubt=${encodeURIComponent(notice.doubt_id)}`, id: notice.id })),
   ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5)
   return <div className="lp-account-menu lp-notice-list">
     <strong>Notifications</strong>
-    <RequestStatus {...notices} />
-    <RequestStatus {...doubtNotices} />
-    {!!doubtNotices.data?.unread_count&&<small>{doubtNotices.data.unread_count} unread learning notification{doubtNotices.data.unread_count===1?'':'s'}</small>}
+    {(!classNotices || !learningNotices) && <p role="status">Loading notifications…</p>}
+    {classNotices && learningNotices && !combined.length && <p>No notifications yet.</p>}
     {combined.length ? combined.map(notice => <Link key={notice.key} to={notice.to} onClick={() => {
-      if ('id' in notice) void api.post(`/learning/doubt-notifications/${notice.id}/read/`)
-    }}>{notice.title}{!notice.read && <small>Unread</small>}</Link>) : <p>No notifications yet.</p>}
-    <Link to="/lms/classes">View classes and notifications</Link>
+      const path = notice.key.startsWith('class-')
+        ? `/lms/v1/notifications/${notice.id}/read/`
+        : `/learning/doubt-notifications/${notice.id}/read/`
+      void api.post(path).then(notifyNotificationStateChanged).catch(() => {})
+    }}>{notice.title}{!notice.read && <small>Unread</small>}</Link>) : null}
+    <Link to="/lms/notifications">View all notifications</Link>
   </div>
 }
 
@@ -466,6 +482,7 @@ export function StudentPortal() {
         <Route path="bookmarks" element={<SavedVideoBookmarks />} />
         <Route path="catalog" element={<main><CourseCatalog /></main>} />
         <Route path="classes" element={<main><LiveClasses /></main>} />
+        <Route path="notifications" element={<main><NotificationsPage /></main>} />
         <Route path="discussions" element={<StudentDiscussions />} />
         <Route path="payments" element={<main><Payments /></main>} />
         <Route path="certificates" element={<main><Certificates /></main>} />

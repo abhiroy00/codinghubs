@@ -158,6 +158,11 @@ class BatchTests(TestCase):
         self.client.force_login(self.staff)
         candidate = get_user_model().objects.create_user('new-offline-student')
         enrollment = Enrollment.objects.create(user=candidate, course=self.course, granted_by=self.staff)
+        future_start = timezone.localtime(timezone.now() + timedelta(days=2)).replace(second=0, microsecond=0)
+        scheduled = Session.objects.create(
+            batch=self.offline, title='Upcoming offline class', starts_at=future_start,
+            ends_at=future_start + timedelta(hours=1),
+        )
         start = timezone.localtime(self.other_session.starts_at) - timedelta(minutes=1)
         response = self.client.post(reverse('admin:batches_batchmembership_add'), {
             'batch': self.offline.pk, 'enrollment': enrollment.pk,
@@ -165,6 +170,11 @@ class BatchTests(TestCase):
         })
         self.assertEqual(response.status_code, 302)
         membership = BatchMembership.objects.get(enrollment=enrollment)
+        self.assertTrue(ClassNotification.objects.filter(user=candidate, session=scheduled, kind='scheduled').exists())
+        self.api.force_authenticate(candidate)
+        classes = self.api.get(reverse('student-live-classes') + '?scope=upcoming&next=1').json()
+        self.assertIn(scheduled.pk, [row['id'] for row in classes['results']])
+        self.assertEqual(self.api.get(reverse('class-notifications')).json()['unread_count'], 1)
         response = self.client.post(reverse('admin:batches_attendancerecord_add'), {
             'session': self.other_session.pk, 'membership': membership.pk, 'status': 'present',
         })

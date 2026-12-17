@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LiveClasses } from '../../../lms/src/LiveClasses'
 import { api } from '../lib/api'
@@ -44,7 +45,7 @@ describe('Live Classes workspace', () => {
   })
 
   it('shows real schedule data and opens an accessible class details drawer', () => {
-    render(<LiveClasses />)
+    render(<MemoryRouter><LiveClasses /></MemoryRouter>)
     expect(screen.getAllByRole('heading', { name: 'JavaScript Functions' })).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'All dates' }))
     fireEvent.click(screen.getByRole('button', { name: 'View details' }))
@@ -57,23 +58,34 @@ describe('Live Classes workspace', () => {
   })
 
   it('keeps scheduled joining disabled until the 15-minute window opens', () => {
-    render(<LiveClasses />)
+    render(<MemoryRouter><LiveClasses /></MemoryRouter>)
     const buttons = screen.getAllByRole('button', { name: 'Join class' })
     expect(buttons.some(button => (button as HTMLButtonElement).disabled)).toBe(true)
   })
 
   it('switches between upcoming and past schedules', () => {
-    render(<LiveClasses />)
+    render(<MemoryRouter><LiveClasses /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: 'Past classes' }))
     expect(screen.getByRole('button', { name: 'Past classes' }).getAttribute('aria-pressed')).toBe('true')
   })
 
   it('filters real schedule rows using the learner course options', () => {
-    render(<LiveClasses />)
+    render(<MemoryRouter><LiveClasses /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: 'All dates' }))
     fireEvent.change(screen.getByLabelText('Course'), { target: { value: 'python' } })
     expect(screen.queryByRole('button', { name: 'View details' })).toBeNull()
     fireEvent.change(screen.getByLabelText('Course'), { target: { value: 'frontend-engineering' } })
     expect(screen.getByRole('button', { name: 'View details' })).toBeTruthy()
+  })
+
+  it('opens the class and marks its notice read when arriving from the notification bell', async () => {
+    const date = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date(startsAt))
+    portal.inbox = { ...page([{ id: 8, session_id: 1, label: 'Class scheduled', title: classRow.title,
+      created_at: startsAt, starts_at: startsAt, read_at: null }]), unread_count: 1 }
+    render(<MemoryRouter initialEntries={[`/lms/classes?session=1&date=${date}`]}><LiveClasses /></MemoryRouter>)
+    expect(await screen.findByRole('dialog', { name: 'JavaScript Functions' })).toBeTruthy()
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/lms/v1/notifications/8/read/'))
   })
 })

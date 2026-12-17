@@ -2,6 +2,7 @@ from django import forms
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.db.models import Exists, OuterRef, Q
+from django.utils import timezone
 from uuid import uuid4
 
 from apps.enrollments.models import Enrollment
@@ -105,6 +106,19 @@ class BatchMembershipAdmin(admin.ModelAdmin):
 
     def get_readonly_fields(self, request, obj=None):
         return ('batch', 'enrollment', 'starts_at') if obj else ()
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if change and 'ends_at' not in form.changed_data:
+            return
+        now = timezone.now()
+        sessions = Session.objects.filter(
+            batch_id=obj.batch_id, cancelled=False, starts_at__gte=max(now, obj.starts_at), ends_at__gt=now,
+        )
+        if obj.ends_at:
+            sessions = sessions.filter(starts_at__lt=obj.ends_at)
+        for session in sessions.select_related('batch'):
+            notify_class(session, ClassNotification.Kind.SCHEDULED, 'scheduled', now)
 
 
 @admin.register(Session)

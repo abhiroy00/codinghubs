@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { RequestStatus, usePortalData } from './portal-data'
 import { Badge, PageHeader, PortalIcon } from './portal-visuals'
+import { notifyNotificationStateChanged } from './notification-events'
 
 type Scope = 'upcoming' | 'past'
 type JoinState = 'available' | 'upcoming' | 'ended' | 'cancelled' | 'in_person' | 'no_link'
@@ -34,7 +36,7 @@ interface BatchOption {
   trainer: string
   classroom: { name: string; address: string } | null
 }
-interface Notice { id: number; label: string; title: string; created_at: string; starts_at: string; read_at: string | null }
+interface Notice { id: number; session_id: number; label: string; title: string; created_at: string; starts_at: string; read_at: string | null }
 interface Page<T> { count: number; results: T[]; previous: string | null; next: string | null }
 export interface Inbox extends Page<Notice> { unread_count: number }
 interface Preferences { email_enabled: boolean; email_available: boolean }
@@ -193,10 +195,14 @@ function Pager({ data, page, setPage }: { data: Page<unknown>; page: number; set
 }
 
 export function LiveClasses() {
+  const [searchParams] = useSearchParams()
   const today = todayKey()
+  const requestedDate = searchParams.get('date') || ''
+  const initialDate = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : today
+  const requestedSession = Number(searchParams.get('session')) || 0
   const [scope, setScope] = useState<Scope>('upcoming')
-  const [week, setWeek] = useState(() => startOfWeek(today))
-  const [selectedDay, setSelectedDay] = useState<string | null>(today)
+  const [week, setWeek] = useState(() => startOfWeek(initialDate))
+  const [selectedDay, setSelectedDay] = useState<string | null>(initialDate)
   const [courseFilter, setCourseFilter] = useState('all')
   const [batchFilter, setBatchFilter] = useState('all')
   const [modeFilter, setModeFilter] = useState<'all' | 'online' | 'offline'>('all')
@@ -219,6 +225,7 @@ export function LiveClasses() {
   const [saving, setSaving] = useState(false)
   const [marking, setMarking] = useState<number>()
   const [clockNow, setClockNow] = useState(0)
+  const openedNotificationSession = useRef(0)
 
   useEffect(() => { refreshRef.current = () => { retryClasses(); retryNextClass(); retryInbox() } }, [retryClasses, retryNextClass, retryInbox])
   useEffect(() => {
@@ -253,10 +260,29 @@ export function LiveClasses() {
   const closeDrawer = useCallback(() => setSelectedClass(null), [])
   async function markRead(id: number) {
     setMarking(id); setError('')
-    try { await api.post(`/lms/v1/notifications/${id}/read/`); inbox.retry() }
+    try { await api.post(`/lms/v1/notifications/${id}/read/`); inbox.retry(); notifyNotificationStateChanged() }
     catch { setError('The notification could not be marked read. Try again.') }
     finally { setMarking(undefined) }
   }
+
+  useEffect(() => {
+    if (requestedDate && requestedDate !== today && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) {
+      setWeek(startOfWeek(requestedDate))
+      setSelectedDay(requestedDate)
+      setScope(requestedDate < today ? 'past' : 'upcoming')
+      setClassPage(1)
+    }
+  }, [requestedDate, today])
+
+  useEffect(() => {
+    if (!requestedSession || requestedSession === openedNotificationSession.current || classes.loading || !classes.data) return
+    const item = classes.data.results.find(row => row.id === requestedSession)
+    if (!item) return
+    openedNotificationSession.current = requestedSession
+    setSelectedClass(item)
+    const notice = inbox.data?.results.find(row => row.session_id === requestedSession && !row.read_at)
+    if (notice) void markRead(notice.id)
+  }, [requestedSession, classes.data, classes.loading, inbox.data])
   async function toggleEmail(enabled: boolean) {
     setSaving(true); setError('')
     try { await api.patch('/lms/v1/notifications/settings/', { email_enabled: enabled }); preferences.retry() }
