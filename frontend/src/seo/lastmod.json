@@ -5688,8 +5688,8 @@
   "date": "2026-12-10"
  },
  "/notes/": {
-  "hash": "cc0402cf7ebbfaea",
-  "date": "2026-12-16"
+  "hash": "be407d08afc98404",
+  "date": "2026-12-17"
  },
  "/notes/agentic-ai/": {
   "hash": "970119a057f935a7",
@@ -11044,156 +11044,188 @@
   "date": "2026-12-16"
  },
  "/notes/sql/": {
-  "hash": "dfd0c35eebe0cef9",
-  "date": "2026-12-15"
+  "hash": "0bf046508b519fc5",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/aggregate-functions/": {
+  "hash": "36f4b23bc32953a3",
+  "date": "2026-12-17"
  },
  "/notes/sql/aliases/": {
-  "hash": "9bd178aa59e22a58",
-  "date": "2026-12-15"
+  "hash": "26dc617cb09c79d1",
+  "date": "2026-12-17"
  },
  "/notes/sql/alter-table/": {
-  "hash": "eaaeb1dddcb472d1",
-  "date": "2026-12-15"
+  "hash": "4025cff0ca0f5ae9",
+  "date": "2026-12-17"
  },
  "/notes/sql/and-or/": {
-  "hash": "c0b9d568076905ab",
-  "date": "2026-12-15"
+  "hash": "92fc2815d133b3fe",
+  "date": "2026-12-17"
  },
  "/notes/sql/between/": {
-  "hash": "bd61d51ed0187ee3",
-  "date": "2026-12-15"
+  "hash": "351ebbd2244710c3",
+  "date": "2026-12-17"
  },
  "/notes/sql/case/": {
-  "hash": "36a8495610c736c5",
-  "date": "2026-12-15"
+  "hash": "9fb9331bd4b855d2",
+  "date": "2026-12-17"
  },
  "/notes/sql/create-database/": {
-  "hash": "a8515f34f40ffce0",
-  "date": "2026-12-15"
+  "hash": "a764c3a65027e1a7",
+  "date": "2026-12-17"
  },
  "/notes/sql/create-table/": {
-  "hash": "ff275b3cc477bb35",
-  "date": "2026-12-15"
+  "hash": "166db65def78bf27",
+  "date": "2026-12-17"
  },
  "/notes/sql/cross-join/": {
-  "hash": "94821712be52a999",
-  "date": "2026-12-15"
+  "hash": "6110b4d8f044e6d3",
+  "date": "2026-12-17"
  },
  "/notes/sql/delete/": {
-  "hash": "d5e292a51be62d0a",
-  "date": "2026-12-15"
+  "hash": "c660c8f39897fd7a",
+  "date": "2026-12-17"
  },
  "/notes/sql/drop-table/": {
-  "hash": "7da8e77ed6e39521",
-  "date": "2026-12-15"
+  "hash": "98679963dd0aafdd",
+  "date": "2026-12-17"
  },
  "/notes/sql/full-outer-join/": {
-  "hash": "232736e935609934",
-  "date": "2026-12-15"
+  "hash": "dc20f388664a8b26",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/group-by/": {
+  "hash": "585e90a70528744a",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/having/": {
+  "hash": "2044fc8bd48604df",
+  "date": "2026-12-17"
  },
  "/notes/sql/in/": {
-  "hash": "37102d4955d06536",
-  "date": "2026-12-15"
+  "hash": "b5e073d8720f1516",
+  "date": "2026-12-17"
  },
  "/notes/sql/inner-join-vs-left-join/": {
-  "hash": "d6b1181a506f8676",
-  "date": "2026-12-15"
+  "hash": "076974a90fede865",
+  "date": "2026-12-17"
  },
  "/notes/sql/inner-join/": {
-  "hash": "ad053f1749cc526b",
-  "date": "2026-12-15"
+  "hash": "fe1a2f693afb3da3",
+  "date": "2026-12-17"
  },
  "/notes/sql/insert/": {
-  "hash": "ebdc05a8219dc8d3",
-  "date": "2026-12-15"
+  "hash": "92e98fbcef7b52f5",
+  "date": "2026-12-17"
  },
  "/notes/sql/is-null/": {
-  "hash": "60a85427b3aee8c3",
-  "date": "2026-12-15"
+  "hash": "c2e4a6bd5c8c4047",
+  "date": "2026-12-17"
  },
  "/notes/sql/joins/": {
-  "hash": "72eb44728d5431a0",
-  "date": "2026-12-15"
+  "hash": "33326827978731b7",
+  "date": "2026-12-17"
  },
  "/notes/sql/left-join-vs-right-join/": {
-  "hash": "cf0482626ccbb38f",
-  "date": "2026-12-15"
+  "hash": "09e3fa1998c846a2",
+  "date": "2026-12-17"
  },
  "/notes/sql/left-join/": {
-  "hash": "a7c23c2d8a65071b",
-  "date": "2026-12-15"
+  "hash": "56e6fac5d80858e5",
+  "date": "2026-12-17"
  },
  "/notes/sql/like/": {
-  "hash": "e83fec8e5b102373",
-  "date": "2026-12-15"
+  "hash": "773ad87d9eae5961",
+  "date": "2026-12-17"
  },
  "/notes/sql/limit/": {
-  "hash": "08dd96acecba5cac",
-  "date": "2026-12-15"
+  "hash": "2efee564279a35a5",
+  "date": "2026-12-17"
  },
  "/notes/sql/multiple-table-joins/": {
-  "hash": "aac96309801af96b",
-  "date": "2026-12-15"
+  "hash": "866580c2db58a7e9",
+  "date": "2026-12-17"
  },
  "/notes/sql/not/": {
-  "hash": "2aea950432fc7770",
-  "date": "2026-12-15"
+  "hash": "8b737f619b00e7f7",
+  "date": "2026-12-17"
  },
  "/notes/sql/order-by/": {
-  "hash": "23c51c2ed55081e8",
-  "date": "2026-12-15"
+  "hash": "8cbda0ad4c2f66cc",
+  "date": "2026-12-17"
  },
  "/notes/sql/right-join/": {
-  "hash": "e6725a4438371046",
-  "date": "2026-12-15"
+  "hash": "cb8656a6d17d02d2",
+  "date": "2026-12-17"
  },
  "/notes/sql/select-distinct/": {
-  "hash": "84bd1b79ffa94301",
-  "date": "2026-12-15"
+  "hash": "ffce4ce41045ebfe",
+  "date": "2026-12-17"
  },
  "/notes/sql/select/": {
-  "hash": "0b176d0848fd59c9",
-  "date": "2026-12-15"
+  "hash": "a69593d578a480c2",
+  "date": "2026-12-17"
  },
  "/notes/sql/self-join/": {
-  "hash": "5259d19fd6e0e4f6",
-  "date": "2026-12-15"
+  "hash": "7fdb7c043daa240a",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/sql-commands/": {
+  "hash": "3acef3133e929ab3",
+  "date": "2026-12-17"
  },
  "/notes/sql/sql-comments/": {
-  "hash": "6b53089318940c5b",
-  "date": "2026-12-15"
+  "hash": "fae50c6652191f3f",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/sql-constraints/": {
+  "hash": "cc0ed885a9b99656",
+  "date": "2026-12-17"
  },
  "/notes/sql/sql-data-types/": {
-  "hash": "9fd27d21b4cb3165",
-  "date": "2026-12-15"
+  "hash": "550889339793f18d",
+  "date": "2026-12-17"
  },
  "/notes/sql/sql-databases/": {
-  "hash": "e24364cd64365b8a",
-  "date": "2026-12-15"
+  "hash": "9134654f2af7da61",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/sql-operators/": {
+  "hash": "89c724876df8b3be",
+  "date": "2026-12-17"
  },
  "/notes/sql/sql-syntax/": {
-  "hash": "eadee54f590191f5",
-  "date": "2026-12-15"
+  "hash": "5a6673308c21f9bf",
+  "date": "2026-12-17"
  },
  "/notes/sql/sql-vs-nosql/": {
-  "hash": "2a0288df2131efc6",
-  "date": "2026-12-15"
+  "hash": "654e74a69764e6fc",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/subqueries/": {
+  "hash": "941ce4d05324468f",
+  "date": "2026-12-17"
  },
  "/notes/sql/truncate-table/": {
-  "hash": "106eb61d51d32c70",
-  "date": "2026-12-15"
+  "hash": "60e1598f3420ea93",
+  "date": "2026-12-17"
  },
  "/notes/sql/update/": {
-  "hash": "fddda81adc3d7869",
-  "date": "2026-12-15"
+  "hash": "2137ad2e8411b3e4",
+  "date": "2026-12-17"
  },
  "/notes/sql/what-is-sql/": {
-  "hash": "3cd5ac21a8b53383",
-  "date": "2026-12-15"
+  "hash": "0fc0ac7d10e820b0",
+  "date": "2026-12-17"
  },
  "/notes/sql/where/": {
-  "hash": "516eeb94b930a982",
-  "date": "2026-12-15"
+  "hash": "5f86fdfb587701d1",
+  "date": "2026-12-17"
+ },
+ "/notes/sql/window-functions-and-cte/": {
+  "hash": "d6218cbbcccf2028",
+  "date": "2026-12-17"
  },
  "/notes/system-design/": {
   "hash": "5a100561d156fa3b",

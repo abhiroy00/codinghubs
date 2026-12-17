@@ -171,275 +171,335 @@
       {
         "slug": "what-is-sql",
         "title": "What Is SQL? A Practical Introduction",
-        "description": "What SQL actually is, what it does, and why it matters for analysts and developers.",
+        "description": "Learn what data, a database, a DBMS and SQL are, what SQL can do, its history, and run your first queries on a real MySQL table.",
         "sourceUrl": "https://codingnowai.in/notes/sql/what-is-sql",
-        "wordCount": 512
+        "wordCount": 834
       },
       {
         "slug": "sql-databases",
         "title": "SQL Databases — RDBMS Explained",
-        "description": "What a relational database is, and how MySQL, PostgreSQL, SQL Server and others compare.",
+        "description": "Understand what an RDBMS is, how tables are related with primary and foreign keys, and how MySQL compares with PostgreSQL, Oracle, SQL Server and SQLite.",
         "sourceUrl": "https://codingnowai.in/notes/sql/sql-databases",
-        "wordCount": 331
+        "wordCount": 483
       },
       {
         "slug": "sql-vs-nosql",
         "title": "SQL vs NoSQL — Key Differences Explained",
-        "description": "How relational (SQL) and non-relational (NoSQL) databases differ, and when to use each.",
+        "description": "Compare SQL and NoSQL databases: structure, schema, scaling, query style, the four NoSQL types, and how to choose between them for a real project.",
         "sourceUrl": "https://codingnowai.in/notes/sql/sql-vs-nosql",
-        "wordCount": 348
+        "wordCount": 423
       },
       {
         "slug": "sql-syntax",
         "title": "SQL Syntax Basics",
-        "description": "The standard clause order every SQL query follows, and how execution order really works.",
+        "description": "Learn the basic rules of SQL syntax: statements, keywords, clauses, semicolons, case sensitivity, quotes and the order in which clauses are written and executed.",
         "sourceUrl": "https://codingnowai.in/notes/sql/sql-syntax",
-        "wordCount": 354
+        "wordCount": 462
       },
       {
         "slug": "sql-comments",
         "title": "SQL Comments — Single-Line and Multi-Line",
-        "description": "How to write -- and /* */ comments in SQL, plus the MySQL-only # syntax.",
+        "description": "Learn how to write single-line, multi-line and inline comments in SQL and MySQL, and how to use comments for documenting and debugging queries.",
         "sourceUrl": "https://codingnowai.in/notes/sql/sql-comments",
-        "wordCount": 267
+        "wordCount": 397
       },
       {
-        "slug": "sql-data-types",
-        "title": "SQL Data Types — Numeric, String, Date & Boolean",
-        "description": "The major SQL data type categories and how they differ across MySQL, PostgreSQL and SQL Server.",
-        "sourceUrl": "https://codingnowai.in/notes/sql/sql-data-types",
-        "wordCount": 307
-      },
-      {
-        "slug": "create-database",
-        "title": "CREATE DATABASE in SQL",
-        "description": "How to create a new SQL database, with syntax and dialect notes.",
-        "sourceUrl": "https://codingnowai.in/notes/sql/create-database",
-        "wordCount": 229
+        "slug": "sql-commands",
+        "title": "SQL Commands — DDL, DML, DQL, DCL and TCL",
+        "description": "Learn the five groups of SQL commands with definitions, a comparison table and MySQL examples: DDL, DML, DQL, DCL and TCL.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/sql-commands",
+        "wordCount": 507
       },
       {
         "slug": "create-table",
         "title": "CREATE TABLE in SQL",
-        "description": "How to define a new table with columns, data types and constraints.",
+        "description": "Learn the CREATE TABLE statement in MySQL with syntax, data types, constraints, AUTO_INCREMENT, DESCRIBE and copying a table's structure.",
         "sourceUrl": "https://codingnowai.in/notes/sql/create-table",
-        "wordCount": 304
+        "wordCount": 464
+      },
+      {
+        "slug": "sql-data-types",
+        "title": "SQL Data Types — Numeric, String, Date & Boolean",
+        "description": "Learn MySQL data types with ranges and examples: INT and its family, DECIMAL, CHAR vs VARCHAR, TEXT, ENUM, DATE, DATETIME, TIMESTAMP and BOOLEAN.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/sql-data-types",
+        "wordCount": 533
+      },
+      {
+        "slug": "sql-constraints",
+        "title": "SQL Constraints — NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT",
+        "description": "Learn all six SQL constraints with definitions, MySQL examples and the real error each one raises, plus how to add and drop constraints on an existing table.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/sql-constraints",
+        "wordCount": 851
+      },
+      {
+        "slug": "create-database",
+        "title": "CREATE DATABASE in SQL",
+        "description": "Learn how to create, list, select and drop a database in MySQL using CREATE DATABASE, SHOW DATABASES, USE and DROP DATABASE.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/create-database",
+        "wordCount": 342
       },
       {
         "slug": "alter-table",
         "title": "ALTER TABLE in SQL",
-        "description": "How to add, modify, rename and drop columns on an existing table.",
+        "description": "Learn ALTER TABLE in MySQL: add and drop columns, change a data type, rename a column or table, and add constraints to an existing table.",
         "sourceUrl": "https://codingnowai.in/notes/sql/alter-table",
-        "wordCount": 299
+        "wordCount": 635
       },
       {
         "slug": "drop-table",
         "title": "DROP TABLE in SQL",
-        "description": "How to permanently delete a table, and when to use it instead of TRUNCATE or DELETE.",
+        "description": "Learn DROP TABLE in MySQL: syntax, IF EXISTS, dropping several tables, why a foreign key can block the drop, and how DROP differs from TRUNCATE and DELETE.",
         "sourceUrl": "https://codingnowai.in/notes/sql/drop-table",
-        "wordCount": 254
+        "wordCount": 383
       },
       {
         "slug": "truncate-table",
         "title": "TRUNCATE TABLE in SQL",
-        "description": "How TRUNCATE instantly clears a table, and exactly how it differs from DELETE.",
+        "description": "Learn TRUNCATE TABLE in MySQL: how it empties a table, resets AUTO_INCREMENT, and how it differs from DELETE and DROP, with real examples.",
         "sourceUrl": "https://codingnowai.in/notes/sql/truncate-table",
-        "wordCount": 285
+        "wordCount": 407
       },
       {
         "slug": "insert",
         "title": "SQL INSERT Statement",
-        "description": "How to add new rows to a table — single row, multiple rows, and INSERT...SELECT.",
+        "description": "Learn the SQL INSERT statement in MySQL: insert one row, many rows, selected columns, data from another table, and handle common insert errors.",
         "sourceUrl": "https://codingnowai.in/notes/sql/insert",
-        "wordCount": 253
+        "wordCount": 470
       },
       {
         "slug": "update",
         "title": "SQL UPDATE Statement",
-        "description": "How to modify existing rows safely — and why the WHERE clause is critical.",
+        "description": "Learn the SQL UPDATE statement in MySQL: change one row, several columns, calculated updates, and why a missing WHERE clause is dangerous.",
         "sourceUrl": "https://codingnowai.in/notes/sql/update",
-        "wordCount": 336
+        "wordCount": 438
       },
       {
         "slug": "delete",
         "title": "SQL DELETE Statement",
-        "description": "How to remove specific rows from a table, and how DELETE compares to TRUNCATE and DROP.",
+        "description": "Learn the SQL DELETE statement in MySQL: delete selected rows, delete with conditions, foreign key protection, and undoing a delete with ROLLBACK.",
         "sourceUrl": "https://codingnowai.in/notes/sql/delete",
-        "wordCount": 265
+        "wordCount": 437
       },
       {
         "slug": "select",
         "title": "SQL SELECT Statement",
-        "description": "The most-used SQL statement — retrieving columns from a table.",
+        "description": "Learn the SQL SELECT statement in MySQL: select all columns, selected columns, calculated columns and combined text, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/select",
-        "wordCount": 225
+        "wordCount": 413
       },
       {
         "slug": "select-distinct",
         "title": "SQL SELECT DISTINCT",
-        "description": "How to remove duplicate rows from a result set using DISTINCT.",
+        "description": "Learn SELECT DISTINCT in MySQL to remove duplicate values from query results, including DISTINCT on several columns and COUNT(DISTINCT).",
         "sourceUrl": "https://codingnowai.in/notes/sql/select-distinct",
-        "wordCount": 272
+        "wordCount": 324
       },
       {
         "slug": "where",
         "title": "SQL WHERE Clause",
-        "description": "How to filter rows with WHERE, and the comparison operators available.",
+        "description": "Learn the SQL WHERE clause in MySQL to filter rows with numbers, text, comparison operators and multiple conditions, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/where",
-        "wordCount": 272
+        "wordCount": 361
+      },
+      {
+        "slug": "sql-operators",
+        "title": "SQL Operators — Arithmetic, Comparison and Logical",
+        "description": "Learn arithmetic, comparison and logical operators in MySQL with definitions, tables and real query output, including DIV, MOD and POW.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/sql-operators",
+        "wordCount": 548
       },
       {
         "slug": "and-or",
         "title": "SQL AND / OR Operators",
-        "description": "Combining multiple conditions in WHERE, and why parentheses matter.",
+        "description": "Learn the SQL AND and OR operators in MySQL, how to combine them, and why brackets matter, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/and-or",
-        "wordCount": 332
+        "wordCount": 393
       },
       {
         "slug": "not",
         "title": "SQL NOT Operator",
-        "description": "Reversing a condition with NOT, including its behavior with NULL values.",
+        "description": "Learn the SQL NOT operator in MySQL, including NOT IN, NOT LIKE, NOT BETWEEN and IS NOT NULL, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/not",
-        "wordCount": 262
+        "wordCount": 426
       },
       {
         "slug": "in",
         "title": "SQL IN Operator",
-        "description": "Matching a value against a list, and using IN with a subquery.",
+        "description": "Learn the SQL IN operator in MySQL to match a column against a list of values or a subquery, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/in",
-        "wordCount": 315
+        "wordCount": 348
       },
       {
         "slug": "between",
         "title": "SQL BETWEEN Operator",
-        "description": "Filtering values within an inclusive range, including the datetime gotcha.",
+        "description": "Learn the SQL BETWEEN operator in MySQL for number, text and date ranges, including why it is inclusive, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/between",
-        "wordCount": 297
+        "wordCount": 379
       },
       {
         "slug": "like",
         "title": "SQL LIKE Operator",
-        "description": "Pattern matching with % and _ wildcards for partial text search.",
+        "description": "Learn the SQL LIKE operator in MySQL with the % and _ wildcards, pattern tables and real query output for starts with, ends with and contains.",
         "sourceUrl": "https://codingnowai.in/notes/sql/like",
-        "wordCount": 307
+        "wordCount": 367
       },
       {
         "slug": "is-null",
         "title": "SQL IS NULL / IS NOT NULL",
-        "description": "Testing for missing values correctly — why = NULL never works.",
+        "description": "Learn what NULL means in SQL and how to use IS NULL, IS NOT NULL, COALESCE and IFNULL in MySQL, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/is-null",
-        "wordCount": 322
+        "wordCount": 381
       },
       {
         "slug": "order-by",
         "title": "SQL ORDER BY Clause",
-        "description": "Sorting query results, including multi-column sorts.",
+        "description": "Learn the SQL ORDER BY clause in MySQL: ascending and descending sorts, sorting by several columns, by aliases and with NULL values.",
         "sourceUrl": "https://codingnowai.in/notes/sql/order-by",
-        "wordCount": 276
+        "wordCount": 397
       },
       {
         "slug": "limit",
         "title": "SQL LIMIT Clause",
-        "description": "Restricting row count for top-N results and pagination.",
+        "description": "Learn the SQL LIMIT clause in MySQL: first N rows, top N with ORDER BY, OFFSET, pagination and finding the second highest salary.",
         "sourceUrl": "https://codingnowai.in/notes/sql/limit",
-        "wordCount": 323
+        "wordCount": 361
       },
       {
         "slug": "aliases",
         "title": "SQL Aliases (AS)",
-        "description": "Renaming columns and tables for readability with AS.",
+        "description": "Learn column and table aliases in MySQL with AS, aliases with spaces, aliases in joins and why an alias cannot be used in WHERE.",
         "sourceUrl": "https://codingnowai.in/notes/sql/aliases",
-        "wordCount": 348
+        "wordCount": 403
+      },
+      {
+        "slug": "aggregate-functions",
+        "title": "SQL Aggregate Functions — COUNT, SUM, AVG, MIN, MAX",
+        "description": "Learn the five SQL aggregate functions in MySQL with definitions, DISTINCT, NULL handling and real query output.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/aggregate-functions",
+        "wordCount": 461
+      },
+      {
+        "slug": "group-by",
+        "title": "SQL GROUP BY Clause",
+        "description": "Learn the SQL GROUP BY clause in MySQL with COUNT, SUM and AVG per group, grouping by several columns and the only_full_group_by error.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/group-by",
+        "wordCount": 535
+      },
+      {
+        "slug": "having",
+        "title": "SQL HAVING Clause",
+        "description": "Learn the SQL HAVING clause in MySQL to filter groups after GROUP BY, and the difference between WHERE and HAVING with real examples.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/having",
+        "wordCount": 419
       },
       {
         "slug": "case",
         "title": "SQL CASE Statement",
-        "description": "Adding if/else logic to a query, and the CASE + SUM pivot pattern.",
+        "description": "Learn the SQL CASE expression in MySQL: if-else logic inside a query for salary bands, labels, NULL handling and conditional counting.",
         "sourceUrl": "https://codingnowai.in/notes/sql/case",
-        "wordCount": 300
+        "wordCount": 478
       },
       {
         "slug": "joins",
         "title": "SQL Joins — Complete Guide",
-        "description": "An overview of all six SQL join types, with a shared reference dataset used across this section.",
+        "description": "A complete guide to SQL joins in MySQL: INNER, LEFT, RIGHT, FULL, CROSS and SELF joins, each explained on the same two tables with real output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/joins",
-        "wordCount": 486
+        "wordCount": 440
       },
       {
         "slug": "inner-join",
         "title": "INNER JOIN in SQL",
-        "description": "Returning only rows that match in both tables — syntax, example, and common mistakes.",
+        "description": "Learn INNER JOIN in MySQL with syntax, the ON condition, WHERE with a join, aggregation over a join and real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/inner-join",
-        "wordCount": 406
+        "wordCount": 397
       },
       {
         "slug": "left-join",
         "title": "LEFT JOIN in SQL",
-        "description": "Keeping every row from the left table, and the LEFT JOIN + IS NULL pattern for finding unmatched rows.",
+        "description": "Learn LEFT JOIN in MySQL with syntax, finding unmatched rows with IS NULL, counting with a left join and the ON vs WHERE trap.",
         "sourceUrl": "https://codingnowai.in/notes/sql/left-join",
-        "wordCount": 453
+        "wordCount": 447
       },
       {
         "slug": "right-join",
         "title": "RIGHT JOIN in SQL",
-        "description": "Keeping every row from the right table — the mirror image of LEFT JOIN.",
+        "description": "Learn RIGHT JOIN in MySQL with syntax, finding unmatched rows and how to rewrite it as a LEFT JOIN, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/right-join",
-        "wordCount": 432
+        "wordCount": 399
       },
       {
         "slug": "full-outer-join",
         "title": "FULL OUTER JOIN in SQL",
-        "description": "Keeping every row from both tables, and how to simulate it in MySQL.",
+        "description": "Learn FULL OUTER JOIN in SQL and how to write it in MySQL using LEFT JOIN, UNION and RIGHT JOIN, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/full-outer-join",
-        "wordCount": 419
+        "wordCount": 443
       },
       {
         "slug": "cross-join",
         "title": "CROSS JOIN in SQL",
-        "description": "Producing every combination of two tables — the Cartesian product.",
+        "description": "Learn CROSS JOIN in MySQL: the Cartesian product, row count, and practical uses such as size and color combinations and timetables.",
         "sourceUrl": "https://codingnowai.in/notes/sql/cross-join",
-        "wordCount": 397
+        "wordCount": 354
       },
       {
         "slug": "self-join",
         "title": "SELF JOIN in SQL",
-        "description": "Joining a table to itself for hierarchical data like employees and managers.",
+        "description": "Learn SELF JOIN in MySQL using an employee and manager example, with table aliases, LEFT self join and finding colleagues in the same city.",
         "sourceUrl": "https://codingnowai.in/notes/sql/self-join",
-        "wordCount": 376
+        "wordCount": 436
       },
       {
         "slug": "inner-join-vs-left-join",
         "title": "INNER JOIN vs LEFT JOIN",
-        "description": "The core difference, and how to decide which join type a report actually needs.",
+        "description": "Compare INNER JOIN and LEFT JOIN in MySQL on the same two tables, with real output, a comparison table and guidance on which to use.",
         "sourceUrl": "https://codingnowai.in/notes/sql/inner-join-vs-left-join",
-        "wordCount": 405
+        "wordCount": 390
       },
       {
         "slug": "left-join-vs-right-join",
         "title": "LEFT JOIN vs RIGHT JOIN",
-        "description": "Why they're mirror images of each other, and why LEFT JOIN is the common convention.",
+        "description": "Compare LEFT JOIN and RIGHT JOIN in MySQL with real output, and learn how to rewrite one as the other by swapping the tables.",
         "sourceUrl": "https://codingnowai.in/notes/sql/left-join-vs-right-join",
-        "wordCount": 392
+        "wordCount": 391
       },
       {
         "slug": "multiple-table-joins",
         "title": "Joining Multiple Tables in SQL",
-        "description": "Chaining three or more joins together to build real, multi-table reports.",
+        "description": "Learn to join three or more tables in MySQL step by step, mixing INNER and LEFT joins and aggregating the result, with real query output.",
         "sourceUrl": "https://codingnowai.in/notes/sql/multiple-table-joins",
-        "wordCount": 401
+        "wordCount": 481
+      },
+      {
+        "slug": "subqueries",
+        "title": "SQL Subqueries — Types with Examples",
+        "description": "Learn SQL subqueries in MySQL: inner and outer queries, single-row, multi-row, scalar, correlated and nested subqueries, and subqueries in SELECT, FROM, WHERE and HAVING.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/subqueries",
+        "wordCount": 790
+      },
+      {
+        "slug": "window-functions-and-cte",
+        "title": "SQL Window Functions, CTE and Date Functions",
+        "description": "Learn ROW_NUMBER, RANK and DENSE_RANK, PARTITION BY, common table expressions with WITH, and everyday MySQL date functions, with real query output.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/window-functions-and-cte",
+        "wordCount": 626
       }
     ],
     "sections": [
       {
         "title": "SQL Basics",
-        "count": 14
+        "count": 16
       },
       {
         "title": "SQL Queries",
-        "count": 13
+        "count": 17
       },
       {
         "title": "SQL Joins",
         "count": 10
+      },
+      {
+        "title": "Advanced SQL",
+        "count": 2
       }
     ]
   },

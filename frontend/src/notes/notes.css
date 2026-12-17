@@ -532,3 +532,19 @@ html body .nt-page #main p:not(#_){font-size:var(--nt-p-size,inherit)!important;
   .nb-bar{gap:10px}
   .nt-code.nb .nt-code-copy{margin-left:auto}
 }
+
+/* SQL notes show their code examples on white */
+.nt-code.nt-code--light{border-color:#d9e2f1;background:#fff}
+.nt-code--light .nt-code-bar{border-bottom-color:#e4ebf6;background:#f6f9fe}
+.nt-code--light .nt-code-lang{color:#153b73}
+.nt-code--light .nt-code-copy{border-color:#c9d6ee;background:#fff;color:#153b73}
+.nt-code--light .nt-code-copy:hover{background:#eef4ff;color:#153b73}
+.nt-code--light .nt-code-copy.is-done{border-color:#2e7d32;background:#e8f5e9;color:#2e7d32}
+.nt-code--light pre{color:#172033;scrollbar-color:#c9d6ee transparent}
+.nt-code--light .tk-keyword,.nt-code--light .tk-tag{color:#1d4ed8;font-weight:600}
+.nt-code--light .tk-builtin{color:#0e7490}
+.nt-code--light .tk-string{color:#15803d}
+.nt-code--light .tk-number{color:#b45309}
+.nt-code--light .tk-comment{color:#64748b}
+.nt-code--light .tk-function,.nt-code--light .tk-attr{color:#7c3aed}
+.nt-code--light .tk-decorator{color:#7c3aed}

@@ -186,7 +186,7 @@ export function enhanceArticle(html: string, subject: string, published: (subjec
       // Every Python example in the Python notebook reads as a Jupyter notebook cell, on a white background.
       if (subject === 'python' && (!hint || hint === 'python')) { let cell = 0; return notebook(code, () => ++cell) }
       const label = named?.[1] ?? LANGUAGE_LABELS[language]
-      return `<div class="nt-code nt-code--${language}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
+      return `<div class="nt-code nt-code--${language}${subject === 'sql' ? ' nt-code--light' : ''}"><div class="nt-code-bar"><span class="nt-code-lang">${label}</span><button type="button" class="nt-code-copy" data-copy-code aria-label="Copy ${label} code">Copy</button></div><pre tabindex="0"><code>${highlight(code, language)}</code></pre></div>`
     })
     .replace(/<table\b/g, '<div class="nt-table" tabindex="0"><table')
     .replace(/<\/table>/g, '</table></div>')

@@ -1,11 +1,11 @@
 {
   "source": "https://codingnowai.in/notes/",
   "subjects": 7,
-  "articles": 1085,
-  "words": 569383,
+  "articles": 1093,
+  "words": 577675,
   "subjectCounts": {
     "python": 22,
-    "sql": 37,
+    "sql": 45,
     "machine-learning": 239,
     "dl": 490,
     "agentic-ai": 20,

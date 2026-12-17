@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import pythonThumbnails from './python-thumbnails.json'
+import sqlThumbnails from './sql-thumbnails.json'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageFrame, SearchIcon } from '../content-pages/shared'
 import { useSeo } from '../seo/useSeo'
@@ -39,6 +40,51 @@ const NOTE_COVERS: Record<string, string> = {
   'python/file-handling-in-python': '/notes-images/python/file-handling-in-python-cover.webp',
   'python/exception-handling-in-python': '/notes-images/python/exception-handling-in-python-cover.webp',
   'python/regex-in-python': '/notes-images/python/regex-in-python-cover.webp',
+  'sql/what-is-sql': '/notes-images/sql/what-is-sql-cover.webp',
+  'sql/sql-databases': '/notes-images/sql/sql-databases-cover.webp',
+  'sql/sql-vs-nosql': '/notes-images/sql/sql-vs-nosql-cover.webp',
+  'sql/sql-syntax': '/notes-images/sql/sql-syntax-cover.webp',
+  'sql/sql-comments': '/notes-images/sql/sql-comments-cover.webp',
+  'sql/sql-commands': '/notes-images/sql/sql-commands-cover.webp',
+  'sql/create-table': '/notes-images/sql/create-table-cover.webp',
+  'sql/sql-data-types': '/notes-images/sql/sql-data-types-cover.webp',
+  'sql/sql-constraints': '/notes-images/sql/sql-constraints-cover.webp',
+  'sql/create-database': '/notes-images/sql/create-database-cover.webp',
+  'sql/alter-table': '/notes-images/sql/alter-table-cover.webp',
+  'sql/drop-table': '/notes-images/sql/drop-table-cover.webp',
+  'sql/truncate-table': '/notes-images/sql/truncate-table-cover.webp',
+  'sql/insert': '/notes-images/sql/insert-cover.webp',
+  'sql/update': '/notes-images/sql/update-cover.webp',
+  'sql/delete': '/notes-images/sql/delete-cover.webp',
+  'sql/select': '/notes-images/sql/select-cover.webp',
+  'sql/select-distinct': '/notes-images/sql/select-distinct-cover.webp',
+  'sql/where': '/notes-images/sql/where-cover.webp',
+  'sql/sql-operators': '/notes-images/sql/sql-operators-cover.webp',
+  'sql/and-or': '/notes-images/sql/and-or-cover.webp',
+  'sql/not': '/notes-images/sql/not-cover.webp',
+  'sql/in': '/notes-images/sql/in-cover.webp',
+  'sql/between': '/notes-images/sql/between-cover.webp',
+  'sql/like': '/notes-images/sql/like-cover.webp',
+  'sql/is-null': '/notes-images/sql/is-null-cover.webp',
+  'sql/order-by': '/notes-images/sql/order-by-cover.webp',
+  'sql/limit': '/notes-images/sql/limit-cover.webp',
+  'sql/aliases': '/notes-images/sql/aliases-cover.webp',
+  'sql/aggregate-functions': '/notes-images/sql/aggregate-functions-cover.webp',
+  'sql/group-by': '/notes-images/sql/group-by-cover.webp',
+  'sql/having': '/notes-images/sql/having-cover.webp',
+  'sql/case': '/notes-images/sql/case-cover.webp',
+  'sql/joins': '/notes-images/sql/joins-cover.webp',
+  'sql/inner-join': '/notes-images/sql/inner-join-cover.webp',
+  'sql/left-join': '/notes-images/sql/left-join-cover.webp',
+  'sql/right-join': '/notes-images/sql/right-join-cover.webp',
+  'sql/full-outer-join': '/notes-images/sql/full-outer-join-cover.webp',
+  'sql/cross-join': '/notes-images/sql/cross-join-cover.webp',
+  'sql/self-join': '/notes-images/sql/self-join-cover.webp',
+  'sql/inner-join-vs-left-join': '/notes-images/sql/inner-join-vs-left-join-cover.webp',
+  'sql/left-join-vs-right-join': '/notes-images/sql/left-join-vs-right-join-cover.webp',
+  'sql/multiple-table-joins': '/notes-images/sql/multiple-table-joins-cover.webp',
+  'sql/subqueries': '/notes-images/sql/subqueries-cover.webp',
+  'sql/window-functions-and-cte': '/notes-images/sql/window-functions-and-cte-cover.webp',
 }
 const topicHref = (subject: NoteSubject, topic: NoteTopic) => notePath(subject.slug, topic.slug)
 const hours = (minutes: number) => minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} hrs`
@@ -464,8 +510,8 @@ function SubjectCard({ subject, index }: { subject: NoteSubject; index: number }
  * A card's cover drawn once it nears the viewport. Big notebooks have hundreds of covers, so the first chapter draws
  * at once and the rest wait; the slot keeps its size either way, so nothing shifts.
  */
-/** Python topics have their own hand-drawn thumbnails (public/notes-images/python/thumbnails/<slug>.svg); other notes keep the generated art. */
-const PYTHON_THUMBNAILS = pythonThumbnails as Record<string, string>
+/** Python and SQL topics have their own thumbnails (public/notes-images/<subject>/thumbnails/<slug>.svg), as slug → alt text; other notes keep the generated art. */
+const THUMBNAILS: Record<string, Record<string, string> | undefined> = { python: pythonThumbnails, sql: sqlThumbnails }
 
 function LazyArt({ title, seed, tone: shade, eager }: { title: string; seed: string; tone: number; eager: boolean }) {
   const slot = useRef<HTMLSpanElement>(null)
@@ -484,11 +530,11 @@ function LazyArt({ title, seed, tone: shade, eager }: { title: string; seed: str
 
 function TopicCard({ subject, topic, position, finished, resume, section }: { subject: NoteSubject; topic: NoteTopic; position: number; finished: boolean; resume: boolean; section: NoteSection }) {
   return <Link className={`nt-card nt-topic${finished ? ' is-done' : ''}${resume ? ' is-resume' : ''}`} to={topicHref(subject, topic)}>
-    <span className={`nt-card-art${subject.slug === 'python' && PYTHON_THUMBNAILS[topic.slug] ? ' nt-card-art--thumb' : ''}`}>
+    <span className={`nt-card-art${THUMBNAILS[subject.slug]?.[topic.slug] ? ' nt-card-art--thumb' : ''}`}>
       <span className="nt-card-num">{pad(position)}</span>
       {finished && <span className="nt-card-flag"><CheckIcon size={12} /> Done</span>}
-      {subject.slug === 'python' && PYTHON_THUMBNAILS[topic.slug]
-        ? <img className="nt-card-thumb" src={`/notes-images/python/thumbnails/${topic.slug}.svg`} alt={PYTHON_THUMBNAILS[topic.slug]} width={1200} height={640} loading={section.number === 1 ? 'eager' : 'lazy'} decoding="async" />
+      {THUMBNAILS[subject.slug]?.[topic.slug]
+        ? <img className="nt-card-thumb" src={`/notes-images/${subject.slug}/thumbnails/${topic.slug}.svg`} alt={THUMBNAILS[subject.slug]?.[topic.slug]} width={1200} height={640} loading={section.number === 1 ? 'eager' : 'lazy'} decoding="async" />
         : <LazyArt title={topic.title} seed={topic.slug} tone={tone(section)} eager={section.number === 1} />}
     </span>
     <span className="nt-card-body">

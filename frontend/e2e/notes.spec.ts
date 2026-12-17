@@ -47,7 +47,7 @@ test('library opens a course roadmap with chapters, filters and list or grid lay
 
   // Chapters come from the source notebook.
   await page.goto('/notes/sql/')
-  await expect(page.locator('.nt-chapter')).toHaveCount(3)
+  await expect(page.locator('.nt-chapter')).toHaveCount(4)
   await expect(page.getByRole('heading', { level: 2, name: /SQL Joins/ })).toBeVisible()
   await page.getByRole('combobox', { name: 'Chapter' }).selectOption({ label: '03. SQL Joins' })
   await expect(page.locator('.nt-chapter')).toHaveCount(1)
@@ -120,7 +120,7 @@ test('library search finds notes across every notebook from the keyboard', async
 })
 
 test('all notebooks list every note and open it', async ({ page }) => {
-  for (const [slug, count] of [['python', 22], ['sql', 37], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 86], ['generative-ai-masters', 7], ['python-full-stack', 233], ['mcp', 20], ['playwright', 20]] as const) {
+  for (const [slug, count] of [['python', 22], ['sql', 45], ['machine-learning', 239], ['dl', 490], ['agentic-ai', 20], ['html', 124], ['generative-ai', 153], ['system-design', 86], ['generative-ai-masters', 7], ['python-full-stack', 233], ['mcp', 20], ['playwright', 20]] as const) {
     await page.goto(`/notes/${slug}/`)
     await expect(page.locator('.nt-topic')).toHaveCount(count)
     await page.locator('.nt-topic').first().click()
