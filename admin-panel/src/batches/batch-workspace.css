@@ -19,3 +19,27 @@
 .bw-educator-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .bw-educator-header nav { display: flex; gap: 1rem; flex-wrap: wrap; }
 .bw-educator-header a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.bw-management { display: grid; gap: 1rem; min-width: 0; }
+.bw-tabs { display: flex; flex-wrap: wrap; gap: .55rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line, #dbe3ee); }
+.bw-tabs [role="tab"] { min-height: 42px; }
+.bw-tabs [aria-selected="true"] { background: var(--primary, #2563eb); color: #fff; border-color: var(--primary, #2563eb); }
+.bw-management-heading, .bw-manage-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bw-management-heading h2, .bw-manage-row h3, .bw-management-heading p, .bw-manage-row p { margin: 0; }
+.bw-management-heading > div { display: grid; gap: .3rem; }
+.bw-management-heading p, .bw-manage-row p, .bw-muted { color: var(--muted, #667085); }
+.bw-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: end; gap: .9rem; }
+.bw-form .bw-field { display: grid; align-items: start; gap: .4rem; font-weight: 600; }
+.bw-form .bw-field-wide { grid-column: 1 / -1; }
+.bw-form textarea { min-height: 5rem; resize: vertical; }
+.bw-check { display: inline-flex; align-items: center; gap: .55rem; min-height: 42px; }
+.bw-check input { width: 1rem; height: 1rem; }
+.bw-form > .bw-actions { grid-column: 1 / -1; }
+.bw-manage-list { display: grid; gap: .65rem; }
+.bw-manage-row { margin: 0; }
+.bw-manage-row > div:first-child { display: grid; gap: .35rem; min-width: 0; }
+.bw-allocation-summary { align-self: center; color: var(--muted, #667085); }
+@media (max-width: 640px) {
+  .bw-management-heading, .bw-manage-row { align-items: stretch; flex-direction: column; }
+  .bw-management-heading > .ad-btn, .bw-manage-row > .ad-btn { align-self: flex-start; }
+  .bw-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

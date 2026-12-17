@@ -188,6 +188,74 @@ class BatchTests(TestCase):
         self.assertEqual(record.marked_by, self.staff)
         self.assertEqual(record.status, 'present')
 
+    def test_workspace_management_schedules_notifies_and_scopes_student_join(self):
+        candidate = get_user_model().objects.create_user('workspace-student')
+        enrollment = Enrollment.objects.create(user=candidate, course=self.course, granted_by=self.staff)
+        self.api.force_authenticate(self.staff)
+        manage_batches = reverse('batch-management')
+        created_batch = self.api.post(manage_batches, {
+            'name': 'Workspace evening', 'course': self.course.pk, 'mode': 'online',
+            'trainer': self.trainer.pk, 'is_active': True,
+        }, format='json')
+        self.assertEqual(created_batch.status_code, 201, created_batch.data)
+        batch_id = created_batch.data['id']
+        updated_batch = self.api.patch(reverse('batch-management-detail', args=[batch_id]), {'name': 'Workspace evening edited'}, format='json')
+        self.assertEqual(updated_batch.status_code, 200, updated_batch.data)
+        self.assertEqual(updated_batch.data['name'], 'Workspace evening edited')
+
+        room = self.api.post(reverse('classroom-management'), {
+            'name': 'Workspace classroom', 'address': 'Development campus', 'is_active': True,
+        }, format='json')
+        self.assertEqual(room.status_code, 201, room.data)
+        room_id = room.data['id']
+        self.assertEqual(self.api.get(reverse('classroom-management-detail', args=[room_id])).status_code, 200)
+        self.assertEqual(self.api.patch(reverse('classroom-management-detail', args=[room_id]), {
+            'address': 'Development campus, room 2',
+        }, format='json').status_code, 200)
+
+        start = timezone.now() + timedelta(days=1)
+        create_session = self.api.post(reverse('session-management'), {
+            'batch': batch_id, 'title': 'Workspace live lesson', 'starts_at': start.isoformat(),
+            'ends_at': (start + timedelta(hours=1)).isoformat(),
+            'join_url': 'https://meet.google.com/workspace-room', 'cancelled': False,
+        }, format='json')
+        self.assertEqual(create_session.status_code, 201, create_session.data)
+        session_id = create_session.data['id']
+
+        allocated = self.api.post(reverse('allocation-management'), {
+            'batch': batch_id, 'enrollment': enrollment.pk, 'starts_at': timezone.now().isoformat(),
+        }, format='json')
+        self.assertEqual(allocated.status_code, 201, allocated.data)
+        changed_allocation = self.api.patch(reverse('allocation-management-detail', args=[allocated.data['id']]), {
+            'ends_at': (start + timedelta(hours=2)).isoformat(),
+        }, format='json')
+        self.assertEqual(changed_allocation.status_code, 200, changed_allocation.data)
+        self.assertEqual(self.api.get(reverse('session-management-detail', args=[session_id])).status_code, 200)
+        self.assertTrue(ClassNotification.objects.filter(user=candidate, session_id=session_id, kind='scheduled').exists())
+
+        self.api.force_authenticate(candidate)
+        classes = self.api.get(reverse('student-live-classes') + '?scope=upcoming&next=1').json()
+        self.assertIn(session_id, [row['id'] for row in classes['results']])
+        class_day = timezone.localtime(start).date().isoformat()
+        dated = self.api.get(reverse('student-live-classes') + f'?from={class_day}&to={class_day}').json()
+        self.assertIn(session_id, [row['id'] for row in dated['results']])
+        self.assertEqual(self.api.get(reverse('class-notifications')).json()['unread_count'], 1)
+        join_path = reverse('batch-session-join', args=[session_id])
+        self.assertEqual(self.api.get(join_path).json()['join_state'], 'upcoming')
+        self.assertIsNone(self.api.get(join_path).json()['join_url'])
+        with patch('apps.batches.views.timezone.now', return_value=start - timedelta(minutes=10)):
+            self.assertEqual(self.api.get(join_path).json()['join_url'], 'https://meet.google.com/workspace-room')
+
+        self.api.force_authenticate(self.other_student)
+        self.assertEqual(self.api.get(join_path).status_code, 404)
+        self.assertNotIn(session_id, [row['id'] for row in self.api.get(reverse('student-live-classes')).json()['results']])
+
+        self.api.force_authenticate(self.trainer)
+        self.assertEqual(self.api.post(reverse('session-management'), {
+            'batch': batch_id, 'title': 'Unauthorized', 'starts_at': start.isoformat(),
+            'ends_at': (start + timedelta(hours=1)).isoformat(),
+        }, format='json').status_code, 403)
+
     def test_workspace_login_directory_and_reports_enforce_roles(self):
         password = 'Workspace-check-415!'
         for account in (self.student, self.trainer):

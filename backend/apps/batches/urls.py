@@ -4,13 +4,25 @@ from rest_framework_simplejwt.views import TokenBlacklistView
 from .notification_views import InboxView, MarkNotificationReadView, NotificationDeviceView, NotificationSettingsView
 from .views import AttendanceView, BatchListView, ClassListView, RosterView, SessionJoinView, TimetableView
 from .workspace import (
-    BatchOverviewView, EducatorDirectoryView, EducatorLoginView, EducatorReviewDetailView,
+    BatchOverviewView, BatchManagementView, BatchManagementDetailView, ClassroomManagementView,
+    ClassroomManagementDetailView, AllocationManagementView, AllocationManagementDetailView,
+    SessionManagementView, SessionManagementDetailView, ManagementOptionsView,
+    EducatorDirectoryView, EducatorLoginView, EducatorReviewDetailView,
     EducatorReviewQueueView, WorkspaceView,
 )
 
 urlpatterns = [
     path('batches/', BatchListView.as_view(), name='batch-list'),
     path('batches/overview/', BatchOverviewView.as_view(), name='batch-overview'),
+    path('workspace/manage/options/', ManagementOptionsView.as_view(), name='batch-management-options'),
+    path('workspace/manage/batches/', BatchManagementView.as_view(), name='batch-management'),
+    path('workspace/manage/batches/<int:pk>/', BatchManagementDetailView.as_view(), name='batch-management-detail'),
+    path('workspace/manage/classrooms/', ClassroomManagementView.as_view(), name='classroom-management'),
+    path('workspace/manage/classrooms/<int:pk>/', ClassroomManagementDetailView.as_view(), name='classroom-management-detail'),
+    path('workspace/manage/allocations/', AllocationManagementView.as_view(), name='allocation-management'),
+    path('workspace/manage/allocations/<int:pk>/', AllocationManagementDetailView.as_view(), name='allocation-management-detail'),
+    path('workspace/manage/sessions/', SessionManagementView.as_view(), name='session-management'),
+    path('workspace/manage/sessions/<int:pk>/', SessionManagementDetailView.as_view(), name='session-management-detail'),
     path('batches/<int:batch_id>/sessions/', TimetableView.as_view(), name='batch-timetable'),
     path('sessions/<int:session_id>/roster/', RosterView.as_view(), name='batch-session-roster'),
     path('sessions/<int:session_id>/join/', SessionJoinView.as_view(), name='batch-session-join'),

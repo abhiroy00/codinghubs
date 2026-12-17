@@ -93,6 +93,7 @@ export const workspaceApi = {
   get: <T>(url: string, params?: Record<string, string | number>) => adminApi.get<T>(url, { baseURL: workspaceBase, params }),
   post: <T>(url: string, data: unknown) => adminApi.post<T>(url, data, { baseURL: workspaceBase }),
   put: <T>(url: string, data: unknown) => adminApi.put<T>(url, data, { baseURL: workspaceBase }),
+  patch: <T>(url: string, data: unknown) => adminApi.patch<T>(url, data, { baseURL: workspaceBase }),
 }
 
 // Learning API routes use the same staff/educator bearer token as the admin panel.

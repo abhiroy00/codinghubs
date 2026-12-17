@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { workspaceApi, type Paged } from '../api'
+import { BatchManagementTabs } from './BatchManagementTabs'
 import './batch-workspace.css'
 
 const djangoAdmin = import.meta.env.DEV ? 'http://127.0.0.1:8000/admin/' : '/admin/'
@@ -100,12 +101,7 @@ export function BatchDirectory({ root, staff = false }: { root: string; staff?: 
     <h1>{staff ? 'Batch operations' : 'Assigned batches'}</h1>
     <Status {...summary} />
     {summary.data && <Metrics values={{ 'Active online': summary.data.online, 'Active offline': summary.data.offline, 'Upcoming sessions': summary.data.upcoming }} />}
-    {staff && <nav className="bw-actions" aria-label="Batch administration">
-      <a className="ad-btn" href={`${djangoAdmin}batches/batch/`}>Manage batches</a>
-      <a className="ad-btn" href={`${djangoAdmin}batches/classroom/`}>Classrooms</a>
-      <a className="ad-btn" href={`${djangoAdmin}batches/batchmembership/`}>Student allocations</a>
-      <a className="ad-btn" href={`${djangoAdmin}batches/session/`}>Schedule sessions</a>
-    </nav>}
+    {staff ? <BatchManagementTabs /> : <>
     <label className="bw-field">Delivery mode
       <select className="ad-input" value={mode} onChange={event => { setMode(event.target.value); setPage(1) }}>
         <option value="">All modes</option><option value="online">Online</option><option value="offline">Offline</option>
@@ -124,6 +120,7 @@ export function BatchDirectory({ root, staff = false }: { root: string; staff?: 
         </li>)}
       </ul> : <p>No batches match this view.</p>}
       <Pager data={batches.data} page={page} setPage={setPage} />
+    </>}
     </>}
   </div>
 }
