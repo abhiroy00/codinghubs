@@ -73,11 +73,11 @@ def learning_totals(user):
         accessible_courses(user, 'chapter__module__course__'), version__gt=0,
     ).order_by()
     course_totals = {
-        row['id']: row['lessons'] + row['videos']
+        row['id']: row['lessons'] + row['published_video_count']
         for row in LearningCourse.objects.filter(accessible_courses(user), is_archived=False).annotate(
             lessons=Count('modules__chapters__concepts', filter=Q(modules__chapters__concepts__version__gt=0), distinct=True),
-            videos=Count('videos', filter=Q(videos__is_published=True), distinct=True),
-        ).values('id', 'lessons', 'videos')
+            published_video_count=Count('videos', filter=Q(videos__is_published=True), distinct=True),
+        ).values('id', 'lessons', 'published_video_count')
     }
     finished_lessons = Counter(
         course_id for course_id, parts in Progress.objects.filter(

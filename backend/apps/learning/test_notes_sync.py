@@ -41,12 +41,13 @@ class NotesSyncTests(TestCase):
         self.assertEqual(web.status_code, 200)
         row.refresh_from_db()
         before = (row.notes, row.parts, row.bookmark, row.best_score, row.updated_at)
-        activity = LearningDay.objects.get(user=self.learner).actions
+        # Saving a note alone is not a learning event and must not affect streaks.
+        self.assertFalse(LearningDay.objects.filter(user=self.learner).exists())
         response = self.save(parts=['concept', 'practice'], bookmark=False)
         self.assertEqual(response.status_code, 409)
         row.refresh_from_db()
         self.assertEqual((row.notes, row.parts, row.bookmark, row.best_score, row.updated_at), before)
-        self.assertEqual(LearningDay.objects.get(user=self.learner).actions, activity)
+        self.assertFalse(LearningDay.objects.filter(user=self.learner).exists())
 
     def test_first_draft_can_compare_against_the_absent_notes_empty_value(self):
         self.assertFalse(Progress.objects.exists())
