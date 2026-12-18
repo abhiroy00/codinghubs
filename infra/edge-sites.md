@@ -22,3 +22,6 @@ Host-side pieces (not in this repo; they live only on the server):
 | `/opt/innovative-tools`, `innovative-{audit,office,premium}.service` | The tools Node services (systemd). |
 
 If the directories are empty or missing, the frontend still starts: the include matches nothing.
+
+The office service also needs the `gotenberg/gotenberg` image. A stopped container named
+`gotenberg-keep` with the label `keep-on-deploy=true` holds it, so `deploy-remote.sh` does not prune it.
