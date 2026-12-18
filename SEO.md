@@ -34,7 +34,7 @@ robots.txt, `404.html` and the SPA shell are `noindex`.
 | # | Finding | Evidence | Fix |
 |---|---|---|---|
 | 1 | **Soft 404s.** Any unknown URL returned 200 with the home shell. | `curl https://codinghubs.in/this-page-does-not-exist` → `200` | nginx now serves only known routes; everything else gets a real `404` + a `noindex` 404 page (`nginx.conf`, `404.html`). React also has a catch-all `NotFound` route. |
-| 2 | **Duplicate host.** `www.codinghubs.in` resolved and served the whole site (200). | `curl https://www.codinghubs.in/` → `200`, DNS → 13.236.145.34 | `www` (HTTP and HTTPS) now 301s to `https://codinghubs.in/...` (needs the existing cert, which already lists `www`). |
+| 2 | **Duplicate host.** `www.codinghubs.in` resolved and served the whole site (200). | `curl https://www.codinghubs.in/` → `200`, DNS → 3.6.61.50 | `www` (HTTP and HTTPS) now 301s to `https://codinghubs.in/...` (needs the existing cert, which already lists `www`). |
 | 3 | **Program pages had the home page's title/description and an empty `<div id="root">`.** | `curl https://codinghubs.in/program/ai-for-all` | Home, the 3 program pages and `/locations/**` are prerendered with their own title, description, canonical, Open Graph/Twitter tags and JSON-LD (`scripts/prerender.mjs`, `src/seo/site.ts`). |
 | 4 | **No canonical / Open Graph / structured data on the home page**, title was 88 characters. | `index.html` | Home: 58-char title, 160-char description, canonical, OG/Twitter, `EducationalOrganization` + `WebSite` JSON-LD. |
 | 5 | **Sitemap** listed only `/` and locations, with an invented `lastmod`. | `curl .../sitemap.xml` | Generated from the prerendered pages (24 URLs), no `lastmod` (we do not track real change dates). |

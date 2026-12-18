@@ -5,7 +5,7 @@
 # permission to tell the instance to run this script.
 set -euo pipefail
 
-REGION="${AWS_REGION:-ap-southeast-2}"
+REGION="${AWS_REGION:-ap-south-1}"
 OUT=/opt/codinghubs/.env
 
 aws ssm get-parameters-by-path \

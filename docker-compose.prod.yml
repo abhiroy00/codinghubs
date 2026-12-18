@@ -183,10 +183,16 @@ services:
     ports:
       - '80:80'
       - '443:443'
+    # Other sites hosted on the same server are served through this nginx (see infra/edge-sites.md).
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
     volumes:
       - certbot_conf:/etc/letsencrypt:ro
       - certbot_webroot:/var/www/certbot:ro
       - media:/var/www/media:ro
+      - /opt/edge-sites:/etc/nginx/edge-sites:ro
+      - /etc/letsencrypt:/etc/edge-certs:ro
+      - /var/www/innovative-acme:/var/www/innovative-acme:ro
 
   certbot:
     image: certbot/certbot
