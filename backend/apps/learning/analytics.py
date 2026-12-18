@@ -99,7 +99,7 @@ def build_activity(start, end, interval, day_rows, quiz_rows):
 
 
 def analytics_data(user, start, end, interval, *, include_full_history=False):
-    day_rows = list(LearningDay.objects.filter(user=user, day__range=(start, end))
+    day_rows = list(LearningDay.objects.filter(user=user, actions__gt=0, day__range=(start, end))
                     .values('day', 'study_seconds', 'lessons_completed', 'actions'))
     range_study_seconds = sum(row['study_seconds'] for row in day_rows)
     range_lessons_completed = sum(row['lessons_completed'] for row in day_rows)
@@ -191,7 +191,7 @@ def analytics_data(user, start, end, interval, *, include_full_history=False):
     completed_total = sum(row['completed_lessons'] for row in course_list)
 
     today = timezone.localdate()
-    daily_totals = list(LearningDay.objects.filter(user=user).values_list('day', 'study_seconds'))
+    daily_totals = list(LearningDay.objects.filter(user=user, actions__gt=0).values_list('day', 'study_seconds'))
     all_days = [row[0] for row in daily_totals]
     total_study_seconds = sum(row[1] for row in daily_totals)
     current_streak, longest_streak = streaks(all_days, today)

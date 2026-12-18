@@ -123,8 +123,6 @@ export function LearningActivityHeatmap() {
   const byDay = new Map((data?.activity ?? []).map(row => [row.start.slice(0, 10), row]))
   const today = new Date(`${range.to}T12:00:00`)
   const start = new Date(`${range.from}T12:00:00`)
-  const weekStart = new Date(today)
-  weekStart.setDate(weekStart.getDate() - weekStart.getDay())
   const weekdayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
   const weeks = Array.from({ length: 52 }, (_, weekIndex) => {
     const sunday = new Date(start)
@@ -147,11 +145,15 @@ export function LearningActivityHeatmap() {
   const activeDays = cells.filter(day => day.active).length
   const studySeconds = cells.reduce((sum, day) => sum + (day.row?.study_seconds ?? 0), 0)
   const lessons = cells.reduce((sum, day) => sum + (day.row?.lessons_completed ?? 0), 0)
-  const activeThisWeek = weeks.at(-1)?.days.filter(day => !day.future && day.active).length ?? 0
+  const monday = new Date(today)
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7))
+  const activeThisWeek = cells.filter(day => day.date >= monday && day.date <= today && day.active).length
   const dateLabel = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+  const [selectedDate, setSelectedDate] = useState<string | null>(null)
+  const selected = cells.find(day => day.key === (selectedDate ?? range.to))
 
   return <section className="lp-card lp-learning-activity" aria-labelledby="learning-activity-title">
-    <div className="lp-learning-activity-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> LEARNING ACTIVITY</span><h2 id="learning-activity-title">Your learning rhythm</h2><p>Daily activity from verified study time, completed lessons, quizzes and saved learning work.</p></div><Link to="/lms/analytics" className="lp-analytics-report-link">Full Progress <PortalIcon name="arrow" /></Link></div>
+    <div className="lp-learning-activity-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> LEARNING ACTIVITY</span><h2 id="learning-activity-title">Your learning rhythm</h2><p>Daily activity from verified study time, completed lessons, and quiz attempts.</p></div><Link to="/lms/analytics" className="lp-analytics-report-link">Full Progress <PortalIcon name="arrow" /></Link></div>
     <div className="lp-learning-activity-summary" aria-label="Learning activity summary">
       <div><strong>{data ? activeDays : '—'}</strong><span>Active days</span></div>
       <div><strong>{data ? `${(studySeconds / 3600).toFixed(studySeconds >= 36000 ? 0 : 1)} h` : '—'}</strong><span>Study hours</span></div>
@@ -165,12 +167,13 @@ export function LearningActivityHeatmap() {
           <span className="lp-heatmap-month" aria-hidden="true">{week.monthLabel}</span>
           {week.days.map((day, dayIndex) => {
             const row = day.row
-            const description = `${dateLabel.format(day.date)} · ${row?.study_seconds ? studyDuration(row.study_seconds) + ' study' : 'No study time'} · ${row?.lessons_completed ?? 0} lessons · ${row?.quiz_attempts ?? 0} quizzes · ${row?.activity_events ?? 0} learning actions`
-            return <span key={day.key} role="img" aria-label={day.future ? `${dateLabel.format(day.date)} · future` : description} title={description} className={`lp-heatmap-cell${day.active ? ` level-${day.level}` : ''}${day.future ? ' is-future' : ''}`} data-week={index} data-weekday={weekdayNames[dayIndex]} />
+            const description = day.future ? `${dateLabel.format(day.date)} · future` : `${dateLabel.format(day.date)} · ${row?.study_seconds ? studyDuration(row.study_seconds) + ' study' : 'No study time'} · ${row?.lessons_completed ?? 0} lessons · ${row?.quiz_attempts ?? 0} quizzes · ${row?.activity_events ?? 0} learning actions`
+            return <button key={day.key} type="button" disabled={day.future} aria-label={description} aria-pressed={selectedDate === day.key || (!selectedDate && day.key === range.to)} title={description} onClick={() => setSelectedDate(day.key)} className={`lp-heatmap-cell${day.active ? ` level-${day.level}` : ''}${day.future ? ' is-future' : ''}`} data-week={index} data-weekday={weekdayNames[dayIndex]} />
           })}
         </div>)}</div>
       </div>}
     </div>
+    {selected && <div className="lp-heatmap-selected" aria-live="polite"><div className="lp-heatmap-selected-date"><strong>{dateLabel.format(selected.date)}</strong><span>{selected.active ? 'Learning activity recorded' : 'No activity recorded'}</span></div><dl><div><dt>Study time</dt><dd>{studyDuration(selected.row?.study_seconds ?? 0)}</dd></div><div><dt>Lessons</dt><dd>{selected.row?.lessons_completed ?? 0}</dd></div><div><dt>Quizzes</dt><dd>{selected.row?.quiz_attempts ?? 0}</dd></div><div><dt>Learning actions</dt><dd>{selected.row?.activity_events ?? 0}</dd></div></dl></div>}
     {data && !activeDays && <p className="lp-heatmap-empty">No learning activity is recorded in this 52-week period yet. Your progress will appear here as you complete lessons, take quizzes or study course videos.</p>}
     <div className="lp-heatmap-legend"><span>Less</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={level ? `level-${level}` : ''} aria-hidden="true" />)}<span>More</span></div>
   </section>
@@ -312,6 +315,9 @@ export function StudentAnalyticsPage() {
   const [draft, setDraft] = useState(initial)
   const [interval, setInterval] = useState<'day' | 'week' | 'month'>('day')
   const [downloadError, setDownloadError] = useState('')
+  const earliestAllowed = new Date(`${draft.to}T12:00:00`)
+  earliestAllowed.setDate(earliestAllowed.getDate() - 365)
+  const latestAllowed = dateInput(new Date())
   const path = `/learning/analytics/?from=${draft.from}&to=${draft.to}&interval=${interval}`
   const analytics = useRefreshingAnalytics(path)
   const data = analytics.data
@@ -331,7 +337,7 @@ export function StudentAnalyticsPage() {
 
   return <main className="lp-page lp-analytics-page">
     <header className="lp-analytics-page-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> YOUR LEARNING</span><h1>Learning progress</h1><p>A clear view of your study activity, course progress and assessments.</p></div><button type="button" className="lp-analytics-report-link" onClick={() => void downloadReport()} disabled={!data}>Download report <PortalIcon name="arrow" /></button></header>
-    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} max={draft.to} onChange={event => setDraft(current => ({ ...current, from: event.target.value }))} /></label><label>To<input type="date" value={draft.to} min={draft.from} onChange={event => setDraft(current => ({ ...current, to: event.target.value }))} /></label><label>Group by<select value={interval} onChange={event => setInterval(event.target.value as typeof interval)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><span className="lp-analytics-auto-update">Updates automatically when filters change</span></section>
+    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} min={dateInput(earliestAllowed)} max={draft.to} onChange={event => setDraft(current => ({ ...current, from: event.target.value }))} /></label><label>To<input type="date" value={draft.to} min={draft.from} max={latestAllowed} onChange={event => setDraft(current => ({ ...current, to: event.target.value }))} /></label><label>Group by<select value={interval} onChange={event => setInterval(event.target.value as typeof interval)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><span className="lp-analytics-auto-update">Updates automatically when filters change</span></section>
     {downloadError && <p role="alert" className="lp-error-text">{downloadError}</p>}
     <RequestStatus {...analytics} />
     {data && <>

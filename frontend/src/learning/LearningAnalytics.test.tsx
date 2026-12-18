@@ -49,11 +49,14 @@ describe('Dashboard learning analytics', () => {
     render(<MemoryRouter><LearningActivityHeatmap /></MemoryRouter>)
 
     expect(await screen.findByRole('group', { name: 'Learning activity heatmap for 52 weeks' })).toBeTruthy()
-    expect(screen.getAllByRole('img')).toHaveLength(364)
+    expect(screen.getAllByRole('button')).toHaveLength(364)
     expect(screen.getByText('Active days')).toBeTruthy()
     expect(screen.getByText('0.5 h')).toBeTruthy()
     expect(screen.getByText('Lessons completed')).toBeTruthy()
     expect(screen.getByRole('link', { name: /Full Progress/ }).getAttribute('href')).toBe('/lms/analytics')
+    fireEvent.click(screen.getByRole('button', { name: /30 min study/ }))
+    expect(screen.getByText('Learning activity recorded')).toBeTruthy()
+    expect(document.querySelector('.lp-heatmap-selected dl > div:nth-child(2) dd')?.textContent).toBe('1')
   })
 
   it('provides the detailed progress report and date controls', async () => {
@@ -65,11 +68,40 @@ describe('Dashboard learning analytics', () => {
     expect(from).toBeTruthy()
     expect(screen.getByLabelText('To')).toBeTruthy()
     expect(screen.getByLabelText('Group by')).toBeTruthy()
+    expect(from.getAttribute('min')).toBeTruthy()
+    expect((screen.getByLabelText('To') as HTMLInputElement).getAttribute('max')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Download report' })).toBeTruthy()
 
     fireEvent.change(from, { target: { value: '2026-12-01' } })
     await waitFor(() => expect(api.get).toHaveBeenCalledWith(
       expect.stringContaining('from=2026-12-01'), expect.anything(),
     ))
+  })
+
+  it('switches to monthly analytics and downloads the selected report', async () => {
+    const originalCreateUrl = Object.getOwnPropertyDescriptor(URL, 'createObjectURL')
+    const originalRevokeUrl = Object.getOwnPropertyDescriptor(URL, 'revokeObjectURL')
+    const createUrl = vi.fn(() => 'blob:student-report')
+    const revokeUrl = vi.fn()
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: createUrl })
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: revokeUrl })
+    const clickLink = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
+    render(<MemoryRouter><StudentAnalyticsPage /></MemoryRouter>)
+    await screen.findByRole('heading', { name: 'Learning progress' })
+
+    fireEvent.change(screen.getByLabelText('Group by'), { target: { value: 'month' } })
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith(expect.stringContaining('interval=month'), expect.anything()))
+    fireEvent.click(screen.getByRole('button', { name: 'Download report' }))
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/learning/analytics/', expect.objectContaining({
+      params: expect.objectContaining({ interval: 'month', download: 'csv' }), responseType: 'blob',
+    })))
+    expect(createUrl).toHaveBeenCalled()
+    expect(clickLink).toHaveBeenCalled()
+    expect(revokeUrl).toHaveBeenCalledWith('blob:student-report')
+    if (originalCreateUrl) Object.defineProperty(URL, 'createObjectURL', originalCreateUrl)
+    else Reflect.deleteProperty(URL, 'createObjectURL')
+    if (originalRevokeUrl) Object.defineProperty(URL, 'revokeObjectURL', originalRevokeUrl)
+    else Reflect.deleteProperty(URL, 'revokeObjectURL')
+    clickLink.mockRestore()
   })
 })

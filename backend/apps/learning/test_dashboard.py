@@ -83,18 +83,37 @@ class DashboardTests(TestCase):
 
     def test_dashboard_totals_are_scoped_to_the_learner(self):
         course = self.lesson.chapter.module.course
-        video = VideoLesson.objects.create(course=course, position=1, title='Functions', duration_seconds=240)
+        video = VideoLesson.objects.create(course=course, position=1, title='Functions', duration_seconds=240, is_published=True)
         VideoProgress.objects.create(user=self.student, video=video, watched_seconds=120)
         VideoProgress.objects.create(user=get_user_model().objects.create_user('other'), video=video, watched_seconds=180)
+        LearningDay.objects.create(user=self.student, day=timezone.localdate(), study_seconds=45)
         parts = ['concept', 'example', 'practice', 'review']
         Progress.objects.create(user=self.student, concept=self.lesson, version=1, parts=parts, best_score=90)
         Progress.objects.create(user=self.student, concept=self.reviewed, version=0, parts=parts, best_score=90)
         data = self.api.get(URL).json()
         self.assertEqual((data['completed_courses'], data['watched_seconds']), (0, 120))
+        self.assertEqual(data['study_seconds'], 45)
 
         Progress.objects.filter(user=self.student, concept=self.reviewed).update(version=1)
         data = self.api.get(URL).json()
-        self.assertEqual((data['completed_courses'], data['watched_seconds']), (1, 120))
+        self.assertEqual((data['completed_courses'], data['watched_seconds']), (0, 120))
+
+        VideoProgress.objects.filter(user=self.student, video=video).update(completed_at=timezone.now())
+        self.assertEqual(self.api.get(URL).json()['completed_courses'], 1)
+
+    def test_non_learning_edits_and_duplicate_progress_saves_do_not_extend_activity(self):
+        endpoint = '/api/learning/concepts/functions/progress/'
+        self.assertEqual(self.api.patch(endpoint, {'version': 1, 'notes': 'My private reminder.'}, format='json').status_code, 200)
+        self.assertFalse(LearningDay.objects.filter(user=self.student).exists())
+
+        payload = {'version': 1, 'parts': ['concept']}
+        self.assertEqual(self.api.patch(endpoint, payload, format='json').status_code, 200)
+        daily = LearningDay.objects.get(user=self.student, day=timezone.localdate())
+        self.assertEqual(daily.actions, 1)
+        self.assertEqual(self.api.patch(endpoint, payload, format='json').status_code, 200)
+        self.assertEqual(self.api.patch(endpoint, {'version': 1, 'bookmark': True}, format='json').status_code, 200)
+        daily.refresh_from_db()
+        self.assertEqual(daily.actions, 1)
 
     def test_pending_assignments_follow_the_latest_submission(self):
         data = self.api.get(URL).json()

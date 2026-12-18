@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api } from '../../frontend/src/lib/api'
 
 export function usePortalData<T>(path: string) {
   const [attempt, setAttempt] = useState(0)
+  const retry = useCallback(() => setAttempt(value => value + 1), [])
   const key = `${path}:${attempt}`
   const [result, setResult] = useState<{ key: string; data?: T; error?: boolean }>()
   useEffect(() => {
@@ -16,7 +17,7 @@ export function usePortalData<T>(path: string) {
     data: result?.key === key ? result.data : undefined,
     error: result?.key === key && result.error,
     loading: result?.key !== key,
-    retry: () => setAttempt(value => value + 1),
+    retry,
   }
 }
 

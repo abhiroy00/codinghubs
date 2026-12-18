@@ -9,6 +9,7 @@ interface ClassRow { id: number; title: string; starts_at: string; ends_at: stri
 export interface Dashboard {
   today: string
   completed_courses?: number
+  study_seconds?: number
   watched_seconds?: number
   streak: { current: number; longest: number; active_today: boolean }
   goal: { days_per_week: number; active_days: number; week: { date: string; active: boolean }[] }

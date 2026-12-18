@@ -98,7 +98,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
   const current = learning.data ? currentEnrollment(enrollments, data) : undefined
   const freeSeries = !current ? catalog.data?.find(course => course.video_count > 0 && courseStudyLink(course)) : undefined
   const activeLesson = data?.continue.find(item => item.course_slug === current?.learning_course_slug)
-  const hours = data?.watched_seconds !== undefined ? (data.watched_seconds / 3600).toFixed(data.watched_seconds < 36000 ? 1 : 0) : undefined
+  const hours = data?.study_seconds !== undefined ? (data.study_seconds / 3600).toFixed(data.study_seconds < 36000 ? 1 : 0) : undefined
 
   let resume
   if (!learning.data || !catalog.data) resume = <section className="lp-hero lp-hero-loading" aria-busy="true"><RequestStatus {...(learning.error ? learning : catalog)} /></section>
@@ -125,7 +125,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
     <dl className="lp-stat-row" aria-label="Learning overview">
       <Stat icon="book" tone="blue" value={learning.data?.count} label="Enrolled courses" />
       <Stat icon="award" tone="green" value={data?.completed_courses} label="Completed courses" />
-      <Stat icon="clock" tone="navy" value={hours !== undefined ? `${hours} h` : undefined} label="Video learning time" />
+      <Stat icon="clock" tone="navy" value={hours !== undefined ? `${hours} h` : undefined} label="Study time" />
       <Stat icon="flame" tone="amber" value={data ? plural(data.streak.current, 'day') : undefined} label="Learning streak" />
     </dl>
 

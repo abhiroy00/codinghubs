@@ -10,7 +10,7 @@ from rest_framework.test import APIClient
 from apps.certificates.models import Certificate
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
-from .models import LearningCourse, VideoCourseCompletion, VideoLesson, VideoProgress
+from .models import LearningCourse, LearningDay, VideoCourseCompletion, VideoLesson, VideoProgress
 from .video_series import parse_duration, youtube_id
 
 
@@ -83,6 +83,16 @@ class VideoSeriesTests(TestCase):
         self.assertEqual(self.report(long, 500, after=3600).json()['videos'][0]['watched_seconds'], 0)
         self.assertEqual(self.report(long, 40, after=20).json()['videos'][0]['watched_seconds'], 40)
         self.assertFalse(self.report(long, 600).json()['videos'][0]['completed'])
+
+    def test_delayed_heartbeat_does_not_credit_idle_time_to_study_analytics(self):
+        self.report(self.first, 0)
+        response = self.report(self.first, 30, after=60)
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(LearningDay.objects.filter(user=self.student).exists())
+
+        self.report(self.first, 40, after=10)
+        day = LearningDay.objects.get(user=self.student, day=timezone.localdate())
+        self.assertEqual(day.study_seconds, 10)
 
     def test_watching_every_video_unlocks_the_next_and_issues_one_certificate(self):
         data = self.watch(self.first).json()

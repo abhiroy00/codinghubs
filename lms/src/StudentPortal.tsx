@@ -1,4 +1,4 @@
-import { lazy, useEffect, useState, type FormEvent } from 'react'
+import { lazy, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { useAuth } from '../../frontend/src/lib/auth-context'
@@ -409,6 +409,13 @@ export function StudentPortal() {
   const dashboard = usePortalData<Dashboard>('/lms/v1/dashboard/')
   const navigate = useNavigate()
   const location = useLocation()
+  const previousPath = useRef(location.pathname)
+  useEffect(() => {
+    const isDashboard = location.pathname.replace(/\/+$/, '') === '/lms'
+    const wasDashboard = previousPath.current.replace(/\/+$/, '') === '/lms'
+    if (isDashboard && !wasDashboard) dashboard.retry()
+    previousPath.current = location.pathname
+  }, [dashboard.retry, location.pathname])
   const [search, setSearch] = useState('')
   const [collapsed, setCollapsed] = useState(false)
   const [drawer, setDrawer] = useState(false)

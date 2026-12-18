@@ -217,7 +217,9 @@ class ProgressView(PrivateLearningView):
             if created:
                 transaction.set_rollback(True)
             return Response({'detail': 'Account notes changed. Refresh before syncing this draft.'}, status=409)
-        was_completed = p.version == concept.version and len(set(p.parts)) == 4 and p.best_score >= 80
+        same_version = p.version == concept.version
+        previous_parts = set(p.parts) if same_version else set()
+        was_completed = same_version and len(previous_parts) == 4 and p.best_score >= 80
         if p.version != concept.version:
             p.parts, p.best_score = [], 0
         p.version = concept.version
@@ -244,7 +246,9 @@ class ProgressView(PrivateLearningView):
             else:
                 VideoNote.objects.filter(user=request.user, legacy_progress=p).update(content='', document_version=models.F('document_version') + 1, updated_at=timezone.now())
         is_completed = len(set(p.parts)) == 4 and p.best_score >= 80
-        record_learning(request.user, lessons_completed=int(is_completed and not was_completed))
+        lesson_delta = int(is_completed and not was_completed)
+        if set(p.parts) - previous_parts or lesson_delta:
+            record_learning(request.user, lessons_completed=lesson_delta)
         return Response(progress_data(p))
 
 

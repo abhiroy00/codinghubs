@@ -168,7 +168,8 @@ class VideoProgressView(PrivateLearningView):
             row, _ = VideoProgress.objects.get_or_create(user=request.user, video=video)
             row = VideoProgress.objects.select_for_update().get(pk=row.pk)
             now = timezone.now()
-            gap = max(0, min((now - row.reported_at).total_seconds(), MAX_GAP)) if row.reported_at else 0
+            elapsed = max(0, (now - row.reported_at).total_seconds()) if row.reported_at else 0
+            gap = min(elapsed, MAX_GAP)
             position = min(int(data.validated_data['position']), video.duration_seconds)
             position_before = row.last_position
             was_completed = row.completed_at is not None
@@ -183,7 +184,9 @@ class VideoProgressView(PrivateLearningView):
             row.save(update_fields=['watched_seconds', 'last_position', 'reported_at', 'completed_at'])
             # Count elapsed playback time only when an accepted sample advances the playhead.
             # `watched_seconds` is content position and would overstate time spent at 2x speed.
-            study_delta = int(gap) if accepted and position > position_before else 0
+            # A delayed heartbeat is ambiguous: the player may have been paused or
+            # offline, so do not credit even a capped slice of that idle interval.
+            study_delta = int(elapsed) if accepted and position > position_before and elapsed <= MAX_GAP else 0
             completion_delta = int(not was_completed and row.completed_at is not None)
             if study_delta or completion_delta:
                 record_learning(request.user, study_seconds=study_delta, lessons_completed=completion_delta)
