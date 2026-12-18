@@ -19,8 +19,6 @@ export function categoryIcon(category: string): IconName {
   return 'code'
 }
 
-const thumbnail = (youtubeId: string) => `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
-
 /** The course the learner should resume: an unfinished one they have started, then any unfinished, then any ready one. */
 function currentEnrollment(enrollments: Enrollment[], dashboard?: Dashboard) {
   const ready = enrollments.filter(entry => entry.availability === 'ready' && entry.learning_course_slug)
@@ -31,14 +29,17 @@ function currentEnrollment(enrollments: Enrollment[], dashboard?: Dashboard) {
     ?? ready[0]
 }
 
-function ResumeCard({ title, eyebrow, nextLabel, nextTitle, done, total, percent: progressPercent, started, unit, to, image }: {
-  title: string; eyebrow: string; nextLabel: string; nextTitle?: string; done: number; total: number; percent?: number; started?: boolean; unit: string; to: string; image?: string
+function ResumeCard({ title, eyebrow, nextLabel, nextTitle, done, total, percent: progressPercent, started, unit, to }: {
+  title: string; eyebrow: string; nextLabel: string; nextTitle?: string; done: number; total: number; percent?: number; started?: boolean; unit: string; to: string
 }) {
   const percent = progressPercent ?? (total ? Math.round(done / total * 100) : 0)
   return <section className="lp-hero" aria-labelledby="resume-heading">
-    <Link to={to} className="lp-hero-media" tabIndex={-1} aria-hidden="true">
-      {image && <img src={image} alt="" width={480} height={270} />}
-      <span className="lp-hero-play"><PortalIcon name="play" /></span>
+    <Link to={to} className="lp-hero-media" aria-label={`Open ${title}`}>
+      <span className="lp-resume-artwork" aria-hidden="true">
+        <PortalIcon name="code" />
+        <strong>{title}</strong>
+        <small>{nextLabel}</small>
+      </span>
     </Link>
     <div className="lp-hero-body">
       <p className="lp-eyebrow">{eyebrow}</p>
@@ -67,7 +68,7 @@ function SeriesResume({ slug, eyebrow }: { slug: string; eyebrow: string }) {
   return <ResumeCard title={course.title} eyebrow={eyebrow} to={`/lms/videos/${slug}`}
     nextLabel={progress.completed === progress.total && progress.total ? 'Watch again' : `Episode ${next?.number ?? 1}`}
     nextTitle={next ? `${next.title} · ${clock(next.duration_seconds)}` : undefined}
-    done={progress.completed} total={progress.total} percent={watchedPercent} started={watchedSeconds > 0} unit="video" image={next?.youtube_id ? thumbnail(next.youtube_id) : undefined} />
+    done={progress.completed} total={progress.total} percent={watchedPercent} started={watchedSeconds > 0} unit="video" />
 }
 
 function NoCourseYet() {
@@ -122,7 +123,7 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
 
     <div className="lp-dash-focus">
       {resume}
-      {data && <WeeklyGoal goal={data.goal} streak={data.streak} onSaved={dashboard.retry} />}
+      {data && <WeeklyGoal goal={data.goal} streak={data.streak} today={data.today} onSaved={dashboard.retry} />}
     </div>
 
     <dl className="lp-stat-row" aria-label="Learning overview">
@@ -134,12 +135,14 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
 
     <LearningActivityHeatmap />
 
+    <div className="lp-dash-bottom-grid">
     {learning.data && <section className="lp-card lp-course-progress-list" aria-labelledby="dashboard-courses-heading">
       <div className="lp-card-head"><div><h2 id="dashboard-courses-heading">Your courses</h2><p className="lp-muted">Progress across your enrolled learning paths</p></div><Link className="lp-text-button" to="/lms/my-learning">All courses <PortalIcon name="arrow" /></Link></div>
       {enrollments.length ? <ul>{enrollments.map(entry => { const progress = enrollmentProgress(entry); return <li key={entry.enrollment_id}><div><strong>{entry.course_title}</strong><span>{progress.done}/{progress.total} items · {progress.total ? Math.round(progress.done / progress.total * 100) : 0}%</span></div><progress value={progress.total ? progress.done / progress.total * 100 : 0} max="100" aria-label={`${entry.course_title} progress`} /></li> })}</ul> : <p className="lp-muted">You are not enrolled in any courses yet.</p>}
     </section>}
 
     {data && <section className="lp-card lp-today-learning" aria-labelledby="today-learning-heading"><div className="lp-card-head"><div><h2 id="today-learning-heading">Today's learning</h2><p className="lp-muted">Activity recorded for {data.today}</p></div><Link className="lp-text-button" to="/lms/analytics">Details <PortalIcon name="arrow" /></Link></div><div className="lp-today-grid"><span><strong>{Math.floor((data.today_activity?.study_seconds ?? 0) / 60)}m {(data.today_activity?.study_seconds ?? 0) % 60}s</strong>Study time</span><span><strong>{data.today_activity?.lessons_completed ?? 0}</strong>Lessons completed</span><span><strong>{data.today_activity?.quiz_attempts ?? 0}</strong>Quiz attempts</span><span><strong>{data.today_activity?.actions ?? 0}</strong>Learning actions</span></div></section>}
+    </div>
 
     {data && <div className="lp-dash-secondary">
       <UpcomingWork data={data} />

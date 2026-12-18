@@ -93,10 +93,10 @@ function useRefreshingAnalytics(path: string) {
 function heatmapRange(months: number) {
   const end = new Date()
   const to = dateInput(end)
-  const firstSunday = new Date(`${to}T12:00:00`)
+  const firstMonday = new Date(`${to}T12:00:00`)
   const weekCount = months === 3 ? 13 : months === 6 ? 26 : 52
-  firstSunday.setDate(firstSunday.getDate() - firstSunday.getDay() - (weekCount - 1) * 7)
-  return { from: dateInput(firstSunday), to }
+  firstMonday.setDate(firstMonday.getDate() - ((firstMonday.getDay() + 6) % 7) - (weekCount - 1) * 7)
+  return { from: dateInput(firstMonday), to }
 }
 
 function studyDuration(seconds: number) {
@@ -125,7 +125,7 @@ export function LearningActivityHeatmap() {
   const byDay = new Map((data?.activity ?? []).map(row => [row.start.slice(0, 10), row]))
   const today = new Date(`${range.to}T12:00:00`)
   const start = new Date(`${range.from}T12:00:00`)
-  const weekdayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+  const weekdayNames = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
   const weeks = Array.from({ length: months === 3 ? 13 : months === 6 ? 26 : 52 }, (_, weekIndex) => {
     const sunday = new Date(start)
     sunday.setDate(start.getDate() + weekIndex * 7)
@@ -155,8 +155,7 @@ export function LearningActivityHeatmap() {
   const selected = cells.find(day => day.key === (selectedDate ?? range.to))
 
   return <section className="lp-card lp-learning-activity" aria-labelledby="learning-activity-title">
-    <div className="lp-learning-activity-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> LEARNING ACTIVITY</span><h2 id="learning-activity-title">Your learning rhythm</h2><p>Daily activity from verified study time, completed lessons, and quiz attempts.</p></div><Link to="/lms/analytics" className="lp-analytics-report-link">Full Progress <PortalIcon name="arrow" /></Link></div>
-    <div className="lp-heatmap-period" role="group" aria-label="Heatmap date range">{([3, 6, 12] as const).map(period => <button type="button" key={period} aria-pressed={months === period} onClick={() => { setMonths(period); setSelectedDate(null) }}>{period} months</button>)}</div>
+    <div className="lp-learning-activity-heading"><div><h2 id="learning-activity-title">Learning activity</h2><p>Your learning rhythm</p></div><div className="lp-heatmap-actions"><div className="lp-heatmap-period" role="group" aria-label="Heatmap date range">{([3, 6, 12] as const).map(period => <button type="button" key={period} aria-pressed={months === period} onClick={() => { setMonths(period); setSelectedDate(null) }}>{period} months</button>)}</div><Link to="/lms/analytics" className="lp-analytics-report-link">Full Progress <PortalIcon name="arrow" /></Link></div></div>
     <div className="lp-learning-activity-summary" aria-label="Learning activity summary">
       <div><strong>{data ? activeDays : '—'}</strong><span>Active days</span></div>
       <div><strong>{data ? `${(studySeconds / 3600).toFixed(studySeconds >= 36000 ? 0 : 1)} h` : '—'}</strong><span>Study hours</span></div>
@@ -165,7 +164,7 @@ export function LearningActivityHeatmap() {
     </div>
     <div className="lp-heatmap-scroll" aria-busy={analytics.loading}>
       {analytics.loading ? <div className="lp-heatmap-skeleton" role="status" aria-label="Loading learning activity"><i /></div> : analytics.error ? <div className="lp-heatmap-error" role="alert">Activity could not be loaded. <button type="button" onClick={analytics.retry}>Retry</button></div> : <div className="lp-heatmap-graph" role="group" aria-label="Learning activity heatmap for 52 weeks">
-        <div className="lp-heatmap-weekday-labels"><span>Sun</span><span /><span>Tue</span><span /><span>Thu</span><span /><span>Sat</span></div>
+        <div className="lp-heatmap-weekday-labels"><span>Mon</span><span /><span>Wed</span><span /><span>Fri</span><span /><span>Sun</span></div>
         <div className="lp-heatmap-weeks">{weeks.map((week, index) => <div className="lp-heatmap-week" key={week.sunday.toISOString()}>
           <span className="lp-heatmap-month" aria-hidden="true">{week.monthLabel}</span>
           {week.days.map((day, dayIndex) => {
@@ -184,7 +183,12 @@ export function LearningActivityHeatmap() {
 
 type ChartMetric = 'study_seconds' | 'lessons_completed' | 'quiz_attempts'
 
-function ActivityChart({ rows, metricKey }: { rows: ActivityBucket[]; metricKey?: ChartMetric }) {
+function ActivityChart({ rows, metricKey, selectedStart, onSelectRow }: {
+  rows: ActivityBucket[]
+  metricKey?: ChartMetric
+  selectedStart?: string
+  onSelectRow?: (row: ActivityBucket) => void
+}) {
   const width = 840
   const height = 300
   const left = 116
@@ -193,15 +197,53 @@ function ActivityChart({ rows, metricKey }: { rows: ActivityBucket[]; metricKey?
   const rowHeight = 78
   const plotWidth = width - left - right
   const metrics = [
-    { key: 'study_seconds', label: 'Study hours', color: '#2563EB', value: (row: ActivityBucket) => Math.round(row.study_seconds / 36) / 100 },
+    { key: 'study_seconds', label: 'Study time', color: '#2563EB', value: (row: ActivityBucket) => row.study_seconds },
     { key: 'lessons_completed', label: 'Lessons completed', color: '#12804A', value: (row: ActivityBucket) => row.lessons_completed },
     { key: 'quiz_attempts', label: 'Quiz attempts', color: '#C27A00', value: (row: ActivityBucket) => row.quiz_attempts },
   ] as const
   const visibleMetrics = metricKey ? metrics.filter(metric => metric.key === metricKey) : metrics
-  const visibleHeight = metricKey ? 155 : height
-  const visibleRowHeight = metricKey ? 130 : rowHeight
+  const visibleHeight = metricKey ? 220 : height
+  const visibleRowHeight = metricKey ? 185 : rowHeight
   const labelStep = Math.max(1, Math.ceil(rows.length / 7))
-  const chartLabel = metricKey ? `${visibleMetrics[0].label} over the selected date range` : 'Study time, lesson completions, and quiz attempts over the selected date range'
+  const chartLabel = metricKey ? `${metricKey === 'study_seconds' ? 'Study hours' : visibleMetrics[0].label} over the selected date range` : 'Study time, lesson completions, and quiz attempts over the selected date range'
+  if (metricKey) {
+    const metric = visibleMetrics[0]
+    const values = rows.map(metric.value)
+    const maximum = Math.max(...values, 1)
+    const axisMaximum = Math.max(3, Math.ceil(maximum / 3) * 3)
+    const leftAxis = 42
+    const rightAxis = 12
+    const chartTop = 22
+    const chartBottom = 30
+    const chartWidth = width - leftAxis - rightAxis
+    const chartHeight = visibleHeight - chartTop - chartBottom
+    const tickValues = [axisMaximum, Math.round(axisMaximum * 2 / 3), Math.round(axisMaximum / 3), 0]
+    const barWidth = Math.min(19, Math.max(4, chartWidth / rows.length * .62))
+    const labelIndices = new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])
+    return <div className="lp-analytics-bars-scroll"><svg className="lp-analytics-chart lp-analytics-bars" viewBox={`0 0 ${width} ${visibleHeight}`} role="img" aria-label={chartLabel}>
+      <title>{metric.label}</title>
+      <desc>Daily bars show {metric.label.toLowerCase()} for the selected date range. Select a bar to inspect that date.</desc>
+      {tickValues.map((value, index) => {
+        const y = chartTop + chartHeight * index / 3
+        return <g key={`${value}-${index}`}><line x1={leftAxis} y1={y} x2={width - rightAxis} y2={y} className="lp-chart-grid" /><text x={leftAxis - 8} y={y + 4} textAnchor="end" className="lp-chart-axis">{value}</text></g>
+      })}
+      {rows.map((row, index) => {
+        const value = values[index]
+        const barHeight = value ? Math.max(2, value / axisMaximum * chartHeight) : 0
+        const x = leftAxis + (index + .5) * chartWidth / rows.length - barWidth / 2
+        const y = chartTop + chartHeight - barHeight
+        const label = `${row.label}: ${value} ${metricKey === 'study_seconds' ? 'seconds' : metricKey === 'quiz_attempts' ? 'quiz attempts' : 'lessons completed'}`
+        return <g key={row.start} role="button" tabIndex={0} aria-label={label} aria-pressed={selectedStart === row.start}
+          onClick={() => onSelectRow?.(row)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelectRow?.(row) } }}>
+          {selectedStart === row.start && <rect x={x - 3} y={chartTop} width={barWidth + 6} height={chartHeight} rx="4" className="lp-chart-selection" />}
+          {barHeight > 0 && <rect x={x} y={y} width={barWidth} height={barHeight} rx="3" className="lp-chart-bar" style={{ fill: metric.color }} />}
+          <rect x={x - 3} y={chartTop} width={barWidth + 6} height={chartHeight} className="lp-chart-hit-area" />
+          <title>{label}</title>
+        </g>
+      })}
+      {rows.map((row, index) => labelIndices.has(index) ? <text key={row.start} x={leftAxis + (index + .5) * chartWidth / rows.length} y={visibleHeight - 5} textAnchor={index === 0 ? 'start' : index === rows.length - 1 ? 'end' : 'middle'} className="lp-chart-date">{row.label}</text> : null)}
+    </svg></div>
+  }
   return <svg className="lp-analytics-chart" viewBox={`0 0 ${width} ${visibleHeight}`} role="img" aria-label={chartLabel} preserveAspectRatio="none">
     <title>Learning activity</title>
     <desc>{metricKey ? `Trend line for ${visibleMetrics[0].label.toLowerCase()}.` : 'Three separate trend lines show verified video study time, completed lessons, and quiz attempts.'}</desc>
@@ -325,12 +367,22 @@ export function StudentAnalyticsPage() {
   const [interval, setInterval] = useState<'day' | 'week' | 'month'>('day')
   const [downloadError, setDownloadError] = useState('')
   const [chartMetric, setChartMetric] = useState<ChartMetric>('study_seconds')
+  const [selectedStart, setSelectedStart] = useState<string | null>(null)
+  const [showAllActivity, setShowAllActivity] = useState(false)
   const earliestAllowed = new Date(`${draft.to}T12:00:00`)
   earliestAllowed.setDate(earliestAllowed.getDate() - 365)
   const latestAllowed = dateInput(new Date())
   const path = `/learning/analytics/?from=${draft.from}&to=${draft.to}&interval=${interval}`
   const analytics = useRefreshingAnalytics(path)
   const data = analytics.data
+  const selectedActivity = data?.activity.find(row => row.start === selectedStart) ?? data?.activity.at(-1)
+
+  function selectQuickRange(days: 7 | 30) {
+    const from = new Date(`${draft.to}T12:00:00`)
+    from.setDate(from.getDate() - days + 1)
+    setDraft(current => ({ ...current, from: dateInput(from) }))
+    setSelectedStart(null)
+  }
 
   async function downloadReport() {
     setDownloadError('')
@@ -346,21 +398,32 @@ export function StudentAnalyticsPage() {
   }
 
   return <main className="lp-page lp-analytics-page">
-    <header className="lp-analytics-page-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> YOUR LEARNING</span><h1>Learning progress</h1><p>A clear view of your study activity, course progress and assessments.</p></div><button type="button" className="lp-analytics-report-link" onClick={() => void downloadReport()} disabled={!data}>Download report <PortalIcon name="arrow" /></button></header>
-    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} min={dateInput(earliestAllowed)} max={draft.to} onChange={event => setDraft(current => ({ ...current, from: event.target.value }))} /></label><label>To<input type="date" value={draft.to} min={draft.from} max={latestAllowed} onChange={event => setDraft(current => ({ ...current, to: event.target.value }))} /></label><label>Group by<select value={interval} onChange={event => setInterval(event.target.value as typeof interval)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><span className="lp-analytics-auto-update">Updates automatically when filters change</span></section>
+    <header className="lp-analytics-page-heading"><div><Link className="lp-analytics-back-link" to="/lms/"><span aria-hidden="true">←</span> Dashboard</Link><h1>Learning progress</h1><p>Study activity, course progress and assessments.</p></div><button type="button" className="lp-analytics-report-link" onClick={() => void downloadReport()} disabled={!data}><PortalIcon name="arrow" /> Download report</button></header>
+    <section className="lp-analytics-filters" aria-label="Analytics date filters"><label>From<input type="date" value={draft.from} min={dateInput(earliestAllowed)} max={draft.to} onChange={event => { setDraft(current => ({ ...current, from: event.target.value })); setSelectedStart(null) }} /></label><label>To<input type="date" value={draft.to} min={draft.from} max={latestAllowed} onChange={event => { setDraft(current => ({ ...current, to: event.target.value })); setSelectedStart(null) }} /></label><label>Group by<select value={interval} onChange={event => { setInterval(event.target.value as typeof interval); setSelectedStart(null) }}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label><div className="lp-analytics-range-tabs" role="group" aria-label="Quick date range"><button type="button" onClick={() => selectQuickRange(7)}>7 days</button><button type="button" onClick={() => selectQuickRange(30)}>30 days</button></div></section>
     {downloadError && <p role="alert" className="lp-error-text">{downloadError}</p>}
     <RequestStatus {...analytics} />
     {data && <>
       <div className="lp-analytics-page-overview">
-        <article><span>Study time</span><strong>{duration(data.overview.range_study_seconds ?? 0)}</strong><small>Verified time in selected dates</small></article>
-        <article><span>Lessons completed</span><strong>{data.overview.range_lessons_completed ?? 0}</strong><small>{data.overview.overall_progress}% overall course progress</small></article>
-        <article><span>Quiz average</span><strong>{data.overview.quiz_average === null ? '—' : `${data.overview.quiz_average}%`}</strong><small>{data.overview.quiz_attempts} attempts in range</small></article>
+        <article><span className="lp-analytics-stat-icon blue"><PortalIcon name="clock" /></span><div><strong>{duration(data.overview.range_study_seconds ?? 0)}</strong><small>Study time</small></div></article>
+        <article><span className="lp-analytics-stat-icon green"><PortalIcon name="book" /></span><div><strong>{data.overview.range_lessons_completed ?? 0}</strong><small>Lessons completed</small></div></article>
+        <article><span className="lp-analytics-stat-icon amber"><PortalIcon name="check" /></span><div><strong>{data.overview.quiz_average === null ? '—' : `${data.overview.quiz_average}%`}</strong><small>Quiz average</small></div></article>
       </div>
-      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Study time, lesson completions and quiz attempts · {data.overview.active_days} active days</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <><div className="lp-chart-metric-switch" role="group" aria-label="Chart metric">{([{key:'study_seconds',label:'Study time'},{key:'lessons_completed',label:'Lessons'},{key:'quiz_attempts',label:'Quizzes'}] as const).map(metric=><button key={metric.key} type="button" aria-pressed={chartMetric===metric.key} onClick={()=>setChartMetric(metric.key)}>{metric.label}</button>)}</div><ActivityChart rows={data.activity} metricKey={chartMetric} />{interval === 'day' && <div className="lp-analytics-daily-breakdown"><h3>Daily activity</h3><div className="lp-analytics-daily-table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Lessons</th><th scope="col">Quizzes</th></tr></thead><tbody>{data.activity.map(row => <tr key={row.start}><th scope="row">{row.label}</th><td>{duration(row.study_seconds)}</td><td>{row.lessons_completed}</td><td>{row.quiz_attempts}</td></tr>)}</tbody></table></div></div>}</> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
+      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart" aria-labelledby="analytics-activity-title">
+        <div className="lp-analytics-chart-heading">
+          <div><h2 id="analytics-activity-title">Learning activity</h2><p>{data.overview.active_days} active days · {data.range?.from} – {data.range?.to}</p></div>
+          <div className="lp-chart-metric-switch" role="group" aria-label="Chart metric">{([{key:'study_seconds',label:'Study time'},{key:'lessons_completed',label:'Lessons'},{key:'quiz_attempts',label:'Quizzes'}] as const).map(metric=><button key={metric.key} type="button" aria-pressed={chartMetric===metric.key} onClick={()=>{setChartMetric(metric.key);setSelectedStart(null)}}>{metric.label}</button>)}</div>
+        </div>
+        {data.activity.length ? <>
+          <p className="lp-chart-unit-label">{chartMetric === 'study_seconds' ? 'Study time (seconds)' : chartMetric === 'lessons_completed' ? 'Lessons completed' : 'Quiz attempts'}</p>
+          <ActivityChart rows={data.activity} metricKey={chartMetric} selectedStart={selectedActivity?.start} onSelectRow={row => setSelectedStart(row.start)} />
+          {selectedActivity && <p className="lp-analytics-chart-detail" aria-live="polite"><strong>{selectedActivity.label}</strong><span>{duration(selectedActivity.study_seconds)} study</span><span>{selectedActivity.lessons_completed} lessons</span><span>{selectedActivity.quiz_attempts} quizzes</span></p>}
+        </> : <p className="lp-empty-line">No activity in this date range.</p>}
+      </section>
       <div className="lp-analytics-page-columns">
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Course progress</h2><p className="lp-muted">Progress in courses you can currently access</p></div><Link className="lp-text-button" to="/lms/my-learning">My Learning <PortalIcon name="arrow" /></Link></div>{data.courses.length ? <ul className="lp-analytics-detail-courses">{data.courses.map(course => <li key={course.slug ?? course.title}><div><strong>{course.title}</strong><span>{course.progress_percent}%</span></div><progress value={course.progress_percent} max="100" aria-label={`${course.title}: ${course.progress_percent}% complete`} /><small>{course.completed_lessons} of {course.total_lessons} lessons · {dateLabel(course.last_activity)}</small></li>)}</ul> : <p className="lp-empty-line">No course progress recorded yet.</p>}</section>
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Quiz performance</h2><p className="lp-muted">Recent assessment attempts in this range</p></div></div>{data.assessment_history?.length ? <ul className="lp-analytics-assessment-list">{data.assessment_history.slice(0, 10).map(attempt => <li key={attempt.id}><span className={`lp-analytics-score${attempt.score >= 80 ? ' is-pass' : ''}`}>{attempt.score}%</span><div><strong>{attempt.lesson_title}</strong><small>{attempt.course_title} · {attempt.correct_count}/{attempt.question_count} correct</small></div><time>{dateLabel(attempt.created_at)}</time></li>)}</ul> : <p className="lp-empty-line">No quiz attempts in this date range.</p>}</section>
       </div>
+      {interval === 'day' && <section className="lp-card lp-analytics-detail-card lp-analytics-daily-breakdown"><div className="lp-card-head"><div><h2>Daily activity</h2><p className="lp-muted">Verified activity by date</p></div><button type="button" className="lp-text-button" onClick={() => setShowAllActivity(value => !value)}>{showAllActivity ? 'Show less' : 'Show all'}</button></div><div className="lp-analytics-daily-table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Lessons</th><th scope="col">Quizzes</th></tr></thead><tbody>{(showAllActivity ? data.activity : data.activity.slice(-4)).slice().reverse().map(row => <tr key={row.start}><th scope="row">{row.label}</th><td>{duration(row.study_seconds)}</td><td>{row.lessons_completed}</td><td>{row.quiz_attempts}</td></tr>)}</tbody></table></div></section>}
       {Boolean(data.weak_topics?.length || data.insights?.length) && <section className="lp-analytics-insights-strip"><div className="lp-card-head"><div><h2>Learning insights</h2><p className="lp-muted">Based on your recorded activity and current lesson attempts</p></div></div>{data.insights?.length ? <ul className="lp-analytics-insights">{data.insights.map((insight, index) => <li key={index}>{insight}</li>)}</ul> : null}{data.weak_topics?.length ? <div className="lp-analytics-weak-topics"><h3>Topics to revisit</h3>{data.weak_topics.map(topic => <span key={topic.slug}>{topic.title} · {topic.average_score}% average across {topic.attempts} attempts</span>)}</div> : null}</section>}
       {data.tracking_note && <p className="lp-analytics-tracking-note">{data.tracking_note}</p>}
     </>}

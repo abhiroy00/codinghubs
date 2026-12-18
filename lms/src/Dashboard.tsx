@@ -25,17 +25,19 @@ export interface Dashboard {
 
 export const lessonLink = (item: LessonRef) => item.course_slug ? `/lms/learn/${item.course_slug}/${item.slug}/` : '/lms/'
 const day = new Intl.DateTimeFormat('en-IN', { weekday: 'narrow' })
+const dayNumber = new Intl.DateTimeFormat('en-IN', { day: 'numeric' })
 const longDay = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })
 const time = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' })
 const shortDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' })
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 /** Days studied this week against the learner's own goal, which they can change here. */
-export function WeeklyGoal({ goal, streak, onSaved }: { goal: Dashboard['goal']; streak: Dashboard['streak']; onSaved: () => void }) {
+export function WeeklyGoal({ goal, streak, today, onSaved }: { goal: Dashboard['goal']; streak: Dashboard['streak']; today: string; onSaved: () => void }) {
   const [editing, setEditing] = useState(false)
   const [target, setTarget] = useState(goal.days_per_week)
   const [error, setError] = useState('')
   const met = goal.active_days >= goal.days_per_week
+  const weekProgress = Math.min(100, Math.round(goal.active_days / goal.days_per_week * 100))
 
   async function save() {
     setError('')
@@ -54,10 +56,14 @@ export function WeeklyGoal({ goal, streak, onSaved }: { goal: Dashboard['goal'];
       {!editing && <button type="button" className="lp-text-button" onClick={() => setEditing(true)}>Edit goal</button>}
     </div>
     <p className="lp-week-summary"><strong>{goal.active_days} of {goal.days_per_week}</strong> study days
-      <span>{met ? 'Goal reached this week' : `${plural(goal.days_per_week - goal.active_days, 'day')} to go`}</span></p>
+      <span>{met ? 'Goal reached' : `${goal.days_per_week - goal.active_days} to go`}</span></p>
+    <div className="lp-week-progress" role="progressbar" aria-label="Weekly study goal" aria-valuenow={weekProgress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${weekProgress}%` }} /></div>
     <ol className="lp-week" aria-label="Days studied this week">
-      {goal.week.map(entry => <li key={entry.date} className={entry.active ? 'on' : undefined}
-        aria-label={`${longDay.format(new Date(entry.date))}: ${entry.active ? 'studied' : 'not studied'}`}>{day.format(new Date(entry.date))}</li>)}
+      {goal.week.map(entry => <li key={entry.date} className={`${entry.active ? 'on' : ''}${entry.date === today ? ' today' : ''}`.trim()}
+        aria-label={`${longDay.format(new Date(`${entry.date}T12:00:00`))}: ${entry.active ? 'studied' : 'not studied'}`}>
+        <span>{day.format(new Date(`${entry.date}T12:00:00`))}</span>
+        <strong>{entry.active ? <PortalIcon name="check" /> : dayNumber.format(new Date(`${entry.date}T12:00:00`))}</strong>
+      </li>)}
     </ol>
     <p className="lp-muted"><PortalIcon name="flame" /> {streak.current ? `${plural(streak.current, 'day')} streak` : 'Study today to start a streak'} · best {plural(streak.longest, 'day')}</p>
     {editing && <div className="lp-goal-edit">
