@@ -63,7 +63,7 @@ describe('LMS doubt discussions', () => {
 
   it('loads a deep-linked discussion by id instead of selecting an unrelated feed post', async () => {
     const detail={id:'target-question',kind:'course_doubt',category:'python',title:'Target question',question_title:'Target question',question:'The requested deep linked question has enough detail.',visibility:'public',status:'open',created_at:new Date().toISOString(),last_activity:new Date().toISOString(),author_name:'Learner',reply_count:0,helpful_count:0,is_following:false,is_bookmarked:false,is_resolved:false,is_pinned:false,answer:'',reply_version:0,can_reply:true,replies:[]}
-    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? [] : url.includes('/doubts/target-question/') ? detail : url.includes('/messages/') ? {count:0,results:[],next:null,previous:null} : { count: 0, results: [], next: null, previous: null } } as never))
+    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? [] : url.includes('/messages/') ? {count:0,results:[],next:null,previous:null} : url.includes('/doubts/target-question/') ? detail : { count: 0, results: [], next: null, previous: null } } as never))
     render(<MemoryRouter initialEntries={['/lms/discussions?doubt=target-question']}><StudentDiscussions /></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: 'Target question' })).toBeTruthy()
     expect(vi.mocked(api.get).mock.calls.some(([url])=>url==='/learning/doubts/target-question/')).toBe(true)

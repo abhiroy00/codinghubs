@@ -165,7 +165,7 @@ function DoubtWorkspace() {
       api.get<Doubt>(`/learning/doubts/${id}/`),
     ]).then(([messageResult, doubtResult]) => {
       if (!active) return
-      setMessages(messageResult.data.results)
+      setMessages(Array.isArray(messageResult.data.results) ? messageResult.data.results : [])
       setSelected(current => current?.id === id ? { ...current, ...doubtResult.data } : current)
     }).catch(cause => { if (active) setError(readError(cause)) }).finally(() => { if (active) setMessagesLoading(false) })
     return () => { active = false }
