@@ -105,6 +105,12 @@ class DashboardView(PrivateLearningView):
     def get(self, request):
         user, now = request.user, timezone.now()
         today = timezone.localdate()
+        today_activity = LearningDay.objects.filter(user=user, day=today, actions__gt=0).values(
+            'study_seconds', 'lessons_completed', 'actions'
+        ).first() or {'study_seconds': 0, 'lessons_completed': 0, 'actions': 0}
+        today_quizzes = QuizAttempt.objects.filter(
+            user=user, created_at__date=today,
+        ).filter(accessible_concepts(user, 'concept__')).count()
         days = list(LearningDay.objects.filter(user=user, actions__gt=0, day__gte=today - timedelta(days=400)).values_list('day', flat=True))
         current, longest = streaks(days, today)
         monday = today - timedelta(days=today.weekday())
@@ -115,6 +121,7 @@ class DashboardView(PrivateLearningView):
                     .select_related('batch__classroom').order_by('starts_at')[:5])
         return Response({
             'today': today,
+            'today_activity': {**today_activity, 'quiz_attempts': today_quizzes},
             **learning_totals(user),
             'streak': {'current': current, 'longest': longest, 'active_today': today in days},
             'goal': {'days_per_week': profile.weekly_goal_days if profile else 5,

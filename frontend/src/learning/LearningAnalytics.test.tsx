@@ -49,7 +49,8 @@ describe('Dashboard learning analytics', () => {
     render(<MemoryRouter><LearningActivityHeatmap /></MemoryRouter>)
 
     expect(await screen.findByRole('group', { name: 'Learning activity heatmap for 52 weeks' })).toBeTruthy()
-    expect(screen.getAllByRole('button')).toHaveLength(364)
+    expect(document.querySelectorAll('.lp-heatmap-cell')).toHaveLength(364)
+    expect(screen.getByRole('button', { name: '3 months' })).toBeTruthy()
     expect(screen.getByText('Active days')).toBeTruthy()
     expect(screen.getByText('0.5 h')).toBeTruthy()
     expect(screen.getByText('Lessons completed')).toBeTruthy()
@@ -76,6 +77,19 @@ describe('Dashboard learning analytics', () => {
     await waitFor(() => expect(api.get).toHaveBeenCalledWith(
       expect.stringContaining('from=2026-12-01'), expect.anything(),
     ))
+  })
+
+  it('switches the activity chart between study, lesson and quiz metrics', async () => {
+    render(<MemoryRouter><StudentAnalyticsPage /></MemoryRouter>)
+    await screen.findByRole('heading', { name: 'Learning progress' })
+    expect(screen.getByRole('button', { name: 'Study time' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('img', { name: 'Study hours over the selected date range' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Lessons' }))
+    expect(screen.getByRole('button', { name: 'Lessons' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('img', { name: 'Lessons completed over the selected date range' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Quizzes' }))
+    expect(screen.getByRole('button', { name: 'Quizzes' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('img', { name: 'Quiz attempts over the selected date range' })).toBeTruthy()
   })
 
   it('switches to monthly analytics and downloads the selected report', async () => {

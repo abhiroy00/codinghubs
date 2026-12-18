@@ -340,3 +340,26 @@
   .lp-my-list .lp-my-course { gap: var(--learn-space-2); }
 }
 .lp-certificate-note small { width: 100%; color: var(--learn-muted); font-size: .75rem; }
+
+/* Compact learner workspace: resume and weekly goal share the first row. */
+.lp-dash { gap: 18px; max-width: 86rem; background: none; }
+.lp-dash-focus { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); gap: 16px; align-items: stretch; }
+.lp-dash-focus .lp-hero { grid-template-columns: minmax(150px, .72fr) minmax(0, 1fr); border-radius: 14px; box-shadow: 0 1px 4px rgba(16,35,70,.08); }
+.lp-dash-focus .lp-hero-media { min-height: 180px; }
+.lp-dash-focus .lp-hero-body { padding: 20px; background: #fff; }
+.lp-dash-focus .lp-hero-play { width: 44px; height: 44px; }
+.lp-week-card { padding: 18px; gap: 12px; box-shadow: 0 1px 4px rgba(16,35,70,.08); }
+.lp-stat-row { gap: 12px; }
+.lp-stat-tile { padding: 13px 15px; border-radius: 13px; box-shadow: 0 1px 4px rgba(16,35,70,.07); background: #fff; }
+.lp-course-progress-list { box-shadow: 0 1px 4px rgba(16,35,70,.07); }
+.lp-course-progress-list ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 14px 24px; margin: 0; padding: 0; list-style: none; }
+.lp-course-progress-list li { display: grid; gap: 7px; }
+.lp-course-progress-list li > div { display: flex; justify-content: space-between; gap: 12px; font-size: .78rem; }
+.lp-course-progress-list li > div span { color: var(--learn-muted); }
+.lp-course-progress-list progress { width: 100%; height: 7px; accent-color: var(--learn-action); }
+.lp-today-learning { box-shadow: 0 1px 4px rgba(16,35,70,.07); }
+.lp-today-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.lp-today-grid span { display:grid; gap:4px; padding:12px; border-radius:10px; background:#f6f8fb; color:var(--learn-muted); font-size:.72rem; }
+.lp-today-grid strong { color:var(--learn-ink); font-size:.95rem; font-weight:600; }
+@media(max-width:600px){.lp-today-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width: 800px) { .lp-dash-focus { grid-template-columns: minmax(0,1fr); } }

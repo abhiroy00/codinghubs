@@ -120,7 +120,10 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
       <Link className="lp-button lp-secondary" to="/lms/catalog"><PortalIcon name="compass" /> Explore courses</Link>
     </header>
 
-    {resume}
+    <div className="lp-dash-focus">
+      {resume}
+      {data && <WeeklyGoal goal={data.goal} streak={data.streak} onSaved={dashboard.retry} />}
+    </div>
 
     <dl className="lp-stat-row" aria-label="Learning overview">
       <Stat icon="book" tone="blue" value={learning.data?.count} label="Enrolled courses" />
@@ -131,8 +134,14 @@ export function DashboardHome({ user, dashboard }: { user: User; dashboard: Retu
 
     <LearningActivityHeatmap />
 
+    {learning.data && <section className="lp-card lp-course-progress-list" aria-labelledby="dashboard-courses-heading">
+      <div className="lp-card-head"><div><h2 id="dashboard-courses-heading">Your courses</h2><p className="lp-muted">Progress across your enrolled learning paths</p></div><Link className="lp-text-button" to="/lms/my-learning">All courses <PortalIcon name="arrow" /></Link></div>
+      {enrollments.length ? <ul>{enrollments.map(entry => { const progress = enrollmentProgress(entry); return <li key={entry.enrollment_id}><div><strong>{entry.course_title}</strong><span>{progress.done}/{progress.total} items · {progress.total ? Math.round(progress.done / progress.total * 100) : 0}%</span></div><progress value={progress.total ? progress.done / progress.total * 100 : 0} max="100" aria-label={`${entry.course_title} progress`} /></li> })}</ul> : <p className="lp-muted">You are not enrolled in any courses yet.</p>}
+    </section>}
+
+    {data && <section className="lp-card lp-today-learning" aria-labelledby="today-learning-heading"><div className="lp-card-head"><div><h2 id="today-learning-heading">Today's learning</h2><p className="lp-muted">Activity recorded for {data.today}</p></div><Link className="lp-text-button" to="/lms/analytics">Details <PortalIcon name="arrow" /></Link></div><div className="lp-today-grid"><span><strong>{Math.floor((data.today_activity?.study_seconds ?? 0) / 60)}m {(data.today_activity?.study_seconds ?? 0) % 60}s</strong>Study time</span><span><strong>{data.today_activity?.lessons_completed ?? 0}</strong>Lessons completed</span><span><strong>{data.today_activity?.quiz_attempts ?? 0}</strong>Quiz attempts</span><span><strong>{data.today_activity?.actions ?? 0}</strong>Learning actions</span></div></section>}
+
     {data && <div className="lp-dash-secondary">
-      <WeeklyGoal key={data.goal.days_per_week} goal={data.goal} streak={data.streak} onSaved={dashboard.retry} />
       <UpcomingWork data={data} />
       <RecentActivity data={data} />
       {data.certificates > 0 && <section className="lp-card lp-achievement" aria-labelledby="achievement-heading">

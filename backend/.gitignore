@@ -1,4 +1,6 @@
 .venv/
+.venv-ci312/
+.tmp-python312/
 __pycache__/
 *.pyc
 db.sqlite3

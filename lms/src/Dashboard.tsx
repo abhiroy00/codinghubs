@@ -8,6 +8,7 @@ interface ClassRow { id: number; title: string; starts_at: string; ends_at: stri
 
 export interface Dashboard {
   today: string
+  today_activity?: { study_seconds: number; lessons_completed: number; quiz_attempts: number; actions: number }
   completed_courses?: number
   study_seconds?: number
   watched_seconds?: number

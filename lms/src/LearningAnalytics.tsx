@@ -90,11 +90,12 @@ function useRefreshingAnalytics(path: string) {
   return result
 }
 
-function heatmapRange() {
+function heatmapRange(months: number) {
   const end = new Date()
   const to = dateInput(end)
   const firstSunday = new Date(`${to}T12:00:00`)
-  firstSunday.setDate(firstSunday.getDate() - firstSunday.getDay() - 51 * 7)
+  const weekCount = months === 3 ? 13 : months === 6 ? 26 : 52
+  firstSunday.setDate(firstSunday.getDate() - firstSunday.getDay() - (weekCount - 1) * 7)
   return { from: dateInput(firstSunday), to }
 }
 
@@ -116,7 +117,8 @@ function contributionLevel(row?: ActivityBucket) {
 }
 
 export function LearningActivityHeatmap() {
-  const range = heatmapRange()
+  const [months, setMonths] = useState<3 | 6 | 12>(12)
+  const range = heatmapRange(months)
   const path = `/learning/analytics/?from=${range.from}&to=${range.to}&interval=day`
   const analytics = useRefreshingAnalytics(path)
   const data = analytics.data
@@ -124,7 +126,7 @@ export function LearningActivityHeatmap() {
   const today = new Date(`${range.to}T12:00:00`)
   const start = new Date(`${range.from}T12:00:00`)
   const weekdayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
-  const weeks = Array.from({ length: 52 }, (_, weekIndex) => {
+  const weeks = Array.from({ length: months === 3 ? 13 : months === 6 ? 26 : 52 }, (_, weekIndex) => {
     const sunday = new Date(start)
     sunday.setDate(start.getDate() + weekIndex * 7)
     const days = Array.from({ length: 7 }, (_, dayIndex) => {
@@ -154,6 +156,7 @@ export function LearningActivityHeatmap() {
 
   return <section className="lp-card lp-learning-activity" aria-labelledby="learning-activity-title">
     <div className="lp-learning-activity-heading"><div><span className="lp-analytics-kicker"><PortalIcon name="chart" /> LEARNING ACTIVITY</span><h2 id="learning-activity-title">Your learning rhythm</h2><p>Daily activity from verified study time, completed lessons, and quiz attempts.</p></div><Link to="/lms/analytics" className="lp-analytics-report-link">Full Progress <PortalIcon name="arrow" /></Link></div>
+    <div className="lp-heatmap-period" role="group" aria-label="Heatmap date range">{([3, 6, 12] as const).map(period => <button type="button" key={period} aria-pressed={months === period} onClick={() => { setMonths(period); setSelectedDate(null) }}>{period} months</button>)}</div>
     <div className="lp-learning-activity-summary" aria-label="Learning activity summary">
       <div><strong>{data ? activeDays : '—'}</strong><span>Active days</span></div>
       <div><strong>{data ? `${(studySeconds / 3600).toFixed(studySeconds >= 36000 ? 0 : 1)} h` : '—'}</strong><span>Study hours</span></div>
@@ -179,7 +182,9 @@ export function LearningActivityHeatmap() {
   </section>
 }
 
-function ActivityChart({ rows }: { rows: ActivityBucket[] }) {
+type ChartMetric = 'study_seconds' | 'lessons_completed' | 'quiz_attempts'
+
+function ActivityChart({ rows, metricKey }: { rows: ActivityBucket[]; metricKey?: ChartMetric }) {
   const width = 840
   const height = 300
   const left = 116
@@ -192,28 +197,32 @@ function ActivityChart({ rows }: { rows: ActivityBucket[] }) {
     { key: 'lessons_completed', label: 'Lessons completed', color: '#12804A', value: (row: ActivityBucket) => row.lessons_completed },
     { key: 'quiz_attempts', label: 'Quiz attempts', color: '#C27A00', value: (row: ActivityBucket) => row.quiz_attempts },
   ] as const
+  const visibleMetrics = metricKey ? metrics.filter(metric => metric.key === metricKey) : metrics
+  const visibleHeight = metricKey ? 155 : height
+  const visibleRowHeight = metricKey ? 130 : rowHeight
   const labelStep = Math.max(1, Math.ceil(rows.length / 7))
-  return <svg className="lp-analytics-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Study time, lesson completions, and quiz attempts over the selected date range" preserveAspectRatio="none">
+  const chartLabel = metricKey ? `${visibleMetrics[0].label} over the selected date range` : 'Study time, lesson completions, and quiz attempts over the selected date range'
+  return <svg className="lp-analytics-chart" viewBox={`0 0 ${width} ${visibleHeight}`} role="img" aria-label={chartLabel} preserveAspectRatio="none">
     <title>Learning activity</title>
-    <desc>Three separate trend lines show verified video study minutes, completed lessons, and quiz attempts.</desc>
-    {metrics.map((metric, metricIndex) => {
+    <desc>{metricKey ? `Trend line for ${visibleMetrics[0].label.toLowerCase()}.` : 'Three separate trend lines show verified video study time, completed lessons, and quiz attempts.'}</desc>
+    {visibleMetrics.map((metric, metricIndex) => {
       const values = rows.map(metric.value)
       const max = Math.max(...values, 1)
       const points = values.map((value, index) => {
         const x = left + (rows.length <= 1 ? plotWidth / 2 : index * plotWidth / (rows.length - 1))
-        const y = top + metricIndex * rowHeight + rowHeight - 20 - (value / max) * (rowHeight - 35)
+        const y = top + metricIndex * visibleRowHeight + visibleRowHeight - 20 - (value / max) * (visibleRowHeight - 35)
         return { x, y, value, row: rows[index] }
       })
       return <g key={metric.key}>
-        <text x="4" y={top + metricIndex * rowHeight + 20} className="lp-chart-label">{metric.label}</text>
-        <line x1={left} y1={top + metricIndex * rowHeight + rowHeight - 18} x2={width - right} y2={top + metricIndex * rowHeight + rowHeight - 18} className="lp-chart-grid" />
+        <text x="4" y={top + metricIndex * visibleRowHeight + 20} className="lp-chart-label">{metric.label}</text>
+        <line x1={left} y1={top + metricIndex * visibleRowHeight + visibleRowHeight - 18} x2={width - right} y2={top + metricIndex * visibleRowHeight + visibleRowHeight - 18} className="lp-chart-grid" />
         <polyline points={points.map(point => `${point.x},${point.y}`).join(' ')} fill="none" stroke={metric.color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
         {points.map(point => <circle key={point.row.start} cx={point.x} cy={point.y} r="3.5" fill={metric.color}>
           <title>{point.row.label}: {point.value} {metric.key === 'study_seconds' ? 'hours' : metric.key === 'quiz_attempts' ? 'attempts' : 'lessons'}</title>
         </circle>)}
       </g>
     })}
-    {rows.map((row, index) => index % labelStep === 0 || index === rows.length - 1 ? <text key={row.start} x={left + (rows.length <= 1 ? plotWidth / 2 : index * plotWidth / (rows.length - 1))} y={height - 5} textAnchor="middle" className="lp-chart-date">{row.label}</text> : null)}
+    {rows.map((row, index) => index % labelStep === 0 || index === rows.length - 1 ? <text key={row.start} x={left + (rows.length <= 1 ? plotWidth / 2 : index * plotWidth / (rows.length - 1))} y={visibleHeight - 5} textAnchor="middle" className="lp-chart-date">{row.label}</text> : null)}
   </svg>
 }
 
@@ -315,6 +324,7 @@ export function StudentAnalyticsPage() {
   const [draft, setDraft] = useState(initial)
   const [interval, setInterval] = useState<'day' | 'week' | 'month'>('day')
   const [downloadError, setDownloadError] = useState('')
+  const [chartMetric, setChartMetric] = useState<ChartMetric>('study_seconds')
   const earliestAllowed = new Date(`${draft.to}T12:00:00`)
   earliestAllowed.setDate(earliestAllowed.getDate() - 365)
   const latestAllowed = dateInput(new Date())
@@ -346,7 +356,7 @@ export function StudentAnalyticsPage() {
         <article><span>Lessons completed</span><strong>{data.overview.range_lessons_completed ?? 0}</strong><small>{data.overview.overall_progress}% overall course progress</small></article>
         <article><span>Quiz average</span><strong>{data.overview.quiz_average === null ? '—' : `${data.overview.quiz_average}%`}</strong><small>{data.overview.quiz_attempts} attempts in range</small></article>
       </div>
-      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Study time, lesson completions and quiz attempts · {data.overview.active_days} active days</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <><ActivityChart rows={data.activity} />{interval === 'day' && <div className="lp-analytics-daily-breakdown"><h3>Daily activity</h3><div className="lp-analytics-daily-table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Lessons</th><th scope="col">Quizzes</th></tr></thead><tbody>{data.activity.map(row => <tr key={row.start}><th scope="row">{row.label}</th><td>{duration(row.study_seconds)}</td><td>{row.lessons_completed}</td><td>{row.quiz_attempts}</td></tr>)}</tbody></table></div></div>}</> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
+      <section className="lp-card lp-analytics-detail-card lp-analytics-main-chart"><div className="lp-card-head"><div><h2>Learning activity</h2><p className="lp-muted">Study time, lesson completions and quiz attempts · {data.overview.active_days} active days</p></div><span>{data.range?.from} – {data.range?.to}</span></div>{data.activity.length ? <><div className="lp-chart-metric-switch" role="group" aria-label="Chart metric">{([{key:'study_seconds',label:'Study time'},{key:'lessons_completed',label:'Lessons'},{key:'quiz_attempts',label:'Quizzes'}] as const).map(metric=><button key={metric.key} type="button" aria-pressed={chartMetric===metric.key} onClick={()=>setChartMetric(metric.key)}>{metric.label}</button>)}</div><ActivityChart rows={data.activity} metricKey={chartMetric} />{interval === 'day' && <div className="lp-analytics-daily-breakdown"><h3>Daily activity</h3><div className="lp-analytics-daily-table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Study time</th><th scope="col">Lessons</th><th scope="col">Quizzes</th></tr></thead><tbody>{data.activity.map(row => <tr key={row.start}><th scope="row">{row.label}</th><td>{duration(row.study_seconds)}</td><td>{row.lessons_completed}</td><td>{row.quiz_attempts}</td></tr>)}</tbody></table></div></div>}</> : <p className="lp-empty-line">No activity in this date range.</p>}</section>
       <div className="lp-analytics-page-columns">
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Course progress</h2><p className="lp-muted">Progress in courses you can currently access</p></div><Link className="lp-text-button" to="/lms/my-learning">My Learning <PortalIcon name="arrow" /></Link></div>{data.courses.length ? <ul className="lp-analytics-detail-courses">{data.courses.map(course => <li key={course.slug ?? course.title}><div><strong>{course.title}</strong><span>{course.progress_percent}%</span></div><progress value={course.progress_percent} max="100" aria-label={`${course.title}: ${course.progress_percent}% complete`} /><small>{course.completed_lessons} of {course.total_lessons} lessons · {dateLabel(course.last_activity)}</small></li>)}</ul> : <p className="lp-empty-line">No course progress recorded yet.</p>}</section>
         <section className="lp-card lp-analytics-detail-card"><div className="lp-card-head"><div><h2>Quiz performance</h2><p className="lp-muted">Recent assessment attempts in this range</p></div></div>{data.assessment_history?.length ? <ul className="lp-analytics-assessment-list">{data.assessment_history.slice(0, 10).map(attempt => <li key={attempt.id}><span className={`lp-analytics-score${attempt.score >= 80 ? ' is-pass' : ''}`}>{attempt.score}%</span><div><strong>{attempt.lesson_title}</strong><small>{attempt.course_title} · {attempt.correct_count}/{attempt.question_count} correct</small></div><time>{dateLabel(attempt.created_at)}</time></li>)}</ul> : <p className="lp-empty-line">No quiz attempts in this date range.</p>}</section>

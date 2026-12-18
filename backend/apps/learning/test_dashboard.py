@@ -59,6 +59,16 @@ class DashboardTests(TestCase):
     def test_requires_sign_in(self):
         self.assertEqual(APIClient().get(URL).status_code, 401)
 
+    def test_today_stats_are_zero_until_real_learning_activity_exists(self):
+        data = self.api.get(URL).json()
+        self.assertEqual(data['today_activity'], {
+            'study_seconds': 0, 'lessons_completed': 0, 'quiz_attempts': 0, 'actions': 0,
+        })
+        self.api.post('/api/learning/concepts/functions/quiz/', {'version': 1, 'answers': [1]}, format='json')
+        data = self.api.get(URL).json()
+        self.assertEqual(data['today_activity']['quiz_attempts'], 1)
+        self.assertEqual(data['today_activity']['actions'], 1)
+
     def test_learning_actions_build_the_streak_and_weekly_goal(self):
         today = timezone.localdate()
         LearningDay.objects.create(user=self.student, day=today - timedelta(days=1), actions=2)
