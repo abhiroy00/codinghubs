@@ -89,6 +89,52 @@ class DiscussionsAnnouncementsTests(TestCase):
         self.assertEqual(self.api.get(f'/api/learning/doubts/{doubt_id}/').json()['status'], 'solved')
         self.assertTrue(LearningNotification.objects.filter(recipient=self.other, message_id=message_id, kind='accepted_answer').exists())
 
+    def test_question_author_can_remove_own_question_but_not_another_users(self):
+        self.login(self.student)
+        created = self.api.post('/api/learning/discussions/', {
+            'request_key':str(uuid.uuid4()), 'title':'Question to remove',
+            'question':'I want to remove this question from the community.', 'kind':'community', 'category':'general',
+        }, format='json')
+        self.assertEqual(created.status_code, 201)
+        doubt_id = created.json()['id']
+        self.assertTrue(self.api.get(f'/api/learning/doubts/{doubt_id}/').json()['can_delete'])
+
+        self.login(self.other)
+        self.assertFalse(self.api.get(f'/api/learning/doubts/{doubt_id}/').json()['can_delete'])
+        self.assertEqual(self.api.delete(f'/api/learning/doubts/{doubt_id}/').status_code, 404)
+
+        self.login(self.student)
+        self.assertEqual(self.api.delete(f'/api/learning/doubts/{doubt_id}/').status_code, 204)
+        doubt = LessonDoubt.objects.get(pk=doubt_id)
+        self.assertIsNotNone(doubt.deleted_at)
+        self.assertEqual(doubt.deleted_by_id, self.student.pk)
+        self.assertEqual(self.api.get('/api/learning/discussions/').json()['count'], 0)
+        self.assertEqual(self.api.get(f'/api/learning/doubts/{doubt_id}/').status_code, 404)
+
+    def test_staff_and_assigned_educator_can_remove_questions_with_scope(self):
+        self.login(self.student)
+        private = self.api.post('/api/learning/discussions/', {
+            'request_key':str(uuid.uuid4()), 'title':'Private course question',
+            'question':'I need help with this enrolled course question.', 'kind':'course_doubt',
+            'course_slug':self.course.slug, 'category':'python',
+        }, format='json')
+        self.assertEqual(private.status_code, 201)
+        doubt_id = private.json()['id']
+
+        self.login(self.other)
+        self.assertEqual(self.api.delete(f'/api/learning/doubts/{doubt_id}/').status_code, 404)
+        self.login(self.teacher)
+        self.assertTrue(self.api.get(f'/api/learning/doubts/{doubt_id}/').json()['can_delete'])
+        self.assertEqual(self.api.delete(f'/api/learning/doubts/{doubt_id}/').status_code, 204)
+
+        public = self.api.post('/api/learning/discussions/', {
+            'request_key':str(uuid.uuid4()), 'title':'Public question for staff moderation',
+            'question':'Staff should be able to moderate public questions.', 'kind':'community', 'category':'general',
+        }, format='json')
+        self.assertEqual(public.status_code, 201)
+        self.login(self.admin)
+        self.assertEqual(self.api.delete(f"/api/learning/doubts/{public.json()['id']}/").status_code, 204)
+
     def test_scoped_announcements_and_read_notifications(self):
         self.login(self.student)
         denied = self.api.post('/api/learning/announcements/', {

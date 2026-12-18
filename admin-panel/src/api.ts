@@ -101,6 +101,7 @@ export const learningApi = {
   get: <T>(url: string, params?: Record<string, string | number>) => adminApi.get<T>(url, { baseURL: BASE, params }),
   post: <T>(url: string, data: unknown) => adminApi.post<T>(url, data, { baseURL: BASE }),
   patch: <T>(url: string, data: unknown) => adminApi.patch<T>(url, data, { baseURL: BASE }),
+  delete: <T = void>(url: string) => adminApi.delete<T>(url, { baseURL: BASE }),
 }
 
 export interface Paged<T> {

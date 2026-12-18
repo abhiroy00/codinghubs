@@ -11,6 +11,7 @@ type Doubt = {
   is_following: boolean; is_bookmarked: boolean; is_resolved: boolean; is_pinned: boolean; accepted_message_id?: number | null
   is_notebook_saved?:boolean
   can_manage_status?:boolean
+  can_delete?:boolean
   course?: { slug: string; title: string } | null; can_reply?: boolean
   module?: {slug:string;title:string}|null
   video?: {id:number;title:string}|null
@@ -224,6 +225,18 @@ function DoubtWorkspace() {
     catch (cause) { setError(readError(cause)) }
   }
   async function toggleClosed(){if(!selected)return;try{await api.patch(`/learning/doubts/${selected.id}/`,{is_closed:selected.status!=='closed'});await loadRows()}catch(cause){setError(readError(cause))}}
+  async function deleteQuestion(){
+    if(!selected||!selected.can_delete)return
+    if(!window.confirm(`Delete “${selected.question_title || selected.title}”? It will be removed from the discussion feed.`))return
+    setBusy(true);setError('')
+    try{
+      const id=selected.id
+      await api.delete(`/learning/doubts/${id}/`)
+      setRows(current=>current.filter(row=>row.id!==id));setSelected(null);setMessages([])
+      const next=new URLSearchParams(params);next.delete('doubt');next.delete('announcement');setParams(next)
+      void loadActivity()
+    }catch(cause){setError(readError(cause))}finally{setBusy(false)}
+  }
   async function vote(message: Message) {
     try { const result = message.helpful_by_me ? await api.delete<Message>(`/learning/doubt-messages/${message.id}/vote/`) : await api.post<Message>(`/learning/doubt-messages/${message.id}/vote/`); setMessages(rows => rows.map(row => row.id === message.id ? result.data : row)) }
     catch (cause) { setError(readError(cause)) }
@@ -284,7 +297,7 @@ function DoubtWorkspace() {
         <div className="lp-rich-content lp-community-post-body" dangerouslySetInnerHTML={{ __html: selected.question }} />
         {selected.attachments?.map(file=><a key={file.id} href={file.url}>{file.name}</a>)}
         {!messages.some(message=>message.author_role==='educator'&&!message.is_deleted)&&selected.answer&&<div className="lp-community-revision"><span>Educator response · {selected.answered_by || 'Educator'}</span><div className="lp-rich-content" dangerouslySetInnerHTML={{ __html: selected.answer }} /></div>}
-        <div className="lp-community-detail-actions"><span>{selected.reply_count} replies</span><span>{selected.helpful_count} helpful</span><button onClick={() => void action(`/learning/discussions/${selected.id}/follow/`, selected.is_following ? 'delete' : 'post')}>{selected.is_following ? 'Following' : 'Follow'}</button><button onClick={() => void action(`/learning/discussions/${selected.id}/bookmark/`, selected.is_bookmarked ? 'delete' : 'post')}>{selected.is_bookmarked ? 'Saved' : 'Save'}</button><button type="button" disabled={busy || selected.is_notebook_saved} onClick={() => void saveToNotebook()}>{selected.is_notebook_saved ? 'Saved to My Notebook' : 'Save to My Notebook'}</button><button onClick={() => { const reason = window.prompt('Why are you reporting this discussion?'); if (reason) void action(`/learning/discussions/${selected.id}/report/`, 'post', { reason: 'other', details: reason }) }}>Report</button>{selected.can_manage_status && <button onClick={() => void toggleClosed()}>{selected.status === 'closed' ? 'Reopen' : 'Close discussion'}</button>}</div>
+        <div className="lp-community-detail-actions"><span>{selected.reply_count} replies</span><span>{selected.helpful_count} helpful</span><button onClick={() => void action(`/learning/discussions/${selected.id}/follow/`, selected.is_following ? 'delete' : 'post')}>{selected.is_following ? 'Following' : 'Follow'}</button><button onClick={() => void action(`/learning/discussions/${selected.id}/bookmark/`, selected.is_bookmarked ? 'delete' : 'post')}>{selected.is_bookmarked ? 'Saved' : 'Save'}</button><button type="button" disabled={busy || selected.is_notebook_saved} onClick={() => void saveToNotebook()}>{selected.is_notebook_saved ? 'Saved to My Notebook' : 'Save to My Notebook'}</button><button onClick={() => { const reason = window.prompt('Why are you reporting this discussion?'); if (reason) void action(`/learning/discussions/${selected.id}/report/`, 'post', { reason: 'other', details: reason }) }}>Report</button>{selected.can_manage_status && <button onClick={() => void toggleClosed()}>{selected.status === 'closed' ? 'Reopen' : 'Close discussion'}</button>}{selected.can_delete && <button className="lp-delete-discussion" type="button" disabled={busy} onClick={() => void deleteQuestion()}>{busy ? 'Deleting…' : 'Delete question'}</button>}</div>
         {messagesLoading ? <div className="lp-community-replies-skeleton" role="status" aria-label="Loading replies"><i /><i /></div> : <div className="lp-message-thread" aria-label="Replies">{messages.filter(message => !message.is_deleted && message.kind !== 'question').map(message => <article className={`lp-thread-message lp-message-${message.author_role}${message.parent_id ? ' is-nested' : ''}${message.is_pinned ? ' is-pinned' : ''}${message.is_accepted ? ' is-accepted' : ''}`} key={message.id}>
           <div className="lp-community-author"><span className="lp-community-avatar" aria-hidden="true">{authorInitials(message.author_name || 'Learner')}</span><div><strong>{message.author_name || 'Learner'}</strong><span>{message.author_role === 'educator' ? 'Educator' : 'Learner'} · {formatDate(message.created_at)}</span></div>{message.is_pinned && <span className="lp-doubt-status">Pinned answer</span>}{message.is_accepted && <span className="lp-doubt-status">Accepted answer</span>}</div>
           {editingMessage === message.id ? <div className="lp-message-edit"><RichComposer label="Edit your reply" value={editBody} onChange={setEditBody} placeholder="Update your reply…" /><div className="lp-thread-actions"><button onClick={() => void saveMessage(message)} disabled={busy}>Save edit</button><button onClick={() => setEditingMessage(null)}>Cancel</button></div></div> : <div className="lp-rich-content" dangerouslySetInnerHTML={{ __html: message.body }} />}

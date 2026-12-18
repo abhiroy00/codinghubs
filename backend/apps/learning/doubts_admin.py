@@ -45,6 +45,9 @@ class LessonDoubtAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(deleted_at__isnull=True)
+
     def has_delete_permission(self, request, obj=None):
         return False
 

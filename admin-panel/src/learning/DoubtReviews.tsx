@@ -7,6 +7,7 @@ type Doubt = {
   id: string; concept: string; title: string; question_title: string; question: string
   visibility: 'private' | 'public'; status: string; created_at: string
   reply_version: number; course?: { slug: string; title: string } | null; learner: string
+  can_delete?: boolean
   replies?: { version: number; answer: string; reviewer: string | null; created_at: string }[]
 }
 type Message = {
@@ -109,6 +110,17 @@ export function DoubtReviewQueue() {
     catch(cause){setError(errorText(cause))}
   }
   async function toggleClosed(){if(!selected)return;try{await learningApi.patch(`/learning/doubts/${selected.id}/`,{is_closed:selected.status!=='closed'});await loadQueue()}catch(cause){setError(errorText(cause))}}
+  async function deleteQuestion(){
+    if(!selected||!selected.can_delete)return
+    if(!window.confirm(`Remove “${selected.question_title || selected.title}” from the discussion feed?`))return
+    setBusy(true);setError('')
+    try{
+      await learningApi.delete(`/learning/doubts/${selected.id}/`)
+      setSelected(null);setMessages([])
+      const next=new URLSearchParams(params);next.delete('doubt');setParams(next,{replace:true})
+      await loadQueue()
+    }catch(cause){setError(errorText(cause))}finally{setBusy(false)}
+  }
 
   return <div className="la-workspace la-doubt-admin">
     <h1>Doubt discussions</h1>
@@ -132,7 +144,7 @@ export function DoubtReviewQueue() {
         <nav className="la-actions" aria-label="Doubt queue pages"><button type="button" className="ad-btn" disabled={page <= 1 || loading} onClick={() => setPage(value => value - 1)}>Previous</button><span>Page {page}</span><button type="button" className="ad-btn" disabled={rows.length < 25 || loading} onClick={() => setPage(value => value + 1)}>Next</button></nav>
       </section>
       <section className="la-doubt-thread" aria-label="Selected discussion">
-        {selected ? <><p className="ad-hint">{selected.learner} · {selected.course?.title || selected.concept} / {selected.title}</p><h2>{selected.question_title || selected.title}</h2><p className="la-doubt-question">{selected.question}</p><button type="button" className="ad-btn" onClick={()=>void toggleClosed()}>{selected.status==='closed'?'Reopen discussion':'Close discussion'}</button>
+        {selected ? <><p className="ad-hint">{selected.learner} · {selected.course?.title || selected.concept} / {selected.title}</p><h2>{selected.question_title || selected.title}</h2><p className="la-doubt-question">{selected.question}</p><button type="button" className="ad-btn" onClick={()=>void toggleClosed()}>{selected.status==='closed'?'Reopen discussion':'Close discussion'}</button>{selected.can_delete&&<button type="button" className="ad-btn ad-btn-danger" disabled={busy} onClick={()=>void deleteQuestion()}>{busy?'Deleting…':'Delete question'}</button>}
           <div className="la-doubt-messages">{messages.map(message => <article className={message.author_role === 'educator' ? 'is-educator' : ''} key={message.id}>
             <header><strong>{message.author_name || (message.author_role === 'educator' ? 'Educator' : 'Learner')}</strong><time>{new Date(message.created_at).toLocaleString()}</time>{message.is_pinned && <em>Pinned answer</em>}</header>
             {editingMessage === message.id ? <div className="la-doubt-edit"><label>Edit educator answer<textarea className="ad-input" rows={4} minLength={10} maxLength={4000} value={editBody} onChange={event => setEditBody(event.target.value)} /></label><button type="button" className="ad-btn ad-btn-primary" disabled={busy} onClick={() => void saveEdit(message)}>Save revision</button><button type="button" className="ad-btn" onClick={() => setEditingMessage(null)}>Cancel</button></div> : <p>{message.body}</p>}

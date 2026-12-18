@@ -89,7 +89,7 @@ def staff_can_review(user, *, write=False):
 
 def reviewable_doubts(user, *, write=False):
     if staff_can_review(user, write=write):
-        return LessonDoubt.objects.all()
+        return LessonDoubt.objects.filter(deleted_at__isnull=True)
     if not is_educator(user):
         return LessonDoubt.objects.none()
     # These expressions are evaluated inside the BatchMembership subquery, so
@@ -106,7 +106,7 @@ def reviewable_doubts(user, *, write=False):
         enrollment__user_id=OuterRef('user_id'),
         enrollment__course_id=course_id,
     )
-    return LessonDoubt.objects.annotate(_assigned_to_educator=Exists(memberships)).filter(
+    return LessonDoubt.objects.filter(deleted_at__isnull=True).annotate(_assigned_to_educator=Exists(memberships)).filter(
         Q(_assigned_to_educator=True) | Q(course__isnull=True, concept__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),
     )
 
@@ -150,6 +150,9 @@ def doubt_payload(doubt, *, history=False, viewer=None):
         'reply_count': max(0, message_count - 1), 'helpful_count': helpful_count, 'last_activity': last_activity,
         'can_reply': bool(viewer and (doubt.user_id == viewer.pk or doubt.visibility == LessonDoubt.Visibility.PUBLIC)),
         'can_manage_status': bool(history and viewer and (
+            doubt.user_id == viewer.pk or reviewable_doubts(viewer, write=True).filter(pk=doubt.pk).exists()
+        )),
+        'can_delete': bool(history and viewer and (
             doubt.user_id == viewer.pk or reviewable_doubts(viewer, write=True).filter(pk=doubt.pk).exists()
         )),
         'is_following': bool(viewer and getattr(doubt, 'followed_by_me', False)),
@@ -298,7 +301,7 @@ def save_attachments(files, *, message=None, announcement=None, uploader):
 
 
 def visible_doubt(user, pk):
-    own = LessonDoubt.objects.filter(user=user, pk=pk).select_related('course', 'module', 'video', 'concept__chapter__module__course', 'answered_by', 'user').first()
+    own = LessonDoubt.objects.filter(user=user, pk=pk, deleted_at__isnull=True).select_related('course', 'module', 'video', 'concept__chapter__module__course', 'answered_by', 'user').first()
     if own:
         if own.concept_id:
             published_lesson(user, own.concept.slug)
@@ -308,7 +311,7 @@ def visible_doubt(user, pk):
     ).first()
     if staff_or_educator:
         return staff_or_educator
-    public = LessonDoubt.objects.filter(pk=pk, visibility=LessonDoubt.Visibility.PUBLIC).select_related(
+    public = LessonDoubt.objects.filter(pk=pk, deleted_at__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC).select_related(
         'course', 'concept__chapter__module__course', 'answered_by', 'user',
     ).first()
     if public:
@@ -417,7 +420,7 @@ class LessonDoubtsView(PrivateLearningView):
 
     def get(self, request, slug):
         concept = published_lesson(request.user, slug)
-        rows = LessonDoubt.objects.filter(user=request.user, concept=concept).select_related('concept', 'answered_by')
+        rows = LessonDoubt.objects.filter(user=request.user, concept=concept, deleted_at__isnull=True).select_related('concept', 'answered_by')
         page = PageNumberPagination()
         page.page_size = 10
         return page.get_paginated_response([doubt_payload(row) for row in page.paginate_queryset(rows, request)])
@@ -467,7 +470,7 @@ class DiscussionsView(PrivateLearningView):
         concepts = Concept.objects.filter(accessible_concepts(request.user), version__gt=0)
         enrolled_course_ids = eligible_enrollments().filter(user=request.user).values('course_id')
         courses = LearningCourse.objects.filter(commerce_course_id__in=enrolled_course_ids, is_archived=False)
-        rows = LessonDoubt.objects.filter(
+        rows = LessonDoubt.objects.filter(deleted_at__isnull=True).filter(
             Q(concept__in=concepts) & Q(user=request.user) |
             Q(concept__in=concepts, visibility=LessonDoubt.Visibility.PUBLIC) |
             Q(course__in=courses, user=request.user) |
@@ -819,6 +822,19 @@ class DoubtDetailView(PrivateLearningView):
         doubt.save(update_fields=['is_closed', 'closed_at', 'accepted_message'])
         return Response(doubt_payload(doubt, history=True, viewer=request.user))
 
+    @transaction.atomic
+    def delete(self, request, pk):
+        doubt = visible_doubt(request.user, pk)
+        can_delete = doubt.user_id == request.user.pk or reviewable_doubts(
+            request.user, write=True,
+        ).filter(pk=doubt.pk).exists()
+        if not can_delete:
+            raise Http404
+        doubt.deleted_at = timezone.now()
+        doubt.deleted_by = request.user
+        doubt.save(update_fields=['deleted_at', 'deleted_by'])
+        return Response(status=204)
+
 
 class DoubtThreadMessagesView(PrivateLearningView):
     permission_classes = [AuthenticatedLearner]
@@ -974,7 +990,7 @@ class DoubtNotificationListView(PrivateLearningView):
             discussions = reviewable_doubts(user)
             announcements = manager_scope(user)
         else:
-            discussions = LessonDoubt.objects.filter(user=user).filter(
+            discussions = LessonDoubt.objects.filter(user=user, deleted_at__isnull=True).filter(
                 Q(concept__in=Concept.objects.filter(accessible_concepts(user), version__gt=0)) |
                 accessible_courses(user, 'course__') |
                 Q(concept__isnull=True, course__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),

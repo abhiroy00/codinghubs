@@ -68,4 +68,16 @@ describe('LMS doubt discussions', () => {
     expect(await screen.findByRole('heading', { name: 'Target question' })).toBeTruthy()
     expect(vi.mocked(api.get).mock.calls.some(([url])=>url==='/learning/doubts/target-question/')).toBe(true)
   })
+
+  it('lets a question author remove their discussion from the feed', async () => {
+    const detail={id:'removable-question',kind:'community',category:'general',title:'Removable question',question_title:'Removable question',question:'I want to remove this community question.',visibility:'public',status:'open',created_at:new Date().toISOString(),last_activity:new Date().toISOString(),author_name:'Learner',reply_count:0,helpful_count:0,is_following:false,is_bookmarked:false,is_resolved:false,is_pinned:false,answer:'',reply_version:0,can_reply:true,can_delete:true}
+    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? [] : url.includes('/messages/') ? {count:0,results:[],next:null,previous:null} : url.includes('/doubts/removable-question/') ? detail : {count:0,results:[],next:null,previous:null} } as never))
+    vi.mocked(api.delete).mockResolvedValue({data:undefined} as never)
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    render(<MemoryRouter initialEntries={['/lms/discussions?doubt=removable-question']}><StudentDiscussions /></MemoryRouter>)
+    expect(await screen.findByRole('heading', {name:'Removable question'})).toBeTruthy()
+    fireEvent.click(await screen.findByRole('button', {name:'Delete question'}))
+    await waitFor(()=>expect(api.delete).toHaveBeenCalledWith('/learning/doubts/removable-question/'))
+    expect(screen.queryByRole('heading', {name:'Removable question'})).toBeNull()
+  })
 })

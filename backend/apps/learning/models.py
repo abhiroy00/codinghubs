@@ -545,6 +545,9 @@ class LessonDoubt(models.Model):
     accepted_message = models.ForeignKey('DoubtMessage', on_delete=models.SET_NULL, null=True, blank=True, related_name='accepted_for')
     is_closed = models.BooleanField(default=False)
     closed_at = models.DateTimeField(null=True, blank=True)
+    deleted_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    deleted_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                   related_name='deleted_learning_doubts')
 
     class Meta:
         ordering = ['-created_at', '-pk']
