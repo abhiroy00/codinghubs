@@ -1,5 +1,5 @@
-import { lazy, useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../../frontend/src/lib/api'
 import { useAuth } from '../../frontend/src/lib/auth-context'
 import type { User } from '../../frontend/src/lib/types'
@@ -25,8 +25,7 @@ import './portal.css'
 import './dashboard-home.css'
 import './portal-pages.css'
 import './analytics.css'
-
-const InstituteCertificates = lazy(() => import('../../frontend/src/pages/Certificates').then(m => ({ default: m.Certificates })))
+import './certificates.css'
 
 export interface Enrollment {
   enrollment_id: number
@@ -77,8 +76,8 @@ interface Certificate {
 }
 
 interface InstituteRecords {
-  applications: { id: number; course_name: string; status: string; staff_note: string }[]
-  certificates: { code: string; course_name: string; issued_on: string; status: 'valid' | 'revoked' }[]
+  applications: { id: number; full_name: string; course_name: string; batch: string; completed_on: string; status: 'pending' | 'approved' | 'rejected'; staff_note: string; created_at: string }[]
+  certificates: { code: string; recipient_name: string; course_name: string; completed_on: string; issued_on: string; status: 'valid' | 'revoked' | 'replaced' }[]
 }
 
 type CourseStatus = 'not-started' | 'in-progress' | 'completed' | 'unavailable'
@@ -233,63 +232,216 @@ function CourseCatalog() {
   </div>
 }
 
-function Certificates() {
+type CertificateTab = 'earned' | 'apply' | 'applications' | 'verify'
+type VerifyResult = { status: 'valid' | 'revoked' | 'replaced' | 'not_found'; certificate?: { code: string; initials: string; course_name: string; completed_on: string; issued_on: string } }
+const certificateTabs: { id: CertificateTab; label: string }[] = [
+  { id: 'earned', label: 'My Certificates' }, { id: 'apply', label: 'Apply' },
+  { id: 'applications', label: 'Applications' }, { id: 'verify', label: 'Verify' },
+]
+const applicationStatusLabel = { pending: 'Pending review', approved: 'Approved', rejected: 'Rejected' } as const
+const certificateDate = (value: string) => new Date(`${value.slice(0, 10)}T00:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium' })
+const dateInputValue = (date: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
+
+function CertificateTabRedirect({ tab }: { tab: 'apply' | 'verify' }) {
+  const location = useLocation()
+  const params = new URLSearchParams(location.search)
+  params.set('tab', tab)
+  return <Navigate to={`/lms/certificates?${params.toString()}`} replace />
+}
+
+export function Certificates() {
   const issued = usePortalData<Certificate[]>('/courses/certificates/')
   const institute = usePortalData<InstituteRecords>('/certificates/mine/')
+  const [searchParams] = useSearchParams()
+  const requestedTab = searchParams.get('tab')
+  const [tab, setTab] = useState<CertificateTab>(() => certificateTabs.some(item => item.id === requestedTab) ? requestedTab as CertificateTab : 'earned')
   const [downloading, setDownloading] = useState('')
-  const [error, setError] = useState('')
+  const [downloadError, setDownloadError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [applicationError, setApplicationError] = useState('')
+  const [applicationSuccess, setApplicationSuccess] = useState('')
+  const [verifyId, setVerifyId] = useState(() => searchParams.get('id') ?? '')
+  const [verifyBusy, setVerifyBusy] = useState(false)
+  const [verifyError, setVerifyError] = useState('')
+  const [verifyResult, setVerifyResult] = useState<VerifyResult | null>(null)
+  const [application, setApplication] = useState({ full_name: '', course_name: '', completed_on: '', batch: '', phone: '', note: '' })
+  const today = dateInputValue(new Date())
+  const oldestDate = new Date(`${today}T12:00:00`)
+  oldestDate.setFullYear(oldestDate.getFullYear() - 15)
 
   async function download(code: string) {
     setDownloading(code)
-    setError('')
+    setDownloadError('')
     try {
       const { data } = await api.post<{ url: string }>(`/certificates/${encodeURIComponent(code)}/link/`)
       window.location.assign(data.url)
     } catch {
-      setError('The certificate could not be downloaded. Refresh your records and try again.')
+      setDownloadError('The certificate could not be downloaded. Refresh your records and try again.')
     } finally {
       setDownloading('')
     }
   }
 
-  return <div className="lp-page">
-    <h1>Certificates</h1>
-    <div className="lp-actions">
-      <Link to="/lms/certificates/apply#apply">Apply for a certificate</Link>
-      <Link to="/lms/certificates/verify/">Verify a certificate</Link>
+  async function submitApplication(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setApplicationError('')
+    setApplicationSuccess('')
+    const phoneDigits = application.phone.replace(/\D/g, '')
+    if (application.phone && (phoneDigits.length < 10 || phoneDigits.length > 13)) {
+      setApplicationError('Enter a valid phone number with 10 to 13 digits, or leave it blank.')
+      return
+    }
+    setSubmitting(true)
+    try {
+      await api.post('/certificates/applications/', {
+        ...application,
+        full_name: application.full_name.trim(),
+        course_name: application.course_name.trim(),
+        batch: application.batch.trim(),
+        phone: application.phone.trim(),
+        note: application.note.trim(),
+      })
+      setApplication({ full_name: '', course_name: '', completed_on: '', batch: '', phone: '', note: '' })
+      setApplicationSuccess('Your application was sent to the academic team. You can follow its status here.')
+      setTab('applications')
+      institute.retry()
+    } catch (error) {
+      const response = (error as { response?: { data?: Record<string, unknown> } }).response?.data
+      const message = response ? Object.entries(response).map(([key, value]) => `${key === 'detail' ? '' : `${key.replace(/_/g, ' ')}: `}${Array.isArray(value) ? value.join(' ') : String(value)}`).join(' · ') : ''
+      setApplicationError(message || 'Your application could not be sent. Check your connection and try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  async function verifyCertificate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setVerifyBusy(true)
+    setVerifyError('')
+    setVerifyResult(null)
+    try {
+      const { data } = await api.get<VerifyResult>('/certificates/verify/', { params: { id: verifyId.trim() } })
+      setVerifyResult(data)
+    } catch (error) {
+      const status = (error as { response?: { status?: number } }).response?.status
+      if (status === 404) setVerifyResult({ status: 'not_found' })
+      else setVerifyError(status === 429 ? 'Too many checks. Wait a minute and try again.' : 'Certificate verification is unavailable right now. Please try again.')
+    } finally {
+      setVerifyBusy(false)
+    }
+  }
+
+  function chooseTab(next: CertificateTab) {
+    setTab(next)
+    if (next !== 'applications') setApplicationSuccess('')
+  }
+
+  const applications = institute.data?.applications ?? []
+  const certificates = institute.data?.certificates ?? []
+  const roadmapCertificates = issued.data ?? []
+
+  return <main className="lp-page lp-certificates-page">
+    <header className="lp-certificates-heading">
+      <div><h1>Certificates</h1><p>Track, download and verify your achievements.</p></div>
+      <button type="button" className="lp-button" onClick={() => chooseTab('apply')}><PortalIcon name="award" /> Apply for certificate</button>
+    </header>
+
+    <dl className="lp-certificates-stats" aria-label="Certificate summary">
+      <div><span className="lp-certificate-stat-icon"><PortalIcon name="award" /></span><dd>{institute.loading ? '—' : certificates.length}</dd><dt>Institute certificates</dt></div>
+      <div><span className="lp-certificate-stat-icon is-amber"><PortalIcon name="clock" /></span><dd>{institute.loading ? '—' : applications.length}</dd><dt>Applications</dt></div>
+      <div><span className="lp-certificate-stat-icon"><PortalIcon name="book" /></span><dd>{issued.loading ? '—' : roadmapCertificates.length}</dd><dt>Roadmap certificates</dt></div>
+    </dl>
+
+    <section className="lp-certificates-shell" aria-label="Certificate services">
+      <div className="lp-certificates-tabs" role="tablist" aria-label="Certificate services">
+        {certificateTabs.map(item => <button key={item.id} type="button" role="tab" id={`certificate-tab-${item.id}`} aria-controls="certificate-panel" aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => chooseTab(item.id)} onKeyDown={event => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          const current = certificateTabs.findIndex(entry => entry.id === tab)
+          const next = certificateTabs[(current + (event.key === 'ArrowRight' ? 1 : -1) + certificateTabs.length) % certificateTabs.length]
+          chooseTab(next.id)
+          document.getElementById(`certificate-tab-${next.id}`)?.focus()
+        }}>{item.label}</button>)}
+      </div>
+
+      <div className="lp-certificates-panel" id="certificate-panel" role="tabpanel" aria-labelledby={`certificate-tab-${tab}`}>
+        {tab === 'earned' && <>
+          <div className="lp-certificate-panel-heading"><h2>Institute certificates</h2><a className="lp-button lp-secondary" href="/api/certificates/sample.pdf" target="_blank" rel="noreferrer">View sample</a></div>
+          <RequestStatus {...institute} />
+          {downloadError && <p className="lp-certificate-alert is-error" role="alert">{downloadError}</p>}
+          {!institute.loading && !institute.error && certificates.length === 0 && <div className="lp-certificate-empty">
+            <span className="lp-certificate-empty-icon"><PortalIcon name="award" /></span>
+            <div><h3>No certificates issued yet</h3><p>Completed a classroom or live online course? Apply to receive your certificate.</p></div>
+            <button type="button" className="lp-button" onClick={() => chooseTab('apply')}>Apply now</button>
+          </div>}
+          {certificates.length > 0 && <div className="lp-certificate-list">{certificates.map(record => <article className="lp-certificate-record" key={record.code}>
+            <span className="lp-certificate-record-icon"><PortalIcon name="award" /></span><div className="lp-certificate-record-copy"><h3>{record.course_name}</h3><p>{record.recipient_name} · Completed {certificateDate(record.completed_on)} · Issued {certificateDate(record.issued_on)}</p><code>{record.code}</code></div>
+            <span className={`lp-badge ${record.status === 'valid' ? 'lp-badge-success' : 'lp-badge-danger'}`}>{record.status === 'valid' ? 'Valid' : record.status === 'replaced' ? 'Replaced' : 'Revoked'}</span>
+            {record.status === 'valid' ? <button type="button" className="lp-button lp-secondary" disabled={!!downloading} onClick={() => void download(record.code)}>{downloading === record.code ? 'Preparing…' : 'Download PDF'}</button> : <span className="lp-certificate-status-note">This certificate cannot be downloaded.</span>}
+            <Link to={`/lms/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Verify</Link>
+          </article>)}</div>}
+
+          <div className="lp-certificate-subsection-heading"><h2>Online roadmap certificates</h2></div>
+          <RequestStatus {...issued} />
+          {!issued.loading && !issued.error && roadmapCertificates.length === 0 && <div className="lp-certificate-empty is-roadmap">
+            <span className="lp-certificate-empty-icon"><PortalIcon name="book" /></span><div><h3>No roadmap certificates yet</h3><p>Complete all 30 saved roadmap days to unlock your free certificate.</p></div>
+          </div>}
+          {roadmapCertificates.length > 0 && <div className="lp-certificate-list">{roadmapCertificates.map(record => <article className="lp-certificate-record" key={record.certificate_id}>
+            <span className="lp-certificate-record-icon"><PortalIcon name="book" /></span><div className="lp-certificate-record-copy"><h3>{record.course_name}</h3><p>Completed {certificateDate(record.completed_at)} · Online roadmap</p><code>{record.certificate_id}</code></div>
+            <Link className="lp-button lp-secondary" to={`/interview/${record.course_slug}/#certificate`}>View certificate</Link>
+          </article>)}</div>}
+        </>}
+
+        {tab === 'apply' && <>
+          <div className="lp-certificate-panel-heading"><div><h2>Apply for an institute certificate</h2><p>For completed classroom or live online courses. Your records are reviewed by the academic team.</p></div><span className="lp-certificate-review-label">Academic review</span></div>
+          {applicationSuccess && <p className="lp-certificate-alert" role="status">{applicationSuccess}</p>}
+          {!institute.loading && !institute.error && applications.some(item => item.status === 'pending' && item.course_name.toLocaleLowerCase() === application.course_name.trim().toLocaleLowerCase()) && application.course_name.trim() && <p className="lp-certificate-alert is-info" role="status">You already have an application for this course under review.</p>}
+          <form className="lp-certificate-form" onSubmit={event => void submitApplication(event)}>
+            <label>Full name for certificate *<input autoComplete="name" required minLength={3} maxLength={80} value={application.full_name} onChange={event => setApplication(current => ({ ...current, full_name: event.target.value }))} placeholder="Your full name" /></label>
+            <label>Course *<input required maxLength={120} value={application.course_name} onChange={event => setApplication(current => ({ ...current, course_name: event.target.value }))} placeholder="Enter your course name" /></label>
+            <label>Course completed on *<input type="date" required min={dateInputValue(oldestDate)} max={today} value={application.completed_on} onChange={event => setApplication(current => ({ ...current, completed_on: event.target.value }))} /></label>
+            <label>Batch or trainer<input maxLength={80} value={application.batch} onChange={event => setApplication(current => ({ ...current, batch: event.target.value }))} placeholder="e.g. Weekend batch" /></label>
+            <label>Phone<input autoComplete="tel" type="tel" maxLength={20} value={application.phone} onChange={event => setApplication(current => ({ ...current, phone: event.target.value }))} placeholder="Optional" /></label>
+            <label>Notes<input maxLength={500} value={application.note} onChange={event => setApplication(current => ({ ...current, note: event.target.value }))} placeholder="Anything the academic team should know" /></label>
+            {applicationError && <p className="lp-certificate-alert is-error" role="alert">{applicationError}</p>}
+            <button type="submit" className="lp-button" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit application'}</button>
+          </form>
+          <p className="lp-certificate-form-note">Attendance, course requirements and fee clearance are confirmed by the academic team during review.</p>
+        </>}
+
+        {tab === 'applications' && <>
+          <div className="lp-certificate-panel-heading"><div><h2>Your applications</h2><p>Review status and any message from the academic team.</p></div><button type="button" className="lp-button lp-secondary" onClick={institute.retry}>Refresh</button></div>
+          <RequestStatus {...institute} />
+          {applicationSuccess && <p className="lp-certificate-alert" role="status">{applicationSuccess}</p>}
+          {!institute.loading && !institute.error && applications.length === 0 && <div className="lp-certificate-empty"><span className="lp-certificate-empty-icon"><PortalIcon name="clock" /></span><div><h3>No applications yet</h3><p>Your application and review status will appear here.</p></div><button type="button" className="lp-button" onClick={() => chooseTab('apply')}>Apply now</button></div>}
+          {applications.length > 0 && <div className="lp-certificate-list">{applications.map(item => <article className="lp-certificate-record" key={item.id}>
+            <span className="lp-certificate-record-icon is-amber"><PortalIcon name="clock" /></span><div className="lp-certificate-record-copy"><h3>{item.course_name}</h3><p>Completed {certificateDate(item.completed_on)} · Submitted {certificateDate(item.created_at)}</p>{item.batch && <p>{item.batch}</p>}{item.status === 'rejected' && item.staff_note && <p className="lp-certificate-rejection">Review note: {item.staff_note}</p>}</div>
+            <span className={`lp-badge lp-certificate-status-${item.status}`}>{applicationStatusLabel[item.status]}</span>
+          </article>)}</div>}
+        </>}
+
+        {tab === 'verify' && <>
+          <div className="lp-certificate-panel-heading"><div><h2>Verify a certificate</h2><p>Enter the unique ID printed on the certificate. Public results show the holder’s initials only.</p></div></div>
+          <form className="lp-certificate-verify-form" onSubmit={event => void verifyCertificate(event)}>
+            <label>Certificate ID<input required maxLength={24} value={verifyId} onChange={event => setVerifyId(event.target.value)} placeholder="CH-XXXX-XXXX-XXXX" /></label>
+            <button type="submit" className="lp-button" disabled={verifyBusy}><PortalIcon name="shield" />{verifyBusy ? 'Checking…' : 'Verify'}</button>
+          </form>
+          {verifyError && <p className="lp-certificate-alert is-error" role="alert">{verifyError}</p>}
+          {verifyResult && <div className={`lp-certificate-verification is-${verifyResult.status}`} role="status">
+            <h3>{verifyResult.status === 'valid' ? 'Valid certificate' : verifyResult.status === 'not_found' ? 'No certificate found with this ID' : verifyResult.status === 'replaced' ? 'This certificate ID has been replaced' : 'This certificate has been revoked'}</h3>
+            {verifyResult.certificate ? <dl><div><dt>Certificate ID</dt><dd><code>{verifyResult.certificate.code}</code></dd></div><div><dt>Course</dt><dd>{verifyResult.certificate.course_name}</dd></div><div><dt>Holder’s initials</dt><dd>{verifyResult.certificate.initials}</dd></div><div><dt>Completed</dt><dd>{certificateDate(verifyResult.certificate.completed_on)}</dd></div><div><dt>Issued</dt><dd>{certificateDate(verifyResult.certificate.issued_on)}</dd></div></dl> : <p>Check the ID for typing errors. Certificate IDs use the format CH-XXXX-XXXX-XXXX.</p>}
+          </div>}
+        </>}
+      </div>
+    </section>
+
+    <div className="lp-certificate-help-grid">
+      <section className="lp-card lp-certificate-help-card"><h2>How to earn an institute certificate</h2><ol><li>Complete your course and trainer requirements.</li><li>Submit your certificate application.</li><li>The academic team reviews your records.</li><li>Download your certificate after approval.</li></ol></section>
+      <section className="lp-card lp-certificate-help-card"><h2>Online roadmap certificate</h2><p>A free certificate is issued automatically after all 30 days of a saved online interview-preparation roadmap are completed.</p><Link className="lp-text-button" to="/interview/">Explore interview roadmaps <PortalIcon name="arrow" /></Link></section>
     </div>
-    <h2>Institute certificates</h2>
-    <RequestStatus {...institute} />
-    {error && <p role="alert">{error}</p>}
-    {institute.data && <>
-      {institute.data.certificates.length === 0 && <p>No institute certificates issued yet.</p>}
-      <div className="lp-grid">{institute.data.certificates.map(record => <article className="lp-panel" key={record.code}>
-        <h3>{record.course_name}</h3>
-        <p>Certificate ID {record.code}</p>
-        <p>Issued on <time dateTime={record.issued_on}>{record.issued_on}</time></p>
-        {record.status === 'valid' ? <button className="lp-button lp-secondary" disabled={!!downloading}
-          onClick={() => void download(record.code)}>{downloading === record.code ? 'Preparing PDF…' : 'Download PDF'}</button> : <p>Revoked</p>}
-        <Link to={`/lms/certificates/verify/?id=${encodeURIComponent(record.code)}`}>Check verification status</Link>
-      </article>)}</div>
-      <h2>Applications</h2>
-      {institute.data.applications.length === 0 && <p>No applications yet.</p>}
-      <div className="lp-grid">{institute.data.applications.map(record => <article className="lp-panel" key={record.id}>
-        <h3>{record.course_name}</h3>
-        <p>{record.status === 'pending' ? 'Awaiting review' : record.status === 'approved' ? 'Approved' : 'Rejected'}</p>
-        {record.staff_note && <p>{record.staff_note}</p>}
-      </article>)}</div>
-    </>}
-    <h2>Online roadmap certificates</h2>
-    <RequestStatus {...issued} />
-    {issued.data && (issued.data.length ? <div className="lp-grid">{issued.data.map(record =>
-      <article className="lp-panel" key={record.certificate_id}>
-        <h2>{record.course_name}</h2>
-        <p>Completed {new Date(record.completed_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</p>
-        <p>Certificate ID {record.certificate_id}</p>
-        <Link className="lp-button lp-secondary" to={`/lms/certificates/${record.course_slug}`}>View certificate</Link>
-      </article>
-    )}</div> : <section className="lp-panel"><h2>No issued certificates yet</h2><p>Certificates will appear here once issued.</p></section>)}
-  </div>
+
+    <section className="lp-card lp-certificate-faq"><h2>Certificate questions</h2><details><summary>When will my institute certificate be issued?</summary><p>The academic team reviews attendance, course requirements and fee clearance before issuing a certificate.</p></details><details><summary>How can an employer verify a certificate?</summary><p>Enter its unique certificate ID in the Verify tab. Public verification shows initials, course and issue dates only.</p></details><details><summary>What if my name or course is incorrect?</summary><p>Contact the academic team. They can review the application and issue a corrected certificate if needed.</p></details></section>
+  </main>
 }
 
 function Profile({ user }: { user: User }) {
@@ -491,11 +643,12 @@ export function StudentPortal() {
         <Route path="notifications" element={<main><NotificationsPage /></main>} />
         <Route path="discussions" element={<StudentDiscussions />} />
         <Route path="payments" element={<main><Payments /></main>} />
-        <Route path="certificates" element={<main><Certificates /></main>} />
+        <Route path="certificates" element={<Certificates />} />
         <Route path="profile" element={<main><ProfileScreen /></main>} />
         <Route path="learn/:course/:slug?" element={<Learning portal />} />
         <Route path="videos/:course" element={<main><VideoSeries /></main>} />
-        <Route path="certificates/apply" element={<InstituteCertificates />} />
+        <Route path="certificates/apply" element={<CertificateTabRedirect tab="apply" />} />
+        <Route path="certificates/verify" element={<CertificateTabRedirect tab="verify" />} />
         <Route path="*" element={<main className="lp-page"><h1>Page unavailable</h1><Link to="/lms/">Back to dashboard</Link></main>} />
         {/* Site pages (courses, projects, interview prep, jobs…) open inside the portal at /lms/<path>. */}
         {siteRoutes(true)}
