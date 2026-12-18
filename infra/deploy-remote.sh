@@ -7,7 +7,7 @@ SHA="${1:?usage: deploy-remote.sh <git-sha>}"
 REPO=abhiroy00/codinghubs
 RAW="https://raw.githubusercontent.com/$REPO/$SHA"
 SOURCE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-REGION="${AWS_REGION:-ap-southeast-2}"
+REGION="${AWS_REGION:-ap-south-1}"
 ACCOUNT_ID=982408502277
 REGISTRY="$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"
 
