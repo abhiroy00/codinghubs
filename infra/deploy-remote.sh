@@ -25,8 +25,10 @@ trap 'on_error $LINENO' ERR
 
 # A small server fills up with old images after many deploys, and a full disk makes `pull` fail or hang.
 echo "== disk before"; df -h / | tail -1; docker system df || true
-docker container prune -f || true
-docker image prune -af || true   # unused images only: the running containers keep theirs
+# Containers labelled keep-on-deploy belong to other services on this host (see infra/edge-sites.md);
+# keeping them also keeps their images out of the image prune below.
+docker container prune -f --filter 'label!=keep-on-deploy' || true
+docker image prune -af || true   # unused images only: running and kept containers keep theirs
 docker builder prune -af || true
 journalctl --vacuum-size=100M >/dev/null 2>&1 || true
 echo "== disk after"; df -h / | tail -1
