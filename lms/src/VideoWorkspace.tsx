@@ -6,7 +6,7 @@ import { formatVideoTime, type VideoBookmark, type VideoNote, type VideoResource
 import './video-workspace.css'
 
 type Tab = 'notes' | 'bookmarks' | 'resources'
-interface ModuleInfo { id: number; number: number; title: string }
+interface ModuleInfo { id: number; slug:string; number: number; title: string }
 interface VideoInfo { id: number; title: string; duration_seconds: number; module: ModuleInfo | null }
 interface WorkspaceProps { courseSlug: string; video: VideoInfo; currentTime: number; onSeek: (seconds: number) => void }
 interface NoteDraft { id: number | null; timestamp_seconds: number; content: string; document_version?: number }

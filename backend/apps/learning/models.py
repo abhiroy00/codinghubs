@@ -428,6 +428,7 @@ class VideoNote(models.Model):
     module = models.ForeignKey(Module, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_notes')
     concept = models.ForeignKey(Concept, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_notes')
     legacy_progress = models.OneToOneField(Progress, null=True, blank=True, on_delete=models.SET_NULL, related_name='notebook_note')
+    discussion = models.ForeignKey('LessonDoubt', null=True, blank=True, on_delete=models.CASCADE, related_name='notebook_saves')
     timestamp_seconds = models.PositiveIntegerField(null=True, blank=True)
     title = models.CharField(max_length=180, default='Untitled note')
     content = models.TextField(max_length=20000)
@@ -450,6 +451,7 @@ class VideoNote(models.Model):
         ]
         constraints = [
             models.UniqueConstraint(fields=['user', 'client_key'], condition=models.Q(client_key__isnull=False), name='learn_note_client_key_uniq'),
+            models.UniqueConstraint(fields=['user', 'discussion'], condition=models.Q(discussion__isnull=False), name='learn_note_discussion_once'),
             models.CheckConstraint(condition=models.Q(timestamp_seconds__isnull=True) | models.Q(video__isnull=False), name='learn_note_timestamp_has_video'),
         ]
 
@@ -526,7 +528,9 @@ class LessonDoubt(models.Model):
     kind = models.CharField(max_length=16, choices=Kind.choices, default=Kind.COMMUNITY, db_index=True)
     category = models.CharField(max_length=20, choices=DISCUSSION_CATEGORIES, default='general', db_index=True)
     course = models.ForeignKey(LearningCourse, on_delete=models.PROTECT, related_name='discussions', null=True, blank=True)
+    module = models.ForeignKey(Module, on_delete=models.PROTECT, related_name='discussions', null=True, blank=True)
     concept = models.ForeignKey(Concept, on_delete=models.PROTECT, related_name='doubts', null=True, blank=True)
+    video = models.ForeignKey('VideoLesson', on_delete=models.PROTECT, related_name='discussions', null=True, blank=True)
     concept_version = models.PositiveIntegerField()
     lesson_title = models.CharField(max_length=180)
     title = models.CharField(max_length=180, blank=True)

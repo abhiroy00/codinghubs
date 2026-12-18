@@ -24,6 +24,7 @@ class NotebookNoteInput(serializers.Serializer):
     lesson = serializers.SlugField(max_length=200, required=False, allow_blank=True)
     video_id = serializers.IntegerField(min_value=1, required=False, allow_null=True)
     timestamp_seconds = serializers.IntegerField(min_value=0, max_value=86400, required=False, allow_null=True)
+    discussion_id = serializers.UUIDField(required=False)
     client_key = serializers.UUIDField(required=False)
 
     def validate(self, attrs):
@@ -36,7 +37,7 @@ class NotebookNoteInput(serializers.Serializer):
 
 def _note_rows(user, request):
     rows = VideoNote.objects.filter(user=user).select_related(
-        'video__course', 'video__module', 'course', 'module', 'concept__chapter__module__course', 'legacy_progress'
+        'video__course', 'video__module', 'course', 'module', 'concept__chapter__module__course', 'legacy_progress', 'discussion'
     )
     tab = request.query_params.get('tab', 'all')
     if tab != 'trash':
@@ -158,8 +159,10 @@ def _as_item(row):
     if isinstance(row, VideoNote):
         result = note_payload(row)
         result['source_url'] = (
-            f"/lms/videos/{row.video.course.slug}?episode={row.video_id}&t={row.timestamp_seconds or 0}"
-            if row.video_id else (f"/lms/learn/{row.course.slug}/{row.concept.slug}/" if row.concept_id and row.course_id else None)
+            f"/lms/discussions?doubt={row.discussion_id}" if row.discussion_id else
+            (f"/lms/videos/{row.video.course.slug}?episode={row.video_id}&t={row.timestamp_seconds or 0}"
+            if row.video_id else
+                (f"/lms/learn/{row.course.slug}/{row.concept.slug}/" if row.concept_id and row.course_id else None))
         )
         return result
     if isinstance(row, VideoBookmark):
@@ -221,6 +224,27 @@ class NotebookView(PrivateLearningView):
         serializer.is_valid(raise_exception=True)
         values = serializer.validated_data.copy()
         user = request.user
+        discussion_id = values.pop('discussion_id', None)
+        if discussion_id:
+            from .doubts import visible_doubt
+            doubt = visible_doubt(user, discussion_id)
+            existing_note = VideoNote.objects.filter(user=user, discussion=doubt).first()
+            if existing_note and existing_note.deleted_at is None:
+                return Response(_as_item(existing_note), status=200)
+            accepted = doubt.messages.filter(pk=doubt.accepted_message_id, is_deleted=False).first() if doubt.accepted_message_id else None
+            content = f"<h2>{doubt.title or doubt.question[:180]}</h2>{doubt.question}"
+            if accepted:
+                content += f"<h3>Accepted solution</h3>{accepted.body}"
+            if existing_note:
+                existing_note.deleted_at = None
+                existing_note.content = content
+                existing_note.save(update_fields=['deleted_at', 'content', 'updated_at'])
+                return Response(_as_item(existing_note), status=200)
+            note = VideoNote.objects.create(user=user, discussion=doubt, video=doubt.video, course=doubt.course,
+                module=doubt.module or (doubt.concept.chapter.module if doubt.concept_id else None),
+                concept=doubt.concept, title=doubt.title or doubt.question[:180], content=content,
+                content_format='html')
+            return Response(_as_item(note), status=201)
         client_key = values.pop('client_key', None)
         if client_key:
             existing = VideoNote.objects.filter(user=user, client_key=client_key).first()

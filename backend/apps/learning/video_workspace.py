@@ -54,6 +54,7 @@ def note_payload(row):
         'module': None if module is None else {'id': module.pk, 'number': module.number, 'title': module.title},
         'lesson': None if row.concept_id is None else {'slug': row.concept.slug, 'title': row.concept.published.get('title') or row.concept.title},
         'kind': 'note',
+        'discussion_id': str(row.discussion_id) if row.discussion_id else None,
     }
 
 

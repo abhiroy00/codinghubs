@@ -24,7 +24,7 @@ from .access import accessible_concepts, accessible_courses, accessible_lesson
 from .assessments import StrictInput
 from .models import (DISCUSSION_CATEGORIES, AnnouncementRead, Concept, DiscussionAttachment, DiscussionBookmark,
                      DiscussionFollow, DiscussionReport, DoubtMessage, DoubtMessageRevision, DoubtMessageVote,
-                     DoubtReply, LearningAnnouncement, LearningCourse, LearningNotification, LessonDoubt)
+                     DoubtReply, LearningAnnouncement, LearningCourse, LearningNotification, LessonDoubt, Module, VideoLesson, VideoNote)
 from .views import PrivateLearningView
 
 
@@ -43,7 +43,9 @@ class CommunityQuestionInput(StrictInput):
     kind = serializers.ChoiceField(choices=LessonDoubt.Kind.choices, default=LessonDoubt.Kind.COMMUNITY)
     category = serializers.ChoiceField(choices=DISCUSSION_CATEGORIES, default='general')
     course_slug = serializers.SlugField(max_length=180, required=False, allow_blank=True, default='')
+    module_slug = serializers.SlugField(max_length=180, required=False, allow_blank=True, default='')
     lesson_slug = serializers.SlugField(max_length=200, required=False, allow_blank=True, default='')
+    video_id = serializers.IntegerField(min_value=1, required=False, allow_null=True)
 
 
 class DoubtAnswerInput(StrictInput):
@@ -152,12 +154,21 @@ def doubt_payload(doubt, *, history=False, viewer=None):
         )),
         'is_following': bool(viewer and getattr(doubt, 'followed_by_me', False)),
         'is_bookmarked': bool(viewer and getattr(doubt, 'bookmarked_by_me', False)),
+        'is_notebook_saved': bool(history and viewer and VideoNote.objects.filter(user=viewer, discussion=doubt, deleted_at__isnull=True).exists()),
         'course': {'slug': course.slug, 'title': course.title} if course else None,
+        'module': ({'slug': module.slug, 'title': module.title} if (module := (doubt.module or (doubt.concept.chapter.module if doubt.concept_id else None))) else None),
+        'video': {'id': doubt.video_id, 'title': doubt.video.title} if doubt.video_id else None,
     }
     if history:
         result['replies'] = [{'version': row.version, 'answer': sanitize_html(row.answer),
                               'reviewer': reviewer_name(row.reviewer), 'created_at': row.created_at}
                              for row in doubt.replies.select_related('reviewer')]
+        first_message = doubt.messages.filter(kind=DoubtMessage.Kind.QUESTION).prefetch_related('attachments').first()
+        result['attachments'] = [] if first_message is None else [
+            {'id': row.pk, 'name': row.original_filename, 'size': row.file_size,
+             'url': f'/api/learning/discussion-attachments/{row.pk}/download/'}
+            for row in first_message.attachments.all()
+        ]
     return result
 
 
@@ -287,7 +298,7 @@ def save_attachments(files, *, message=None, announcement=None, uploader):
 
 
 def visible_doubt(user, pk):
-    own = LessonDoubt.objects.filter(user=user, pk=pk).select_related('concept__chapter__module__course', 'answered_by', 'user').first()
+    own = LessonDoubt.objects.filter(user=user, pk=pk).select_related('course', 'module', 'video', 'concept__chapter__module__course', 'answered_by', 'user').first()
     if own:
         if own.concept_id:
             published_lesson(user, own.concept.slug)
@@ -308,7 +319,7 @@ def visible_doubt(user, pk):
         ).exists():
             raise Http404
         return public
-    return get_object_or_404(reviewable_doubts(user).select_related('concept__chapter__module__course', 'answered_by', 'user'), pk=pk)
+    return get_object_or_404(reviewable_doubts(user).select_related('course', 'module', 'video', 'concept__chapter__module__course', 'answered_by', 'user'), pk=pk)
 
 
 class DoubtPagination(PageNumberPagination):
@@ -355,6 +366,13 @@ def filtered_doubts(request, rows):
     lesson = request.query_params.get('lesson', '').strip()[:120]
     if lesson:
         rows = rows.filter(concept__slug=lesson)
+    module = request.query_params.get('module', '').strip()[:120]
+    if module:
+        rows = rows.filter(Q(module__slug=module) | Q(concept__chapter__module__slug=module))
+    if video_id := request.query_params.get('video', '').strip():
+        if not video_id.isdigit():
+            raise serializers.ValidationError({'video': 'Choose a valid video lesson.'})
+        rows = rows.filter(video_id=int(video_id))
     query = request.query_params.get('q', '').strip()[:120]
     if query:
         rows = rows.filter(Q(title__icontains=query) | Q(question__icontains=query) |
@@ -452,9 +470,10 @@ class DiscussionsView(PrivateLearningView):
         rows = LessonDoubt.objects.filter(
             Q(concept__in=concepts) & Q(user=request.user) |
             Q(concept__in=concepts, visibility=LessonDoubt.Visibility.PUBLIC) |
+            Q(course__in=courses, user=request.user) |
             Q(course__in=courses, visibility=LessonDoubt.Visibility.PUBLIC) |
             Q(course__isnull=True, concept__isnull=True, visibility=LessonDoubt.Visibility.PUBLIC),
-        ).select_related('course', 'concept__chapter__module__course', 'answered_by', 'user').distinct()
+        ).select_related('course', 'module', 'video', 'concept__chapter__module__course', 'answered_by', 'user').distinct()
         rows = filtered_doubts(request, rows)
         pager = DoubtPagination()
         page = pager.paginate_queryset(rows, request)
@@ -474,16 +493,32 @@ class DiscussionsView(PrivateLearningView):
         kind = values['kind']
         course_slug = values['course_slug']
         lesson_slug = values['lesson_slug']
-        if kind == LessonDoubt.Kind.COMMUNITY and (course_slug or lesson_slug):
+        module_slug = values['module_slug']
+        video_id = values.get('video_id')
+        if kind == LessonDoubt.Kind.COMMUNITY and (course_slug or module_slug or lesson_slug or video_id):
             raise serializers.ValidationError({'course_slug': 'Community discussions do not use course or lesson links.'})
-        course, concept = None, None
+        course, concept, module, video = None, None, None, None
         if kind == LessonDoubt.Kind.COURSE_DOUBT:
             selected_course = get_object_or_404(
                 LearningCourse.objects.filter(is_active=True, is_archived=False), slug=course_slug,
             ) if course_slug else None
+            if video_id:
+                from .video_workspace import video_for_user
+                video = video_for_user(request.user, video_id)
+                course = video.course
+                module = video.module
+                if selected_course and course.pk != selected_course.pk:
+                    raise serializers.ValidationError({'video_id': 'The selected video does not belong to this course.'})
             if lesson_slug:
                 concept = published_lesson(request.user, lesson_slug)
-                course = concept.chapter.module.course
+                lesson_course = concept.chapter.module.course
+                lesson_module = concept.chapter.module
+                if video and video.course_id != lesson_course.pk:
+                    raise serializers.ValidationError({'lesson_slug': 'The selected lesson and video belong to different courses.'})
+                if video and video.module_id != lesson_module.pk:
+                    raise serializers.ValidationError({'lesson_slug': 'The selected lesson and video belong to different modules.'})
+                course = lesson_course
+                module = lesson_module
                 if selected_course and course.pk != selected_course.pk:
                     raise serializers.ValidationError({'lesson_slug': 'The selected lesson does not belong to this course.'})
             elif selected_course:
@@ -494,20 +529,29 @@ class DiscussionsView(PrivateLearningView):
                 user=request.user, course_id=course.commerce_course_id,
             ).exists():
                 raise Http404
+            if module_slug:
+                selected_module = get_object_or_404(Module, slug=module_slug)
+                if selected_module.course_id != course.pk:
+                    raise serializers.ValidationError({'module_slug': 'The selected module does not belong to this course.'})
+                if video and video.module_id != selected_module.pk:
+                    raise serializers.ValidationError({'module_slug': 'The selected video does not belong to this module.'})
+                if concept and concept.chapter.module_id != selected_module.pk:
+                    raise serializers.ValidationError({'module_slug': 'The selected lesson does not belong to this module.'})
+                module = selected_module
         existing = LessonDoubt.objects.filter(user=request.user, request_key=values['request_key']).select_related('answered_by').first()
         title = values['title'] or values['question'][:180]
         if existing:
             if (existing.kind != kind or existing.concept_id != getattr(concept, 'pk', None) or
-                    existing.course_id != getattr(course, 'pk', None) or existing.category != values['category'] or
+                    existing.course_id != getattr(course, 'pk', None) or existing.module_id != getattr(module, 'pk', None) or existing.video_id != getattr(video, 'pk', None) or existing.category != values['category'] or
                     existing.question != values['question'] or (existing.title or existing.question[:180]) != title):
                 return Response({'detail': 'This request key belongs to a different question.'}, status=409)
             return Response(doubt_payload(existing, viewer=request.user), status=200)
         try:
             with transaction.atomic():
                 doubt = LessonDoubt.objects.create(
-                    user=request.user, kind=kind, category=values['category'], course=course, concept=concept,
+                    user=request.user, kind=kind, category=values['category'], course=course, module=module, concept=concept, video=video,
                     concept_version=concept.version if concept else 1,
-                    lesson_title=concept.published.get('title', concept.title) if concept else (course.title if course else 'Community discussion'),
+                    lesson_title=concept.published.get('title', concept.title) if concept else (video.title if video else (module.title if module else (course.title if course else 'Community discussion'))),
                     request_key=values['request_key'], question=values['question'], title=title,
                     visibility=(LessonDoubt.Visibility.PUBLIC if kind == LessonDoubt.Kind.COMMUNITY
                                 else LessonDoubt.Visibility.PRIVATE),
@@ -532,16 +576,36 @@ class DiscussionOptionsView(PrivateLearningView):
         ).order_by('title')
         course_rows = list(courses.values('id', 'slug', 'title'))
         lesson_map = {}
+        module_rows = list(Module.objects.filter(course_id__in=[row['id'] for row in course_rows])
+                           .order_by('course_id', 'number').values('id', 'slug', 'title', 'course_id'))
+        modules_by_course = {}
+        for module in module_rows:
+            modules_by_course.setdefault(module['course_id'], []).append({
+                'id': module['id'], 'slug': module['slug'], 'title': module['title'], 'lessons': [], 'videos': [],
+            })
+        module_map = {module['id']: module for modules in modules_by_course.values() for module in modules}
+        video_rows = VideoLesson.objects.filter(course_id__in=[row['id'] for row in course_rows], is_published=True).select_related('module').order_by('course_id', 'position', 'pk')
+        videos_by_course = {}
+        for video in video_rows:
+            item = {'id': video.pk, 'title': video.title, 'module_slug': video.module.slug if video.module_id else ''}
+            videos_by_course.setdefault(video.course_id, []).append(item)
+            if video.module_id in module_map:
+                module_map[video.module_id]['videos'].append(item)
         concepts = Concept.objects.filter(
             chapter__module__course_id__in=[row['id'] for row in course_rows], version__gt=0,
         ).select_related('chapter__module').order_by('chapter__module__number', 'chapter__position', 'position', 'pk')
         for concept in concepts:
-            lesson_map.setdefault(concept.chapter.module.course_id, []).append({
+            lesson = {
                 'slug': concept.slug, 'title': concept.published.get('title') or concept.title,
-            })
+            }
+            lesson_map.setdefault(concept.chapter.module.course_id, []).append(lesson)
+            if concept.chapter.module_id in module_map:
+                module_map[concept.chapter.module_id]['lessons'].append(lesson)
         return Response([{
             'slug': course['slug'], 'title': course['title'],
             'lessons': lesson_map.get(course['id'], []),
+            'modules': modules_by_course.get(course['id'], []),
+            'videos': videos_by_course.get(course['id'], []),
         } for course in course_rows])
 
 

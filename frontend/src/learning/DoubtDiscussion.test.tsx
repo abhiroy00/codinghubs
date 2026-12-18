@@ -46,4 +46,26 @@ describe('LMS doubt discussions', () => {
     await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/learning/announcements/4/',{}))
     expect(await screen.findByRole('heading',{name:'Batch timetable update'})).toBeTruthy()
   })
+
+  it('prefills course, module and video lesson when opening a question from the player', async () => {
+    const options=[{slug:'python',title:'Python for Engineers',lessons:[],videos:[{id:17,title:'Functions lesson',module_slug:'foundations'}],modules:[{id:3,slug:'foundations',title:'Foundations',lessons:[],videos:[{id:17,title:'Functions lesson',module_slug:'foundations'}]}]}]
+    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? options : { count: 0, results: [], next: null, previous: null } } as never))
+    render(<MemoryRouter initialEntries={['/lms/discussions?tab=questions&create=question&course=python&module=foundations&video=17']}><StudentDiscussions /></MemoryRouter>)
+    fireEvent.change(await screen.findByLabelText('Title'), { target: { value: 'Why is this function returning None?' } })
+    fireEvent.input(screen.getByRole('textbox', { name: 'Details' }), { target: { innerHTML: '<p>I need help understanding this behavior in my code.</p>' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Post discussion' }))
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/learning/discussions/', expect.any(FormData)))
+    const payload=vi.mocked(api.post).mock.calls.find(([url])=>url==='/learning/discussions/')?.[1] as FormData
+    expect(payload.get('course_slug')).toBe('python')
+    expect(payload.get('module_slug')).toBe('foundations')
+    expect(payload.get('video_id')).toBe('17')
+  })
+
+  it('loads a deep-linked discussion by id instead of selecting an unrelated feed post', async () => {
+    const detail={id:'target-question',kind:'course_doubt',category:'python',title:'Target question',question_title:'Target question',question:'The requested deep linked question has enough detail.',visibility:'public',status:'open',created_at:new Date().toISOString(),last_activity:new Date().toISOString(),author_name:'Learner',reply_count:0,helpful_count:0,is_following:false,is_bookmarked:false,is_resolved:false,is_pinned:false,answer:'',reply_version:0,can_reply:true,replies:[]}
+    vi.mocked(api.get).mockImplementation((url) => Promise.resolve({ data: url.includes('discussion-options') ? [] : url.includes('/doubts/target-question/') ? detail : url.includes('/messages/') ? {count:0,results:[],next:null,previous:null} : { count: 0, results: [], next: null, previous: null } } as never))
+    render(<MemoryRouter initialEntries={['/lms/discussions?doubt=target-question']}><StudentDiscussions /></MemoryRouter>)
+    expect(await screen.findByRole('heading', { name: 'Target question' })).toBeTruthy()
+    expect(vi.mocked(api.get).mock.calls.some(([url])=>url==='/learning/doubts/target-question/')).toBe(true)
+  })
 })

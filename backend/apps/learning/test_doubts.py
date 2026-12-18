@@ -13,7 +13,7 @@ from apps.batches.models import Batch, BatchMembership
 from apps.courses.models import Course, CourseCategory
 from apps.enrollments.models import Enrollment
 from .models import (Chapter, Concept, DoubtMessage, DoubtMessageVote, LearningCourse,
-                     LearningNotification, LessonDoubt, DoubtReply, Module)
+                     LearningNotification, LessonDoubt, DoubtReply, Module, VideoNote)
 
 
 class LessonDoubtTests(TestCase):
@@ -259,3 +259,35 @@ class LessonDoubtTests(TestCase):
         self.auth(self.other)
         self.assertEqual(self.api.post(f"/api/learning/doubt-notifications/{notice['id']}/read/").status_code, 404)
         self.assertEqual(self.api.get(f'/api/learning/doubts/{doubt_id}/messages/').status_code, 404)
+
+    def test_dynamic_course_module_options_and_server_module_validation(self):
+        self.auth()
+        options = self.api.get('/api/learning/discussion-options/')
+        self.assertEqual(options.status_code, 200)
+        course = next(row for row in options.json() if row['slug'] == self.course.slug)
+        self.assertEqual(course['modules'][0]['slug'], 'doubt-module')
+        self.assertEqual(course['modules'][0]['lessons'][0]['slug'], 'doubt-first')
+        payload = {'request_key': str(uuid.uuid4()), 'kind': 'course_doubt', 'category': 'python',
+                   'course_slug': self.course.slug, 'module_slug': 'doubt-module', 'title': 'Course module question',
+                   'question': 'How should I organize this module topic in a small Python project?'}
+        created = self.api.post('/api/learning/discussions/', payload, format='json')
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.json()['module']['slug'], 'doubt-module')
+        self.assertEqual(self.api.get('/api/learning/discussions/?module=doubt-module').json()['count'], 1)
+        payload.update(request_key=str(uuid.uuid4()), module_slug='missing-module')
+        self.assertEqual(self.api.post('/api/learning/discussions/', payload, format='json').status_code, 404)
+
+    def test_saved_discussion_is_idempotent_private_notebook_item_with_return_link(self):
+        self.auth()
+        doubt = self.ask(title='Notebook saved question')
+        doubt_id = doubt.json()['id']
+        first = self.api.post('/api/learning/notebook/', {'discussion_id': doubt_id}, format='json')
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(first.json()['discussion_id'], doubt_id)
+        self.assertEqual(first.json()['source_url'], f'/lms/discussions?doubt={doubt_id}')
+        second = self.api.post('/api/learning/notebook/', {'discussion_id': doubt_id}, format='json')
+        self.assertEqual(second.status_code, 200)
+        self.assertEqual(VideoNote.objects.filter(user=self.learner, discussion_id=doubt_id).count(), 1)
+        self.assertTrue(self.api.get('/api/learning/notebook/').json()['results'][0]['discussion_id'])
+        self.auth(self.other)
+        self.assertEqual(self.api.post('/api/learning/notebook/', {'discussion_id': doubt_id}, format='json').status_code, 404)

@@ -10,7 +10,7 @@ export interface Video {
   number: number
   title: string
   summary: string
-  module: { id: number; number: number; title: string } | null
+  module: { id: number; slug:string; number: number; title: string } | null
   thumbnail_url?: string | null
   duration_seconds: number
   watched_seconds: number
@@ -244,6 +244,8 @@ function SeriesPlayer({ initial, episode, startAt = 0 }: { initial: Series; epis
             <div className="lp-current-lesson">
               <p className="lp-eyebrow">{current.module ? 'MODULE ' + current.module.number + ' · ' + current.module.title : 'VIDEO LESSON'} · EPISODE {current.number}</p>
               <h2>{current.title}</h2>
+              <Link className="lp-text-button" to={'/lms/discussions?tab=questions&create=question&course=' + encodeURIComponent(series.course.slug) + (current.module ? '&module=' + encodeURIComponent(current.module.slug) : '')}>Ask a doubt about this lesson</Link>
+              <Link className="lp-text-button" to={'/lms/discussions?tab=questions&course=' + encodeURIComponent(series.course.slug) + (current.module ? '&module=' + encodeURIComponent(current.module.slug) : '')}>View course questions</Link>
             </div>
             <label htmlFor="video-progress" className="lp-muted">
               {current.completed ? 'Completed' : `Watched ${clock(current.watched_seconds)} of ${clock(current.duration_seconds)}`}

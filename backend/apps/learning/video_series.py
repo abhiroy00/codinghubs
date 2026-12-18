@@ -78,7 +78,7 @@ def series_state(user, course):
         items.append({
             'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
             'module': None if not video.module_id else {
-                'id': video.module_id, 'number': video.module.number, 'title': video.module.title,
+                'id': video.module_id, 'slug': video.module.slug, 'number': video.module.number, 'title': video.module.title,
             },
             'thumbnail_url': video_thumbnail_url(course, video),
             'duration_seconds': video.duration_seconds, 'watched_seconds': row.watched_seconds if row else 0,
@@ -135,7 +135,7 @@ class PublicVideoSeriesView(PrivateLearningView):
             'videos': [{
                 'id': video.pk, 'number': number, 'title': video.title, 'summary': video.summary,
                 'module': None if not video.module_id else {
-                    'id': video.module_id, 'number': video.module.number, 'title': video.module.title,
+                    'id': video.module_id, 'slug': video.module.slug, 'number': video.module.number, 'title': video.module.title,
                 },
                 'thumbnail_url': video_thumbnail_url(course, video),
                 'duration_seconds': video.duration_seconds, 'youtube_id': video.youtube_id,
