@@ -115,3 +115,13 @@
   .lp-certificate-record > .lp-button { margin-left: 47px; }
   .lp-certificate-verification dl { grid-template-columns: 1fr 1fr; }
 }
+
+.lp-certificate-sample-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(9, 24, 50, .68); }
+.lp-certificate-sample-dialog { width: min(920px, 100%); max-height: min(92vh, 900px); overflow: auto; padding: 18px; border: 1px solid var(--learn-border); border-radius: 14px; background: #fff; box-shadow: 0 24px 70px rgba(8, 23, 49, .32); }
+.lp-certificate-sample-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.lp-certificate-sample-dialog h2 { margin: 3px 0 0; font-size: 1.05rem; }
+.lp-certificate-sample-label { color: var(--learn-primary); font-size: .68rem; font-weight: 750; letter-spacing: .09em; }
+.lp-certificate-sample-close { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--learn-border); border-radius: 9px; background: #fff; color: var(--learn-text); font-size: 1.5rem; cursor: pointer; }
+.lp-certificate-sample-image { position: relative; overflow: hidden; border: 1px solid var(--learn-border); border-radius: 10px; background: #f6f8fc; }
+.lp-certificate-sample-image img { display: block; width: 100%; height: auto; }
+.lp-certificate-sample-image > span { position: absolute; top: 50%; left: 50%; color: rgba(220, 45, 45, .56); font-size: clamp(3rem, 13vw, 8rem); font-weight: 800; letter-spacing: .08em; line-height: 1; white-space: nowrap; transform: translate(-50%, -50%) rotate(-28deg); pointer-events: none; }

@@ -41,7 +41,12 @@ describe('LMS certificate workspace', () => {
     renderCertificates()
     expect(screen.getByRole('heading', { name: 'No certificates issued yet' })).toBeTruthy()
     expect(document.querySelector('.lp-certificates-stats dd')?.textContent).toBe('0')
-    expect(screen.getByRole('link', { name: 'View sample' }).getAttribute('href')).toBe('/api/certificates/sample.pdf')
+    fireEvent.click(screen.getByRole('button', { name: 'View sample' }))
+    const sample = screen.getByRole('dialog', { name: 'Institute certificate' })
+    expect(sample.querySelector('img')?.getAttribute('src')).toBe('/assets/certificate-of-completion.jpg')
+    expect(screen.getAllByText('SAMPLE').length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Close sample certificate' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
 
     fireEvent.click(screen.getByRole('tab', { name: 'Applications' }))
     expect(screen.getByRole('heading', { name: 'Your applications' })).toBeTruthy()

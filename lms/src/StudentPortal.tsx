@@ -256,6 +256,7 @@ export function Certificates() {
   const requestedTab = searchParams.get('tab')
   const [tab, setTab] = useState<CertificateTab>(() => certificateTabs.some(item => item.id === requestedTab) ? requestedTab as CertificateTab : 'earned')
   const [downloading, setDownloading] = useState('')
+  const [sampleOpen, setSampleOpen] = useState(false)
   const [downloadError, setDownloadError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [applicationError, setApplicationError] = useState('')
@@ -340,6 +341,15 @@ export function Certificates() {
   const certificates = institute.data?.certificates ?? []
   const roadmapCertificates = issued.data ?? []
 
+  useEffect(() => {
+    if (!sampleOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSampleOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [sampleOpen])
+
   return <main className="lp-page lp-certificates-page">
     <header className="lp-certificates-heading">
       <div><h1>Certificates</h1><p>Track, download and verify your achievements.</p></div>
@@ -366,7 +376,7 @@ export function Certificates() {
 
       <div className="lp-certificates-panel" id="certificate-panel" role="tabpanel" aria-labelledby={`certificate-tab-${tab}`}>
         {tab === 'earned' && <>
-          <div className="lp-certificate-panel-heading"><h2>Institute certificates</h2><a className="lp-button lp-secondary" href="/api/certificates/sample.pdf" target="_blank" rel="noreferrer">View sample</a></div>
+          <div className="lp-certificate-panel-heading"><h2>Institute certificates</h2><button type="button" className="lp-button lp-secondary" onClick={() => setSampleOpen(true)}>View sample</button></div>
           <RequestStatus {...institute} />
           {downloadError && <p className="lp-certificate-alert is-error" role="alert">{downloadError}</p>}
           {!institute.loading && !institute.error && certificates.length === 0 && <div className="lp-certificate-empty">
@@ -441,6 +451,15 @@ export function Certificates() {
     </div>
 
     <section className="lp-card lp-certificate-faq"><h2>Certificate questions</h2><details><summary>When will my institute certificate be issued?</summary><p>The academic team reviews attendance, course requirements and fee clearance before issuing a certificate.</p></details><details><summary>How can an employer verify a certificate?</summary><p>Enter its unique certificate ID in the Verify tab. Public verification shows initials, course and issue dates only.</p></details><details><summary>What if my name or course is incorrect?</summary><p>Contact the academic team. They can review the application and issue a corrected certificate if needed.</p></details></section>
+
+    {sampleOpen && <div className="lp-certificate-sample-backdrop" role="presentation" onMouseDown={event => {
+      if (event.target === event.currentTarget) setSampleOpen(false)
+    }}>
+      <section className="lp-certificate-sample-dialog" role="dialog" aria-modal="true" aria-labelledby="lp-certificate-sample-title">
+        <header><div><span className="lp-certificate-sample-label">SAMPLE</span><h2 id="lp-certificate-sample-title">Institute certificate</h2></div><button type="button" className="lp-certificate-sample-close" aria-label="Close sample certificate" onClick={() => setSampleOpen(false)}>×</button></header>
+        <div className="lp-certificate-sample-image"><img src="/assets/certificate-of-completion.jpg" alt="Coding Hub certificate of completion sample" /><span aria-hidden="true">SAMPLE</span></div>
+      </section>
+    </div>}
   </main>
 }
 
