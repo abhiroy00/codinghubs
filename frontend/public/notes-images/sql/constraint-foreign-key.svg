@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="384" viewBox="0 0 520 320" font-family="Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
+<title id="title">FOREIGN KEY</title>
+<desc id="desc">Riya’s course_id 102 matches SQL in courses. Aman’s 999 has no matching course, so his row is rejected.</desc>
+<rect x="0" y="0" width="520" height="320" fill="#fff" rx="0"/>
+<rect x="73" y="8" width="154" height="34" fill="#eaf2ff" rx="8"/>
+<text x="150" y="31" fill="#245bb4" font-size="17" font-weight="500">PRIMARY KEY</text>
+<path d="M150 42v20m-6-6 6 6 6-6" stroke="#245bb4" stroke-width="2" fill="none"/>
+<rect x="293" y="8" width="154" height="34" fill="#dbf6eb" rx="8"/>
+<text x="370" y="31" fill="#087356" font-size="17" font-weight="500">FOREIGN KEY</text>
+<path d="M370 42v20m-6-6 6 6 6-6" stroke="#087356" stroke-width="2" fill="none"/>
+<rect x="10" y="68" width="100" height="40" fill="#245bb4" rx="0"/>
+<rect x="110" y="68" width="80" height="40" fill="#245bb4" rx="0"/>
+<rect x="10" y="108" width="100" height="40" fill="#fff" rx="0"/>
+<rect x="110" y="108" width="80" height="40" fill="#eaf2ff" rx="0"/>
+<rect x="10" y="148" width="100" height="40" fill="#fff" rx="0"/>
+<rect x="110" y="148" width="80" height="40" fill="#fff0cb" rx="0"/>
+<rect x="10" y="188" width="100" height="40" fill="#fff" rx="0"/>
+<rect x="110" y="188" width="80" height="40" fill="#eaf2ff" rx="0"/>
+<path d="M110 68v160" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M10 108h180" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M10 148h180" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M10 188h180" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M10 68h180v160h-180Z" stroke="#798ea8" stroke-width="1" fill="none"/>
+<text x="60" y="94" fill="#fff" font-size="18" font-weight="500">title</text>
+<text x="150" y="94" fill="#fff" font-size="18" font-weight="500">id</text>
+<text x="60" y="134" fill="#21354f" font-size="18" font-weight="400">Python</text>
+<text x="150" y="134" fill="#21354f" font-size="18" font-weight="400">101</text>
+<text x="60" y="174" fill="#21354f" font-size="18" font-weight="400">SQL</text>
+<text x="150" y="174" fill="#985110" font-size="18" font-weight="400">102</text>
+<text x="60" y="214" fill="#21354f" font-size="18" font-weight="400">Java</text>
+<text x="150" y="214" fill="#21354f" font-size="18" font-weight="400">103</text>
+<rect x="316" y="68" width="108" height="40" fill="#087356" rx="0"/>
+<rect x="424" y="68" width="86" height="40" fill="#087356" rx="0"/>
+<rect x="316" y="108" width="108" height="40" fill="#dbf6eb" rx="0"/>
+<rect x="424" y="108" width="86" height="40" fill="#fff" rx="0"/>
+<rect x="316" y="148" width="108" height="40" fill="#fff0cb" rx="0"/>
+<rect x="424" y="148" width="86" height="40" fill="#fff" rx="0"/>
+<rect x="316" y="188" width="108" height="40" fill="#ffe8ec" rx="0"/>
+<rect x="424" y="188" width="86" height="40" fill="#fff" rx="0"/>
+<path d="M424 68v160" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M316 108h194" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M316 148h194" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M316 188h194" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M316 68h194v160h-194Z" stroke="#798ea8" stroke-width="1" fill="none"/>
+<text x="370" y="94" fill="#fff" font-size="18" font-weight="500">course_id</text>
+<text x="467" y="94" fill="#fff" font-size="18" font-weight="500">name</text>
+<text x="370" y="134" fill="#21354f" font-size="18" font-weight="400">101</text>
+<text x="467" y="134" fill="#21354f" font-size="18" font-weight="400">Neha</text>
+<text x="370" y="174" fill="#985110" font-size="18" font-weight="400">102</text>
+<text x="467" y="174" fill="#21354f" font-size="18" font-weight="400">Riya</text>
+<text x="370" y="214" fill="#ac2943" font-size="18" font-weight="400">999</text>
+<text x="467" y="214" fill="#21354f" font-size="18" font-weight="400">Aman</text>
+<path d="M316 168H190m10-7-10 7 10 7" stroke="#087356" stroke-width="2.5" fill="none"/>
+<text x="253" y="154" fill="#087356" font-size="16" font-weight="400">matches</text>
+<path d="M316 208h-27m-12-6 12 12m0-12-12 12" stroke="#ac2943" stroke-width="2" fill="none"/>
+<text x="230" y="213" fill="#ac2943" font-size="16" font-weight="400">missing</text>
+<text x="100" y="253" fill="#245bb4" font-size="19" font-weight="500">courses</text>
+<text x="413" y="253" fill="#087356" font-size="19" font-weight="500">students</text>
+<text x="260" y="296" fill="#21354f" font-size="17" font-weight="400">Riya joins SQL. Course 999 does not exist.</text>
+</svg>

@@ -105,7 +105,7 @@ const FENCE_LANGUAGES: Record<string, [CodeLanguage, string]> = {
   python: ['python', 'Python'], py: ['python', 'Python'], sql: ['sql', 'SQL'], javascript: ['javascript', 'JavaScript'],
   js: ['javascript', 'JavaScript'], typescript: ['javascript', 'TypeScript'], ts: ['javascript', 'TypeScript'],
   bash: ['bash', 'Shell'], sh: ['bash', 'Shell'], shell: ['bash', 'Shell'], html: ['html', 'HTML'], css: ['css', 'CSS'],
-  json: ['diagram', 'JSON'], yaml: ['diagram', 'YAML'], nginx: ['diagram', 'Nginx'], dockerfile: ['diagram', 'Dockerfile'],
+  csv: ['text', 'CSV'], json: ['diagram', 'JSON'], yaml: ['diagram', 'YAML'], nginx: ['diagram', 'Nginx'], dockerfile: ['diagram', 'Dockerfile'],
   http: ['diagram', 'HTTP'], ini: ['diagram', 'Config'], toml: ['diagram', 'TOML'], go: ['diagram', 'Go'], java: ['diagram', 'Java'],
   graphql: ['diagram', 'GraphQL'], protobuf: ['diagram', 'Protobuf'],
 }

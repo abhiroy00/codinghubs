@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="384" viewBox="0 0 520 320" font-family="Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
+<title id="title">NOT NULL</title>
+<desc id="desc">Riya and Aman have names. Row 1 is rejected because its name is NULL.</desc>
+<rect x="0" y="0" width="520" height="320" fill="#fff" rx="0"/>
+<text x="430" y="32" fill="#245bb4" font-size="19" font-weight="500">trainees</text>
+<rect x="141" y="8" width="120" height="34" fill="#eaf2ff" rx="8"/>
+<text x="201" y="31" fill="#245bb4" font-size="17" font-weight="500">NOT NULL</text>
+<path d="M201 42v20m-6-6 6 6 6-6" stroke="#245bb4" stroke-width="2" fill="none"/>
+<rect x="16" y="68" width="80" height="40" fill="#245bb4" rx="0"/>
+<rect x="96" y="68" width="210" height="40" fill="#245bb4" rx="0"/>
+<rect x="306" y="68" width="198" height="40" fill="#245bb4" rx="0"/>
+<rect x="16" y="108" width="80" height="40" fill="#fff" rx="0"/>
+<rect x="96" y="108" width="210" height="40" fill="#ffe8ec" rx="0"/>
+<rect x="306" y="108" width="198" height="40" fill="#ffe8ec" rx="0"/>
+<rect x="16" y="148" width="80" height="40" fill="#fff" rx="0"/>
+<rect x="96" y="148" width="210" height="40" fill="#eaf2ff" rx="0"/>
+<rect x="306" y="148" width="198" height="40" fill="#dbf6eb" rx="0"/>
+<rect x="16" y="188" width="80" height="40" fill="#fff" rx="0"/>
+<rect x="96" y="188" width="210" height="40" fill="#eaf2ff" rx="0"/>
+<rect x="306" y="188" width="198" height="40" fill="#dbf6eb" rx="0"/>
+<rect x="16" y="228" width="80" height="40" fill="#fff" rx="0"/>
+<rect x="96" y="228" width="210" height="40" fill="#eaf2ff" rx="0"/>
+<rect x="306" y="228" width="198" height="40" fill="#dbf6eb" rx="0"/>
+<path d="M96 68v200" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M306 68v200" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M16 108h488" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M16 148h488" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M16 188h488" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M16 228h488" stroke="#9aaec3" stroke-width="1" fill="none"/>
+<path d="M16 68h488v200h-488Z" stroke="#798ea8" stroke-width="1" fill="none"/>
+<text x="56" y="94" fill="#fff" font-size="18" font-weight="500">id</text>
+<text x="201" y="94" fill="#fff" font-size="18" font-weight="500">name</text>
+<text x="405" y="94" fill="#fff" font-size="18" font-weight="500">Result</text>
+<text x="56" y="134" fill="#21354f" font-size="18" font-weight="400">1</text>
+<text x="201" y="134" fill="#ac2943" font-size="18" font-weight="400">NULL</text>
+<text x="405" y="134" fill="#ac2943" font-size="18" font-weight="400">Rejected</text>
+<text x="56" y="174" fill="#21354f" font-size="18" font-weight="400">2</text>
+<text x="201" y="174" fill="#21354f" font-size="18" font-weight="400">Riya</text>
+<text x="405" y="174" fill="#087356" font-size="18" font-weight="400">Saved</text>
+<text x="56" y="214" fill="#21354f" font-size="18" font-weight="400">3</text>
+<text x="201" y="214" fill="#21354f" font-size="18" font-weight="400">Aman</text>
+<text x="405" y="214" fill="#087356" font-size="18" font-weight="400">Saved</text>
+<text x="56" y="254" fill="#21354f" font-size="18" font-weight="400">4</text>
+<text x="201" y="254" fill="#21354f" font-size="18" font-weight="400">Neha</text>
+<text x="405" y="254" fill="#087356" font-size="18" font-weight="400">Saved</text>
+<text x="260" y="300" fill="#21354f" font-size="17" font-weight="400">Every trainee must have a non-NULL name.</text>
+</svg>

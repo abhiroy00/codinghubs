@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="336" viewBox="0 0 520 280" font-family="Arial, sans-serif" role="img">
+<title>CSV fields to MySQL columns</title>
+<rect x="0" y="0" width="520" height="280" fill="white" stroke="none" rx="5"/>
+<text x="16" y="24" text-anchor="start" fill="#087452" font-size="19">students.csv</text>
+<rect x="12" y="36" width="327" height="88" fill="white" stroke="#8baaaa" rx="5"/>
+<rect x="13" y="37" width="325" height="40" fill="#edf2f6" stroke="none" rx="5"/>
+<text x="419" y="63" text-anchor="middle" fill="#21354f" font-size="16">Skip header</text>
+<text x="419" y="106" text-anchor="middle" fill="#087452" font-size="16">Read row</text>
+<rect x="12" y="184" width="327" height="84" fill="white" stroke="#89a3c1" rx="5"/>
+<rect x="13" y="185" width="325" height="40" fill="#153B73" stroke="none" rx="5"/>
+<text x="421" y="186" text-anchor="middle" fill="#225fc0" font-size="18">student_import</text>
+<text x="419" y="211" text-anchor="middle" fill="#225fc0" font-size="17">Table</text>
+<text x="419" y="253" text-anchor="middle" fill="#087452" font-size="17">Saved</text>
+<text x="69" y="63" text-anchor="middle" fill="#21354f" font-size="17">student_id</text>
+<text x="69" y="106" text-anchor="middle" fill="#087452" font-size="19">101</text>
+<path d="M69 128v50m-6-7 6 7 6-7" fill="none" stroke="#225fc0" stroke-width="2"/>
+<text x="69" y="211" text-anchor="middle" fill="white" font-size="17">student_id</text>
+<text x="69" y="253" text-anchor="middle" fill="#21354f" font-size="17">101</text>
+<path d="M123 37v86m0 62v82" fill="none" stroke="#ccd9e6" stroke-width="2"/>
+<text x="177" y="63" text-anchor="middle" fill="#21354f" font-size="17">name</text>
+<text x="177" y="106" text-anchor="middle" fill="#087452" font-size="19">Riya</text>
+<path d="M177 128v50m-6-7 6 7 6-7" fill="none" stroke="#225fc0" stroke-width="2"/>
+<text x="177" y="211" text-anchor="middle" fill="white" font-size="17">name</text>
+<text x="177" y="253" text-anchor="middle" fill="#21354f" font-size="17">Riya</text>
+<path d="M231 37v86m0 62v82" fill="none" stroke="#ccd9e6" stroke-width="2"/>
+<text x="285" y="63" text-anchor="middle" fill="#21354f" font-size="17">city</text>
+<text x="285" y="106" text-anchor="middle" fill="#087452" font-size="19">Delhi</text>
+<path d="M285 128v50m-6-7 6 7 6-7" fill="none" stroke="#225fc0" stroke-width="2"/>
+<text x="285" y="211" text-anchor="middle" fill="white" font-size="17">city</text>
+<text x="285" y="253" text-anchor="middle" fill="#21354f" font-size="17">Delhi</text>
+<path d="M339 37v86m0 62v82" fill="none" stroke="#ccd9e6" stroke-width="2"/>
+</svg>

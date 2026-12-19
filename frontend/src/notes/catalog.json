@@ -211,6 +211,13 @@
         "wordCount": 507
       },
       {
+        "slug": "create-database",
+        "title": "CREATE DATABASE in SQL",
+        "description": "Learn how to create, list, select and drop a database in MySQL using CREATE DATABASE, SHOW DATABASES, USE and DROP DATABASE.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/create-database",
+        "wordCount": 342
+      },
+      {
         "slug": "create-table",
         "title": "CREATE TABLE in SQL",
         "description": "Learn the CREATE TABLE statement in MySQL with syntax, data types, constraints, AUTO_INCREMENT, DESCRIBE and copying a table's structure.",
@@ -229,21 +236,7 @@
         "title": "SQL Constraints — NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT",
         "description": "Learn all six SQL constraints with definitions, MySQL examples and the real error each one raises, plus how to add and drop constraints on an existing table.",
         "sourceUrl": "https://codingnowai.in/notes/sql/sql-constraints",
-        "wordCount": 851
-      },
-      {
-        "slug": "create-database",
-        "title": "CREATE DATABASE in SQL",
-        "description": "Learn how to create, list, select and drop a database in MySQL using CREATE DATABASE, SHOW DATABASES, USE and DROP DATABASE.",
-        "sourceUrl": "https://codingnowai.in/notes/sql/create-database",
-        "wordCount": 342
-      },
-      {
-        "slug": "alter-table",
-        "title": "ALTER TABLE in SQL",
-        "description": "Learn ALTER TABLE in MySQL: add and drop columns, change a data type, rename a column or table, and add constraints to an existing table.",
-        "sourceUrl": "https://codingnowai.in/notes/sql/alter-table",
-        "wordCount": 635
+        "wordCount": 863
       },
       {
         "slug": "drop-table",
@@ -260,18 +253,25 @@
         "wordCount": 407
       },
       {
+        "slug": "alter-table",
+        "title": "ALTER TABLE in SQL",
+        "description": "Learn MySQL ALTER TABLE with examples for columns, PRIMARY KEY, FOREIGN KEY, UNIQUE, DEFAULT, NOT NULL, NULL and CHECK. See how to add and remove each rule.",
+        "sourceUrl": "https://codingnowai.in/notes/sql/alter-table",
+        "wordCount": 1308
+      },
+      {
         "slug": "insert",
         "title": "SQL INSERT Statement",
-        "description": "Learn the SQL INSERT statement in MySQL: insert one row, many rows, selected columns, data from another table, and handle common insert errors.",
+        "description": "Learn SQL INSERT in MySQL, add one or many rows, and import Excel or CSV data using the MySQL command line or Workbench.",
         "sourceUrl": "https://codingnowai.in/notes/sql/insert",
-        "wordCount": 470
+        "wordCount": 1377
       },
       {
         "slug": "update",
         "title": "SQL UPDATE Statement",
-        "description": "Learn the SQL UPDATE statement in MySQL: change one row, several columns, calculated updates, and why a missing WHERE clause is dangerous.",
+        "description": "Learn MySQL UPDATE with examples, preview rows, fix Error 1175 and turn SQL Safe Update Mode on or off in the command line and MySQL Workbench.",
         "sourceUrl": "https://codingnowai.in/notes/sql/update",
-        "wordCount": 438
+        "wordCount": 1021
       },
       {
         "slug": "delete",
