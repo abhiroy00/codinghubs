@@ -12,7 +12,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 test('BUG-001: named footer courses reach the existing course details', async ({ page }) => {
   await page.goto('/')
-  const footer = page.getByRole('navigation', { name: 'Courses and programs' })
+  const footer = page.getByRole('navigation', { name: 'Popular Courses' })
   for (const [name, slug] of [
     ['Generative AI', 'generative-ai'], ['Agentic AI', 'agentic-ai'], ['AI Engineering', 'ai-engineering'],
     ['Vibe Coding', 'vibe-coding'], ['Cyber Security + Gen AI', 'cyber-security-gen-ai'],

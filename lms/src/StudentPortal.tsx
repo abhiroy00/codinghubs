@@ -457,7 +457,7 @@ export function Certificates() {
     }}>
       <section className="lp-certificate-sample-dialog" role="dialog" aria-modal="true" aria-labelledby="lp-certificate-sample-title">
         <header><div><span className="lp-certificate-sample-label">SAMPLE</span><h2 id="lp-certificate-sample-title">Institute certificate</h2></div><button type="button" className="lp-certificate-sample-close" aria-label="Close sample certificate" onClick={() => setSampleOpen(false)}>×</button></header>
-        <div className="lp-certificate-sample-image"><img src="/assets/certificate-of-completion.jpg" alt="Coding Hub certificate of completion sample" /><span aria-hidden="true">SAMPLE</span></div>
+        <div className="lp-certificate-sample-image"><img src="/assets/certificate-sample.png" alt="Coding Hub certificate of completion sample" /><span aria-hidden="true">SAMPLE</span></div>
       </section>
     </div>}
   </main>

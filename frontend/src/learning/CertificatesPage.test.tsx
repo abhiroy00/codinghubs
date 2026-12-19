@@ -43,7 +43,7 @@ describe('LMS certificate workspace', () => {
     expect(document.querySelector('.lp-certificates-stats dd')?.textContent).toBe('0')
     fireEvent.click(screen.getByRole('button', { name: 'View sample' }))
     const sample = screen.getByRole('dialog', { name: 'Institute certificate' })
-    expect(sample.querySelector('img')?.getAttribute('src')).toBe('/assets/certificate-of-completion.jpg')
+    expect(sample.querySelector('img')?.getAttribute('src')).toBe('/assets/certificate-sample.png')
     expect(screen.getAllByText('SAMPLE').length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole('button', { name: 'Close sample certificate' }))
     expect(screen.queryByRole('dialog')).toBeNull()
