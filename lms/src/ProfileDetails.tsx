@@ -39,8 +39,37 @@ function FieldError({ errors, name }: { errors?: Errors; name: string }) {
   return text ? <span className="lp-field-error" role="alert">{text}</span> : null
 }
 
-const terms = (value: string) => value.split(',').map(item => item.trim()).filter(Boolean)
 const yearValue = (value: string) => value ? Number(value) : null
+
+function addTag(value: string, items: string[], limit: number, onChange: (next: string[]) => void) {
+  const tag = value.trim().replace(/\s+/g, ' ')
+  if (!tag || items.length >= limit || items.some(item => item.localeCompare(tag, undefined, { sensitivity: 'accent' }) === 0)) return false
+  onChange([...items, tag])
+  return true
+}
+
+function TagEditor({ label, values, limit, placeholder, onChange }: { label: string; values: string[]; limit: number; placeholder: string; onChange: (next: string[]) => void }) {
+  const [draft, setDraft] = useState('')
+  const noun = label === 'Skills' ? 'skill' : 'career interest'
+  function commit() {
+    if (addTag(draft, values, limit, onChange)) setDraft('')
+  }
+  return <div className="lp-profile-tag-editor">
+    <label>{label} <span className="lp-muted">(up to {limit})</span></label>
+    <div className="lp-profile-tag-input">
+      <input aria-label={`Add ${noun}`} value={draft} maxLength={noun === 'skill' ? 40 : 60} placeholder={placeholder}
+        onChange={event => setDraft(event.target.value)}
+        onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); commit() } }} />
+      <button className="lp-button lp-secondary" type="button" onClick={commit} disabled={!draft.trim() || values.length >= limit}>Add</button>
+    </div>
+    <div className="lp-profile-tags" aria-label={`${label} tags`}>
+      {values.map((item, index) => <span className="lp-profile-tag" key={`${item}-${index}`}>{item}
+        <button type="button" aria-label={`Remove ${noun} ${item}`} onClick={() => onChange(values.filter((_, i) => i !== index))}>×</button>
+      </span>)}
+    </div>
+    <span className="lp-profile-tag-count">{values.length} / {limit}</span>
+  </div>
+}
 
 function Photo({ profile, onChange }: { profile: StudentProfile; onChange: (profile: StudentProfile) => void }) {
   const [src, setSrc] = useState('')
@@ -91,17 +120,23 @@ function Photo({ profile, onChange }: { profile: StudentProfile; onChange: (prof
   }
 
   return <div className="lp-photo">
-    {profile.has_photo && src ? <img src={src} alt="Your profile photo" width={96} height={96} />
-      : <span className="lp-photo-empty" aria-hidden="true">No photo</span>}
-    <div className="lp-actions">
+    <div className="lp-profile-photo-avatar">
+      {profile.has_photo && src ? <img src={src} alt="Your profile photo" width={48} height={48} />
+        : <span aria-hidden="true">CH</span>}
+    </div>
+    <div className="lp-profile-photo-copy">
+      <strong>{profile.has_photo ? 'Profile photo uploaded' : 'No photo uploaded'}</strong>
+      <span>JPG, PNG or WebP · up to 3 MB</span>
+      <small>Photo is cropped to a square.</small>
+    </div>
+    <div className="lp-actions lp-profile-photo-actions">
       <label className="lp-button lp-secondary lp-file">
         {busy ? 'Working…' : profile.has_photo ? 'Replace photo' : 'Upload photo'}
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={busy} />
       </label>
       {profile.has_photo && <button type="button" className="lp-button lp-secondary" onClick={() => void remove()} disabled={busy}>Remove photo</button>}
     </div>
-    <p className="lp-muted">JPG, PNG or WebP up to 3 MB. It is cropped to a square.</p>
-    {error && <p role="alert" className="lp-field-error">{error}</p>}
+    {error && <p role="alert" className="lp-field-error lp-profile-photo-error">{error}</p>}
   </div>
 }
 
@@ -175,8 +210,8 @@ function Resume({ profile, onChange }: { profile: StudentProfile; onChange: (pro
 export type ProfileSection = 'career' | 'education' | 'links'
 function DetailsForm({ initial, onSaved, section }: { initial: StudentProfile; onSaved: (profile: StudentProfile) => void; section: ProfileSection }) {
   const [form, setForm] = useState(initial)
-  const [skills, setSkills] = useState(initial.skills.join(', '))
-  const [interests, setInterests] = useState(initial.career_interests.join(', '))
+  const [skills, setSkills] = useState(initial.skills)
+  const [interests, setInterests] = useState(initial.career_interests)
   const [errors, setErrors] = useState<Errors>()
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -195,11 +230,11 @@ function DetailsForm({ initial, onSaved, section }: { initial: StudentProfile; o
       const { data } = await api.patch<StudentProfile>(PROFILE, {
         headline: form.headline, location: form.location, about: form.about,
         github_url: form.github_url, linkedin_url: form.linkedin_url, portfolio_url: form.portfolio_url,
-        skills: terms(skills), career_interests: terms(interests), education: form.education, experience: form.experience,
+        skills, career_interests: interests, education: form.education, experience: form.experience,
       })
       setForm(data)
-      setSkills(data.skills.join(', '))
-      setInterests(data.career_interests.join(', '))
+      setSkills(data.skills)
+      setInterests(data.career_interests)
       onSaved(data)
       setStatus('Profile details saved.')
     } catch (failure) {
@@ -214,19 +249,19 @@ function DetailsForm({ initial, onSaved, section }: { initial: StudentProfile; o
   return <form className="lp-details" onSubmit={save} noValidate>
     {section === 'career' && <><fieldset>
       <legend>About you</legend>
-      <label>Headline<input id="profile-headline" maxLength={120} value={form.headline} placeholder="For example: Final-year B.Tech student learning data engineering"
+      <label className="lp-profile-wide-field">Headline<input id="profile-headline" maxLength={120} value={form.headline} placeholder="e.g. Aspiring data analyst"
         onChange={e => set('headline', e.target.value)} /><FieldError errors={errors} name="headline" /></label>
-      <label>City<input id="profile-location" maxLength={80} autoComplete="address-level2" value={form.location} onChange={e => set('location', e.target.value)} /></label>
-      <label>About<textarea id="profile-about" rows={4} maxLength={1500} value={form.about} onChange={e => set('about', e.target.value)} /><FieldError errors={errors} name="about" /></label>
+      <label>City<input id="profile-location" maxLength={80} autoComplete="address-level2" value={form.location} placeholder="Enter your city" onChange={e => set('location', e.target.value)} /></label>
+      <label className="lp-profile-wide-field">About<textarea id="profile-about" rows={3} maxLength={1500} value={form.about} placeholder="Tell us about your background and career goals."
+        onChange={e => set('about', e.target.value)} /><FieldError errors={errors} name="about" /></label>
     </fieldset>
 
     <fieldset>
       <legend>Skills and interests</legend>
-      <label>Skills <span className="lp-muted">(separate with commas, up to 30)</span>
-        <input id="profile-skills" value={skills} placeholder="Python, SQL, React" onChange={e => setSkills(e.target.value)} /><FieldError errors={errors} name="skills" /></label>
-      <label>Career interests <span className="lp-muted">(separate with commas, up to 10)</span>
-        <input id="profile-interests" value={interests} placeholder="Data engineering, Backend development" onChange={e => setInterests(e.target.value)} />
-        <FieldError errors={errors} name="career_interests" /></label>
+      <TagEditor label="Skills" values={skills} limit={30} placeholder="Python, SQL, Excel" onChange={setSkills} />
+      <TagEditor label="Career interests" values={interests} limit={10} placeholder="Data analytics, AI engineering" onChange={setInterests} />
+      <FieldError errors={errors} name="skills" />
+      <FieldError errors={errors} name="career_interests" />
     </fieldset></>}
 
     {section === 'links' && <fieldset>
@@ -289,7 +324,7 @@ export function ProfileDetails({ section, onProfile }: { section: ProfileSection
   useEffect(() => { if (data) onProfile?.(data) }, [data, onProfile])
   if (!data) return <section className="lp-panel"><h2>Career profile</h2><RequestStatus {...profile} /></section>
   return <section className="lp-profile-tab-panel">
-    {section === 'personal' && <section className="lp-panel lp-profile-wide"><h2>Profile photo</h2><Photo profile={data} onChange={setCurrent} /></section>}
+    {section === 'personal' && <section className="lp-panel lp-profile-wide lp-profile-photo-card"><h2>Profile photo</h2><Photo profile={data} onChange={setCurrent} /></section>}
     {section === 'links' && <section className="lp-panel lp-profile-wide"><h2>Resume</h2><Resume profile={data} onChange={setCurrent} /></section>}
     {section !== 'personal' && <section className="lp-panel lp-profile-wide"><h2>{section === 'career' ? 'Career profile' : section === 'education' ? 'Education & experience' : 'Professional links'}</h2><p className="lp-muted">Only you can see these details. They are used for your resume and placement applications.</p><DetailsForm initial={data} onSaved={setCurrent} section={section} /></section>}
   </section>
