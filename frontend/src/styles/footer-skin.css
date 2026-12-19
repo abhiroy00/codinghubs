@@ -60,7 +60,10 @@ html body #site-footer .social a{border:1px solid rgba(255,255,255,.25);border-r
 html body #site-footer .social a:hover{border-color:var(--ft-gold);background:var(--ft-gold)!important;color:var(--ft-navy)!important}
 
 /* Bottom bar */
-html body #site-footer :is(.fx-bar,.f-bottom){border-top:1px solid var(--ft-line)!important;background:rgba(0,0,0,.18)!important}
+html body #site-footer .f-bottom{border-top:1px solid var(--ft-line)!important;background:rgba(0,0,0,.18)!important}
+html body #site-footer .fx-bar{border:0;background:transparent}
+html body #site-footer .fx-bar :is(p,a){font-size:inherit;font-weight:400;border:0;text-decoration:none}
+html body #site-footer .fx-bar a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 html body #site-footer :is(.fx-bar,.f-bottom,.f-credit) :is(p,span,a){color:rgba(255,255,255,.7)!important}
 html body #site-footer :is(.fx-bar,.f-bottom,.f-credit) a:hover{color:var(--ft-gold)!important}
 html body #site-footer :is(.fx-bar,.f-bottom,.f-credit) strong{color:#fff!important}

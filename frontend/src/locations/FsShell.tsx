@@ -93,52 +93,8 @@ function SiteFsFooter({ home = false }: { home?: boolean }) {
               <LogoWide alt="Coding Hubs School of AI logo" displayWidth={160} lazy />
             </Link>
             <p>Practical AI &amp; development training for learners across Delhi NCR. Learn live, build real projects, ask your questions.</p>
+            <Link className="fx-newsletter" to="/newsletter/">Join our newsletter</Link>
           </div>
-
-          <nav className="fx-col" aria-label="Quick links">
-            <h2>Explore</h2>
-            <ul>
-              <li><a href={home ? '#home' : '/'}>Home</a></li>
-              <li><HLink home={home} to="/demo-videos">Free Demo Classes</HLink></li>
-              <li><Link to="/courses/">All Courses</Link></li>
-              <li><Link to="/internship/">Internship</Link></li>
-              <li><Link to="/locations/">AI Course Locations</Link></li>
-              <li><Link to="/blog">Blog</Link></li>
-              <li><Link to="/case-studies">Case Studies</Link></li>
-              <li><Link to="/projects">Our Work</Link></li>
-              <li><Link to="/ai-tools">AI Tools</Link></li>
-              <li><Link to="/projects">Projects</Link></li>
-              <li><Link to="/learn/">Learning Library</Link></li>
-              <li><Link to="/notes/">Free Notes</Link></li>
-              <li><Link to="/visual-lab/">Visual Lab</Link></li>
-              <li><Link to="/faq">FAQ</Link></li>
-              <li><Link to="/newsletter/">Newsletter</Link></li>
-              <li><Link to="/brochures/">Course Brochures</Link></li>
-              <li><Link to="/interview-studio">Interview Studio</Link></li>
-              <li><HLink home={home} to={h('#contact')}>Support</HLink></li>
-              {!auth?.user && <li><Link to="/login" className="sh-login">Log in</Link></li>}
-            </ul>
-          </nav>
-
-          <nav className="fx-col" aria-label="Courses and programs">
-            <h2>Popular Courses</h2>
-            <ul>
-              {FOOTER_COURSES.map((course) => (
-                <li key={course.slug}>
-                  <Link to={`/courses/${course.slug}/`}>{course.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <h2>15-Day Programs</h2>
-            <ul>
-              {PROGRAMS.map((program) => (
-                <li key={program.slug}>
-                  <Link to={`/program/${program.slug}`}>{program.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <div className="fx-col">
             <h2>Get in touch</h2>
             <ul className="fx-contact">
@@ -164,6 +120,59 @@ function SiteFsFooter({ home = false }: { home?: boolean }) {
               </li>
             </ul>
           </div>
+        </div>
+
+        <div className="fx-links">
+          <nav className="fx-col" aria-label="Explore">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href={home ? '#home' : '/'}>Home</a></li>
+              <li><Link to="/courses/">All Courses</Link></li>
+              <li><HLink home={home} to="/demo-videos">Free Demo Classes</HLink></li>
+              <li><Link to="/brochures/">Course Brochures</Link></li>
+              <li><Link to="/internship/">Internship</Link></li>
+              <li><Link to="/locations/">AI Course Locations</Link></li>
+              <li><Link to="/case-studies">Case Studies</Link></li>
+            </ul>
+          </nav>
+          <nav className="fx-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <ul>
+              <li><Link to="/learn/">Learning Library</Link></li>
+              <li><Link to="/notes/">Free Notes</Link></li>
+              <li><Link to="/visual-lab/">Visual Lab</Link></li>
+              <li><Link to="/ai-tools">AI Tools</Link></li>
+              <li><Link to="/projects">Projects</Link></li>
+              <li><Link to="/interview-studio">Interview Studio</Link></li>
+              <li><Link to="/blog">Blog</Link></li>
+            </ul>
+          </nav>
+          <nav className="fx-col" aria-label="Popular Courses">
+            <h2>Popular Courses</h2>
+            <ul>
+              {FOOTER_COURSES.map((course) => (
+                <li key={course.slug}>
+                  <Link to={`/courses/${course.slug}/`}>{course.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav className="fx-col" aria-label="Programs and support">
+            <h2>15-Day Programs</h2>
+            <ul>
+              {PROGRAMS.map((program) => (
+                <li key={program.slug}>
+                  <Link to={`/program/${program.slug}`}>{program.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <h2>Help</h2>
+            <ul>
+              <li><Link to="/faq">FAQ</Link></li>
+              <li><HLink home={home} to={h('#contact')}>Support</HLink></li>
+              {!auth?.user && <li><Link to="/login" className="sh-login">Log in</Link></li>}
+            </ul>
+          </nav>
         </div>
 
         <div className="fx-locs">
