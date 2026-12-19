@@ -11044,8 +11044,8 @@
   "date": "2026-12-16"
  },
  "/notes/sql/": {
-  "hash": "0bf046508b519fc5",
-  "date": "2026-12-17"
+  "hash": "83e3d92a0914fa78",
+  "date": "2026-12-19"
  },
  "/notes/sql/aggregate-functions/": {
   "hash": "36f4b23bc32953a3",
@@ -11056,8 +11056,8 @@
   "date": "2026-12-17"
  },
  "/notes/sql/alter-table/": {
-  "hash": "4025cff0ca0f5ae9",
-  "date": "2026-12-17"
+  "hash": "fe68bb5d3edcd87c",
+  "date": "2026-12-19"
  },
  "/notes/sql/and-or/": {
   "hash": "92fc2815d133b3fe",
@@ -11072,24 +11072,24 @@
   "date": "2026-12-17"
  },
  "/notes/sql/create-database/": {
-  "hash": "a764c3a65027e1a7",
-  "date": "2026-12-17"
+  "hash": "fad3af0073d73d8b",
+  "date": "2026-12-19"
  },
  "/notes/sql/create-table/": {
-  "hash": "166db65def78bf27",
-  "date": "2026-12-17"
+  "hash": "14b2ba67bddda290",
+  "date": "2026-12-19"
  },
  "/notes/sql/cross-join/": {
   "hash": "6110b4d8f044e6d3",
   "date": "2026-12-17"
  },
  "/notes/sql/delete/": {
-  "hash": "c660c8f39897fd7a",
-  "date": "2026-12-17"
+  "hash": "fd7bde62d80d4878",
+  "date": "2026-12-19"
  },
  "/notes/sql/drop-table/": {
-  "hash": "98679963dd0aafdd",
-  "date": "2026-12-17"
+  "hash": "2fe7ac326e296c04",
+  "date": "2026-12-19"
  },
  "/notes/sql/full-outer-join/": {
   "hash": "dc20f388664a8b26",
@@ -11116,8 +11116,8 @@
   "date": "2026-12-17"
  },
  "/notes/sql/insert/": {
-  "hash": "92e98fbcef7b52f5",
-  "date": "2026-12-17"
+  "hash": "553ae8a8646fdeba",
+  "date": "2026-12-19"
  },
  "/notes/sql/is-null/": {
   "hash": "c2e4a6bd5c8c4047",
@@ -11172,52 +11172,52 @@
   "date": "2026-12-17"
  },
  "/notes/sql/sql-commands/": {
-  "hash": "3acef3133e929ab3",
-  "date": "2026-12-17"
+  "hash": "943a5b7356d409d5",
+  "date": "2026-12-19"
  },
  "/notes/sql/sql-comments/": {
-  "hash": "fae50c6652191f3f",
-  "date": "2026-12-17"
+  "hash": "13f5b769fa1d555b",
+  "date": "2026-12-19"
  },
  "/notes/sql/sql-constraints/": {
-  "hash": "cc0ed885a9b99656",
-  "date": "2026-12-17"
+  "hash": "f9eb01a82ba4e6db",
+  "date": "2026-12-19"
  },
  "/notes/sql/sql-data-types/": {
-  "hash": "550889339793f18d",
-  "date": "2026-12-17"
+  "hash": "4c55a97ba4b541b3",
+  "date": "2026-12-19"
  },
  "/notes/sql/sql-databases/": {
-  "hash": "9134654f2af7da61",
-  "date": "2026-12-17"
+  "hash": "7c1617ff2c92a66b",
+  "date": "2026-12-19"
  },
  "/notes/sql/sql-operators/": {
   "hash": "89c724876df8b3be",
   "date": "2026-12-17"
  },
  "/notes/sql/sql-syntax/": {
-  "hash": "5a6673308c21f9bf",
-  "date": "2026-12-17"
+  "hash": "39ce249475052e25",
+  "date": "2026-12-19"
  },
  "/notes/sql/sql-vs-nosql/": {
-  "hash": "654e74a69764e6fc",
-  "date": "2026-12-17"
+  "hash": "7f5e1555bfc20f3b",
+  "date": "2026-12-19"
  },
  "/notes/sql/subqueries/": {
   "hash": "941ce4d05324468f",
   "date": "2026-12-17"
  },
  "/notes/sql/truncate-table/": {
-  "hash": "60e1598f3420ea93",
-  "date": "2026-12-17"
+  "hash": "c85fe374fe48d43a",
+  "date": "2026-12-19"
  },
  "/notes/sql/update/": {
-  "hash": "2137ad2e8411b3e4",
-  "date": "2026-12-17"
+  "hash": "4bfa2edc9fc14c84",
+  "date": "2026-12-19"
  },
  "/notes/sql/what-is-sql/": {
-  "hash": "0fc0ac7d10e820b0",
-  "date": "2026-12-17"
+  "hash": "bec66569f86466f0",
+  "date": "2026-12-19"
  },
  "/notes/sql/where/": {
   "hash": "5f86fdfb587701d1",

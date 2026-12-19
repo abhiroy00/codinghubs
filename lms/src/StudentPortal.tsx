@@ -15,7 +15,7 @@ import { categoryIcon, DashboardHome } from './DashboardHome'
 import { enrollmentProgress } from './course-progress'
 import { BrandMark, CourseArtwork, courseImage, LearnerAvatar, learnerName, PortalIcon, type IconName } from './portal-visuals'
 import { Payments } from './Payments'
-import { ProfileDetails } from './ProfileDetails'
+import { ProfileDetails, type StudentProfile } from './ProfileDetails'
 import { VideoSeries } from './VideoSeries'
 import { courseReadingLink, courseStudyLink, enrollmentStudyLink } from './course-links'
 import { StudentDiscussions } from './DoubtDiscussion'
@@ -26,6 +26,7 @@ import './dashboard-home.css'
 import './portal-pages.css'
 import './analytics.css'
 import './certificates.css'
+import './profile.css'
 
 export interface Enrollment {
   enrollment_id: number
@@ -463,8 +464,10 @@ export function Certificates() {
   </main>
 }
 
-function Profile({ user }: { user: User }) {
+export function Profile({ user }: { user: User }) {
   const { updateUser } = useAuth()
+  const [tab, setTab] = useState<'personal' | 'career' | 'education' | 'links' | 'security'>('personal')
+  const [career, setCareer] = useState<StudentProfile | null>(null)
   const [first, setFirst] = useState(user.first_name)
   const [last, setLast] = useState(user.last_name)
   const [message, setMessage] = useState('')
@@ -490,20 +493,24 @@ function Profile({ user }: { user: User }) {
     }
   }
 
-  return <div className="lp-page">
-    <h1>Profile</h1>
-    <section className="lp-panel lp-profile">
-      <dl><dt>Username</dt><dd>{user.username}</dd><dt>Email</dt><dd>{user.email || 'Not provided'}</dd>
-        <dt>Phone</dt><dd>{user.phone || 'Not provided'}</dd></dl>
-      <form onSubmit={save}>
-        <label>First name<input autoComplete="given-name" maxLength={150} value={first} onChange={event => setFirst(event.target.value)} /></label>
-        <label>Last name<input autoComplete="family-name" maxLength={150} value={last} onChange={event => setLast(event.target.value)} /></label>
-        {message && <p role={failed ? 'alert' : 'status'}>{message}</p>}
-        <button className="lp-button" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
-      </form>
-      <Link to="/lms/forgot-password">Reset password</Link>
-    </section>
-    <ProfileDetails />
+  const items = [
+    { id: 'personal', label: 'Personal' }, { id: 'career', label: 'Career profile' },
+    { id: 'education', label: 'Education & experience' }, { id: 'links', label: 'Resume & links' }, { id: 'security', label: 'Security' },
+  ] as const
+  const sections = [!!(user.first_name || user.last_name), !!career?.has_photo, !!career?.headline, !!career?.skills.length, !!career?.education.length, !!career?.resume]
+  const completed = sections.filter(Boolean).length
+  const completion = Math.round(completed / sections.length * 100)
+  return <div className="lp-page lp-profile-page">
+    <header className="lp-profile-heading"><h1>Profile &amp; settings</h1><p>Manage your personal information and career profile.</p></header>
+    <section className="lp-profile-summary"><div className="lp-profile-identity"><div className="lp-profile-avatar">{`${first} ${last}`.trim().slice(0, 2).toUpperCase() || 'CH'}</div><div><h2>{`${first} ${last}`.trim() || user.username}</h2><p>Learner · Coding Hub School of AI</p><span>Learner account</span></div></div><div className="lp-profile-completion"><div><strong>Profile completion</strong><b>{completion}%</b></div><progress aria-label="Profile completion" aria-valuenow={completion} value={completion} max={100} /><p>{completed} of 6 key sections complete</p></div></section>
+    <div className="lp-profile-layout"><section className="lp-profile-workspace"><div className="lp-profile-tabs" role="tablist" aria-label="Profile settings">{items.map(item => <button type="button" role="tab" id={`profile-tab-${item.id}`} aria-controls="profile-tab-panel" aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} key={item.id} onClick={() => setTab(item.id)} onKeyDown={event => { if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return; event.preventDefault(); const index = items.findIndex(entry => entry.id === tab); const next = items[(index + (event.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length]; setTab(next.id); document.getElementById(`profile-tab-${next.id}`)?.focus() }}>{item.label}</button>)}</div><div id="profile-tab-panel" role="tabpanel" aria-labelledby={`profile-tab-${tab}`}>
+      {tab === 'personal' && <section className="lp-panel lp-profile-personal"><h2>Personal information</h2><p className="lp-muted">Update your name and profile picture. Account identifiers are read-only.</p><dl><div><dt>Username</dt><dd>{user.username}</dd></div><div><dt>Email address</dt><dd>{user.email || 'Not provided'}</dd></div><div><dt>Phone</dt><dd>{user.phone || 'Not provided'}</dd></div></dl><form onSubmit={save}><label>First name<input autoComplete="given-name" maxLength={150} value={first} onChange={event => setFirst(event.target.value)} /></label><label>Last name<input autoComplete="family-name" maxLength={150} value={last} onChange={event => setLast(event.target.value)} /></label>{message && <p role={failed ? 'alert' : 'status'}>{message}</p>}<button className="lp-button" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button></form></section>}
+      {tab === 'career' && <ProfileDetails section="career" onProfile={setCareer} />}
+      {tab === 'education' && <ProfileDetails section="education" onProfile={setCareer} />}
+      {tab === 'links' && <ProfileDetails section="links" onProfile={setCareer} />}
+      {tab === 'security' && <section className="lp-panel lp-profile-personal"><h2>Security</h2><p>Keep your account secure by updating your password.</p><Link className="lp-button" to="/lms/forgot-password">Reset password</Link></section>}
+      {tab === 'personal' && <ProfileDetails section="personal" onProfile={setCareer} />}
+    </div></section><aside className="lp-profile-sidebar"><section className="lp-panel"><h2>Complete your profile</h2><p>Add details for a placement-ready profile.</p>{['Personal details','Profile photo','Career headline','Skills','Education','Resume'].map((label,index)=><button key={label} type="button" onClick={() => setTab((['personal','personal','career','career','education','links'] as const)[index])}><span className={sections[index] ? 'is-done' : ''}>{sections[index] ? '✓' : ''}</span>{label}<b>›</b></button>)}</section><section className="lp-panel"><strong>Your profile is private</strong><p>Career details and your resume are for your account.</p></section></aside></div>
   </div>
 }
 

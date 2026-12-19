@@ -5,7 +5,7 @@ import { RequestStatus, usePortalData } from './portal-data'
 interface Education { institution: string; degree: string; field: string; start_year: number | null; end_year: number | null }
 interface Experience { organization: string; title: string; start_year: number | null; end_year: number | null; current: boolean; description: string }
 
-interface StudentProfile {
+export interface StudentProfile {
   headline: string
   location: string
   about: string
@@ -172,7 +172,8 @@ function Resume({ profile, onChange }: { profile: StudentProfile; onChange: (pro
   </div>
 }
 
-function DetailsForm({ initial, onSaved }: { initial: StudentProfile; onSaved: (profile: StudentProfile) => void }) {
+export type ProfileSection = 'career' | 'education' | 'links'
+function DetailsForm({ initial, onSaved, section }: { initial: StudentProfile; onSaved: (profile: StudentProfile) => void; section: ProfileSection }) {
   const [form, setForm] = useState(initial)
   const [skills, setSkills] = useState(initial.skills.join(', '))
   const [interests, setInterests] = useState(initial.career_interests.join(', '))
@@ -211,7 +212,7 @@ function DetailsForm({ initial, onSaved }: { initial: StudentProfile; onSaved: (
   }
 
   return <form className="lp-details" onSubmit={save} noValidate>
-    <fieldset>
+    {section === 'career' && <><fieldset>
       <legend>About you</legend>
       <label>Headline<input id="profile-headline" maxLength={120} value={form.headline} placeholder="For example: Final-year B.Tech student learning data engineering"
         onChange={e => set('headline', e.target.value)} /><FieldError errors={errors} name="headline" /></label>
@@ -226,9 +227,9 @@ function DetailsForm({ initial, onSaved }: { initial: StudentProfile; onSaved: (
       <label>Career interests <span className="lp-muted">(separate with commas, up to 10)</span>
         <input id="profile-interests" value={interests} placeholder="Data engineering, Backend development" onChange={e => setInterests(e.target.value)} />
         <FieldError errors={errors} name="career_interests" /></label>
-    </fieldset>
+    </fieldset></>}
 
-    <fieldset>
+    {section === 'links' && <fieldset>
       <legend>Links</legend>
       <label>GitHub<input id="profile-github" type="url" inputMode="url" placeholder="https://github.com/your-name" value={form.github_url}
         onChange={e => set('github_url', e.target.value.trim())} /><FieldError errors={errors} name="github_url" /></label>
@@ -236,9 +237,9 @@ function DetailsForm({ initial, onSaved }: { initial: StudentProfile; onSaved: (
         onChange={e => set('linkedin_url', e.target.value.trim())} /><FieldError errors={errors} name="linkedin_url" /></label>
       <label>Portfolio<input id="profile-portfolio" type="url" inputMode="url" placeholder="https://" value={form.portfolio_url}
         onChange={e => set('portfolio_url', e.target.value.trim())} /><FieldError errors={errors} name="portfolio_url" /></label>
-    </fieldset>
+    </fieldset>}
 
-    <fieldset>
+    {section === 'education' && <><fieldset>
       <legend>Education</legend>
       {form.education.map((row, index) => <div className="lp-entry" key={index}>
         <label>Institution<input id={`edu-${index}-institution`} maxLength={120} value={row.institution} onChange={e => setEducation(index, { institution: e.target.value })} /></label>
@@ -274,31 +275,22 @@ function DetailsForm({ initial, onSaved }: { initial: StudentProfile; onSaved: (
       </div>)}
       <FieldError errors={errors} name="experience" />
       {form.experience.length < 15 && <button type="button" className="lp-button lp-secondary" onClick={() => set('experience', [...form.experience, { ...emptyExperience }])}>Add experience</button>}
-    </fieldset>
+    </fieldset></>}
 
     {status && <p role={errors ? 'alert' : 'status'} className={errors ? 'lp-field-error' : 'lp-success'}>{status}</p>}
     <button className="lp-button" disabled={busy}>{busy ? 'Saving…' : 'Save profile details'}</button>
   </form>
 }
 
-export function ProfileDetails() {
+export function ProfileDetails({ section, onProfile }: { section: ProfileSection | 'personal'; onProfile?: (profile: StudentProfile) => void }) {
   const profile = usePortalData<StudentProfile>(PROFILE)
   const [current, setCurrent] = useState<StudentProfile>()
   const data = current ?? profile.data
+  useEffect(() => { if (data) onProfile?.(data) }, [data, onProfile])
   if (!data) return <section className="lp-panel"><h2>Career profile</h2><RequestStatus {...profile} /></section>
-  return <>
-    <section className="lp-panel lp-profile-wide" aria-labelledby="photo-heading">
-      <h2 id="photo-heading">Photo</h2>
-      <Photo profile={data} onChange={setCurrent} />
-    </section>
-    <section className="lp-panel lp-profile-wide" aria-labelledby="resume-heading">
-      <h2 id="resume-heading">Resume</h2>
-      <Resume profile={data} onChange={setCurrent} />
-    </section>
-    <section className="lp-panel lp-profile-wide" aria-labelledby="details-heading">
-      <h2 id="details-heading">Career profile</h2>
-      <p className="lp-muted">Only you can see these details. They will be used for your resume builder and placement applications.</p>
-      <DetailsForm initial={data} onSaved={setCurrent} />
-    </section>
-  </>
+  return <section className="lp-profile-tab-panel">
+    {section === 'personal' && <section className="lp-panel lp-profile-wide"><h2>Profile photo</h2><Photo profile={data} onChange={setCurrent} /></section>}
+    {section === 'links' && <section className="lp-panel lp-profile-wide"><h2>Resume</h2><Resume profile={data} onChange={setCurrent} /></section>}
+    {section !== 'personal' && <section className="lp-panel lp-profile-wide"><h2>{section === 'career' ? 'Career profile' : section === 'education' ? 'Education & experience' : 'Professional links'}</h2><p className="lp-muted">Only you can see these details. They are used for your resume and placement applications.</p><DetailsForm initial={data} onSaved={setCurrent} section={section} /></section>}
+  </section>
 }
